@@ -2,7 +2,7 @@
   "name": "Mental Assault",
   "system": {
     "origin": "[F&S Playtest]",
-    "effect": "You learn the Moves Extrasensory and Psyshock.\nBonus: When you deal Super Effective Damage, cause an injury, or strike a Critical Hit, your target cannot benefit from Spirit for 1 Full Round.",
+    "effect": "You learn the Moves @UUID[Compendium.ptu.moves.Item.a71ua5UPPcL0IxqO]{Extrasensory} and @UUID[Compendium.ptu.moves.Item.cpRMxzdrs7dfFuC4]{Psyshock}.\nBonus: When you deal Super Effective Damage, cause an injury, or strike a Critical Hit, your target cannot benefit from Spirit for 1 Full Round.",
     "snippet": "",
     "rules": [
       {
@@ -21,7 +21,10 @@
         "key": "ActiveEffectLike",
         "mode": "add",
         "path": "system.modifiers.baseStats.spdef.mod",
-        "value": 1
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       }
     ],
     "enabled": true,
@@ -57,7 +60,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -81,7 +85,9 @@
     "name": "Mental Assault",
     "useCount": 0,
     "contentSet": "friendship-spirit",
-    "replacesSlug": "mental-assault"
+    "replacesSlug": "mental-assault",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -89,7 +95,9 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "prereqBackup": "Telepath, Expert Focus or Intuition"
+      "prereqBackup": "Telepath, Expert Focus or Intuition",
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
