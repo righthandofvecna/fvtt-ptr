@@ -2,7 +2,7 @@
   "name": "Tumbler",
   "system": {
     "origin": "",
-    "effect": "You gain the Run Away Ability.",
+    "effect": "You gain the @UUID[Compendium.ptu.abilities.Item.G9hF2ZJDvnrp7Ezx]{Run Away} Ability.",
     "snippet": "",
     "rules": [
       {
@@ -11,7 +11,8 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "GrantItem",
@@ -54,7 +55,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -77,7 +79,9 @@
     "name": "Tumbler",
     "useCount": 0,
     "contentSet": "class-rework",
-    "replacesSlug": "tumbler"
+    "replacesSlug": "tumbler",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -88,7 +92,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Acrobat",
-      "showInTokenPanel": true
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
