@@ -2,14 +2,17 @@
   "name": "Telepath",
   "system": {
     "origin": "[F&S Playtest]",
-    "effect": "You gain the Telepathy Capability for the rest of the scene.",
+    "effect": "You gain the @UUID[Compendium.ptu.capabilities.Item.Qy7Cft4o4FAbHQ8G]{Telepath} Capability for the rest of the scene.",
     "snippet": "",
     "rules": [
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "path": "system.modifiers.baseStats.spdef.mod",
-        "value": 1
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       }
     ],
     "enabled": true,
@@ -47,7 +50,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -72,7 +76,9 @@
     "name": "Telepath",
     "useCount": 0,
     "contentSet": "friendship-spirit",
-    "replacesSlug": "telepath"
+    "replacesSlug": "telepath",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -80,7 +86,9 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "prereqBackup": "Elemental Connection (Psychic), Iron Mind, Novice Intuition"
+      "prereqBackup": "Elemental Connection (Psychic), Iron Mind, Novice Intuition",
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

@@ -2,7 +2,7 @@
   "name": "Disruption Order",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Pokémon hits with a Bug-Type Move\nEffect: Until the end of user’s next turn, all targets hit by the Move are Slowed, suffer a -X to Accuracy Rolls, and are Flinched by Damaging Attacks on 16+.\nX is equal to half your type-linked skill rank.",
+    "effect": "Trigger: Your Pokémon hits with a Bug-Type Move\nEffect: Until the end of user’s next turn, all targets hit by the Move are @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}, suffer a -X to Accuracy Rolls, and are @UUID[Compendium.ptu.effects.Item.xE6uIFWZoYXAZQxA]{Flinched} by Damaging Attacks on 16+.\nX is equal to half your Command or Survival rank.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -60,7 +61,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +73,11 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Insectoid Utility, Type-Linked Skill at Master"
+      "prereqBackup": "Insectoid Utility, Type-Linked Skill at Master",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": true
     }
   },
   "_stats": {
@@ -83,7 +90,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 7600000,
   "_id": "6duv2xVu7jDng8Cc"
 }

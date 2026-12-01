@@ -2,7 +2,7 @@
   "name": "Thought Detection",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: You become aware of the number of living Humans or Pokémon within X meters of yourself; X is equal to your Focus Rank tripled. Pokémon or Trainers with the Mindlock Capability are not detected by this Ability. You may only use Thought Detection as long as you have the Telepathy Capability.\nBonus: Opposed targets affected by Thought Detection cannot benefit from Spirit for 3 Rounds.",
+    "effect": "Effect: You become aware of the number of living Humans or Pokémon within X meters of yourself; X is equal to your Focus Rank tripled. Pokémon or Trainers with the @UUID[Compendium.ptu.capabilities.Item.nWv1YhLcYfwOtDCF]{Mindlock} Capability are not detected by this Ability. You may only use Thought Detection as long as you have the @UUID[Compendium.ptu.capabilities.Item.Qy7Cft4o4FAbHQ8G]{Telepath} Capability.",
     "snippet": "",
     "rules": [
       {
@@ -48,7 +48,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -69,7 +70,9 @@
     "class": "Telepath",
     "name": "Thought Detection [CR]",
     "contentSet": "class-rework",
-    "replacesSlug": "thought-detection"
+    "replacesSlug": "thought-detection",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -80,7 +83,14 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.16",

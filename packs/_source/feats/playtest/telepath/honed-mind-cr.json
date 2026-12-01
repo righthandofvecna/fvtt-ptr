@@ -2,7 +2,7 @@
   "name": "Honed Mind",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: You learn the Moves Calm Mind, Mind Reader, and Miracle Eye.",
+    "effect": "Effect: You learn the Moves @UUID[Compendium.ptu.moves.Item.fTu9Cq4z0G7PDH2x]{Calm Mind}, @UUID[Compendium.ptu.moves.Item.IB7f6qhUE3A1k07u]{Mind Reader}, and @UUID[Compendium.ptu.moves.Item.LaxMwhFm3DWDndFz]{Miracle Eye}.",
     "snippet": "",
     "rules": [
       {
@@ -13,6 +13,24 @@
         "priority": 20,
         "predicate": [],
         "phase": "applyAEs"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.fTu9Cq4z0G7PDH2x"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.IB7f6qhUE3A1k07u"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.LaxMwhFm3DWDndFz"
       }
     ],
     "enabled": true,
@@ -48,7 +66,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -69,7 +88,9 @@
     "class": "Telepath",
     "name": "Honed Mind [CR]",
     "contentSet": "class-rework",
-    "replacesSlug": "honed-mind"
+    "replacesSlug": "honed-mind",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -80,7 +101,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.16",

@@ -2,7 +2,7 @@
   "name": "Telepath",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: You gain the Telepathy Capability while this Feature is Bound.",
+    "effect": "Effect: You gain the @UUID[Compendium.ptu.capabilities.Item.Qy7Cft4o4FAbHQ8G]{Telepath} Capability while this Feature is Bound.",
     "snippet": "",
     "rules": [
       {
@@ -50,7 +50,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -73,7 +74,9 @@
     "class": "Telepath",
     "name": "Telepath [CR]",
     "contentSet": "class-rework",
-    "replacesSlug": "telepath"
+    "replacesSlug": "telepath",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
   "type": "feat",
@@ -84,7 +87,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.16",

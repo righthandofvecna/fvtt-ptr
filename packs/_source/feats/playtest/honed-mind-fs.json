@@ -2,7 +2,7 @@
   "name": "Honed Mind",
   "system": {
     "origin": "[F&S Playtest]",
-    "effect": "You learn the Moves Mind Reader and Calm Mind.",
+    "effect": "Effect: You learn the Moves @UUID[Compendium.ptu.moves.Item.IB7f6qhUE3A1k07u]{Mind Reader} and @UUID[Compendium.ptu.moves.Item.fTu9Cq4z0G7PDH2x]{Calm Mind}.",
     "snippet": "",
     "rules": [
       {
@@ -21,7 +21,10 @@
         "key": "ActiveEffectLike",
         "mode": "add",
         "path": "system.modifiers.baseStats.spdef.mod",
-        "value": 1
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       }
     ],
     "enabled": true,
@@ -57,7 +60,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -80,15 +84,19 @@
     "name": "Honed Mind",
     "useCount": 0,
     "contentSet": "friendship-spirit",
-    "replacesSlug": "honed-mind"
+    "replacesSlug": "honed-mind",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true,
-      "prereqBackup": "Telepath"
+      "showInTokenPanel": false,
+      "prereqBackup": "Telepath",
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

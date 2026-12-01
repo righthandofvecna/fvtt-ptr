@@ -2,7 +2,7 @@
   "name": "Mental Assault",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: You learn the Moves Extrasensory, Psybolt, and Psyshock.\nBonus: When you deal Super Effective Damage, cause an injury, or strike a Critical Hit, your target cannot benefit from Spirit for 1 Full Round.",
+    "effect": "Effect: You learn the Moves @UUID[Compendium.ptu.moves.Item.a71ua5UPPcL0IxqO]{Extrasensory}, @UUID[Compendium.ptu.moves.Item.1zqnnv3jjmSyC8hn]{Psybolt}, and @UUID[Compendium.ptu.moves.Item.cpRMxzdrs7dfFuC4]{Psyshock}.",
     "snippet": "",
     "rules": [
       {
@@ -13,6 +13,24 @@
         "priority": 20,
         "predicate": [],
         "phase": "applyAEs"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.a71ua5UPPcL0IxqO"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.1zqnnv3jjmSyC8hn"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.cpRMxzdrs7dfFuC4"
       }
     ],
     "enabled": true,
@@ -48,7 +66,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -70,7 +89,9 @@
     "class": "Telepath",
     "name": "Mental Assault [CR]",
     "contentSet": "class-rework",
-    "replacesSlug": "mental-assault"
+    "replacesSlug": "mental-assault",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -83,7 +104,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

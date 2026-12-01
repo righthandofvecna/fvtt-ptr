@@ -2,7 +2,7 @@
   "name": "Quick Gymnastics",
   "system": {
     "origin": "",
-    "effect": "Trigger - You hit with an Attack; you make a Jump; or you stand up from being Tripped\nEffect: You may may Shift 2 Meters. You don’t count as Flanked or trigger Attacks of Opportunity until the end of your next turn. Additionally, if you activate this Feature, the triggering action does not provoke Attacks of Opportunity.",
+    "effect": "Trigger: You hit with an Attack, you make a Jump, or you stand up from being @UUID[Compendium.ptu.effects.Item.4lqKV4CxikZxxNWJ]{Tripped}\nEffect: You may may Shift 2 Meters. You don’t count as Flanked or trigger @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attacks of Opportunity} until the end of your next turn. Additionally, if you activate this Feature, the triggering action does not provoke Attacks of Opportunity.",
     "snippet": "",
     "rules": [
       {
@@ -11,7 +11,8 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
       }
     ],
     "enabled": true,
@@ -47,7 +48,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -70,7 +72,9 @@
     "name": "Quick Gymnastics",
     "useCount": 0,
     "contentSet": "class-rework",
-    "replacesSlug": "quick-gymnastics"
+    "replacesSlug": "quick-gymnastics",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -81,7 +85,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Tumbler",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

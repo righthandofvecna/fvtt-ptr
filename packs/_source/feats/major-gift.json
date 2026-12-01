@@ -2,9 +2,50 @@
   "name": "Major Gift",
   "system": {
     "origin": "",
-    "effect": "You gain one of your Patron’s Major Gifts, found in the Blessed and Damned splatbook. This Major Gift may be of your GM’s choosing. This feat is able to be taken multiple times based on your GM’s discretion.",
+    "effect": "You gain one of your Patron’s Major Gifts, found in the @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.CdSzMCJ1qPEeqwWh]{Book of Divines} supplement. This Major Gift may be of your GM’s choosing. This feat is able to be taken multiple times based on your GM’s discretion.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "atk",
+            "label": "ATK"
+          },
+          {
+            "value": "def",
+            "label": "DEF"
+          },
+          {
+            "value": "spatk",
+            "label": "SpATK"
+          },
+          {
+            "value": "spdef",
+            "label": "SpDEF"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "patron",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.patron}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
     "enabled": true,
     "slug": "major-gift",
     "contentSet": "blessed-and-damned",
@@ -63,7 +104,8 @@
     "useCount": 0,
     "automation": [],
     "replacesSlug": "",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -74,7 +116,7 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Touched, GM Permission",
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
@@ -90,5 +132,6 @@
     "exportSource": null
   },
   "sort": 67400000,
-  "_id": "yh1dr4hayWi9sO7y"
+  "_id": "yh1dr4hayWi9sO7y",
+  "folder": null
 }

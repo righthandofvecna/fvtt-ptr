@@ -2,9 +2,50 @@
   "name": "Pact Gift",
   "system": {
     "origin": "",
-    "effect": "You gain your Patron’s Pact Gift, found in the Blessed and Damned splatbook. Lower Pantheon Legendaries do not have Pact Gifts.",
+    "effect": "You gain your Patron’s Pact Gift, found in the @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.CdSzMCJ1qPEeqwWh]{Book of Divines} supplement. Lower Pantheon Legendaries do not have Pact Gifts.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "HP"
+          },
+          {
+            "value": "atk",
+            "label": "ATK"
+          },
+          {
+            "value": "def",
+            "label": "DEF"
+          },
+          {
+            "value": "spatk",
+            "label": "SpATK"
+          },
+          {
+            "value": "spdef",
+            "label": "SpDEF"
+          },
+          {
+            "value": "spd",
+            "label": "SPD"
+          }
+        ],
+        "flag": "patron",
+        "adjustName": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.patron}.mod",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
     "enabled": true,
     "slug": "pact-gift",
     "schema": {
@@ -63,7 +104,8 @@
     "automation": [],
     "contentSet": "blessed-and-damned",
     "replacesSlug": "",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -74,7 +116,7 @@
   "flags": {
     "ptu": {
       "prereqBackup": "All of your Patrons Major Gifts, GM Permission",
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
@@ -90,5 +132,6 @@
     "exportSource": null
   },
   "sort": 49100000,
-  "_id": "iCR1VwEWonLsBlVD"
+  "_id": "iCR1VwEWonLsBlVD",
+  "folder": null
 }

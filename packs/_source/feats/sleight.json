@@ -2,7 +2,7 @@
   "name": "Sleight",
   "system": {
     "origin": "",
-    "effect": "Your Pokémon may activate Sleight as an Interrupt to immediately take their turn and use a Status-Class Move as a Standard Action. If this Move targets a foe, it ignores Substitute and Defensive Abilities, and Blessings may not be activated against the Move.",
+    "effect": "Your Pokémon may activate Sleight as an Interrupt to immediately take their turn and use a Status-Class Move as a Standard Action. If this Move targets a foe, it ignores @UUID[Compendium.ptu.moves.Item.IGk8nNBogMKp3seI]{Substitute} and @CompSearch[Abilities keywords=Defensive]{Defensive} Abilities, and @CompSearch[Moves keywords=Blessing]{Blessings} may not be activated against the Move.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -34,7 +34,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -58,7 +59,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -68,7 +71,11 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "4 Trickster Features, Master Guile"
+      "prereqBackup": "4 Trickster Features, Master Guile",
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": true
     }
   },
   "_stats": {
@@ -81,7 +88,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 61700000,
   "_id": "tQNmSX5XpbX7ynT9"
 }

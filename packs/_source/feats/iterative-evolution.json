@@ -2,7 +2,7 @@
   "name": "Iterative Evolution",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon hits with a damaging Bug-Type attack\nEffect: While this Feature is bound, if the triggering attack would deal Super-Effective Damage, it gains a +2 Bonus to Accuracy Check. If it would deal Neutral Damage, it gains a Bonus to its Damage Roll equal to your Type-Linked Skill Rank. If it would be resisted, it is resisted one step less. This is calculated after applying any other effects that would modify effectiveness before the Accuracy Roll is made, such as the Tinted Lens Ability.",
+    "effect": "Trigger: Your Pokémon hits with a damaging Bug-Type attack\nEffect: While this Feature is bound, if the triggering attack would deal Super-Effective Damage, it gains a +2 Bonus to Accuracy Check. If it would deal Neutral Damage, it gains a Bonus to its Damage Roll equal to your Command or Survival Rank. If it would be resisted, it is resisted one step less. This is calculated after applying any other effects that would modify effectiveness before the Accuracy Roll is made, such as the @UUID[Compendium.ptu.abilities.Item.cdumkKxEQ2R7sNiG]{Tinted Lens} Ability.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -72,7 +75,10 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Insectoid Utility, Type-Linked Skill at Adept"
+      "prereqBackup": "Insectoid Utility, Type-Linked Skill at Adept",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": true
     }
   },
   "_stats": {
@@ -85,7 +91,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 48000000,
   "_id": "hKCuKTwM5HBRNalL"
 }
