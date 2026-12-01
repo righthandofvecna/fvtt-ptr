@@ -2,14 +2,17 @@
   "name": "Telepathic Warning",
   "system": {
     "origin": "[F&S Playtest]",
-    "effect": "Trigger - You or an Ally use an Attack \nEffect: You’re able to give your allies heed of attacks. All allies that would be hit by the attack may take a Shift Action as an Interrupt to move out of the area of effect of the attack. Using this leaves discoverable Psychic Residue on each affected ally. You may only use Telepathic Warning as long as you have the Telepath Capability.\nBonus: Each Ally that would have been damaged gains 1 Spirit. Each ally can only benefit from this once per Scene.",
+    "effect": "Trigger - You or an Ally use an Attack \nEffect: You’re able to give your allies heed of attacks. All allies that would be hit by the attack may take a Shift Action as an Interrupt to move out of the area of effect of the attack. Using this leaves discoverable Psychic Residue on each affected ally. You may only use Telepathic Warning as long as you have the @UUID[Compendium.ptu.capabilities.Item.Qy7Cft4o4FAbHQ8G]{Telepath} Capability.\nBonus: Each Ally that would have been damaged gains 1 Spirit. Each ally can only benefit from this once per Scene.",
     "snippet": "",
     "rules": [
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "path": "system.modifiers.baseStats.spdef.mod",
-        "value": 1
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       }
     ],
     "enabled": true,
@@ -45,7 +48,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -69,7 +73,9 @@
     "name": "Telepathic Warning",
     "useCount": 0,
     "contentSet": "friendship-spirit",
-    "replacesSlug": "telepathic-warning"
+    "replacesSlug": "telepathic-warning",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -77,7 +83,9 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "prereqBackup": "Telepathic Awareness, Expert Focus or Intuition"
+      "prereqBackup": "Telepathic Awareness, Expert Focus or Intuition",
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

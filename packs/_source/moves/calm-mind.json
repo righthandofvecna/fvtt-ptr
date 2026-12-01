@@ -2,7 +2,6 @@
   "name": "Calm Mind",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/PsychicIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "Raise the user's Special Attack and Special Defense by 1 Combat Stage each.",
@@ -15,7 +14,8 @@
         "uuid": "Compendium.ptu.effects.Item.ThL1hEgLScReEGFU",
         "range": "",
         "value": "",
-        "affects": "origin"
+        "affects": "origin",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -81,13 +81,16 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "automation": []
+    "automation": [],
+    "tutorSlotCost": 0
   },
   "_id": "fTu9Cq4z0G7PDH2x",
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
