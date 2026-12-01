@@ -2,7 +2,7 @@
   "name": "Float Like Butterfree, Sting Like Beedrill",
   "system": {
     "origin": "",
-    "effect": "The Tumbler may choose to ignore difficult terrain and hazard effects on the field. They also learn the move Flying Press.",
+    "effect": "Effect: You may choose to ignore difficult terrain and Hazard effects on the field. You also learn the move @UUID[Compendium.ptu.moves.Item.CQtEgSitXIFDpydm]{Flying Press}.",
     "snippet": "",
     "rules": [
       {
@@ -11,7 +11,8 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "GrantItem",
@@ -51,7 +52,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -74,8 +76,10 @@
     "automation": [],
     "name": "Burst of Speed",
     "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": ""
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -86,7 +90,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "5 Tumbler Features, Master Acrobatics",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

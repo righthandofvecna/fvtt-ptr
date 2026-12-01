@@ -2,7 +2,7 @@
   "name": "Flip Out",
   "system": {
     "origin": "",
-    "effect": "Your Tumbler Moves gain additional effects.\n»» Aerial Ace: If you choose not to test for a Critical Hit, Aerial Ace gains the Pass Keyword.\n»» Splash: Once a Scene, you may use Splash as if it had the Interrupt keyword upon getting hit with an attack. If you do, you gain Damage Reduction against that attack equal to twice your Acrobatics Rank.\n»» Acrobatics: You may activate Acrobatics’s extra damage even while holding an Item.\n»» Bounce: When you use Bounce, you don’t trigger Hazards that turn and may choose to destroy all Hazards in your landing square and adjacent squares.\n»» Flying Press: When you use Flying Press you also knock over the target making them Tripped.",
+    "effect": "Your Tumbler Moves gain additional effects.\n»» @UUID[Compendium.ptu.moves.Item.9TD6e8JoZBjIuuAP]{Aerial Ace}: If you choose not to test for a Critical Hit, Aerial Ace gains the Pass Keyword.\n»» @UUID[Compendium.ptu.moves.Item.1OeCu4MotfnHbck4]{Splash}: Once a Scene, you may use Splash as if it had the Interrupt keyword upon getting hit with an attack. If you do, you gain Damage Reduction against that attack equal to twice your Acrobatics Rank.\n»» @UUID[Compendium.ptu.moves.Item.VsFJounIwoSOu8g4]{Acrobatics}: You may activate Acrobatics’s extra damage even while holding an Item.\n»» @UUID[Compendium.ptu.moves.Item.ttL8PRerkMtAJOVR]{Bounce}: When you use Bounce, you don’t trigger Hazards that turn and may choose to destroy all Hazards in your landing square and adjacent squares.\n»» @UUID[Compendium.ptu.moves.Item.CQtEgSitXIFDpydm]{Flying Press}: When you use Flying Press you also knock over the target making them @UUID[Compendium.ptu.effects.Item.4lqKV4CxikZxxNWJ]{Tripped}.",
     "snippet": "",
     "rules": [
       {
@@ -11,7 +11,8 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
       }
     ],
     "enabled": true,
@@ -47,7 +48,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -71,7 +73,9 @@
     "name": "Flip Out",
     "useCount": 0,
     "contentSet": "class-rework",
-    "replacesSlug": "flip-out"
+    "replacesSlug": "flip-out",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -82,7 +86,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Aerialist, Adept Acrobatics",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
