@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: In darkness or if a Fog Weather Condition is present, your Bug-Type Pokémon gain +2 to their Movement Capabilities and +2 to their Critical Range, and do not provoke Attacks of Opportunity.",
+    "effect": "Effect: In darkness or if a Fog Weather Condition is present, your Bug-Type Pokémon gain +2 to their Movement Capabilities and +2 to their Critical Range, and do not provoke @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attacks of Opportunity}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
