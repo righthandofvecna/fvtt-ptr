@@ -2,25 +2,30 @@
   "name": "Telepathic Awareness",
   "system": {
     "origin": "[F&S Playtest]",
-    "effect": "Choose Gentle Vibe or Telepathy. You gain the chosen Ability.",
+    "effect": "Choose @UUID[Compendium.ptu.abilities.Item.g57zV6QaJdzHO2Le]{Gentle Vibe} or @UUID[Compendium.ptu.abilities.Item.KHtzAPwDaGBwCn5l]{Telepathy}. You gain the chosen Ability.",
     "snippet": "",
     "rules": [
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "path": "system.modifiers.baseStats.spdef.mod",
-        "value": 1
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "ChoiceSet",
-        "flag": "move",
+        "flag": "telepathicawareness",
         "adjustName": false,
         "choices": [
           {
-            "value": "Compendium.ptu.abilities.Item.g57zV6QaJdzHO2Le"
+            "value": "Compendium.ptu.abilities.Item.g57zV6QaJdzHO2Le",
+            "label": "Gentle Vibe"
           },
           {
-            "value": "Compendium.ptu.abilities.Item.KHtzAPwDaGBwCn5l"
+            "value": "Compendium.ptu.abilities.Item.KHtzAPwDaGBwCn5l",
+            "label": "Telepathy"
           }
         ]
       },
@@ -28,7 +33,7 @@
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "{item|flags.ptu.rulesSelections.move}"
+        "uuid": "{item|flags.ptu.rulesSelections.telepathicawareness}"
       }
     ],
     "enabled": true,
@@ -64,7 +69,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -87,15 +93,19 @@
     "name": "Telepathic Awareness",
     "useCount": 0,
     "contentSet": "friendship-spirit",
-    "replacesSlug": "telepathic-awareness"
+    "replacesSlug": "telepathic-awareness",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true,
-      "prereqBackup": "Telepath"
+      "showInTokenPanel": false,
+      "prereqBackup": "Telepath",
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

@@ -2,14 +2,17 @@
   "name": "Suggestion",
   "system": {
     "origin": "[F&S Playtest]",
-    "effect": "Target: Pokémon or Trainers\nEffect: You smoothly plant a thought into the subject’s head that lasts as long as this Feature is Bound. They won’t know exactly why or how they thought of it; they will naturally assume they thought of it themselves, and their brain will attempt to get there as logically as it can. The target may not necessarily act on the Suggestion, especially if it is against their nature. Using Suggestion to plant a specific thought may cause the target to think about a specific subject, dredging up surface thoughts related to the matter. Using this on a target leaves discoverable psychic residue. You may only use Suggestion as long as you have the Telepathy Capability, though you may keep it Bound without having Telepathy active.",
+    "effect": "Target: Pokémon or Trainers\nEffect: You smoothly plant a thought into the subject’s head that lasts as long as this Feature is Bound. They won’t know exactly why or how they thought of it; they will naturally assume they thought of it themselves, and their brain will attempt to get there as logically as it can. The target may not necessarily act on the Suggestion, especially if it is against their nature. Using Suggestion to plant a specific thought may cause the target to think about a specific subject, dredging up surface thoughts related to the matter. Using this on a target leaves discoverable psychic residue. You may only use Suggestion as long as you have the @UUID[Compendium.ptu.capabilities.Item.Qy7Cft4o4FAbHQ8G]{Telepath} Capability, though you may keep it Bound without having Telepathy active.",
     "snippet": "",
     "rules": [
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "path": "system.modifiers.baseStats.spdef.mod",
-        "value": 1
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       }
     ],
     "enabled": true,
@@ -45,7 +48,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -69,7 +73,9 @@
     "name": "Suggestion",
     "useCount": 0,
     "contentSet": "friendship-spirit",
-    "replacesSlug": "suggestion"
+    "replacesSlug": "suggestion",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -77,7 +83,9 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "prereqBackup": "Honed Mind, Master Focus or Intuition"
+      "prereqBackup": "Honed Mind, Master Focus or Intuition",
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

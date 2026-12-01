@@ -1,21 +1,5 @@
 export const TrainerPokemonSync = {
   listen() {
-      // On game ready, ensure all Pokemon have correct level caps
-      Hooks.on("ready", () => {          
-          const pokemonWithTrainers = game.actors.filter(actor => 
-              actor.type === "pokemon" && 
-              actor.flags?.ptu?.party?.trainer
-          );
-          
-          pokemonWithTrainers.forEach(pokemon => {
-              try {
-                  pokemon.reset();
-              } catch (error) {
-                  console.error(`PTU | Error initializing level caps for ${pokemon.name}:`, error);
-              }
-          });
-      });
-
       Hooks.on("updateActor", (actor, updateData, options, userId) => {
           if (actor.type !== "character") return;
           

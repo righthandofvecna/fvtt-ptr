@@ -66,22 +66,6 @@ class PTUPokemonActor extends PTUActor {
     }
 
     /**
-     * Force refresh of level caps when trainer data changes
-     */
-    refreshPreparedData() {
-        // Use reset() instead of prepareData() so that _initialize() runs first,
-        // properly clearing this.synthetics and reinitialising system from _source.
-        // Calling prepareData() directly skips that reset, doubling of certain
-        // changes.
-        this.reset();
-        
-        // Update any rendered sheets
-        if (this.sheet?.rendered) {
-            this.sheet.render(false);
-        }
-    }
-
-    /**
      * At the start of each combat round, check if the trainer can command this Pokemon.
      * If commandDC > trainer's guaranteed minimum Command roll, roll Command vs the DC.
      * On failure, apply the Loafing condition.

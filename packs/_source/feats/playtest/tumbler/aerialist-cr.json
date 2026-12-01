@@ -2,7 +2,7 @@
   "name": "Aerialist",
   "system": {
     "origin": "",
-    "effect": "You learn the Moves Aerial Ace and Splash.",
+    "effect": "You learn the Moves @UUID[Compendium.ptu.moves.Item.9TD6e8JoZBjIuuAP]{Aerial Ace} and @UUID[Compendium.ptu.moves.Item.1OeCu4MotfnHbck4]{Splash}.",
     "snippet": "",
     "rules": [
       {
@@ -11,7 +11,8 @@
         "path": "system.modifiers.baseStats.spd.mod",
         "value": 1,
         "predicate": [],
-        "phase": "applyAEs"
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "GrantItem",
@@ -59,7 +60,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -82,7 +84,9 @@
     "name": "Aerialist",
     "useCount": 0,
     "contentSet": "class-rework",
-    "replacesSlug": "aerialist"
+    "replacesSlug": "aerialist",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -93,7 +97,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Tumbler",
-      "showInTokenPanel": true
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

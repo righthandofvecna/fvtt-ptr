@@ -34,7 +34,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -59,7 +60,8 @@
     "automation": [],
     "contentSet": "",
     "replacesSlug": "",
-    "leagueLegal": false
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -86,5 +88,6 @@
     "exportSource": null
   },
   "sort": 40800000,
-  "_id": "b1XC7dkQSh9rOWhd"
+  "_id": "b1XC7dkQSh9rOWhd",
+  "folder": null
 }

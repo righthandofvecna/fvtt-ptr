@@ -2,7 +2,7 @@
   "name": "Trickster",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon hits a foe with a Status-Class Move or a foe triggers your Pokémon’s Hazard\nEffect: After the Move is resolved, your Pokémon may perform a Dirty Trick or Manipulate Maneuver on that foe as a Free Action. The Maneuver automatically hits, but the target must be in range for the chosen Maneuver. Use your own Guile to resolve Manipulate Rolls.",
+    "effect": "Trigger: Your Pokémon hits a foe with a Status-Class Move or a foe triggers your Pokémon’s @CompSearch[Moves keywords=Hazard]{Hazard}\nEffect: After the Move is resolved, your Pokémon may perform a @UUID[Compendium.ptu.moves.Item.vINbKBHt2nQ7N37v]{Dirty Trick} or @UUID[Compendium.ptu.moves.Item.EHk6fkrj1wuCHnCX]{Manipulate} Maneuver on that foe as a Free Action. The Maneuver automatically hits, but the target must be in range for the chosen Maneuver. Use your own Guile to resolve Manipulate Rolls.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -54,12 +55,14 @@
     ],
     "notes": "",
     "free": false,
-    "class": "",
+    "class": "Trickster",
     "name": "Trickster",
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -69,7 +72,10 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Novice Guile"
+      "prereqBackup": "Novice Guile",
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true
     }
   },
   "_stats": {
@@ -82,7 +88,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 43900000,
   "_id": "dQ9lpxox0j5W1y9J"
 }

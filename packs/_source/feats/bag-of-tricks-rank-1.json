@@ -2,9 +2,92 @@
   "name": "Bag of Tricks Rank 1",
   "system": {
     "origin": "",
-    "effect": "You gain two Trickster Techniques of your choice.\nTrickster Techniques: Mind Games, Escape Artist, Shell Game, Impromptu Trick",
+    "effect": "You gain two Trickster Techniques of your choice.\nTrickster Techniques: @UUID[Compendium.ptu.capabilities.Item.gl9T1fD5x6daeTaW]{Mind Games}, @UUID[Compendium.ptu.capabilities.Item.CaUNlrhKFrb3O06Q]{Escape Artist}, @UUID[Compendium.ptu.capabilities.Item.3Kr0SvObcFLQAfFk]{Shell Game}, @UUID[Compendium.ptu.capabilities.Item.pZ8edwxgiCLa5ETD]{Impromptu Trick}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.gl9T1fD5x6daeTaW",
+            "label": "Mind Games",
+            "predicate": {
+              "not": "capability:mind-games"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.CaUNlrhKFrb3O06Q",
+            "label": "Escape Artist",
+            "predicate": {
+              "not": "capability:escape-artist"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.3Kr0SvObcFLQAfFk",
+            "label": "Shell Game",
+            "predicate": {
+              "not": "capability:shell-game"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.pZ8edwxgiCLa5ETD",
+            "label": "Impromptu Trick",
+            "predicate": {
+              "not": "capability:impromptu-trick"
+            }
+          }
+        ],
+        "adjustName": false,
+        "flag": "bagoftricks1-1"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.bagoftricks1-1}"
+      },
+      {
+        "key": "ChoiceSet",
+        "choices": [
+          {
+            "value": "Compendium.ptu.capabilities.Item.gl9T1fD5x6daeTaW",
+            "label": "Mind Games",
+            "predicate": {
+              "not": "capability:mind-games"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.CaUNlrhKFrb3O06Q",
+            "label": "Escape Artist",
+            "predicate": {
+              "not": "capability:escape-artist"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.3Kr0SvObcFLQAfFk",
+            "label": "Shell Game",
+            "predicate": {
+              "not": "capability:shell-game"
+            }
+          },
+          {
+            "value": "Compendium.ptu.capabilities.Item.pZ8edwxgiCLa5ETD",
+            "label": "Impromptu Trick",
+            "predicate": {
+              "not": "capability:impromptu-trick"
+            }
+          }
+        ],
+        "flag": "bagoftricks1-2",
+        "adjustName": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "{item|flags.ptu.rulesSelections.bagoftricks1-2}"
+      }
+    ],
     "enabled": true,
     "slug": "bag-of-tricks-rank-1",
     "schema": {
@@ -36,7 +119,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -59,7 +143,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +156,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Trickster",
-      "showInTokenPanel": true
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -83,7 +171,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 14400000,
   "_id": "Db1M0SLGZgsTiKFo"
 }

@@ -2,7 +2,7 @@
   "name": "Type Ace (Bug)",
   "system": {
     "origin": "",
-    "effect": "Target: Your Pokémon with at least 2 Tutor Points remaining.\nEffect: The target loses 2 Tutor Points and learns the Last Chance (Bug) or Type Strategist (Bug) Ability. You may target a Pokémon only once with Type Ace.\n@Embed[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b] @Embed[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining.\nEffect: The target loses 1 Tutor Slot and learns the @UUID[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b]{Last Chance (Bug)} or @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist (Bug)} Ability. You may target a Pokémon only once with Type Ace.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -64,7 +64,7 @@
     ],
     "notes": "",
     "free": false,
-    "class": "",
+    "class": "Type Ace (Bug)",
     "name": "Type Ace",
     "useCount": 0,
     "automation": [],

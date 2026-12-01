@@ -38,6 +38,7 @@ Please note that this branch is no longer receiving updates and is only compatib
 
 
 ## 🚨 Changes From Stable 🚨
+- Fixed double-preparation issues
 - Item piles compatibility fixes
 - Added Maneuvers as phantom items
 - Added "Signature" keyword

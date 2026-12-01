@@ -20,6 +20,9 @@ import { PTUXpPoolSheet } from "../module/apps/xp-pool-sheet/sheet.js";
 import { PTUTests } from "../tests/index.js";
 import { PTUSessionEndApp } from "../module/apps/session-tracker/index.js";
 
+
+const ASYNC_READY_HOOKS = [];
+
 const GamePTU = {
     onInit() {
         const initData = {
@@ -81,6 +84,9 @@ const GamePTU = {
             sessionEnd() {
                 Hooks.callAll("ptu.sessionEnd");
             },
+            registerReadyAsync(hook) {
+                ASYNC_READY_HOOKS.push(hook);
+            }
         }
 
         Weather._initializeGlobalEffects();
@@ -90,71 +96,67 @@ const GamePTU = {
         CONFIG.PTU.data.typeEffectiveness = game.settings.get("ptu", "type.typeEffectiveness") ?? CONFIG.PTU.data.typeEffectiveness;
     },
     onSetup() {},
-    onReady() {
+    async onReady() {
         game.ptu.compendiumBrowser = new CompendiumBrowser();
         game.ptu.typeMatrix = new TypeMatrix()
+
+        const actorPreparationPromises = [];
+
+        // run all the ASYNC_READY_HOOKS
+        for (const hook of ASYNC_READY_HOOKS) {
+            actorPreparationPromises.push(hook());
+        }
 
         // Pre-load all spirit actions for phantom display on actor sheets.
         // The cache is an array of Item documents; sheets filter to unowned ones.
         game.ptu.spiritActionCache = null;
         const spiritActionPack = game.packs.get("ptu.spirit-actions");
         if (spiritActionPack) {
-            spiritActionPack.getDocuments().then(docs => {
+            actorPreparationPromises.push(spiritActionPack.getDocuments().then(docs => {
                 game.ptu.spiritActionCache = docs;
             }).catch(err => {
                 console.error("PTU | Failed to load spirit action cache:", err);
-            });
+            }));
         }
 
         // Pre-load all Maneuver moves for phantom display on actor sheets.
         game.ptu.maneuverCache = null;
         const movesPack = game.packs.get("ptu.moves");
         if (movesPack) {
-            movesPack.getDocuments().then(docs => {
+            actorPreparationPromises.push(movesPack.getDocuments().then(docs => {
                 game.ptu.maneuverCache = docs.filter(d => d.system?.keywords?.includes("Maneuver"));
-                // Re-prepare all actors so prepareMoves() can register maneuver phantoms in _phantomItems.
-                for (const actor of game.actors) {
-                    actor.prepareData();
-                }
-                // Re-render any open actor sheets so they pick up the newly prepared maneuvers.
-                for (const win of Object.values(ui.windows)) {
-                    if (win.actor) win.render();
-                }
             }).catch(err => {
                 console.error("PTU | Failed to load maneuver cache:", err);
-            });
+            }));
         }
 
-        
-        // because this rendering seems to be acting quite silly, we ensure the token panel is refreshed at multiple points
-        // TODO: figure out why without this, the token panel just sometimes doesn't appear until you select a token
-        let refreshed = false;
-        const refreshOnce = async () => {
-            if (!refreshed) {
-                await game.ptu.tokenPanel.refresh({force: true});
-                refreshed = true;
-            }
+        // re-prepare all actors
+        await Promise.allSettled(actorPreparationPromises);
+
+        // Re-prepare all actors for many reasons, including temporary species, keywords and phantom items.
+        for (const actor of game.actors) {
+            actor.refreshPreparedData();
         }
-        Hooks.once("renderAbstractSidebarTab", refreshOnce);
-        setTimeout(refreshOnce, 2500);
+        // Also re-prepare synthetic actors (unlinked tokens on the active scene)
+        for (const token of canvas.tokens?.placeables ?? []) {
+            if (!token.actor?.isToken) continue;
+            token.actor.reset();
+        }
+        // Re-prepare all items so they pick up keyword effects and rules
+        for (const item of game.items.values()) {
+            item.reset();
+        }
+        await game.ptu.tokenPanel.refresh({force: true});
 
         Hooks.on("targetToken", (user, _token, _targeted) => {
             if (user.id === game.user.id) game.ptu.tokenPanel.refresh();
         });
 
         if (game.user.isGM) {
-            if (!game.settings.get("ptu", "worldNotesFolder")) {
-                game.ptu.macros.initializeWorldNotes();
-            }
-            // Else if necessary since initializeWorldNotes is async and we don't want to wait for it
-            else if (game.folders.get(game.settings.get("ptu", "worldNotesFolder")) === null) {
+            if (!game.settings.get("ptu", "worldNotesFolder") || game.folders.get(game.settings.get("ptu", "worldNotesFolder")) === null) {
                 game.ptu.macros.initializeWorldNotes();
             }
         }
-
-        // Reset pokemon that have reloadOnReady marked as true
-        // This is due to having a temporary species override
-        game.actors.filter(a => a.type === "pokemon" && a.reloadOnReady).forEach(a => a.reset())
 
         // Expose integration test suite
         game.ptu.tests = PTUTests;
