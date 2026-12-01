@@ -450,6 +450,19 @@ class PTUActor extends Actor {
         return this.system?.typing ?? ['Untyped'];
     }
 
+    refreshPreparedData() {
+        // Use reset() instead of prepareData() so that _initialize() runs first,
+        // properly clearing this.synthetics and reinitialising system from _source.
+        // Calling prepareData() directly skips that reset, doubling of certain
+        // changes.
+        this.reset();
+        
+        // Update any rendered sheets
+        if (this.sheet?.rendered) {
+            this.sheet.render(false);
+        }
+    }
+
     /** @override */
     _initialize() {
         this._itemTypes = null;
@@ -476,17 +489,22 @@ class PTUActor extends Actor {
             healOnDamageDealt: {},
         }
 
+        this.constructed = false;
         super._initialize();
     }
 
     /** @override */
     prepareData() {
-        this.constructed = false;
+        if (this.constructed === true) {
+            // yell very loudly about how actors are not supposed to be reprepared like this
+            console.warn(`PTU | Actor ${this.name} is being reprepared by directly calling prepareData, which is not permitted (use actor.reset() instead). Aborting.`);
+            return;
+        }
         super.prepareData();
         this.constructed = true;
 
         // Refresh sidebar if needed
-        if (this.constructed && canvas.ready && game.ptu) {
+        if (canvas.ready && game.ptu) {
             const thisTokenIsControlled = canvas.tokens.controlled.some(
                 t => t.document === this.parent || (t.document.actorLink && t.actor === this)
             )
