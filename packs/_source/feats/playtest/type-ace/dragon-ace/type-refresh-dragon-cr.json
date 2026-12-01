@@ -53,7 +53,7 @@
       "bind": false
     },
     "prerequisites": [
-      "Type Ace (Dragon) [CR]"
+      "Type Ace (Dragon)"
     ],
     "notes": "",
     "free": false,
@@ -73,7 +73,7 @@
     "ptu": {
       "prereqBackup": "Type Ace",
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "no-automation-needed",
       "devNote": ""
     }
   },

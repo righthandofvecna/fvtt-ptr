@@ -1,6 +1,6 @@
 {
   "folder": "6meG7SeyLvR39TI3",
-  "name": "Overwhelming [CR]",
+  "name": "Overwhelming",
   "type": "feat",
   "_id": "8MddVltNQSurblOp",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -11,7 +11,7 @@
     "rules": [],
     "enabled": true,
     "slug": "overwhelming-cr",
-    "contentSet": "",
+    "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
       "version": 0.119,
@@ -60,7 +60,7 @@
     },
     "leagueLegal": false,
     "prerequisites": [
-      "Tyrant's Roar [CR]",
+      "Tyrant's Roar",
       "Command or Intimidate at Expert"
     ],
     "notes": "",
@@ -72,7 +72,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   }
