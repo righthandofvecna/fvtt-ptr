@@ -2,7 +2,7 @@
   "name": "Fairy Rite",
   "system": {
     "origin": "",
-    "effect": "Your Fairy-Type Pokémon may activate Fairy Rite as a Standard Action to lose any number of Hit Points, up to a maximum equal to your Pokémon’s Level, and heal an adjacent Ally by that many Hit Points. Then, if your Fairy-Type Pokémon has any Fairy Lights, they may immediately expend any Fairy Lights to gain a Tick of Hit Points, or cause an ally within 6 meters to gain a Tick of Hit Points.",
+    "effect": "Target: Your Fairy-Type Pokémon\nEffect: Your Fairy-Type Pokémon may activate Fairy Rite as a Standard Action to lose any number of Hit Points, up to a maximum equal to your Pokémon’s Level, and heal an adjacent Ally by that many Hit Points. Then, if your Fairy-Type Pokémon has any @UUID[Compendium.ptu.feats.Item.ikrmQQ80AZsa931R]{Fairy Lights}, they may immediately expend any Fairy Lights to gain a Tick of Hit Points, or cause an ally within 6 meters to gain a Tick of Hit Points.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "class-rework",
-    "replacesSlug": "fairy-rite"
+    "replacesSlug": "fairy-rite",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +73,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Fairy Lights, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "folder": "w35DF6VSIfHAuHeM",
