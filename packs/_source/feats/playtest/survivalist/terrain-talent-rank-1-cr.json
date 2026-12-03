@@ -53,7 +53,7 @@
             "predicate": [
               "capability:naturewalk-desert",
               {
-                "not": "capability:arcticdune-walker-desert-terrain"
+                "not": "capability:dune-walker-desert-terrain"
               }
             ]
           },
