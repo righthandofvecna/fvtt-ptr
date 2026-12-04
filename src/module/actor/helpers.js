@@ -372,6 +372,9 @@ function calcLevelCap({ trainerLevel, friendship }={}) {
     const tlModifier = CONFIG.PTU.data.trainerProgressions[trainerAdvancement]?.tlModifier ?? 1;
     trainerLevel ??= 1;
 
+    if (formula === "none") {
+        return POKEMON_LEVEL_CAP;
+    }
     if (formula === "friendshipSpirit") {
         friendship ??= 0;
         return Math.ceil(

@@ -97,6 +97,7 @@ const VariantSettingsConfig = {
         hint: "PTU.Settings.Variant.ControllabelLevelCapFormula.Hint",
         type: String,
         choices: {
+            "none": "PTU.Settings.Variant.ControllabelLevelCapFormula.None",
             "directTrainerLevel": "PTU.Settings.Variant.ControllabelLevelCapFormula.DirectTrainerLevel",
             "friendshipSpirit": "PTU.Settings.Variant.ControllabelLevelCapFormula.FriendshipSpirit",
             "simplifiedFriendship": "PTU.Settings.Variant.ControllabelLevelCapFormula.SimplifiedFriendship"
