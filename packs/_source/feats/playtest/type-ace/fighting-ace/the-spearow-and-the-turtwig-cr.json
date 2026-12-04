@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Fighting-Type Pokémon Disengages.\nEffect: The user adds your Type-Linked Skill Rank as bonus damage to the next Fighting-Type Attack they use. The user can stack this effect up to three times before needing to expend it.\nBonus: The distance the user Shifts when they Disengage increases by half your Type-Linked Skill Rank, minus 1.",
+    "effect": "Trigger: Your Fighting-Type Pokémon @UUID[Compendium.ptu.moves.Item.SY3j4DR2EGyRkvRr]{Disengages}\nEffect: The user adds your Combat or Intuition Rank as bonus damage to the next Fighting-Type Attack they use. The user can stack this effect up to three times before needing to expend it.\nBonus: The distance the user Shifts when they Disengage increases by half your Combat or Intuition Rank, minus 1.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,12 +63,16 @@
     "free": false,
     "class": "Type Ace (Fighting)",
     "contentSet": "class-rework",
-    "replacesSlug": "the-spearow-and-the-turtwig"
+    "replacesSlug": "the-spearow-and-the-turtwig",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "l0WJF5ieRfs7BjgH",

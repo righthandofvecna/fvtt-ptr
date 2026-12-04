@@ -2,7 +2,7 @@
   "name": "Smashing Punishment",
   "system": {
     "origin": "",
-    "effect": "Trigger - A Marked Foe provokes an Attack of Opportunity from your Fighting-Type Pokémon\nEffect: The Attack of Opportunity automatically hits, deals Fighting-Type Damage, and is a Critical Hit.",
+    "effect": "Trigger: A @UUID[Compendium.ptu.feats.Item.qNFV96WfXdPZDHMq]{Marked} Foe provokes an @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attack of Opportunity} from your Fighting-Type Pokémon\nEffect: The Attack of Opportunity automatically hits, deals Fighting-Type Damage, and is a Critical Hit.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -60,7 +61,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -71,7 +74,10 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Close Quarters Mastery, Type-Linked Skill at Master",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
@@ -84,7 +90,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 36800000,
   "_id": "XKuehSAo4bRyqFTJ"
 }
