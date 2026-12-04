@@ -1,6 +1,6 @@
 {
   "folder": "6meG7SeyLvR39TI3",
-  "name": "Highlander [CR]",
+  "name": "Highlander",
   "type": "feat",
   "_id": "DsVu60K0m8R8e9G8",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -11,7 +11,7 @@
     "rules": [],
     "enabled": true,
     "slug": "highlander-cr",
-    "contentSet": "",
+    "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
       "version": 0.119,
@@ -62,7 +62,7 @@
     },
     "leagueLegal": false,
     "prerequisites": [
-      "Tyrant's Roar [CR]",
+      "Tyrant's Roar",
       "Command or Intimidate at Adept"
     ],
     "notes": "",
@@ -78,7 +78,7 @@
     "ptu": {
       "showInTokenPanel": true,
       "prereqBackup": "Tyrant's Roar, Type-Linked Skill at Adept",
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     },
     "LocknKey": {
