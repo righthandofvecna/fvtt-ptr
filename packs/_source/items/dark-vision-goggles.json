@@ -4,7 +4,14 @@
     "origin": "",
     "effect": "These Goggles simply grant the @UUID[Compendium.ptu.capabilities.Item.zzJWpOj40dLelBm5]{Darkvision} Capability while worn.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.zzJWpOj40dLelBm5"
+      }
+    ],
     "enabled": true,
     "slug": "dark-vision-goggles",
     "schema": {
@@ -37,7 +44,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -51,7 +59,7 @@
       "bind": false
     },
     "quantity": "1",
-    "category": "",
+    "category": "Equipment",
     "cost": "1000",
     "consumable": "0",
     "subtype": "",
@@ -71,7 +79,7 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
@@ -87,5 +95,6 @@
     "exportSource": null
   },
   "sort": 29600000,
-  "_id": "OGFqmsc405W1WKgP"
+  "_id": "OGFqmsc405W1WKgP",
+  "folder": null
 }
