@@ -38,6 +38,9 @@ Please note that this branch is no longer receiving updates and is only compatib
 
 
 ## 🚨 Changes From Stable 🚨
+- Added Maneuver toggle in token panel
+- Fixed some issues with unlinked tokens + damage application
+- Added a "no level cap" option for Pokémon level progression, which sets the cap to 100.
 - Fixed double-preparation issues
 - Item piles compatibility fixes
 - Added Maneuvers as phantom items
