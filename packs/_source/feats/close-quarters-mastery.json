@@ -2,7 +2,7 @@
   "name": "Close Quarters Mastery",
   "system": {
     "origin": "",
-    "effect": "Target: Your Pokémon\nEffect: While this Feature is Bound, the target’s Fighting-Type Moves cause foes to become Marked by the target for 1 full round. If the target is a Fighting- Type Pokémon, they may also Mark the Foe for one full round when hitting with a Grapple, Trip, or Push Maneuver.\n\nNote: Marked Foes provoke an attack of Opportunity from the Pokémon that marked them if they Shift out of an adjacent square into a square that is not adjacent, even if they use a Disengage Maneuver. Targets cannot be Marked by more than one Pokémon at a time.",
+    "effect": "Target: Your Pokémon\nEffect: While this Feature is Bound, the target’s Fighting-Type Moves cause foes to become Marked by the target for 1 full round. If the target is a Fighting- Type Pokémon, they may also Mark the Foe for one full round when hitting with a @UUID[Compendium.ptu.moves.Item.gBjnwPNmaFiIeqIs]{Grapple}, @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Trip}, or @UUID[Compendium.ptu.moves.Item.79nCOdXheYY2AXTB]{Push} Maneuver.\n\nNote: Marked Foes provoke an @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attack of Opportunity} from the Pokémon that marked them if they Shift out of an adjacent square into a square that is not adjacent, even if they use a @UUID[Compendium.ptu.moves.Item.SY3j4DR2EGyRkvRr]{Disengage} Maneuver. Targets cannot be Marked by more than one Pokémon at a time.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -59,7 +60,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -70,7 +73,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Type Ace, Fighting as Chosen Type",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -83,7 +88,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 59200000,
   "_id": "qNFV96WfXdPZDHMq"
 }

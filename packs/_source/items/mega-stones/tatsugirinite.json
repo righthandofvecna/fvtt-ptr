@@ -1,0 +1,69 @@
+{
+  "name": "Tatsugirinite",
+  "type": "item",
+  "img": "/systems/ptu/static/images/item_icons/tatsugirinite.webp",
+  "system": {
+    "origin": "",
+    "effect": "Mega Evolves Tatsugiri when used in conjunction with a Mega Ring.\n\n@UUID[Compendium.ptu.effects.Item.ItbLZ5Djj05SQRRT]{Mega Evolve: Tatsugiri (Curly)}\n@UUID[Compendium.ptu.effects.Item.9dgTSX0dg7gThwfu]{Mega Evolve: Tatsugiri (Droopy)}\n@UUID[Compendium.ptu.effects.Item.oZGWcEfLtk24T1GQ]{Mega Evolve: Tatsugiri (Stretchy)}\n\n",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "tatsugirinite",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Mega Stone"
+    ],
+    "frequency": {
+      "type": "scene",
+      "max": 1,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": true,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false
+    },
+    "leagueLegal": false,
+    "quantity": "1",
+    "category": "",
+    "cost": "",
+    "consumable": 0,
+    "subtype": "",
+    "container": false
+  },
+  "effects": [],
+  "folder": "3aYHO5npuCcYqxoX",
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
+  "_id": "fWwraueRsPIGZgEU"
+}
