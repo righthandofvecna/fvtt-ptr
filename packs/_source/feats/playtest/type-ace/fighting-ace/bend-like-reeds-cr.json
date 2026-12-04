@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Fighting-Type Pokémon\nEffect: While this Feature is Bound, the target may Disengage as a Free Action Interrupt after:\n\n- The target hits at least one foe with a damaging Move on its turn\n- The target uses an Attack of Opportunity.\n- A Ranged Attack or Status Move fails to hit the target.",
+    "effect": "Target: Your Fighting-Type Pokémon\nEffect: While this Feature is Bound, the target may @UUID[Compendium.ptu.moves.Item.SY3j4DR2EGyRkvRr]{Disengage} as a Free Action Interrupt after:\n\n- The target hits at least one foe with a damaging Move on its turn\n- The target uses an @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attack of Opportunity}.\n- A Ranged Attack or Status Move fails to hit the target.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -43,7 +43,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -63,12 +64,16 @@
     "free": false,
     "class": "Type Ace (Fighting)",
     "contentSet": "class-rework",
-    "replacesSlug": "bend-like-reeds"
+    "replacesSlug": "bend-like-reeds",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "No automation needed to execute effect, but Reminder text could be helpful"
     }
   },
   "_id": "DEi26yt4fC6pm8is",

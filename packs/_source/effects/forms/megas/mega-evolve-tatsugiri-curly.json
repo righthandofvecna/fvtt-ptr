@@ -1,0 +1,95 @@
+{
+  "name": "Mega Evolve: Tatsugiri (Curly)",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "This effect will mega-evolve your Curly Tatsugiri.",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "TokenImage",
+        "value": "/systems/ptu/static/images/sprites/978s_CURLY_MEGA.webp",
+        "predicate": [
+          {
+            "value": "species:tatsugiri"
+          },
+          {
+            "value": "self:pokemon:shiny"
+          }
+        ]
+      },
+      {
+        "key": "TokenImage",
+        "value": "/systems/ptu/static/images/sprites/978_CURLY_MEGA.webp",
+        "predicate": [
+          {
+            "value": "species:tatsugiri"
+          },
+          {
+            "not": "self:pokemon:shiny"
+          }
+        ]
+      },
+      {
+        "key": "TemporarySpecies",
+        "predicate": [
+          {
+            "value": "species:tatsugiri"
+          }
+        ],
+        "uuid": "Compendium.ptu.species.Item.nw9jAIjGeXQOLVIX"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [
+          "species:tatsugiri"
+        ],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.lklLvcUfolu3w12Q"
+      }
+    ],
+    "enabled": true,
+    "slug": "mega-evolve-tatsugiri-curly",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "TuFJ2nmx9i2k6KYk",
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_id": "ItbLZ5Djj05SQRRT"
+}

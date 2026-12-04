@@ -2,7 +2,7 @@
   "name": "Unconquerable",
   "system": {
     "origin": "",
-    "effect": "Target: Your Dragon-Type Pokémon Effect: While this Feature is Bound, the target may roll a Save Check at the end of their turn. On 17+, they are cured of one of Burn, Confusion, Curse, Infatuation, Sleep, Paralysis, or Poison.",
+    "effect": "Target: Your Dragon-Type Pokémon\nEffect: While this Feature is Bound, the target may roll a Save Check at the end of their turn. On 17+, they are cured of one of @UUID[Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj]{Burn}, @UUID[Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH]{Confusion}, @UUID[Compendium.ptu.effects.Item.Su7r4LU2xSVK9WY6]{Curse}, @UUID[Compendium.ptu.effects.Item.ABTHN2VM50VQabZq]{Infatuation}, @UUID[Compendium.ptu.effects.Item.RekZDOcIsADhrfH3]{Sleep}, @UUID[Compendium.ptu.effects.Item.bzZaLfYxVyKbJOCo]{Paralysis}, or @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poison}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -38,7 +38,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,7 +63,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -73,7 +76,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Tyrant's Roar, Type-Linked Skill at Expert",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -86,7 +91,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 24500000,
   "_id": "Md30BcYUwgMHRz3l"
 }

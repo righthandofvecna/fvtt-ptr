@@ -52,7 +52,9 @@
       "cost": 2,
       "bind": false
     },
-    "prerequisites": [],
+    "prerequisites": [
+      "Type Ace (Dark)"
+    ],
     "notes": "",
     "free": false,
     "class": "Type Ace (Dark)",
@@ -71,7 +73,7 @@
     "ptu": {
       "prereqBackup": "Type Ace",
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "no-automation-needed",
       "devNote": ""
     }
   },

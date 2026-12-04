@@ -100,6 +100,7 @@ export class TokenPanel extends Application {
 
         const attacks = [];
         const struggles = [];
+        const maneuvers = [];
         for (const [id, move] of actor.attacks.entries()) {
             if (!move.showInTokenPanel) continue;
             const data = {
@@ -145,6 +146,7 @@ export class TokenPanel extends Application {
             if (move.system.type) data.type = { icon: `/systems/ptu/static/css/images/types2/${move.system.type}IC_Icon.png`, name: move.system.type };
             data.actionCostIcons = buildActionCostIcons(move.system.actionCost ?? null);
             if (move.system.isStruggle) struggles.push(data);
+            else if (move.system.keywords?.includes("Maneuver")) maneuvers.push(data);
             else attacks.push(data);
         }
 
@@ -228,6 +230,7 @@ export class TokenPanel extends Application {
             actor,
             attacks: attacks.sort((a, b) => a.sort - b.sort),
             struggles,
+            maneuvers: maneuvers.sort((a, b) => a.sort - b.sort),
             items,
             show,
             party: this.#getPartyInfo(),

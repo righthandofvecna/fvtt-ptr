@@ -1150,6 +1150,7 @@
         "ControllabelLevelCapFormula": {
           "Name": "Level Cap Formula",
           "Hint": "Choose the formula used to determine the level cap for Pokémon based on the trainer's level and friendship.",
+          "None": "No Level Cap",
           "DirectTrainerLevel": "Direct Trainer Level",
           "FriendshipSpirit": "Friendship & Spirit",
           "SimplifiedFriendship": "Simplified Friendship (Experimental)"

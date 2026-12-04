@@ -2,7 +2,7 @@
   "name": "Highlander",
   "system": {
     "origin": "",
-    "effect": "Your Pokémon's Dragon-Type Attacks ignore Evasion against targets that have no other comnbatants besides yourself within 2 meters, and on 18+ cause the target to become Slowed for 1 full round.",
+    "effect": "Your Pokémon's Dragon-Type Attacks ignore Evasion against targets that have no other combatants besides yourself within 2 meters, and on 18+ cause the target to become @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed} for 1 full round.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -36,7 +36,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -60,7 +61,9 @@
     "useCount": 0,
     "automation": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -71,7 +74,9 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Tyrant's Roar, Type-Linked Skill at Adept",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -84,7 +89,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 53300000,
   "_id": "l2nTzGL3agQTtSyZ"
 }

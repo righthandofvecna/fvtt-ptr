@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger: Your Pokémon declares an Attack of Opportunity.\nEffect: Your Pokémon uses Force Palm (even if the Move is not on the Pokémon's Move List or normally learnable by it), in place of Struggle for the triggering Attack of Opportunity.\nBonus: Foes hit by your Fighting-Type Pokémon's Attacks of Opportunity are Vulnerable until they are hit by another attack.\n\n@Embed[Compendium.ptu.moves.Item.WRDNnocUmynpRpWb]",
+    "effect": "Trigger: Your Pokémon declares an @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attack of Opportunity}\nEffect: Your Pokémon uses @UUID[Compendium.ptu.moves.Item.WRDNnocUmynpRpWb]{Force Palm} (even if the Move is not on the Pokémon's Move List or normally learnable by it), in place of Struggle for the triggering Attack of Opportunity.\nBonus: Foes hit by your Fighting-Type Pokémon's Attacks of Opportunity are @UUID[Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI]{Vulnerable} until they are hit by another attack.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,12 +63,16 @@
     "free": false,
     "class": "Type Ace (Fighting)",
     "contentSet": "class-rework",
-    "replacesSlug": "sifus-way"
+    "replacesSlug": "sifus-way",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "cWjRvlY8URBMDIkV",
