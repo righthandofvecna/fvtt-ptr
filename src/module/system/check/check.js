@@ -248,7 +248,7 @@ class PTUDiceCheck {
                     return "miss";
                 })();
                 if (degree !== null) {
-                    options.outcomes[dcTarget.uuid] = degree;
+                    options.outcomes[context.token.uuid] = degree;
 
                     targets.push({
                         actor: context.actor.uuid,
@@ -401,8 +401,8 @@ class PTUDiceCheck {
                     if (!targetActor) continue;
 
                     // Include attack:outcome:* options so reminder predicates can gate on hit/miss.
-                    // Outcomes are stored in msgCtx.outcomes keyed by actor ID, not in the targets array.
-                    const targetOutcome = t.outcome ?? messageOutcomes[targetActor.id] ?? null;
+                    // Outcomes are stored in msgCtx.outcomes keyed by token UUID.
+                    const targetOutcome = messageOutcomes[t.token] ?? t.outcome ?? null;
                     const targetOptions = [...messageOptions, ...buildOutcomeOptions(targetOutcome)];
 
                     const reminders = await extractReminders({
@@ -437,8 +437,7 @@ class PTUDiceCheck {
                 const originTarget = messageTargets.length > 0 ? await fromUuid(messageTargets[0].actor ?? "") : null;
                 // Merge all per-target outcome options so origin predicates can gate on any outcome.
                 const allOutcomeOptions = [...new Set(messageTargets.flatMap(t => {
-                    const actorId = t.actor?.split(".")?.at(-1) ?? "";
-                    const outcome = t.outcome ?? messageOutcomes[actorId] ?? null;
+                    const outcome = messageOutcomes[t.token] ?? t.outcome ?? null;
                     return buildOutcomeOptions(outcome);
                 }))];
                 const originReminders = await extractReminders({

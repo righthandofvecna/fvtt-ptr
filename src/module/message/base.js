@@ -10,10 +10,7 @@ class ChatMessagePTU extends ChatMessage {
         const actorUUID = "actor" in attack ? attack.actor : null;
         if (!actorUUID) return null;
 
-        const match = /^Actor\.(\w+)$/.exec(actorUUID ?? "") ?? [];
-        const actor = game.actors.get(match[1] ?? "");
-
-        return actor ?? null;
+        return fromUuidSync(actorUUID) ?? null;
     }
 
     get target() {
@@ -42,7 +39,7 @@ class ChatMessagePTU extends ChatMessage {
             const token = scene?.tokens.get(match[2] ?? "");
             const actor = token?.actor;
 
-            const outcome = target.outcome ? target.outcome : this.outcomes?.[actor?.id ?? ""] ?? null;
+            const outcome = this.outcomes?.[token?.uuid ?? ""] ?? target.outcome ?? null;
 
             return actor && token ? { actor, token, dc: target.dc, outcome } : null;
         }).filter(t => t);
@@ -74,10 +71,7 @@ class ChatMessagePTU extends ChatMessage {
 
         const context = this.context;
         if (context?.item) {
-            const match = /^Actor\.(\w+)\.Item\.(\w+)$/.exec(context.item) ?? [];
-            const actor = game.actors.get(match[1] ?? "");
-            const item = actor?.items.get(match[2] ?? "");
-            return item ?? null;
+            return fromUuidSync(context.item) ?? null;
         }
 
         return null;
@@ -236,7 +230,7 @@ class ChatMessagePTU extends ChatMessage {
                                     const outcome = total > contestedTotal ? "hit" : "miss";
 
                                     this.rolls[0].options.outcomes = {
-                                        [target.actor.uuid]: outcome
+                                        [target.token.uuid]: outcome
                                     };
                                     this.rolls[0].options.targets = [
                                         {
@@ -252,7 +246,7 @@ class ChatMessagePTU extends ChatMessage {
 
                                     await this.update({
                                         "flags.ptu.context.outcomes": {
-                                            [target.actor.uuid]: outcome
+                                            [target.token.uuid]: outcome
                                         },
                                         "rolls": [JSON.stringify(this.rolls[0])]
                                     })
