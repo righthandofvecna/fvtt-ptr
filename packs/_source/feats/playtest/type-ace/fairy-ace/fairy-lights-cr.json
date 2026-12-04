@@ -32,7 +32,7 @@
       "Class Rework"
     ],
     "frequency": {
-      "type": "at-will",
+      "type": "custom",
       "max": 0,
       "custom": "X AP - Standard Action",
       "modifiers": {
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -61,12 +62,16 @@
     "free": false,
     "class": "Type Ace (Fairy)",
     "contentSet": "class-rework",
-    "replacesSlug": "fairy-lights"
+    "replacesSlug": "fairy-lights",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "ikrmQQ80AZsa931R",
