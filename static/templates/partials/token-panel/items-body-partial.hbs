@@ -72,6 +72,42 @@
     {{/if}}
     {{/if}}
 
+    {{#if (and show.maneuvers (gt maneuvers.length 0))}}
+    {{#each maneuvers as |attack|}}
+        <div class="action attack {{attack.typeClass}} {{#if attack.rollable}}rollable{{else}}sendtochat{{/if}} {{#if attack.onCooldown}}on-cooldown{{/if}}" data-id="{{attack.id}}" {{#if attack.hasAllyKeyword}}data-ally="true"{{/if}}
+            data-tooltip="<div class='effect-popup'><div class='d-flex justify-content-center'><div class='effect-range'>{{attack.range}}</div>{{#each attack.keywords}}<div class='effect-range'>{{this}}</div>{{/each}}</div><div class='effect-effect'>{{attack.effect}}</div></div>" data-tooltip-direction="LEFT">
+            <div class="row-main">
+                <div class="icon-wrap">
+                    <img class="move-img" src="{{attack.img}}" alt="{{attack.name}}">
+                    <div class="dice-overlay">
+                        {{#if attack.rollable}}
+                            <img src="/icons/svg/d20.svg" title="Roll {{attack.name}}" alt="Roll">
+                        {{else}}
+                            <img src="systems/ptu/static/images/svg/chat.svg" title="Send {{attack.name}} to chat" alt="Chat">
+                        {{/if}}
+                    </div>
+                </div>
+                <div class="name">{{attack.name}}</div>
+                <div class="stat-chips">
+                    {{#if attack.ac}}<div class="chip ac" title="Accuracy Check">AC {{attack.ac}}</div>{{/if}}
+                    {{#if attack.db}}<div class="chip db" title="Damage Base">DB {{attack.db}}</div>{{/if}}
+                </div>
+                {{#if (gt attack.actionCostIcons.length 0)}}
+                <div class="action-costs">
+                    {{#each attack.actionCostIcons}}<ptu-icon src="{{this.src}}" title="{{this.label}}" class="cost-icon" alt="{{this.label}}"></ptu-icon>{{/each}}
+                </div>
+                {{/if}}
+            </div>
+            <div class="row-meta">
+                {{#if attack.category}}<img class="category-icon" src="{{attack.category}}" title="Category" alt="Category">{{/if}}
+                {{#if attack.frequency}}<div class="freq-tag">{{shortFrequency attack}}</div>{{/if}}
+                {{#if attack.effectiveness}}{{#unless (eq attack.effectiveness.key "normal")}}<div class="eff-pill {{attack.effectiveness.key}}">{{attack.effectiveness.label}}</div>{{/unless}}{{/if}}
+                {{#if attack.usageDisplay}}<div class="usage-badge">{{#if attack.usageDisplay.limited}}<span>{{attack.usageDisplay.remaining}}/{{attack.usageDisplay.max}} Uses</span>{{/if}}{{#if attack.usageDisplay.eot}}<span>EOT</span>{{/if}}</div>{{/if}}
+            </div>
+        </div>
+    {{/each}}
+    {{/if}}
+
     {{#if (and (and (is actor.type "character") show.feats) (gt feats.length 0))}}
     {{#each feats as |feat|}}
         <div class="action feat {{#if feat.rollable}}rollable{{else}}sendtochat{{/if}} {{#if feat.onCooldown}}on-cooldown{{/if}}" data-id="{{feat.id}}"

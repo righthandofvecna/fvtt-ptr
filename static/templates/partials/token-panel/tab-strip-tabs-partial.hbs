@@ -4,6 +4,12 @@
         <span class="tab-label">Moves</span>
     </div>
 {{/if}}
+{{#if (gt maneuvers.length 0)}}
+    <div class="tab-strip-tab {{#if show.maneuvers}}active{{else}}inactive{{/if}}" data-target="maneuvers">
+        <i class="fas fa-hand-fist"></i>
+        <span class="tab-label">Manv.</span>
+    </div>
+{{/if}}
 {{#if (is actor.type "character")}}
 {{#if (gt feats.length 0)}}
     <div class="tab-strip-tab {{#if show.feats}}active{{else}}inactive{{/if}}" data-target="feats">
