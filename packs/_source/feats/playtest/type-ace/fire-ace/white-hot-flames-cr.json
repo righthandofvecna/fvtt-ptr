@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Fire-Type Pokémon\nEffect: While this Feature is Bound, the target deals a Tick of HP when it hits a creature with a Fire-Type Move. If the user is hit by an attack from an adjacent creature, that creature is Burned.",
+    "effect": "Target: Your Fire-Type Pokémon\nEffect: While this Feature is Bound, the target deals a Tick of HP when it hits a creature with a Fire-Type Move. If the user is hit by an attack from an adjacent creature, that creature is @UUID[Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj]{Burned}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -43,7 +43,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": true,
@@ -64,12 +65,16 @@
     "free": false,
     "class": "Type Ace (Fire)",
     "contentSet": "class-rework",
-    "replacesSlug": "white-hot-flames"
+    "replacesSlug": "white-hot-flames",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "AVYPvVIiBUgQDpYi",
