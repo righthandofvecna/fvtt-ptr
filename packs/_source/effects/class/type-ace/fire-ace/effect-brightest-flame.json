@@ -6,7 +6,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "@Embed[Compendium.ptu.feats.Item.WfPvXTjwpEnlZnDy]",
+    "effect": "<blockquote>You should make a local copy and the Flat Modifier value for \"Burned Target\" should be edited to match your appropriate rank.</blockquote>\n@Embed[Compendium.ptu.feats.Item.WfPvXTjwpEnlZnDy]",
     "snippet": "",
     "rules": [
       {
@@ -16,7 +16,8 @@
         "uuid": "Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj",
         "range": "18",
         "value": "",
-        "affects": "target"
+        "affects": "target",
+        "linked": false
       },
       {
         "key": "FlatModifier",
@@ -61,7 +62,7 @@
     },
     "badge": null,
     "context": null,
-    "contentSet": "",
+    "contentSet": "class-rework",
     "replacesSlug": ""
   },
   "effects": [],
@@ -71,7 +72,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
