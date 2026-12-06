@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "If the target performs a Fire-Type Move on their next turn that deals damage, add its Damage Dice Roll an extra time to the damage. Raise the target’s Defense 1 Combat Stage.",
+    "effect": "Target: Your Fire-Type Pokémon\nEffect: If the target performs a Fire-Type Move on their next turn that deals damage, add its Damage Dice Roll an extra time to the damage. Raise the target’s Defense 1 Combat Stage.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -41,7 +41,8 @@
         "priority": false,
         "reaction": false,
         "interrupt": false
-      }
+      },
+      "ppCost": null
     },
     "actionCost": {
       "standard": false,
@@ -62,12 +63,17 @@
     "free": false,
     "class": "Type Ace (Fire)",
     "contentSet": "class-rework",
-    "replacesSlug": "stoking-the-flames"
+    "replacesSlug": "stoking-the-flames",
+    "leagueLegal": false,
+    "repeatable": false
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_id": "1zn8X8sPZgzHyDyE",
