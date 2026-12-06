@@ -4,9 +4,22 @@
     "origin": "",
     "effect": "The target becomes @UUID[Compendium.ptu.effects.Item.Zg1mu7XntZ0YInPU]{Effect: Focused} until the end of the effect duration. Focused Pokémon gain a +1 bonus to Accuracy Rolls and +2 to Skill Checks.\n\n@UUID[Compendium.ptu.effects.Item.SDyMmRMEWFaBmA1R]",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "target",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.SDyMmRMEWFaBmA1R",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "focused-training",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
       "version": 0.116,
       "lastMigration": {
@@ -52,19 +65,17 @@
       "cost": 0,
       "bind": false
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Novice Command"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "name": "Focused Training",
     "useCount": 0,
-    "automation": [],
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "automation": []
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -79,10 +90,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.60",
+    "coreVersion": "14.371",
     "createdTime": 1683368081748,
-    "modifiedTime": 1778200829324,
+    "modifiedTime": 1796530043203,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

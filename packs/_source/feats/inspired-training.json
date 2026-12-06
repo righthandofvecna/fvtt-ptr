@@ -4,9 +4,22 @@
     "origin": "",
     "effect": "The target becomes @UUID[Compendium.ptu.effects.Item.C5YgcvxK8CyqLXji]{Effect: Inspired} until the end of the effect duration. Inspired Pokémon gain a +1 bonus to Evasion and +2 to Save Checks. \n\n@UUID[Compendium.ptu.effects.Item.SgiJbGy3r8sNvZOt]",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.SgiJbGy3r8sNvZOt",
+        "range": "",
+        "linked": false,
+        "value": "",
+        "affects": "target"
+      }
+    ],
     "enabled": true,
     "slug": "inspired-training",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
       "version": 0.116,
       "lastMigration": {
@@ -52,20 +65,18 @@
       "cost": 0,
       "bind": false
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Novice Charm",
       "Untrained Command"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "automation": [],
     "name": "Inspired Training",
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "useCount": 0
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -80,10 +91,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.60",
+    "coreVersion": "14.371",
     "createdTime": 1683368078998,
-    "modifiedTime": 1778200830478,
+    "modifiedTime": 1796530073518,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {
