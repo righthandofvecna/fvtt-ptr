@@ -338,7 +338,7 @@ class PTUDamageCheck extends PTUDiceCheck {
             targets: this.contexts.map(context => ({
                 actor: context.actor.uuid,
                 token: context.token.uuid,
-                outcome: this.outcomes[context.actor.uuid] ?? null,
+                outcome: this.outcomes[context.token.id] ?? null,
             })),
             outcomes: this.outcomes ?? {}
         }

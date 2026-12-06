@@ -228,7 +228,7 @@ class PTUMove extends PTUItem {
             for (const target of preTargets) {
                 if (!target.token?.object) continue;
                 targets.push(target.token.object);
-                outcomes[target.token.actorId] = target.outcome;
+                outcomes[target.token.id] = target.outcome;
             }
             if (targets.length === 0) {
                 targets.push(...game.user.targets);

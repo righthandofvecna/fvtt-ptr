@@ -39,7 +39,7 @@ class ChatMessagePTU extends ChatMessage {
             const token = scene?.tokens.get(match[2] ?? "");
             const actor = token?.actor;
 
-            const outcome = this.outcomes?.[token?.uuid ?? ""] ?? target.outcome ?? null;
+            const outcome = this.outcomes?.[token?.id ?? ""] ?? target.outcome ?? null;
 
             return actor && token ? { actor, token, dc: target.dc, outcome } : null;
         }).filter(t => t);

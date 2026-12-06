@@ -49,7 +49,7 @@
                                 {{/case}}
                             {{/switch}}
                         {{else}}
-                            {{#switch (lookup @root/outcomes target.uuid)}}
+                            {{#switch (lookup @root/outcomes target.token)}}
                                 {{#case "hit"}}
                                     <img src="/systems/ptu/static/images/icons/HitIcon.png">
                                 {{/case}}
