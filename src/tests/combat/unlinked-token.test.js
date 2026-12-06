@@ -450,3 +450,147 @@ TestRegistry.register(
         }
     }
 );
+
+// ===========================================================================
+// TEST – Damage roll outcomes are keyed by token UUID (not actor ID).
+//
+// Regression test for the bug where damage()'s outcomes dict was keyed by
+// token.actorId (short ID) but PTUDamageCheck looked them up by actor.uuid,
+// causing all damage-card targets to show "miss" regardless of the attack roll.
+//
+// (Requires an active scene and compendium access)
+// ===========================================================================
+TestRegistry.register(
+    CATEGORY,
+    "Damage outcomes | damage message outcomes are keyed by token UUID and reflect the attack result",
+    async () => {
+        if (!requireScene()) return;
+
+        const scene = canvas.scene;
+        let attackerActor, defenderActor, attackerToken, defenderToken, combat;
+
+        try {
+            const tackleSrc = await findItemInCompendium({ type: "move", name: "Tackle" });
+            if (!tackleSrc) {
+                console.warn("PTU Tests | 'Tackle' not found; skipping damage-outcome keying test.");
+                return;
+            }
+
+            attackerActor = await createTestPokemon("rattata");
+            defenderActor = await createTestPokemon("rattata");
+
+            // Add Tackle with guaranteed hit (+100 accuracy) so we can assert "hit" outcome.
+            await attackerActor.createEmbeddedDocuments("Item", [
+                tackleSrc.toObject(),
+                {
+                    name: "[TEST] +100 Hit",
+                    type: "effect",
+                    system: {
+                        rules: [{ key: "FlatModifier", selectors: ["attack-roll"], value: 100, label: "Test Hit" }],
+                        duration: { unit: "unlimited" },
+                        slug: "dmg-outcome-hit-bonus",
+                        enabled: true,
+                    },
+                },
+            ]);
+            attackerActor = game.actors.get(attackerActor.id);
+
+            attackerToken = await placeToken(attackerActor, scene, { x: 700, y: 700 });
+            defenderToken = await placeToken(defenderActor, scene, { x: 800, y: 700 });
+
+            combat = await foundry.documents.Combat.create({ scene: scene.id });
+            await combat.createEmbeddedDocuments("Combatant", [
+                { tokenId: attackerToken.id, actorId: attackerToken.actorId },
+                { tokenId: defenderToken.id, actorId: defenderToken.actorId },
+            ]);
+            await combat.startCombat();
+
+            const tackle = attackerActor.items.find(i =>
+                i.type === "move" && (i.slug === "tackle" || i.name === "Tackle")
+            );
+            assertDefined(tackle, "Tackle should be on the attacker");
+
+            // --- Roll attack ---
+            let attackMsg = null;
+            await withSkipDialog(async () => {
+                const atk = await waitForCanvasToken(attackerToken);
+                const def = await waitForCanvasToken(defenderToken);
+                await tackle.roll({
+                    token: atk,
+                    targets: [def],
+                    event: null,
+                    callback: async (_rolls, _targets, msg) => { attackMsg = msg; },
+                });
+            });
+            assertDefined(attackMsg, "Attack should produce a chat message");
+
+            const attackTargets = attackMsg.flags?.ptu?.context?.targets ?? [];
+            assert(attackTargets.length > 0, "Attack message should have at least one target");
+
+            const attackOutcome = attackTargets[0]?.outcome;
+            assert(
+                attackOutcome === "hit" || attackOutcome === "crit-hit",
+                `Attack with +100 bonus should hit. Got: '${attackOutcome}'`
+            );
+
+            // Damage outcomes are keyed by token.id (short alphanumeric), not token UUID,
+            // because Foundry expands dot-notation keys in flags (token UUIDs like
+            // "Scene.xxx.Token.yyy" would be nested into { Scene: { ... } }).
+            const defenderTokenId = defenderToken.id;
+
+            // --- Roll damage ---
+            let damageMsg = null;
+            await withSkipDialog(async () => {
+                await tackle.damage({
+                    targets: attackMsg.targets,
+                    rollResult: attackMsg.context?.rollResult ?? null,
+                    options: attackMsg.context?.options ?? [],
+                    event: null,
+                    callback: async (_rolls, _targets, msg) => { damageMsg = msg; },
+                });
+            });
+            assertDefined(damageMsg, "Damage roll should produce a chat message");
+
+            // 1. Damage message flags must have outcomes keyed by token.id (short ID, no dots),
+            //    not by actor.id (which could collide for unlinked tokens) or token UUID
+            //    (which Foundry would expand due to dot-notation path handling).
+            const damageOutcomes = damageMsg.flags?.ptu?.context?.outcomes ?? {};
+            const damageOutcomeKeys = Object.keys(damageOutcomes);
+            assert(damageOutcomeKeys.length > 0, "damage flags.ptu.context.outcomes should have at least one entry");
+
+            assert(
+                damageOutcomeKeys.includes(defenderTokenId),
+                `damage flags.ptu.context.outcomes should be keyed by token.id "${defenderTokenId}". Got keys: ${damageOutcomeKeys.join(", ")}`
+            );
+
+            // Key must NOT be the actor's short ID (which is different from the token's short ID).
+            assert(
+                !damageOutcomeKeys.includes(defenderActor.id),
+                `Damage outcome key must not be the actor's short ID "${defenderActor.id}"; it should be the token's short ID "${defenderTokenId}"`
+            );
+
+            // 2. The outcome value at the token ID must match the attack outcome (hit, not null/miss).
+            const damageOutcomeValue = damageOutcomes[defenderTokenId];
+            assert(
+                damageOutcomeValue === "hit" || damageOutcomeValue === "crit-hit",
+                `damage outcomes["${defenderTokenId}"] should be "hit" or "crit-hit", got "${damageOutcomeValue}"`
+            );
+
+            // 3. The damage message targets must also carry the correct outcome (not null/miss).
+            const damageMsgTargets = damageMsg.flags?.ptu?.context?.targets ?? [];
+            assert(damageMsgTargets.length > 0, "Damage message should have at least one context target");
+
+            const damageMsgTarget = damageMsgTargets[0];
+            assert(
+                damageMsgTarget.outcome === "hit" || damageMsgTarget.outcome === "crit-hit",
+                `damage context.targets[0].outcome should be "hit" or "crit-hit", got "${damageMsgTarget.outcome}"`
+            );
+        } finally {
+            if (combat) { try { await combat.delete(); } catch { /* gone */ } }
+            if (attackerToken) { try { await removeToken(attackerToken); } catch { /* gone */ } }
+            if (defenderToken) { try { await removeToken(defenderToken); } catch { /* gone */ } }
+            if (attackerActor) { try { await deleteTestActor(attackerActor); } catch { /* gone */ } }
+            if (defenderActor) { try { await deleteTestActor(defenderActor); } catch { /* gone */ } }
+        }
+    }
+);

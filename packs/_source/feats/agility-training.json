@@ -4,9 +4,22 @@
     "origin": "",
     "effect": "The target becomes @UUID[Compendium.ptu.effects.Item.dxO8qRP5QvYxVXxH]{Effect: Agile} until the end of the effect duration. Agile Pokémon gain a +1 bonus to Movement Capabilities and +4 to Initiative.\n\n@UUID[Compendium.ptu.effects.Item.ZSzxtIbd5wcY7yD6]",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "target",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.ZSzxtIbd5wcY7yD6",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "agility-training",
+    "contentSet": "",
+    "replacesSlug": "",
     "schema": {
       "version": 0.116,
       "lastMigration": {
@@ -52,20 +65,18 @@
       "cost": 0,
       "bind": false
     },
+    "leagueLegal": false,
     "prerequisites": [
       "Novice Athletics",
       "Untrained Command"
     ],
     "notes": "",
     "free": false,
+    "repeatable": false,
     "class": "",
     "automation": [],
     "name": "Agility Training",
-    "useCount": 0,
-    "contentSet": "",
-    "replacesSlug": "",
-    "leagueLegal": false,
-    "repeatable": false
+    "useCount": 0
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -80,10 +91,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.16",
-    "coreVersion": "13.351",
+    "systemVersion": "4.4.3.60",
+    "coreVersion": "14.371",
     "createdTime": 1683368081769,
-    "modifiedTime": 1778200830363,
+    "modifiedTime": 1796529859088,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {
