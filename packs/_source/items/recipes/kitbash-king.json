@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Kitbash King",
+  "type": "recipe",
+  "_id": "Yd7lDz5zrfwRJbdK",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You can create and install Sympathetic Drives and Repair Nanites for Pokébots.\n@UUID[Compendium.ptu.references.Item.Ca12l8J5X2kFNBu9]{Pokébot and Upgrade Parts}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "kitbash-king",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Engineer"
+    ],
+    "category": "Equipment",
+    "cost": "0",
+    "craftingCheck": "",
+    "result": "",
+    "ingredients": [],
+    "prerequisites": [
+      "Overclocked"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
