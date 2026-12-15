@@ -2,9 +2,16 @@
   "name": "Engineer",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: You may craft any Engineer Recipe for which you qualify.\n@UUID[Compendium.ptu.references.Item.ADALNbQLjpyt5R17]{Robotics 101}",
+    "effect": "Effect: You may craft any Engineer Recipe for which you qualify.\nRecipe - @UUID[Compendium.ptu.items.Item.O1lGnxoyB5zEd7tm]{Robotics 101}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.O1lGnxoyB5zEd7tm"
+      }
+    ],
     "enabled": true,
     "slug": "engineer-cr",
     "contentSet": "class-rework",

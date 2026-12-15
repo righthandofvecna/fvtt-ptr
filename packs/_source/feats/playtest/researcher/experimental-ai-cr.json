@@ -2,9 +2,16 @@
   "name": "Experimental AI",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: Increase the maximum complexity of all Pokébots you create by 2, and increase the maximum complexity of Pokébots you can control by 2.\n@UUID[Compendium.ptu.references.Item.UpYQ1DK4AswzVGOE]{Futuretech}",
+    "effect": "Effect: Increase the maximum complexity of all Pokébots you create by 2, and increase the maximum complexity of Pokébots you can control by 2.\nRecipe - @UUID[Compendium.ptu.items.Item.pywM0p4znBvjHeFH]{Futuretech}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.pywM0p4znBvjHeFH"
+      }
+    ],
     "enabled": true,
     "slug": "experimental-ai-cr",
     "contentSet": "class-rework",
