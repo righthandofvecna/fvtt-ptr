@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Smith Rank 1",
+  "type": "recipe",
+  "_id": "ihKgU1IzVia9Sv1y",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may create @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.p4sqLE6UObkpyYdA]{Simple Weapons} for @Poke[1000], @UUID[Compendium.ptu.items.Item.amyGa2iDJk9KgbQM]{Shields} for @Poke[1500], and @UUID[Compendium.ptu.items.Item.TG2nIcDgX0ricIPu]{Light Armor} for @Poke[4000].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "smith-rank-1",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Smith"
+    ],
+    "category": "Equipment",
+    "cost": "1000, 1500, 4000",
+    "craftingCheck": "",
+    "result": "Simple Weapon, Light Shield, Light Armor",
+    "ingredients": [],
+    "prerequisites": [
+      "Smith Rank 1"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
