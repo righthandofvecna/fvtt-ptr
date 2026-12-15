@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Pester Balls: Pain",
+  "type": "recipe",
+  "_id": "JI3pBlMuyCMot6Eo",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create @UUID[Compendium.ptu.items.Item.1e63A4th1XwoZ3Xf]{Pester Balls} that can inflict @UUID[Compendium.ptu.items.Item.ACWgf6PXKuZFEawZ]{Burn} or @UUID[Compendium.ptu.items.Item.MDrPagcMCLgcfebb]{Poison}. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "pester-balls-pain",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Chemist"
+    ],
+    "category": "Pokémon Items",
+    "cost": "50",
+    "craftingCheck": "",
+    "result": "Pester Ball (Burn) or Pester Ball (Poison)",
+    "ingredients": [],
+    "prerequisites": [
+      "Chemical Warfare"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

@@ -2,9 +2,22 @@
   "name": "Chemist",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: You may craft any Chemistry Recipe for which you qualify using your Chemistry Set.\n\n@UUID[Compendium.ptu.references.Item.wHQXfH4e6Wkef3Xi]{Enhancers}\n@UUID[Compendium.ptu.references.Item.puhMrcKwed0nEl9Q]{Pester Balls: Disorient}",
+    "effect": "Effect: You may craft any Chemistry Recipe for which you qualify using your Chemistry Set.\n\nRecipes - @UUID[Compendium.ptu.items.Item.ZYa0AhKfQ4R7PfxC]{Enhancers}, @UUID[Compendium.ptu.items.Item.9NYVFYv7QkR4ZRVZ]{Pester Balls: Disorient}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.ZYa0AhKfQ4R7PfxC"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.9NYVFYv7QkR4ZRVZ"
+      }
+    ],
     "enabled": true,
     "slug": "chemist-cr",
     "contentSet": "class-rework",
