@@ -2,9 +2,16 @@
   "name": "Hits the Spot",
   "system": {
     "origin": "",
-    "effect": "Trigger: You or your Pokémon trade in a Food Buff\nEffect: The target gains Temporary Hit Points equal to your Intuition Rank doubled. These Temporary Hit Points stack from any Temporary Hit Points granted by @UUID[Compendium.ptu.feats.Item.OFyB5N31xTNAmCvT], the Food Buff or by the @UUID[Compendium.ptu.abilities.Item.cdpI7bIp0mCLhQge] Ability.\nRecipe - @UUID[Compendium.ptu.references.Item.Qtp2UOCWXPfNN5MX]",
+    "effect": "Trigger: You or your Pokémon trade in a Food Buff\nEffect: The target gains Temporary Hit Points equal to your Intuition Rank doubled. These Temporary Hit Points stack from any Temporary Hit Points granted by @UUID[Compendium.ptu.feats.Item.OFyB5N31xTNAmCvT]{Accentuated Taste}, the Food Buff, or by the @UUID[Compendium.ptu.abilities.Item.cdpI7bIp0mCLhQge]{Lunchbox} Ability.\nRecipe - @UUID[Compendium.ptu.items.Item.uWlN4o1OqsA2hcYo]{Hearty Meal}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.uWlN4o1OqsA2hcYo"
+      }
+    ],
     "enabled": true,
     "slug": "hits-the-spot",
     "contentSet": "",
@@ -88,6 +95,5 @@
     "exportSource": null
   },
   "sort": 38800000,
-  "_id": "ZuOf65nHbPWh20z3",
-  "folder": null
+  "_id": "ZuOf65nHbPWh20z3"
 }
