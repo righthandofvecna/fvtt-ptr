@@ -459,7 +459,7 @@ class PTUItem extends Item {
         this._source.system.rules = this._source.system.rules.filter((r) => !r.removeUponCreate);
 
         if (game.settings.get("ptu", "devMode")) {
-            this.updateSource({ "system.contentSet": "", "system.source.value": "PTR Compendiums" });
+            this.updateSource({ "system.contentSet": CONFIG.PTU.LATEST_CONTENT_SET, "system.source.value": "PTR Compendiums" });
         }
     }
 

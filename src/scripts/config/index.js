@@ -482,25 +482,39 @@ export const PTUCONFIG = {
       suffix: "-got",
       removals: []
     },
+    "shadow-playtest": {
+      label: "PTU.ContentSet.ShadowPlaytest.label",
+      short: "PTU.ContentSet.ShadowPlaytest.short",
+      priority: 5,
+      suffix: "-sp",
+      removals: []
+    },
     "class-rework": {
       label: "PTU.ContentSet.ClassRework.label",
       short: "PTU.ContentSet.ClassRework.short",
-      priority: 5,
+      priority: 6,
       suffix: "-cr",
       removals: []
     },
     "weather-playtest": {
       label: "PTU.ContentSet.WeatherPlaytest.label",
       short: "PTU.ContentSet.WeatherPlaytest.short",
-      priority: 6,
+      priority: 7,
       suffix: "-wp",
       removals: []
     },
     "friendship-spirit": {
       label: "PTU.ContentSet.FriendshipSpirit.label",
       short: "PTU.ContentSet.FriendshipSpirit.short",
-      priority: 7,
+      priority: 8,
       suffix: "-fs",
+      removals: []
+    },
+    "rework-2": {
+      label: "PTU.ContentSet.Rework2.label",
+      short: "PTU.ContentSet.Rework2.short",
+      priority: 9,
+      suffix: "-r2",
       removals: []
     },
     "homebrew": {
@@ -510,5 +524,6 @@ export const PTUCONFIG = {
       suffix: "-hb",
       removals: []
     }
-  }
+  },
+  LATEST_CONTENT_SET: "rework-2",
 }
