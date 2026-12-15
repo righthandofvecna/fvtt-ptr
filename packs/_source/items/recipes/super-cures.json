@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Super Cures",
+  "type": "recipe",
+  "_id": "cI1KBEww85ZHsiFE",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You can create @UUID[Compendium.ptu.items.Item.1HkqyxFShtqF6wac]{Revives} and @UUID[Compendium.ptu.items.Item.SpizuCWOBHGbyOyd]{Super Potions}. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "super-cures",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Apothecary"
+    ],
+    "category": "Medical",
+    "cost": "200",
+    "craftingCheck": "",
+    "result": "Revive or Super Potion",
+    "ingredients": [],
+    "prerequisites": [
+      "Patch Cure"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
