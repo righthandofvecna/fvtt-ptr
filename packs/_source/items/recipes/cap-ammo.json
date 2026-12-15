@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Cap Ammo",
+  "type": "recipe",
+  "_id": "s6UdeqaIvnhg8DIu",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "You create a @UUID[Compendium.ptu.items.Item.2mtEpY0hgNfVgzd3]{Bean Cap} for @Poke[25], a @UUID[Compendium.ptu.items.Item.3qtWGQbViSwE7yuC]{Glue Cap} for @Poke[50], or a @UUID[Compendium.ptu.items.Item.B7OUx9nLzd2EfmdJ]{Net Cap} for @Poke[100].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "cap-ammo",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Gadgeteer"
+    ],
+    "category": "Equipment",
+    "cost": "25, 50, 100",
+    "craftingCheck": "",
+    "result": "Bean Cap, Glue Cap, or Net Cap",
+    "ingredients": [],
+    "prerequisites": [
+      "Capsule Science"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
