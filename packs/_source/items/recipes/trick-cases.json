@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Trick Cases",
+  "type": "recipe",
+  "_id": "XP0C5Q0egYD5m3A7",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may create a @UUID[Compendium.ptu.items.Item.mHuu0GrMLIKqS1So]{Spray Case}, @UUID[Compendium.ptu.items.Item.ODreo8uTxSpkZYdb]{Flash Case}, or @UUID[Compendium.ptu.items.Item.6NOzBaMomSiyiYnd]{Bounce Case}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "trick-cases",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Jailbreaker"
+    ],
+    "category": "Pokéballs",
+    "cost": "400",
+    "craftingCheck": "",
+    "result": "Spray Case, Flash Case, or Bounce Case",
+    "ingredients": [],
+    "prerequisites": [
+      "Case Specialist"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Learning Modification",
+  "type": "recipe",
+  "_id": "Bt6K9zJnMMuIBSK2",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You change the @UUID[Compendium.ptu.items.Item.Z9stmwTRxJ1mSJkz]{Friend Ball} into a @UUID[Compendium.ptu.items.Item.g2ukc9h9uooLHFTr]{Learning Ball}. Instead of increasing loyalty upon capture, when a Learning Ball captures a target, the captured Pokémon immediately learns their next level-up Move, as long as it is within 8 levels of their current level. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "learning-modification",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Jailbreaker"
+    ],
+    "category": "Pokéballs",
+    "cost": "500",
+    "craftingCheck": "",
+    "result": "Learning Ball",
+    "ingredients": [],
+    "prerequisites": [
+      "Poké Ball Mods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

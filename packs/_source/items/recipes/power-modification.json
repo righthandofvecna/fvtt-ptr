@@ -1,0 +1,50 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Power Modification",
+  "type": "recipe",
+  "_id": "TAjE295xMMRPug0u",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You change the Nest Ball into a @UUID[Compendium.ptu.items.Item.ZrKtdENMsgK0IwAy]{Power Ball}. It retains the conditional capture modifier of a Nest Ball, but additionally, when a Power Ball captures a target, the captured Pokémon is raised 1d4 levels upon capture.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "power-modification",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Jailbreaker"
+    ],
+    "category": "Pokéballs",
+    "cost": "500",
+    "craftingCheck": "",
+    "result": "Power Ball",
+    "ingredients": [
+      {
+        "name": "Nest Ball",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [
+      "Poké Ball Mods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

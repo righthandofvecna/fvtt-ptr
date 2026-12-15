@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Advanced Cases",
+  "type": "recipe",
+  "_id": "3fRN2F2yKUVJCkAo",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may create a @UUID[Compendium.ptu.items.Item.aWifcCgpkbMK3s32]{Zap Case} for @Poke[500], a @UUID[Compendium.ptu.items.Item.KjMNW4chvwGGEbOu]{Devil Case} for @Poke[1000], or a @UUID[Compendium.ptu.items.Item.BG222fa1pnch3FUf]{Storage Case} for @Poke[5000].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "advanced-cases",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Jailbreaker"
+    ],
+    "category": "Pokéballs",
+    "cost": "500, 1000, or 5000",
+    "craftingCheck": "",
+    "result": "Zap Case, Devil Case, or Storage Case",
+    "ingredients": [],
+    "prerequisites": [
+      "Fusion Cases"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

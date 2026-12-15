@@ -1,0 +1,50 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Type Modification",
+  "type": "recipe",
+  "_id": "9iyhUHKdzNXAioCp",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You change the Net Ball into an @UUID[Compendium.ptu.items.Item.Cdo6z6GWoZ6EKNS8]{Earth Ball}, @UUID[Compendium.ptu.items.Item.U9MTnq3y1K7mvwcP]{Haunt Ball}, @UUID[Compendium.ptu.items.Item.BxaZEobXcjiiI1HB]{Solid Ball}, @UUID[Compendium.ptu.items.Item.Qbu0j8OSXygKJLzo]{Heat Ball}, @UUID[Compendium.ptu.items.Item.j73NDpHlQCGPJqZ2]{Mystic Ball}, @UUID[Compendium.ptu.items.Item.Sy3rPHhhNa0ZjGaq]{Air Ball}, @UUID[Compendium.ptu.items.Item.KPQtcd2yWdetmck0]{Mold Ball}, or @UUID[Compendium.ptu.items.Item.0YRlOGROIh3g5pyh]{Gossamer Ball}. The properties of these unique balls are identical to the Net Ball, but instead of affecting Bug and Water types, these Balls correspond to the following types. Earth Ball; Grass and Ground; Haunt Ball, Dark and Ghost; Solid Ball, Rock and Steel; Heat Ball, Electric and Fire; Mystic Ball, Dragon and Psychic; Air Ball, Flying and Ice; Mold Ball, Poison and Fighting; Gossamer Ball, Normal and Fairy.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "type-modification",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Jailbreaker"
+    ],
+    "category": "Pokéballs",
+    "cost": "300",
+    "craftingCheck": "",
+    "result": "Earth Ball, Haunt Ball, Solid Ball, Heat Ball, Mystic Ball, Air Ball, Mold Ball, or Gossamer Ball",
+    "ingredients": [
+      {
+        "name": "Net Ball",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [
+      "Poké Ball Mods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
