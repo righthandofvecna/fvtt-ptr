@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Smith Rank 2",
+  "type": "recipe",
+  "_id": "FQXPZfev9W2G529r",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may create @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.p4sqLE6UObkpyYdA]{Fine Weapons} for @Poke[2000], @UUID[Compendium.ptu.items.Item.QBt2nQ5PdgpSPciX]{Helmets} for @Poke[1125], and @UUID[Compendium.ptu.items.Item.G13kdog7n4ELzWNo]{Heavy Armor} for @Poke[5000].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "smith-rank-2",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Smith"
+    ],
+    "category": "",
+    "cost": "2000, 1125, 5000",
+    "craftingCheck": "",
+    "result": "Fine Weapon, Helmet, Heavy Armor",
+    "ingredients": [],
+    "prerequisites": [
+      "Smith Rank 2"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
