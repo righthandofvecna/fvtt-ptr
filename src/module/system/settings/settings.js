@@ -251,9 +251,14 @@ export function registerSettings() {
         scope: "world",
         config: false,
         default: {
+            "blessed-and-damned": true,
+            "do-porygon-dream-of-mareep": true,
+            "game-of-throhs": true,
+            "shadow-playtest": game.settings.get("ptu", "homebrew.shadowType"),
             "class-rework": true,
             "weather-playtest": true,
             "friendship-spirit": game.settings.get("ptu", "variant.spiritPlaytest"),
+            "rework-2": true,
         },
         type: Object,
         onChange: () => {

@@ -1621,6 +1621,10 @@
         "label": "Game of Throhs",
         "short": "[GOT]"
       },
+      "ShadowPlaytest": {
+        "label": "Shadow Playtest",
+        "short": "[SP]"
+      },
       "ClassRework": {
         "label": "Class Rework",
         "short": "[CR]"
@@ -1632,6 +1636,10 @@
       "FriendshipSpirit": {
         "label": "Friendship & Spirit Playtest",
         "short": "[FS]"
+      },
+      "Rework2": {
+        "label": "Rework 2",
+        "short": "[R2]"
       },
       "Homebrew": {
         "label": "Homebrew",
