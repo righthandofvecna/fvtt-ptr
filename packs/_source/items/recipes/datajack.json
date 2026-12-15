@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Datajack",
+  "type": "recipe",
+  "_id": "8VrwUdYGeHjSbmml",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may build and install the Datajack @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.URXOXN8f0ra76uoM]{Augmentaion}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "datajack",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Upgrader"
+    ],
+    "category": "Equipment",
+    "cost": "250",
+    "craftingCheck": "",
+    "result": "Datajack Augmentation",
+    "ingredients": [],
+    "prerequisites": [
+      "Upgrader"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
