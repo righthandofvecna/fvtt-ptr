@@ -2,9 +2,16 @@
   "name": "Emergency Reactivation",
   "system": {
     "origin": "Class Rework",
-    "effect": "Trigger: You or your Pokémon suffer Augmentation Shock\nEffect: The triggering user does not suffer Augmentation Shock and their Augmentations are not disabled. This Feature may affect a target only once per Scene.\n\n@UUID[Compendium.ptu.references.Item.PnlcuG8lLi9xMmM2]{Limb Augments}",
+    "effect": "Trigger: You or your Pokémon suffer Augmentation Shock\nEffect: The triggering user does not suffer Augmentation Shock and their Augmentations are not disabled. This Feature may affect a target only once per Scene.\nRecipe - @UUID[Compendium.ptu.items.Item.ajwhQuhimn0kz1q0]{Limb Augments}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.ajwhQuhimn0kz1q0"
+      }
+    ],
     "enabled": true,
     "slug": "emergency-reactivation-cr",
     "contentSet": "class-rework",
@@ -76,7 +83,7 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "no-automation-needed",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
