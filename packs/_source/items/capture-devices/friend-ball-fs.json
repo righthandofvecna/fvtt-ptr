@@ -6,12 +6,14 @@
   "folder": "IVRTgXiB0UTigTh5",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "system": {
     "origin": "[F&S Playtest]",
-    "effect": "Pokemon caught in a Friend Ball gain 1 Friendship on capture. (max 4)",
+    "effect": "Pokemon caught in a Friend Ball gain 1 Friendship on capture. (max 4)\nCraftable with @UUID[Compendium.ptu.edges.Item.83SDkFFlZImPrJUe]{Apricorn Balls} and a @UUID[Compendium.ptu.items.Item.FeuH5JfRj5cyxTJ1]{Green Apricorn}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -35,7 +37,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Apricorn Balls"
     ],
     "frequency": {
       "type": "at-will",
@@ -63,7 +66,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "800",
     "consumable": false,
     "modifier": null,

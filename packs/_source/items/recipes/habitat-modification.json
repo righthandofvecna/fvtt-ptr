@@ -1,0 +1,50 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Habitat Modification",
+  "type": "recipe",
+  "_id": "YdGIptpqqylLY2Uj",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: Add one of the following keywords to the targeted Dive Ball: Arctic, Mountain, Desert, Grassland, Rainforest, Forest, Tundra, Taiga, Marsh, Beach, Freshwater, Urban or Cave. Instead of when underwater or underground, the modified Poké Ball subtracts 20 from its Capture Rolls when thrown in an area that corresponds with the keyword chosen.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "habitat-modification",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Jailbreaker"
+    ],
+    "category": "Pokéballs",
+    "cost": "250",
+    "craftingCheck": "",
+    "result": "",
+    "ingredients": [
+      {
+        "name": "Dive Ball",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [
+      "Poké Ball Mods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

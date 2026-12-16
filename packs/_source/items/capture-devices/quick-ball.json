@@ -2,7 +2,7 @@
   "name": "Quick Ball",
   "system": {
     "origin": "",
-    "effect": "+5 to Modifier after 1 round of the encounter, +10 to Modifier after round 2, +25 to modifier after round 3.",
+    "effect": "+5 to Modifier after 1 round of the encounter, +10 to Modifier after round 2, +25 to modifier after round 3.\nCraftable with @UUID[Compendium.ptu.edges.Item.Ue3OQPNC87MVAOsV]{Artisan Balls}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -26,7 +26,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Artisan Balls"
     ],
     "frequency": {
       "type": "at-will",
@@ -54,7 +55,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "800",
     "consumable": "0",
     "modifier": -25,

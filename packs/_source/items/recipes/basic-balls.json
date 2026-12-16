@@ -1,0 +1,42 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Basic Balls",
+  "type": "recipe",
+  "_id": "DMTczvfDmmq4YCr8",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "You may craft @UUID[Compendium.ptu.items.Item.slWfCt4O8yD0cXuC]{Basic Balls} for @Poke[100] and @UUID[Compendium.ptu.items.Item.dQLYYQDlmCbgFHz6]{Great Balls} for @Poke[175]. Requires access to a @UUID[Compendium.ptu.items.Item.pDHEUiwQcKCdHJAI]{Poké Ball Tool Box}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "basic-balls",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "category": "Poké Ball",
+    "cost": "100, 175",
+    "craftingCheck": "",
+    "result": "Basic Ball, Great Ball",
+    "ingredients": [],
+    "prerequisites": [
+      "Basic Balls"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
