@@ -77,15 +77,18 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Invested at least 20 points in Attack and Sp. Atk"
+      "prereqBackup": "Invested at least 20 points in Attack and Sp. Atk",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.4.3.62",
     "coreVersion": "14.371",
     "createdTime": 1683369202723,
-    "modifiedTime": 1797210805252,
+    "modifiedTime": 1797309949402,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

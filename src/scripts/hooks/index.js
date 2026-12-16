@@ -27,6 +27,7 @@ import { MacroLinkContext } from "./macro-link-context.js";
 import { LinkedEffects } from "./linked-effects.js";
 import { ConditionalContentEnricher } from "./conditional-enricher.js";
 import { TrainerProgressionEnricher } from "./trainer-progression-enricher.js";
+import { ClassSummaryEnricher } from "./class-summary-enricher.js";
 import { Tooltips } from "./tooltips.js";
 import { MathEnricher } from "./math-enricher.js";
 import { AutoRecovery } from "./auto-recovery.js";
@@ -66,6 +67,7 @@ export const PtuHooks = {
             LinkedEffects,
             ConditionalContentEnricher,
             TrainerProgressionEnricher,
+            ClassSummaryEnricher,
             Tooltips,
             MathEnricher,
             AutoRecovery,

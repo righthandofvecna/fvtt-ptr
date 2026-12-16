@@ -2,7 +2,7 @@
   "name": "Incandescence",
   "system": {
     "origin": "",
-    "effect": "Target: Your Fire-Type Pokémon\nEffect: While this Feature is Bound, the target gains the @UUID[Compendium.ptu.poke-edges.Item.T8Unk7KdVRkoinYo][Mixed Power} Poké Edge effect when using damaging Fire-Type Attacks. If the target already has Mixed Power, they instead add their entire Attack and Special Attack Stats to all damaging Fire-Type Attacks, instead of one or the other. This does not stack with Twisted Power.",
+    "effect": "Target: Your Fire-Type Pokémon\nEffect: While this Feature is Bound, the target gains the @UUID[Compendium.ptu.poke-edges.Item.T8Unk7KdVRkoinYo]{Mixed Power} Poké Edge effect when using damaging Fire-Type Attacks. If the target already has Mixed Power, they instead add their entire Attack and Special Attack Stats to all damaging Fire-Type Attacks, instead of one or the other. This does not stack with Twisted Power.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -84,10 +84,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.4.3.62",
     "coreVersion": "14.371",
     "createdTime": 1683368078989,
-    "modifiedTime": 1797210816349,
+    "modifiedTime": 1797309979396,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
