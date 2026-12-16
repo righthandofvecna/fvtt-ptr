@@ -4,7 +4,14 @@
     "origin": "",
     "effect": "You may craft @UUID[Compendium.ptu.items.Item.slWfCt4O8yD0cXuC]{Basic Balls} for @Poke[100] and @UUID[Compendium.ptu.items.Item.dQLYYQDlmCbgFHz6]{Great Balls} for @Poke[175]. Requires access to a @UUID[Compendium.ptu.items.Item.pDHEUiwQcKCdHJAI]{Poké Ball Tool Box}.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.DMTczvfDmmq4YCr8"
+      }
+    ],
     "enabled": true,
     "slug": "basic-balls",
     "contentSet": "",
@@ -44,7 +51,7 @@
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
@@ -70,7 +77,7 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Novice Technology Education",
-      "automationStatus": "no-automation-needed",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
@@ -86,6 +93,5 @@
     "exportSource": null
   },
   "sort": 0,
-  "_id": "PTvClFCXvrCvVIzn",
-  "folder": null
+  "_id": "PTvClFCXvrCvVIzn"
 }

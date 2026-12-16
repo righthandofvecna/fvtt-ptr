@@ -2,9 +2,16 @@
   "name": "Apricorn Balls",
   "system": {
     "origin": "",
-    "effect": "As an Extended Action, you may craft Apricorns into their corresponding Poké Ball. Use of this Feature requires access to a @UUID[Compendium.ptu.items.Item.pDHEUiwQcKCdHJAI].",
+    "effect": "As an Extended Action, you may craft Apricorns into their corresponding Poké Ball. Use of this Feature requires access to a @UUID[Compendium.ptu.items.Item.pDHEUiwQcKCdHJAI].\n@CompSearch[Items keywords=\"Apricorn Balls\"]{Apricorn Balls}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.HyPfR5oA8ibccxTd"
+      }
+    ],
     "enabled": true,
     "slug": "apricorn-balls",
     "contentSet": "",
@@ -71,7 +78,7 @@
     "ptu": {
       "prereqBackup": "Novice Survival or Adept Technology Education",
       "showInTokenPanel": false,
-      "automationStatus": "no-automation-needed",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },
@@ -86,6 +93,5 @@
     "exportSource": null
   },
   "sort": 0,
-  "_id": "83SDkFFlZImPrJUe",
-  "folder": null
+  "_id": "83SDkFFlZImPrJUe"
 }
