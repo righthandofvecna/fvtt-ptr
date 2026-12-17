@@ -2,12 +2,20 @@
   "name": "Magnet Bomb",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/SteelIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "Magnet Bomb cannot miss. *Grants Magnetic",
+    "effect": "Magnet Bomb cannot miss. *Grants @UUID[Compendium.ptu.capabilities.Item.O00WEaCeKskK8vY4]{Magnetic}.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:magnetic"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.O00WEaCeKskK8vY4"
+      }
+    ],
     "enabled": true,
     "slug": "magnet-bomb",
     "contentSet": "",
