@@ -2,15 +2,16 @@
   "name": "Growth",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "Raise the user's Attack and Special Attack by 1 Combat Stage each. If it is Sunny, double the amount of Combat Stages gained. *Grants Inflatable*",
+    "effect": "Raise the user's Attack and Special Attack by 1 Combat Stage each. If it is Sunny, double the amount of Combat Stages gained. *Grants @UUID[Compendium.ptu.capabilities.Item.ZRme14ZKXtdxknem]{Inflatable}.",
     "snippet": "",
     "rules": [
       {
         "key": "GrantItem",
-        "predicate": [],
+        "predicate": {
+          "not": "capability:inflatable"
+        },
         "allowDuplicate": false,
         "uuid": "Compendium.ptu.capabilities.Item.ZRme14ZKXtdxknem",
         "flag": "inflatable"
@@ -22,7 +23,8 @@
         "uuid": "Compendium.ptu.effects.Item.Uq3ErLQLOvNwmIZd",
         "range": "",
         "value": "",
-        "affects": "origin"
+        "affects": "origin",
+        "linked": false
       }
     ],
     "enabled": true,

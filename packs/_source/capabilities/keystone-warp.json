@@ -42,7 +42,7 @@
       "ppCost": null
     },
     "actionCost": {
-      "standard": false,
+      "standard": true,
       "rapid": false,
       "shift": false,
       "free": false,
@@ -57,12 +57,17 @@
   },
   "_id": "AuEP6rvUEPPBwEXX",
   "effects": [],
-  "folder": null,
   "sort": 2100000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
