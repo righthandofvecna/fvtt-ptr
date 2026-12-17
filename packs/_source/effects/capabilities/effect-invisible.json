@@ -16,19 +16,28 @@
         "key": "ActiveEffectLike",
         "mode": "add",
         "value": 4,
-        "path": "system.modifiers.evasion.physical.mod"
+        "path": "system.modifiers.evasion.physical.mod",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "value": 4,
-        "path": "system.modifiers.evasion.special.mod"
+        "path": "system.modifiers.evasion.special.mod",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "value": 4,
-        "path": "system.modifiers.evasion.speed.mod"
+        "path": "system.modifiers.evasion.speed.mod",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "TokenImage",
@@ -79,7 +88,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
