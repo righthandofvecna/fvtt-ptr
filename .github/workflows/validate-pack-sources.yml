@@ -92,3 +92,24 @@ jobs:
           fi
 
           echo "All $(find packs/_source -name '*.json' | wc -l) files have matching top-level folder ids."
+
+      - name: Check for Forge VTT asset URLs in changed files
+        run: |
+          BASE_REF="origin/${{ github.base_ref }}"
+          CHANGED=$(git diff --name-only "$BASE_REF...HEAD" -- 'packs/_source/*.json' 'packs/_source/**/*.json')
+
+          ERRORS=0
+          while IFS= read -r file; do
+            [[ -z "$file" || ! -f "$file" ]] && continue
+            if grep -qE 'https?://assets\.forge-vtt\.com/' "$file"; then
+              echo "::error file=$file::'$file' contains hardcoded assets.forge-vtt.com URL"
+              ERRORS=$((ERRORS + 1))
+            fi
+          done <<< "$CHANGED"
+
+          if [[ $ERRORS -gt 0 ]]; then
+            echo "$ERRORS file(s) contain hardcoded Forge VTT asset URLs."
+            exit 1
+          fi
+
+          echo "No hardcoded Forge VTT asset URLs in changed files."

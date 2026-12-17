@@ -38,14 +38,12 @@ const COLLECTION_TO_EMBEDDED = {
 };
 
 
-// eslint-disable-next-line
 const argv = yargs(hideBin(process.argv))
   .command(packageCommand())
   .help().alias("help", "h")
   .argv;
 
 
-// eslint-disable-next-line
 function packageCommand() {
   return {
     command: "package [action] [pack] [entry]",
