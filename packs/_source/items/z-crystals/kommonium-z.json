@@ -3,7 +3,7 @@
   "name": "Kommonium Z",
   "type": "item",
   "_id": "wuVdN1aVVBP6Enzl",
-  "img": "https://assets.forge-vtt.com/6464e7dd7cb6da75187d728c/worlds/Pokemon%20The%20Chosen/Kommonium_Z_artwork.png",
+  "img": "systems/ptu/static/images/item_icons/Kommonium_Z_artwork.png",
   "system": {
     "origin": "",
     "effect": "@Embed[Compendium.ptu.moves.Item.CESTVeH4FVTwR18e]",
