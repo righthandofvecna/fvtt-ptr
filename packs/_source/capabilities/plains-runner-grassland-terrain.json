@@ -1,5 +1,4 @@
 {
-  "folder": null,
   "name": "Plains Runner - Grassland Terrain",
   "type": "capability",
   "_id": "2Oisfr3Y0jFDlsS6",
@@ -26,7 +25,7 @@
         "hideIfDisabled": false,
         "selectors": "skill-check",
         "value": 2,
-        "label": "Plains Runner"
+        "label": "Plains Runner - Distant?"
       }
     ],
     "enabled": true,
@@ -83,7 +82,7 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
