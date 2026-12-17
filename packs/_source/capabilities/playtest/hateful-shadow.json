@@ -34,9 +34,11 @@
       "value": ""
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Struggle"
+    ],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -78,5 +80,11 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {}
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  }
 }
