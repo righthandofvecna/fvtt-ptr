@@ -1,11 +1,10 @@
 {
-  "folder": null,
   "name": "Masked Moves",
   "type": "capability",
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Ogerpon cannot have the mask it wears removed against its will. It can only learn the following moves while it is wearing the mask that corresponds with the type of the move:\n\nRock:\nSmack Down\nRock Tomb\nRock Blast\nPower Gem\n\nFire:\nFlame Charge\nOverheat\nWill-o-Wisp\nFire Spin\n\nWater:\nScald\nWater Pulse\nChilling Water\nHydro Pump\nLiquidation",
+    "effect": "Ogerpon cannot have the mask it wears removed against its will. It can only learn the following moves while it is wearing the mask that corresponds with the type of the move:\n\nRock:\n@UUID[Compendium.ptu.moves.Item.YG7EABDKQsFjDi8E]{Smack Down}\n@UUID[Compendium.ptu.moves.Item.TYpDbl848dGUkN3q]{Rock Tomb}\n@UUID[Compendium.ptu.moves.Item.QtP0f7jbB5JpbHQu]{Rock Blast}\n@UUID[Compendium.ptu.moves.Item.supS2UO9UHy5af12]{Power Gem}\n\nFire:\n@UUID[Compendium.ptu.moves.Item.TeL0p7BkR386XexV]{Flame Charge}\n@UUID[Compendium.ptu.moves.Item.TPm4Ml8gUM4sjXL6]{Overheat}\n@UUID[Compendium.ptu.moves.Item.qltGKDIhEJpOqswU]{Will-o-Wisp}\n@UUID[Compendium.ptu.moves.Item.TiIjSQqYprGxlHAZ]{Fire Spin}\n\nWater:\n@UUID[Compendium.ptu.moves.Item.Nu3QmPfiZVzOccNU]{Scald}\n@UUID[Compendium.ptu.moves.Item.9TnRLGZ6WIGqIeQ4]{Water Pulse}\n@UUID[Compendium.ptu.moves.Item.Mh5MHyCuN80yItfC]{Chilling Water}\n@UUID[Compendium.ptu.moves.Item.oRu76Vk1LfE93pky]{Hydro Pump}\n@UUID[Compendium.ptu.moves.Item.iRpfWZ1PSCAeyUEX]{Liquidation}",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -30,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -60,7 +59,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
