@@ -266,7 +266,9 @@ class PTUAttackCheck extends PTUDiceCheck {
             attack,
             title,
             dcs,
-            type: "attack-roll"
+            type: "attack-roll",
+            // Double Strike moves make two separate Attack Rolls
+            strikes: this.item?.isDoubleStrike ? 2 : 1
         },
             callback
         );

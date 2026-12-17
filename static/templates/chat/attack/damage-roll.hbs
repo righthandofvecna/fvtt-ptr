@@ -1,8 +1,13 @@
-<div class="dice-shadow {{#if crit.hit}}crit {{#unless crit.show}}hidden{{/unless}}{{/if}}">
-    {{#if crit.hit}}
+<div class="dice-shadow {{#if crit.hit}}crit {{#unless crit.show}}hidden{{/unless}}{{/if}} {{#if doubleStrike}}double-strike {{#unless doubleStrike.show}}hidden{{/unless}}{{/if}}" {{#if doubleStrike}}data-double-strike-index="{{doubleStrike.index}}"{{/if}}>
+    {{#if (or crit.hit doubleStrike)}}
     <span class="flavor-text">
         <div class="header-bar tags">
-            <span class="tag tag-transparent" data-slug="crit-double-mod">Crit Doubles Base Modifier</span>
+            {{#if doubleStrike}}
+            <span class="tag tag-transparent" data-slug="double-strike">{{doubleStrike.label}}</span>
+            {{/if}}
+            {{#if crit.hit}}
+            <span class="tag tag-transparent" data-slug="crit-double-mod">{{#if doubleStrike}}{{localize "PTU.DoubleStrike.CritTag"}}{{else}}Crit Doubles Base Modifier{{/if}}</span>
+            {{/if}}
         </div>
     </span>
     {{/if}}

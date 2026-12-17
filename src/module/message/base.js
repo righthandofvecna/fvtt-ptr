@@ -40,8 +40,10 @@ class ChatMessagePTU extends ChatMessage {
             const actor = token?.actor;
 
             const outcome = this.outcomes?.[token?.id ?? ""] ?? target.outcome ?? null;
+            // Per-strike outcomes for multi-strike moves (f.e. Double Strike)
+            const strikes = context.strikeOutcomes?.[token?.id ?? ""] ?? target.strikes ?? null;
 
-            return actor && token ? { actor, token, dc: target.dc, outcome } : null;
+            return actor && token ? { actor, token, dc: target.dc, outcome, strikes } : null;
         }).filter(t => t);
     }
 

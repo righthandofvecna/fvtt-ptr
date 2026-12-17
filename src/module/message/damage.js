@@ -1,6 +1,7 @@
 import { extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
 import { applyPostAttackEffects, buildItemDomains } from "../rules/pipeline.js";
 import { DamageRoll } from "../system/damage/roll.js";
+import { combineStrikeOutcomes, doubleStrikeRollIndex, summarizeStrikes } from "../system/damage/double-strike.js";
 import { ChatMessagePTU } from "./base.js";
 
 class DamageMessagePTU extends ChatMessagePTU {
@@ -11,14 +12,42 @@ class DamageMessagePTU extends ChatMessagePTU {
 
     async renderDamageHTML($html) {
         const outcomes = this.outcomes;
+        if (this.isDoubleStrike) this._renderDoubleStrikeRolls($html);
         if (!outcomes) return await this._renderNoneTargetDamage($html);
 
-        if (Object.values(this.outcomes).some(o => o == "crit-hit")) {
+        if (!this.isDoubleStrike && Object.values(this.outcomes).some(o => o == "crit-hit")) {
             const $el = $html.find(".dice-shadow.crit");
             if ($el.hasClass("hidden")) $el.removeClass("hidden");
         }
 
         return await this._renderTargetDamage($html);
+    }
+
+    get isDoubleStrike() {
+        return !!this.flags?.ptu?.context?.doubleStrike;
+    }
+
+    /**
+     * Only show the Double Strike damage rolls that are relevant to the current (per-strike) target outcomes.
+     */
+    _renderDoubleStrikeRolls($html) {
+        if (!this.outcomes) return $html;
+        const targets = (this.targetsData ??= this.targets) ?? [];
+        if (targets.length === 0) return $html;
+
+        const used = new Set();
+        for (const target of targets) {
+            const summary = summarizeStrikes(target.strikes, target.outcome);
+            if (summary.hits > 0) used.add(doubleStrikeRollIndex(summary));
+        }
+        if (used.size === 0) used.add(0);
+
+        const showAll = game.settings.get("ptu", "metagame.alwaysShowCrits") === true;
+        $html.find(".dice-shadow[data-double-strike-index]").each((_, el) => {
+            const index = Number(el.dataset.doubleStrikeIndex);
+            el.classList.toggle("hidden", !(showAll || used.has(index)));
+        });
+        return $html;
     }
 
     async _renderNoneTargetDamage($html) {
@@ -111,7 +140,28 @@ class DamageMessagePTU extends ChatMessagePTU {
             const $el = $(el);
             if ($el.hasClass("disabled")) return;
 
-            $el.find(".hit .fa-certificate").click(async () => {
+            // Double Strike: toggle the outcome of a single strike
+            $el.find("i[data-strike]").click(async (event) => {
+                const uuid = $el.data("uuid");
+                const target = this.targetsData.find(t => t.actor.uuid === uuid);
+                if (!target || !Array.isArray(target.strikes)) return;
+
+                const $icon = $(event.currentTarget);
+                const index = Number($icon.data("strike"));
+                const isActive = !$icon.hasClass("fa-times-circle");
+                const strikes = [...target.strikes];
+                if ($icon.closest(".crit").length > 0) strikes[index] = isActive ? "hit" : "crit-hit";
+                else strikes[index] = isActive ? "miss" : "hit";
+
+                target.strikes = strikes;
+                target.outcome = combineStrikeOutcomes(strikes);
+                await this.update({
+                    [`flags.ptu.context.strikeOutcomes.${target.token.id}`]: strikes,
+                    [`flags.ptu.context.outcomes.${target.token.id}`]: target.outcome,
+                })
+            })
+
+            $el.find(".hit .fa-certificate:not([data-strike])").click(async () => {
                 const uuid = $el.data("uuid");
                 const target = this.targetsData.find(t => t.actor.uuid === uuid);
                 if (!target) return;
@@ -120,7 +170,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                     [`flags.ptu.context.outcomes.${target.token.id}`]: "miss",
                 })
             })
-            $el.find(".crit .fa-crosshairs").click(async () => {
+            $el.find(".crit .fa-crosshairs:not([data-strike])").click(async () => {
                 const uuid = $el.data("uuid");
                 const target = this.targetsData.find(t => t.actor.uuid === uuid);
                 if (!target) return;
@@ -129,7 +179,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                     [`flags.ptu.context.outcomes.${target.token.id}`]: "hit",
                 })
             })
-            $el.find(".hit .fa-times-circle").click(async () => {
+            $el.find(".hit .fa-times-circle:not([data-strike])").click(async () => {
                 const uuid = $el.data("uuid");
                 const target = this.targetsData.find(t => t.actor.uuid === uuid);
                 if (!target) return;
@@ -138,7 +188,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                     [`flags.ptu.context.outcomes.${target.token.id}`]: "hit",
                 })
             })
-            $el.find(".crit .fa-times-circle").click(async () => {
+            $el.find(".crit .fa-times-circle:not([data-strike])").click(async () => {
                 const uuid = $el.data("uuid");
                 const target = this.targetsData.find(t => t.actor.uuid === uuid);
                 if (!target) return;
@@ -213,7 +263,9 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
     for (const token of targets) {
         if (!token.actor) continue;
 
-        const rollIndex = token.outcome == "crit-hit" ? 1 : 0;
+        const rollIndex = message.flags.ptu.context?.doubleStrike
+            ? doubleStrikeRollIndex(summarizeStrikes(token.strikes, token.outcome))
+            : token.outcome == "crit-hit" ? 1 : 0;
 
         const roll = message.rolls.at(rollIndex);
         if (!(roll instanceof DamageRoll)) return ui.notifications.error(game.i18n.localize("PTU.Notifications.InvalidRoll"));

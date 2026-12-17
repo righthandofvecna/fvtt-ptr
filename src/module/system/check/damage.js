@@ -7,13 +7,16 @@ import { extractModifiers } from "../../rules/helpers.js";
 import { buildOutcomeOptions } from "../../rules/pipeline.js";
 import { CheckDialog } from "./dialogs/dialog.js";
 import { resolveDbFormula } from "../../../util/value-resolver.js";
+import { DOUBLE_STRIKE_VARIANTS, doubleStrikeRollIndex, summarizeStrikes } from "../damage/double-strike.js";
 
 class PTUDamageCheck extends PTUDiceCheck {
 
-    constructor({ source, targets, selectors, event, outcomes, accuracyRollResult }) {
+    constructor({ source, targets, selectors, event, outcomes, strikeOutcomes, accuracyRollResult }) {
         super({ source, targets, selectors, event });
 
         this.outcomes = outcomes;
+        /** Per-strike outcomes keyed by token id, for multi-strike moves (f.e. Double Strike) */
+        this.strikeOutcomes = strikeOutcomes ?? null;
         this.accuracyRollResult = accuracyRollResult;
     }
 
@@ -26,6 +29,28 @@ class PTUDamageCheck extends PTUDiceCheck {
 
     get isFiveStrike() {
         return this.item?.isFiveStrike ?? false;
+    }
+
+    get isDoubleStrike() {
+        return (this.item?.isDoubleStrike ?? false) && !this.isFiveStrike;
+    }
+
+    /**
+     * Determines which of the Double Strike damage rolls are relevant to the current targets.
+     * @returns {Set<number>}
+     */
+    _getUsedDoubleStrikeVariants() {
+        const used = new Set();
+        if (!this.outcomes || this.contexts.length === 0) return new Set([0, 2]);
+
+        for (const context of this.contexts) {
+            const tokenId = context.token?.id;
+            if (!tokenId) continue;
+            const summary = summarizeStrikes(this.strikeOutcomes?.[tokenId], this.outcomes[tokenId]);
+            if (summary.hits > 0) used.add(doubleStrikeRollIndex(summary));
+        }
+        if (used.size === 0) used.add(0);
+        return used;
     }
 
     /**
@@ -339,7 +364,7 @@ class PTUDamageCheck extends PTUDiceCheck {
             targets: this.contexts.map(context => ({
                 actor: context.actor.uuid,
                 token: context.token.uuid,
-                outcome: this.outcomes[context.token.id] ?? null,
+                outcome: this.outcomes?.[context.token.id] ?? null,
             })),
             outcomes: this.outcomes ?? {}
         }
@@ -401,8 +426,90 @@ class PTUDamageCheck extends PTUDiceCheck {
             [`${diceResult.number}d${diceResult.faces}`]: diceResult.results,
         }
 
-        const hasCrit = Object.values(this.outcomes).some(o => o == "crit-hit")
+        const hasCrit = Object.values(this.outcomes ?? {}).some(o => o == "crit-hit")
         const critRoll = await new DamageRoll(critRollFormula, {}, { ...options, crit: { hit: true, show: hasCrit, nonCritValue: roll.total }, fudges }).evaluate();
+
+        // Double Strike: if both Attack Rolls hit, the Damage Base is doubled.
+        // Each Critical Hit adds the (non-doubled) Damage Base dice & modifier once.
+        // Rolls are stored in the order described in double-strike.js
+        const extraRolls = [];
+        if (this.isDoubleStrike) {
+            const used = this._getUsedDoubleStrikeVariants();
+            const variant = (index) => ({ ...DOUBLE_STRIKE_VARIANTS[index], show: used.has(index) });
+
+            roll.options.doubleStrike = variant(0);
+            critRoll.options.doubleStrike = variant(1);
+            critRoll.options.crit.show = used.has(1);
+
+            const baseDamageBase = this.item.damageBase?.isFormula
+                ? (this._resolvedDbValue ?? 0)
+                : this.item.damageBase.preStab;
+            const otherDbModifiers = this.damageBaseModifiers.filter(m => m.slug != "damage-base");
+            const doubledDamageBase = Math.max(
+                Object.values(
+                    [
+                        new PTUModifier({
+                            slug: "damage-base",
+                            label: "Damage Base",
+                            modifier: baseDamageBase * 2,
+                        }),
+                        ...otherDbModifiers
+                    ].reduce((a, b) => {
+                        if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+                        return a;
+                    }, {})
+                ).reduce((a, b) => a + b, 0),
+                1
+            );
+            const maxDb = Math.max(...Object.keys(CONFIG.PTU.data.dbData).map(Number).filter(n => !isNaN(n)));
+            const doubledDb = CONFIG.PTU.data.dbData[Math.min(doubledDamageBase, maxDb)];
+            const doubledParts = /(\d+d\d+)(.*)/.exec(doubledDb ?? "");
+            const singleDiceParts = /(\d+)d(\d+)/.exec(diceString);
+
+            if (doubledParts && singleDiceParts) {
+                const doubledDiceString = doubledParts[1];
+                const doubledDiceModifier = doubledParts[2].split(/(?=[+-])/).map(m => m.replaceAll(' ', '').trim()).filter(m => m.length > 0).map(m => Number(m)).reduce((a, b) => a + b, 0);
+                const [, singleDiceNumber, singleDiceFaces] = singleDiceParts;
+
+                const extraDiceString = Object.values(diceModifierParts).map(d => `+${d}`).join("");
+                const buildFormula = (diceTerms, flat) => {
+                    const formula = `${diceTerms.join("+")}${extraDiceString}`;
+                    if (!flat) return formula;
+                    return `${formula}${flat > 0 ? `+${flat}` : `${flat}`}`;
+                };
+
+                const doubledRoll = await new DamageRoll(
+                    buildFormula([doubledDiceString], otherModifiersTotal + doubledDiceModifier),
+                    {},
+                    { ...options, doubleStrike: variant(2) }
+                ).evaluate();
+
+                const doubledDiceResult = doubledRoll.terms.find(t => t instanceof foundry.dice.terms.DiceTerm);
+                const doubledFudges = {
+                    [`${doubledDiceResult.number}d${doubledDiceResult.faces}`]: doubledDiceResult.results,
+                }
+
+                extraRolls.push(doubledRoll);
+                for (const crits of [1, 2]) {
+                    const index = 2 + crits;
+                    const critBonusDice = `${Number(singleDiceNumber) * crits}d${singleDiceFaces}`;
+                    const doubledCritRoll = await new DamageRoll(
+                        buildFormula([doubledDiceString, critBonusDice], otherModifiersTotal + doubledDiceModifier + (diceModifier * crits)),
+                        {},
+                        {
+                            ...options,
+                            crit: { hit: true, show: used.has(index), nonCritValue: doubledRoll.total },
+                            fudges: doubledFudges,
+                            doubleStrike: variant(index)
+                        }
+                    ).evaluate();
+                    extraRolls.push(doubledCritRoll);
+                }
+            }
+            else {
+                ui.notifications.warn("PTU.DoubleStrike.InvalidDoubledDamageBase", { localize: true });
+            }
+        }
 
         const flags = {
             core: {
@@ -422,6 +529,7 @@ class PTUDamageCheck extends PTUDiceCheck {
                     skipDialog,
                     isReroll,
                     outcomes: this.outcomes,
+                    ...(this.isDoubleStrike ? { doubleStrike: extraRolls.length > 0, strikeOutcomes: this.strikeOutcomes ?? {} } : {}),
                     accuracyRollResult: this.accuracyRollResult
                 },
                 modifierName: this.statistic.slug,
@@ -432,14 +540,15 @@ class PTUDamageCheck extends PTUDiceCheck {
         }
 
         const extraTags = this.fiveStrikeResult > 0 ? [`Five Strike x${this.fiveStrikeResult}`] : [];
+        if (this.isDoubleStrike) extraTags.push("PTU.DoubleStrike.Tag");
         extraTags.push(...Object.entries(diceModifierParts).flatMap(([slug, mod]) => `${Handlebars.helpers.formatSlug(slug)} +${mod}`))
 
-        const message = await this.createMessage({ roll, rollMode, flags, inverse: false, critRoll, type, extraTags });
+        const message = await this.createMessage({ roll, rollMode, flags, inverse: false, critRoll, extraRolls, type, extraTags });
 
         if (callback) {
             const msg = message instanceof ChatMessage ? message : new ChatMessage(message);
             const evt = !!this.event && this.event instanceof Event ? this.event : this.event?.originalEvent ?? null;
-            await callback([roll, critRoll].filter(r => r), options.targets, msg, evt);
+            await callback([roll, critRoll, ...extraRolls].filter(r => r), options.targets, msg, evt);
         }
 
         this.rolls = [roll];

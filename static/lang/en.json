@@ -865,6 +865,13 @@
       "Resist": "Apply Resist More",
       "Flat": "Apply Flat Damage"
     },
+    "DoubleStrike": {
+      "Tag": "Double Strike",
+      "Strike": "Strike {index} of {count}",
+      "DamageLabel": "Double Strike: {hits} Hit(s), {crits} Crit(s)",
+      "CritTag": "Crit adds non-doubled Damage Base",
+      "InvalidDoubledDamageBase": "Could not determine the doubled Damage Base for this Double Strike move."
+    },
     "ApplyButtons": {
       "Apply": "Apply Damage",
       "Full": "Full",

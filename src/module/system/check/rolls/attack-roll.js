@@ -61,10 +61,25 @@ export class AttackRoll extends CheckRoll {
             targets,
             outcome: isPrivate ? null : this.options.outcome ?? options.outcome ?? null,
             outcomes: isPrivate ? null : this.options.outcomes ?? options.outcomes ?? null,
+            strike: this.options.strike ?? null,
             tags
         }
 
         const content = await foundry.applications.handlebars.renderTemplate(template ?? AttackRoll.CHAT_TEMPLATE, chatData);
         return foundry.applications.ux.TextEditor.implementation.enrichHTML(content, {async: true, relativeTo: this })
+    }
+
+    /**
+     * @override
+     * Supports multi-strike attacks (f.e. Double Strike) by attaching additional rolls to the same message.
+     */
+    async toMessage(messageData = {}, options = {}) {
+        const extraRolls = (options.extraRolls ?? []).filter(r => r);
+        if (extraRolls.length === 0) return super.toMessage(messageData, options);
+
+        const create = options.create ?? true;
+        const message = await super.toMessage(messageData, { ...options, create: false });
+        message.rolls = [this, ...extraRolls];
+        return create ? await CONFIG.ChatMessage.documentClass.create(message) : message;
     }
 }

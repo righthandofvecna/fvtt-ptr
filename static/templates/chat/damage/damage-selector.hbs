@@ -21,7 +21,27 @@
             <div class="icon">
                 <img src="{{this.actor.img}}" />
             </div>
-            <div class="hit-crit">
+            <div class="hit-crit {{#if this.strikes}}double-strike{{/if}}">
+                {{#if this.strikes}}
+                    <div class="hit">
+                        {{#each this.strikes as |strike idx|}}
+                            {{#if (or (is strike "hit") (or (is strike "crit-hit") (is strike "blocked-crit")))}}
+                                <i class="tooltip fas fa-certificate" data-strike="{{idx}}" title="{{localize "PTU.Applicators.Hit"}}"></i>
+                            {{else}}
+                                <i class="tooltip fas fa-times-circle" data-strike="{{idx}}" title="{{localize "PTU.Applicators.Miss"}}"></i>
+                            {{/if}}
+                        {{/each}}
+                    </div>
+                    <div class="crit">
+                        {{#each this.strikes as |strike idx|}}
+                            {{#if (or (is strike "crit-hit") (is strike "blocked-crit"))}}
+                                <i class="tooltip fas fa-crosshairs" data-strike="{{idx}}" title="{{localize "PTU.Applicators.Crit"}}"></i>
+                            {{else}}
+                                <i class="tooltip fas fa-times-circle" data-strike="{{idx}}" title="{{localize "PTU.Applicators.NoCrit"}}"></i>
+                            {{/if}}
+                        {{/each}}
+                    </div>
+                {{else}}
                 {{#if (or (is this.outcome "hit") (or (is this.outcome "crit-hit") (is this.outcome "blocked-crit")))}}
                     <div class="hit">
                         <i class="tooltip fas fa-certificate" title="{{localize "PTU.Applicators.Hit"}}"></i>
@@ -39,6 +59,7 @@
                     <div class="crit">
                         <i class="tooltip fas fa-times-circle" title="{{localize "PTU.Applicators.NoCrit"}}"></i>
                     </div>
+                {{/if}}
                 {{/if}}
             </div>
             <div class="applicators {{#unless (or (is this.outcome "hit") (or (is this.outcome "crit-hit") (is this.outcome "blocked-crit")))}}disabled{{/unless}}">

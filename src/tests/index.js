@@ -33,6 +33,7 @@ import "./rule-elements/mass-apply-effect.test.js";
 
 // ---- combat integration tests ----
 import "./combat/combat-integration.test.js";
+import "./combat/double-strike.test.js";
 import "./combat/unlinked-token.test.js";
 
 // ---- generation integration tests ----

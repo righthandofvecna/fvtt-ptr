@@ -63,6 +63,10 @@ class PTUMove extends PTUItem {
         return (!!this.rollOptions.item["move:range:five-strike"]) || (!!this.rollOptions.item["move:five-strike"]);
     }
 
+    get isDoubleStrike() {
+        return (!!this.rollOptions.item["move:range:double-strike"]) || (!!this.rollOptions.item["move:double-strike"]);
+    }
+
     /**
      * Numeric DB value suitable for UI display — formula resolved with no target (using fallback defaults), STAB applied.
      * Returns null if undamaging or formula is unresolvable.
@@ -224,15 +228,18 @@ class PTUMove extends PTUItem {
         const preTargets = params.targets?.length > 0 ? params.targets : [...game.user.targets];
         const targets = [];
         let outcomes = {};
+        let strikeOutcomes = {};
         if (preTargets.length > 0 && !(preTargets[0] instanceof Actor)) {
             for (const target of preTargets) {
                 if (!target.token?.object) continue;
                 targets.push(target.token.object);
                 outcomes[target.token.id] = target.outcome;
+                if (Array.isArray(target.strikes)) strikeOutcomes[target.token.id] = [...target.strikes];
             }
             if (targets.length === 0) {
                 targets.push(...game.user.targets);
                 outcomes = null;
+                strikeOutcomes = null;
             }
         }
 
@@ -245,6 +252,7 @@ class PTUMove extends PTUItem {
             },
             targets,
             outcomes,
+            strikeOutcomes,
             selectors: domains,
             event: params.event,
             accuracyRollResult

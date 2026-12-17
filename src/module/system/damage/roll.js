@@ -84,10 +84,19 @@ class DamageRoll extends foundry.dice.Roll {
             crit: this.options.crit ?? options.crit ?? false,
             persistenceFormula: this.options.persistenceFormula ?? options.persistenceFormula ?? null,
             fiveStrike: this.options.fiveStrikeAmount ?? options.fiveStrikeAmount ?? null,
+            doubleStrike: (() => {
+                const doubleStrike = this.options.doubleStrike ?? options.doubleStrike ?? null;
+                if (!doubleStrike) return null;
+                return {
+                    ...doubleStrike,
+                    label: game.i18n.format("PTU.DoubleStrike.DamageLabel", { hits: doubleStrike.hits, crits: doubleStrike.crits })
+                };
+            })(),
         }
 
-        if (chatData.crit.show === false && game.settings.get("ptu", "metagame.alwaysShowCrits") === true) {
-            chatData.crit.show = true;
+        if (game.settings.get("ptu", "metagame.alwaysShowCrits") === true) {
+            if (chatData.crit.show === false) chatData.crit.show = true;
+            if (chatData.doubleStrike?.show === false) chatData.doubleStrike.show = true;
         }
 
         return foundry.applications.handlebars.renderTemplate(template ?? DamageRoll.CHAT_TEMPLATE, chatData);
@@ -97,7 +106,7 @@ class DamageRoll extends foundry.dice.Roll {
     async toMessage(messageData = {}, options = {}) {
         if (options.create === undefined) options.create = true;
         const message = await super.toMessage(messageData, { ...options, create: false });
-        message.rolls = [this, options.critRoll].filter(r => r);
+        message.rolls = [this, options.critRoll, ...(options.extraRolls ?? [])].filter(r => r);
         message.classType = "damage";
         return options.create ? await CONFIG.ChatMessage.documentClass.create(message) : message;
     }

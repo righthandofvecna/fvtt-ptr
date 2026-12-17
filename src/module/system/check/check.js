@@ -11,6 +11,7 @@ import { CheckModifier } from "../../actor/modifiers.js";
 import { dispatchRuleHookAsync, extractModifiers, extractReminders } from "../../rules/helpers.js";
 import { buildOutcomeOptions } from "../../rules/pipeline.js";
 import { sluggify } from "../../../util/misc.js";
+import { combineStrikeOutcomes, isHitOutcome } from "../damage/double-strike.js";
 
 class PTUDiceCheck {
     /** @type {PTUToken[]} */
@@ -168,6 +169,7 @@ class PTUDiceCheck {
      */
     async execute(context = { isReroll: false, dcs: { base: null, targets: [] }, title, type: "check" }, callback) {
         const { diceSize, isReroll, attack, dcs, title, type, rollModeArg, skipDialogArg } = context;
+        // context.strikes: number of attack rolls to make (f.e. 2 for Double Strike)
         
         const skipDialog  = skipDialogArg ?? eventToRollParams(this.event).skipDialog;
 
@@ -225,44 +227,66 @@ class PTUDiceCheck {
             rollFormula = dice;
             options.modifierValue = this.statistic.totalModifier;
         }
-        const roll = new this.rollCls(rollFormula, {}, options);
-        const rollResult = await roll.evaluate();
-        
-        const result =
-            (rollResult.isDeterministic
-                ? rollResult.terms.find(t => t instanceof foundry.dice.terms.NumericTerm)
-                : rollResult.dice.find(d => d instanceof foundry.dice.terms.Die && d.faces === diceSize
-                ))?.total ?? 1;
+        // Multi-strike moves (f.e. Double Strike) make several Attack Rolls with the same modifiers.
+        const strikeCount = Math.max(1, Math.floor(Number(context.strikes ?? 1)) || 1);
+        const strikeRolls = [];
+        for (let i = 0; i < strikeCount; i++) {
+            const rollOptions = strikeCount > 1
+                ? { ...options, outcomes: {}, strike: { index: i + 1, count: strikeCount } }
+                : options;
+            const strikeRoll = await new this.rollCls(rollFormula, {}, rollOptions).evaluate();
+            const strikeResult =
+                (strikeRoll.isDeterministic
+                    ? strikeRoll.terms.find(t => t instanceof foundry.dice.terms.NumericTerm)
+                    : strikeRoll.dice.find(d => d instanceof foundry.dice.terms.Die && d.faces === diceSize
+                    ))?.total ?? 1;
+            strikeRolls.push({ roll: strikeRoll, result: strikeResult, total: strikeRoll.total });
+        }
+        const roll = strikeRolls[0].roll;
+        let result = strikeRolls[0].result;
 
-        options.rollResult = result;
-
-        const total = rollResult.total;
         const targets = [];
         if (options.dcs?.targets.size > 0) {
             for (const dcTarget of options.dcs.targets.values()) {
                 const context = this._contexts.get(dcTarget.uuid);
-                const degree = (() => {
-                    if (!context) return null;
+                if (!context) continue;
 
-                    if (result === 1 && !isInfinity) return "crit-miss"
-                    if (dcTarget.critRange.includes(result)) return "crit-hit";
-                    if (isInfinity || total >= dcTarget.value) return "hit";
-                    return "miss";
-                })();
-                if (degree !== null) {
-                    options.outcomes[context.token.uuid] = degree;
+                const strikes = strikeRolls.map(({ roll: strikeRoll, result: strikeResult, total }) => {
+                    const degree = (() => {
+                        if (strikeResult === 1 && !isInfinity) return "crit-miss"
+                        if (dcTarget.critRange.includes(strikeResult)) return "crit-hit";
+                        if (isInfinity || total >= dcTarget.value) return "hit";
+                        return "miss";
+                    })();
+                    if (strikeCount > 1) strikeRoll.options.outcomes[context.token.uuid] = degree;
+                    return degree;
+                });
+                const degree = strikeCount > 1 ? combineStrikeOutcomes(strikes) : strikes[0];
 
-                    targets.push({
-                        actor: context.actor.uuid,
-                        token: context.token.uuid,
-                        dc: dcTarget.value,
-                        outcome: degree,
-                        modifiers: context.modifiers,
-                    })
+                options.outcomes[context.token.uuid] = degree;
+
+                const targetData = {
+                    actor: context.actor.uuid,
+                    token: context.token.uuid,
+                    dc: dcTarget.value,
+                    outcome: degree,
+                    modifiers: context.modifiers,
                 }
+                if (strikeCount > 1) targetData.strikes = strikes;
+                targets.push(targetData);
+            }
+
+            // For multi-strike moves, use the highest natural roll among strikes that hit
+            // as the accuracy roll result (used for effect ranges such as "Flinch on 15+").
+            if (strikeCount > 1) {
+                const hitResults = strikeRolls
+                    .filter((_, i) => targets.some(t => isHitOutcome(t.strikes?.[i])))
+                    .map(s => s.result);
+                if (hitResults.length > 0) result = Math.max(...hitResults);
             }
         }
         else {
+            const total = roll.total;
             const degree = (() => {
                 if (type === "initiative") return null;
                 if (result === 1 && !isInfinity) return "crit-miss"
@@ -282,6 +306,11 @@ class PTUDiceCheck {
             }
         }
 
+        options.rollResult = result;
+        if (strikeCount > 1) {
+            for (const strike of strikeRolls) strike.roll.options.rollResult = strike.result;
+        }
+
         const flags = {
             core: {
                 canPopout: true
@@ -299,7 +328,8 @@ class PTUDiceCheck {
                     type,
                     skipDialog,
                     isReroll,
-                    rollResult: result
+                    rollResult: result,
+                    ...(strikeCount > 1 ? { rollResults: strikeRolls.map(s => s.result), strikeCount } : {})
                 },
                 modifierName: this.statistic.slug,
                 modifiers: this.statistic.modifiers.map(m => m.toObject()),
@@ -310,15 +340,16 @@ class PTUDiceCheck {
         if (attack) flags.ptu.attack = attack;
         if (type === "initiative") flags.core.initiativeRoll = true;
 
-        const message = await this.createMessage({roll, rollMode, flags, type});
+        const allRolls = strikeRolls.map(s => s.roll);
+        const message = await this.createMessage({roll, rollMode, flags, type, extraRolls: allRolls.slice(1)});
 
         if (callback) {
             const msg = message instanceof ChatMessage ? message : new ChatMessage(message);
             const evt = !!this.event && this.event instanceof Event ? this.event : this.event?.originalEvent ?? null;
-            await callback([roll], targets, msg, evt);
+            await callback(allRolls, targets, msg, evt);
         }
 
-        this.rolls = [roll];
+        this.rolls = allRolls;
 
         return {
             rolls: this.rolls,
@@ -346,7 +377,7 @@ class PTUDiceCheck {
      * @param {Object} flags 
      * @returns {ChatMessage}
      */
-    async createMessage({roll, rollMode, flags, extraTags = [], inverse = false, critRoll = null, type}) {
+    async createMessage({roll, rollMode, flags, extraTags = [], inverse = false, critRoll = null, extraRolls = [], type}) {
         const flavor = this.createFlavor({title: flags.ptu.title ?? flags.ptu.context.title, extraTags, inverse, type})
             .flat()
             .map(e => (typeof e === "string" ? e : e.outerHTML))
@@ -362,7 +393,8 @@ class PTUDiceCheck {
         }, {
             rollMode,
             create: true,
-            critRoll
+            critRoll,
+            extraRolls
         })
 
         try {
