@@ -1,4 +1,5 @@
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { applyValueOperation } from "../helpers.js";
 import { RuleElementPTU } from "./base.js";
 
 /**
@@ -103,16 +104,19 @@ class InstantChangeRuleElement extends RuleElementPTU {
     }
 
     /** @override */
-    async afterRollAsync(check, _rolls) {
+    async afterRoll(context = {}) {
         if (this.ignored || this.trigger !== "onRoll") return;
 
-        const selectors = this.selectors ?? [];
+        const domains = context.domains ?? context.check?.selectors ?? [];
+        const rollOptions = context.rollOptions ?? context.check?.targetOptions;
+
+        const selectors = this.resolveSelectors();
         if (selectors.length === 0) return;
-        if (!selectors.some(s => check.selectors.includes(s))) return;
-        if (!this.test(check.targetOptions)) return;
+        if (!selectors.some(s => domains.includes(s))) return;
+        if (!this.test(rollOptions)) return;
 
         const actorUpdates = {};
-        this.#applyInstantChange(actorUpdates, { rollOptions: check.targetOptions });
+        this.#applyInstantChange(actorUpdates, { rollOptions });
         if (Object.keys(actorUpdates).length > 0) {
             await this.actor.update(actorUpdates);
         }
@@ -124,25 +128,37 @@ class InstantChangeRuleElement extends RuleElementPTU {
 
     /**
      * Compute the new value and merge it into actorUpdates.
-     * @param {Object} actorUpdates  Flat update dict accumulated by the caller.
+     * @param {Object} actorUpdates  Update dict accumulated by the caller.
      * @param {Object} [opts]
      * @param {Set<string>|string[]} [opts.rollOptions]  Override roll options for predicate testing.
      */
     #applyInstantChange(actorUpdates, { rollOptions } = {}) {
         if (this.ignored) return;
-
-        const options = rollOptions
-            ? Array.from(rollOptions)
-            : Array.from(new Set(this.actor.getRollOptions()));
-        if (!this.predicate.test(options)) return;
+        if (!this.test(rollOptions)) return;
 
         const path = this.resolveInjectedProperties(this.path);
         if (!path || /\bundefined\b/.test(path)) return;
 
-        const current = foundry.utils.getProperty(this.actor, path);
+        // Read from pending actorUpdates first so multiple InstantChange rules on the same path stack.
+        const pendingValue = foundry.utils.getProperty(actorUpdates, path);
+        const current = pendingValue !== undefined ? pendingValue : foundry.utils.getProperty(this.actor, path);
         const change = this.resolveValue(this.value);
-        let newValue = this.#getNewValue(current, change);
-        if (newValue === null || this.ignored) return;
+
+        const result = applyValueOperation(current, change, this.mode, {
+            resolveString: (v) => this.resolveInjectedProperties(v),
+        });
+        if (!result.ok) {
+            this.failValidation(`Invalid ${result.reason} for ${this.mode} mode`);
+            return;
+        }
+        if (this.ignored) return;
+
+        let newValue = result.value;
+        if (result.arrayAction === "push" && Array.isArray(current)) {
+            newValue = current.includes(result.value) ? [...current] : [...current, result.value];
+        } else if (result.arrayAction === "remove" && Array.isArray(current)) {
+            newValue = current.filter((e) => e !== result.value);
+        }
 
         newValue = this.#postProcessValue(path, newValue);
 
@@ -180,73 +196,6 @@ class InstantChangeRuleElement extends RuleElementPTU {
         const { actor } = this;
         if (actorUpdates?.system?.tempHp?.value !== undefined && (actor.system.tempHp?.max ?? 0) < actorUpdates?.system?.tempHp?.value) {
             actorUpdates.system.tempHp.max = actorUpdates?.system?.tempHp?.value;
-        }
-    }
-
-    /**
-     * Compute the resulting value from the current actor value, the change, and the chosen mode.
-     * This mirrors AELikeRuleElement#getNewValue exactly so the two rule elements behave consistently.
-     */
-    #getNewValue(current, change) {
-        if ([ "add", "subtract", "multiply", "downgrade", "upgrade" ].includes(this.mode) && Number.isNumeric(change)) change = Number(change);
-
-        const addOrSubtract = (value) => {
-            const isNumericAdd =
-                typeof value === "number" && (typeof current === "number" || current === undefined || current === null);
-            const isArrayAdd = Array.isArray(current) && current.every((e) => typeof e === typeof value);
-
-            if (isNumericAdd) {
-                return (current ?? 0) + value;
-            } else if (isArrayAdd) {
-                return value;
-            }
-
-            this.failValidation("Invalid path for mode");
-            return null;
-        };
-
-        switch (this.mode) {
-            case "multiply": {
-                if (!(typeof change === "number" && (typeof current === "number" || current === undefined || current === null))) {
-                    this.failValidation("Invalid path for multiply mode");
-                    return null;
-                }
-                return Math.trunc((current ?? 0) * change);
-            }
-            case "add":
-                return addOrSubtract(change);
-            case "subtract":
-            case "remove": {
-                const addedChange =
-                    (typeof current === "number" || current === undefined || current === null) && typeof change === "number"
-                        ? -1 * change
-                        : change;
-                return addOrSubtract(addedChange);
-            }
-            case "downgrade": {
-                if (!(typeof change === "number" && (typeof current === "number" || current === undefined || current === null))) {
-                    this.failValidation("Invalid path for downgrade mode");
-                    return null;
-                }
-                return Math.min(current ?? 0, change);
-            }
-            case "upgrade": {
-                if (!(typeof change === "number" && (typeof current === "number" || current === undefined || current === null))) {
-                    this.failValidation("Invalid path for upgrade mode");
-                    return null;
-                }
-                return Math.max(current ?? 0, change);
-            }
-            case "override": {
-                if (typeof change === "object" && change !== null) {
-                    for (const [key, value] of Object.entries(change)) {
-                        if (typeof value === "string") change[key] = this.resolveInjectedProperties(value);
-                    }
-                }
-                return change;
-            }
-            default:
-                return null;
         }
     }
 }

@@ -1,7 +1,7 @@
 import { PTUCombatant } from "../combat/combatant.js";
 import { PTUCondition } from "../item/index.js";
 import { ChatMessagePTU } from "../message/base.js";
-import { extractEphemeralEffects, processPreUpdateActorHooks } from "../rules/helpers.js";
+import { dispatchRuleHook, dispatchRuleHookAsync, extractEphemeralEffects, processPreUpdateActorHooks } from "../rules/helpers.js";
 import { PTUDiceCheck, } from "../system/check/check.js";
 import { InitiativeRoll } from "../system/check/rolls/initiative-roll.js";
 import { PTUSkillCheck } from "../system/check/skill.js";
@@ -549,13 +549,11 @@ class PTUActor extends Actor {
         this.system.typing = this._calculateTyping();
 
         // Call pre-derived-preparation `RuleElement` hooks
-        for (const rule of this.rules.filter((r) => !r.ignored)) {
-            try {
-                rule.beforePrepareData?.();
-            } catch (error) {
-                // Ensure that a failing rule element does not block actor initialization
-                console.error(`PTU | Failed to execute beforePrepareData on rule element ${rule}.`, error);
-            }
+        dispatchRuleHook(this.rules, "beforePrepareData");
+
+        // Register AP bind/drain synthetics after rule elements have run beforePrepareData
+        for (const item of this.items) {
+            item._prepareAPSynthetics?.();
         }
 
         if (this.synthetics?.typeOverride?.typing) {
@@ -591,9 +589,7 @@ class PTUActor extends Actor {
         super.postPrepareDerivedData?.();
 
         // Call post-derived-preparation `RuleElement` hooks
-        for (const rule of this.rules) {
-            rule.afterPrepareData?.();
-        }
+        dispatchRuleHook(this.rules, "afterPrepareData");
 
         // combat stage roll options
         for (const statName of Object.keys(this.system.stats)) {
@@ -714,9 +710,10 @@ class PTUActor extends Actor {
         this.prepareDataFromItems();
 
 
-        for (const rule of this.rules.sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0))) {
-            rule.onApplyActiveEffects?.();
-        }
+        dispatchRuleHook(
+            this.rules.sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0)),
+            "onApplyActiveEffects"
+        );
     }
 
     prepareDataFromItems() {
@@ -1372,10 +1369,12 @@ class PTUActor extends Actor {
      * Called at the end of a scene, handling end-of-scene cleanup and restoration.
      */
     async onSceneEnd() {
-        const itemUpdates = []
+        const actorUpdate = {};
+        const itemUpdates = [];
         for (const item of this.items.contents) {
-            itemUpdates.push(await item.onSceneEnd?.({ doUpdates: false }));
+            itemUpdates.push(await item.onSceneEnd?.({ doUpdates: false, actorUpdates: actorUpdate }));
         }
+        if (Object.keys(actorUpdate).length > 0) await this.update(actorUpdate);
         if (itemUpdates.filter(Boolean).length) await this.updateEmbeddedDocuments("Item", itemUpdates.filter(Boolean));
     }
 
@@ -1388,7 +1387,7 @@ class PTUActor extends Actor {
         const itemUpdates = [];
         const itemDeletions = [];
         for (const item of this.items.contents) {
-            itemUpdates.push(await item.onDayEnd?.({ doUpdates: false }));
+            itemUpdates.push(await item.onDayEnd?.({ doUpdates: false, actorUpdates: actorUpdate }));
         }
 
         // Handle healing and injury recovery
@@ -1400,6 +1399,7 @@ class PTUActor extends Actor {
             if (persistentConditions.length > 0) itemDeletions.push(...persistentConditions);
         }
 
+        if (Object.keys(actorUpdate).length > 0) await this.update(actorUpdate);
         if (itemDeletions.length > 0) await this.deleteEmbeddedDocuments("Item", itemDeletions);
         if (itemUpdates.filter(Boolean).length) await this.updateEmbeddedDocuments("Item", itemUpdates.filter(Boolean));
     }
@@ -1420,9 +1420,7 @@ class PTUActor extends Actor {
 
             // Fire onCombatEnd rule element hooks
             const actorUpdates = {};
-            for (const rule of this.rules) {
-                await rule.onCombatEnd?.(actorUpdates);
-            }
+            await dispatchRuleHookAsync(this.rules, "onCombatEnd", actorUpdates);
             if (Object.keys(actorUpdates).length) await this.update(actorUpdates);
         }
 

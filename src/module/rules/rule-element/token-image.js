@@ -1,33 +1,34 @@
+import { ResolvableValueField } from "../../system/schema-data-fields.js";
 import { RuleElementPTU, isBracketedValue } from "./base.js";
 
 export class TokenImageRuleElement extends RuleElementPTU {
+    /** @override */
+    static defineSchema() {
+        const { fields } = foundry.data;
+        return {
+            ...super.defineSchema(),
+            value: new ResolvableValueField({ required: false, nullable: true, initial: null }),
+            scale: new fields.NumberField({ required: false, nullable: true, positive: true, initial: null }),
+            tint: new fields.StringField({ required: false, nullable: true, blank: false, initial: null }),
+            alpha: new fields.NumberField({ required: false, nullable: true, initial: null }),
+        };
+    }
+
     constructor(data, item, options = {}) {
-        const { value, scale, tint, alpha } = data;
         super(data, item, options);
 
-        if (typeof value === "string" || isBracketedValue(value)) {
-            this.value = value;
-        } else {
+        if (!(typeof this.value === "string" || isBracketedValue(this.value))) {
             this.value = null;
         }
-
-        if (typeof scale === "number" && scale > 0) {
-            this.scale = scale;
-        }
-
-        if (typeof tint === "string") {
-            this.tint = Color.from(tint).toString();
-        }
-
-        if (typeof alpha === "number") {
-            this.alpha = alpha;
+        if (typeof this.tint === "string") {
+            this.tint = Color.from(this.tint).toString();
         }
     }
 
     /** @override */
     afterPrepareData() {
         let src = this.value;
-        if (!this.#srcIsValid(src)) src = this.resolveValue(this.value, 0, {evaluate: false});
+        if (!this.#srcIsValid(src)) src = this.resolveValue(this.value, 0, { evaluate: false });
 
         if (!this.test()) return;
 
@@ -39,7 +40,6 @@ export class TokenImageRuleElement extends RuleElementPTU {
             texture.scaleX = this.scale;
             texture.scaleY = this.scale;
         }
-
         if (this.tint) {
             texture.tint = this.tint;
         }
@@ -48,7 +48,12 @@ export class TokenImageRuleElement extends RuleElementPTU {
             this.actor.synthetics.tokenOverrides.alpha = this.alpha;
         }
 
-        this.actor.synthetics.tokenOverrides.texture = texture;
+        if (Object.keys(texture).length > 0) {
+            this.actor.synthetics.tokenOverrides.texture = {
+                ...(this.actor.synthetics.tokenOverrides.texture ?? {}),
+                ...texture,
+            };
+        }
     }
 
     #srcIsValid(src) {

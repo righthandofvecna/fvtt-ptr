@@ -1,5 +1,5 @@
 import { CheckModifier, PTUModifier, StatisticModifier } from "../../actor/modifiers.js";
-import { extractModifiers, extractRollSubstitutions, extractApplyEffects } from "../../rules/helpers.js";
+import { dispatchRuleHookAsync, extractModifiers, extractRollSubstitutions, extractApplyEffects } from "../../rules/helpers.js";
 import { PTUCheck } from "../../system/check/check.js";
 import { PTUItemItem } from "./document.js";
 import { getMinLevelFromPredicate } from "../../../util/misc.js";
@@ -113,9 +113,7 @@ class PokeballItem extends PTUItemItem {
             }
             if (params.getFormula) rollContext.skipDialog = true;
 
-            for (const rule of this.actor.rules.filter(r => !r.ignored)) {
-                rule.beforeRoll?.(selectors, rollContext);
-            }
+            await dispatchRuleHookAsync(this.actor.rules, "beforeRoll", { domains: selectors, rollOptions: rollContext.options });
 
             rollContext.substitutions = extractRollSubstitutions(this.actor.synthetics.rollSubstitutions, selectors, rollContext.options);
 
@@ -133,8 +131,7 @@ class PokeballItem extends PTUItemItem {
                 params.callback
             )?.[0];
 
-            for (const rule of this.actor.rules.filter(r => !r.ignored))
-                await rule.afterRoll?.(selectors, rollContext.options, roll);
+            await dispatchRuleHookAsync(this.actor.rules, "afterRoll", { domains: selectors, rollOptions: rollContext.options, roll });
 
             return roll;
         }
@@ -343,9 +340,7 @@ class PokeballItem extends PTUItemItem {
             }
             if (params.getFormula) rollContext.skipDialog = true;
 
-            for (const rule of this.actor.rules.filter(r => !r.ignored)) {
-                rule.beforeRoll?.(selectors, rollContext);
-            }
+            await dispatchRuleHookAsync(this.actor.rules, "beforeRoll", { domains: selectors, rollOptions: rollContext.options });
 
             rollContext.substitutions = extractRollSubstitutions(this.actor.synthetics.rollSubstitutions, selectors, rollContext.options);
 
@@ -361,8 +356,7 @@ class PokeballItem extends PTUItemItem {
                 params.callback
             )?.[0];
 
-            for (const rule of this.actor.rules.filter(r => !r.ignored))
-                await rule.afterRoll?.(selectors, rollContext.options, roll);
+            await dispatchRuleHookAsync(this.actor.rules, "afterRoll", { domains: selectors, rollOptions: rollContext.options, roll });
 
             return roll;
             //DC Calculation

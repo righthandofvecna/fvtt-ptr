@@ -1,4 +1,5 @@
 import { CombatXPDialog } from "../apps/combat-xp-dialog/sheet.js";
+import { dispatchRuleHookAsync } from "../rules/helpers.js";
 
 class PTUCombat extends Combat {
     get expBudget() {
@@ -248,17 +249,11 @@ class PTUCombat extends Combat {
 
                     const actorUpdates = {};
                     if (isFirstRound) {
-                        for (const rule of actor.rules) {
-                            await rule.onCombatStart?.(actorUpdates);
-                        }
+                        await dispatchRuleHookAsync(actor.rules, "onCombatStart", actorUpdates);
                     } else {
-                        for (const rule of actor.rules) {
-                            await rule.onRoundEnd?.(actorUpdates);
-                        }
+                        await dispatchRuleHookAsync(actor.rules, "onRoundEnd", actorUpdates);
                     }
-                    for (const rule of actor.rules) {
-                        await rule.onRoundStart?.(actorUpdates);
-                    }
+                    await dispatchRuleHookAsync(actor.rules, "onRoundStart", actorUpdates);
                     if (Object.keys(actorUpdates).length) {
                         await actor.update(actorUpdates);
                     }

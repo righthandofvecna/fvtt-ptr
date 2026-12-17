@@ -1,6 +1,6 @@
 import { isObject } from '../../../util/misc.js';
 import { CheckModifier, StatisticDiceModifier, StatisticModifier } from '../../actor/modifiers.js';
-import { extractModifiers, extractRollSubstitutions } from '../../rules/helpers.js';
+import { dispatchRuleHookAsync, extractModifiers, extractRollSubstitutions } from '../../rules/helpers.js';
 import { PTUCheck, eventToRollParams } from '../check/check.js';
 
 /**
@@ -284,9 +284,7 @@ class StatisticCheck {
         const options = this.createRollOptions({ ...args, origin, target: targetActor, extraRollOptions });
         const dc = args.dc ?? rollContext?.dc ?? null;
 
-        for(const rule of actor.rules.filter(r => !r.ignored)) {
-            rule.beforeRoll?.(domains, {options: options});
-        }
+        await dispatchRuleHookAsync(actor.rules, "beforeRoll", { domains, rollOptions: options });
 
         const context = {
             actor,
@@ -312,9 +310,7 @@ class StatisticCheck {
             (args?.slug || this.slug || this.parent?.slug) === 'save-check' ? null : new StatisticDiceModifier(args.label || this.label, this.diceModifiers, options)
         )
 
-        for(const rule of actor.rules.filter(r => !r.ignored)) {
-            await rule.afterRoll?.({roll, selectors: domains, domains, rollOptions: options});
-        }
+        await dispatchRuleHookAsync(actor.rules, "afterRoll", { roll, domains, rollOptions: options });
 
         return roll;
     }

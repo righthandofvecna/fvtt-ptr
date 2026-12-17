@@ -83,28 +83,35 @@ class RollOptionRuleElement extends RuleElementPTU {
     }
 
     /** @override */
-    beforeRoll(domains, rollContext) {
-        const rollOptions = rollContext.options;
-        if (!(this.test(rollOptions) && domains.includes(this.domain))) return;
+    async beforeRoll(context = {}) {
+        const domains = context.domains ?? context.check?.selectors ?? [];
+        const rollOptions = context.rollOptions ?? context.check?.targetOptions;
+        if (!(rollOptions && this.test(rollOptions) && domains.includes(this.domain))) return;
 
         this.value = this.resolveValue();
         const option = this.#resolveOption();
-        if (this.value) {
-            rollOptions.add(option);
-        } else {
-            rollOptions.delete(option);
+        if (rollOptions instanceof Set) {
+            if (this.value) rollOptions.add(option);
+            else rollOptions.delete(option);
+        } else if (Array.isArray(rollOptions)) {
+            const idx = rollOptions.indexOf(option);
+            if (this.value && idx === -1) rollOptions.push(option);
+            else if (!this.value && idx !== -1) rollOptions.splice(idx, 1);
         }
     }
 
     /** @override */
-    async afterRoll({domains, rollOptions}) {
+    async afterRoll(context = {}) {
+        const domains = context.domains ?? context.check?.selectors ?? [];
+        const rollOptions = context.rollOptions ?? context.check?.targetOptions;
         const option = this.#resolveOption();
-        if(!this.ignored && this.removeAfterRoll && this.value && this.actor.items.has(this.item.id) && domains.includes(this.domain) && rollOptions.has(option)) {
-            if(game.settings.get("ptu", "automation.removeExpiredEffects")) {
+        const hasOption = rollOptions instanceof Set ? rollOptions.has(option) : Array.isArray(rollOptions) && rollOptions.includes(option);
+        if (!this.ignored && this.removeAfterRoll && this.value && this.actor.items.has(this.item.id) && domains.includes(this.domain) && hasOption) {
+            if (game.settings.get("ptu", "automation.removeExpiredEffects")) {
                 return await this.item.delete();
             }
-            if(game.settings.get("ptu", "automation.autoExpireEffects")) {
-                return await this.item.update({"system.duration.value": -1, "system.expired": true});
+            if (game.settings.get("ptu", "automation.autoExpireEffects")) {
+                return await this.item.update({ "system.duration.value": -1, "system.expired": true });
             }
         }
     }

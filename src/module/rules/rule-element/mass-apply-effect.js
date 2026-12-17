@@ -21,24 +21,6 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
         return (obj?.name ?? "").replace("Effect: ", "");
     }
 
-    constructor(source, item, options = {}) {
-        const targetPredicate = source.targetPredicate ?? undefined;
-        if(!(targetPredicate instanceof PTUPredicate)) {
-            if(targetPredicate === undefined || targetPredicate.length === 0) {
-                source.targetPredicate = new PTUPredicate();
-            } 
-            else {
-                if(Array.isArray(targetPredicate)) {
-                    source.targetPredicate = new PTUPredicate(...targetPredicate);
-                }
-                else {
-                    source.targetPredicate = new PTUPredicate(targetPredicate);
-                }
-            }
-        }
-        super(source, item, options);
-    }
-
     /** A stable key identifying this specific rule element instance. */
     get sourceKey() {
         return `${this.actor.id}/${this.item.id}/${this.sourceIndex ?? 0}`;

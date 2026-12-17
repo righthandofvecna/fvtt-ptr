@@ -3,6 +3,7 @@ import { PTUModifier, StatisticModifier } from "../../actor/modifiers.js";
 import { PTUMove } from "../../item/index.js";
 import { DamageRoll } from "../damage/roll.js";
 import { PTUDiceCheck, eventToRollParams } from "./check.js";
+import { extractModifiers } from "../../rules/helpers.js";
 import { buildOutcomeOptions } from "../../rules/pipeline.js";
 import { CheckDialog } from "./dialogs/dialog.js";
 import { resolveDbFormula } from "../../../util/value-resolver.js";

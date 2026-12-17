@@ -1,6 +1,6 @@
 import { RuleElements } from "../rules/index.js";
 import { processGrantDeletions } from "../rules/rule-element/grant-item/helper.js";
-import { extractReminders } from "../rules/helpers.js";
+import { dispatchReminders, dispatchRuleHook, dispatchRuleHookAsync } from "../rules/helpers.js";
 import { sluggify } from "../../util/misc.js"
 import { sendUsageMessage } from "../message/usage.js";
 
@@ -465,9 +465,7 @@ class PTUItem extends Item {
 
     /** @override */
     async _preUpdate(changed, options, user) {
-        for (const rule of this.rules) {
-            await rule.preUpdate?.(changed);
-        }
+        await dispatchRuleHookAsync(this.rules, "preUpdate", changed);
 
         await super._preUpdate(changed, options, user);
     }
@@ -496,45 +494,24 @@ class PTUItem extends Item {
 
         this.actor.reset();
         const actorUpdates = {};
-        for (const rule of this.rules) {
-            rule.onCreate?.(actorUpdates);
-        }
+        dispatchRuleHook(this.rules, "onCreate", actorUpdates);
 
         const updateKeys = Object.keys(actorUpdates);
         if (updateKeys.length > 0 && !updateKeys.every(k => k === "_id")) this.actor.update(actorUpdates);
 
         // Reminders for newly-created items (e.g., gaining a condition)
-        (async ()=>{
-            try {
-                // Only run for conditions by default to cover "gaining a status condition" triggers
-                if (this.type === "condition") {
-                    const domains = ["gained", `condition:${this.slug}`, `condition:${this.id}`];
-                    const reminders = await extractReminders({
-                        affects: "target",
-                        origin: this.actor,
-                        target: this.actor,
-                        item: this,
-                        domains,
-                        options: [],
-                        roll: null,
-                    });
-
-                    const seenIds = new Set();
-                    const seenTemplates = new Set();
-                    for (const { template, content, speaker, whisper, flags } of reminders) {
-                        const reminderId = flags?.ptu?.reminder?.id;
-                        if (reminderId && seenIds.has(reminderId)) continue;
-                        if (template && seenTemplates.has(template)) continue;
-                        if (reminderId) seenIds.add(reminderId);
-                        if (template) seenTemplates.add(template);
-                        await ChatMessage.create({ content, speaker, whisper, flags });
-                    }
-                }
-            }
-            catch (err) {
-                console.error("PTU | Failed to create reminders on item create:", err);
-            }
-        })();
+        if (this.type === "condition") {
+            const domains = ["gained", `condition:${this.slug}`, `condition:${this.id}`];
+            dispatchReminders({
+                affects: "target",
+                origin: this.actor,
+                target: this.actor,
+                item: this,
+                domains,
+                options: [],
+                roll: null,
+            });
+        }
     }
 
     /** @override */
@@ -543,9 +520,7 @@ class PTUItem extends Item {
         if (!(this.actor && game.user.id === userId)) return;
 
         const actorUpdates = {};
-        for (const rule of this.rules) {
-            rule.onDelete?.(actorUpdates);
-        }
+        dispatchRuleHook(this.rules, "onDelete", actorUpdates);
 
         const updateKeys = Object.keys(actorUpdates);
         if (updateKeys.length > 0 && !updateKeys.every(k => k === "_id")) this.actor.update(actorUpdates);
@@ -568,7 +543,14 @@ class PTUItem extends Item {
         }
 
         this.rules = [...baseRules, ...keywordRules];
-        this._prepareAPSynthetics();
+
+        // If an unresolved ChoiceSet requires a selection, suppress sibling rule instances without mutating source data
+        if (this.rules.some((r) => r.suppressSiblingRules)) {
+            for (const rule of this.rules) {
+                rule.ignored = true;
+            }
+        }
+
         return this.rules;
     }
 
@@ -825,7 +807,7 @@ class PTUItem extends Item {
      * @param {object} config 
      * @param {boolean} config.doUpdates - Whether to apply the updates or just return them.
      */
-    async onSceneEnd({ doUpdates = true }={}) {
+    async onSceneEnd({ doUpdates = true, actorUpdates = {} } = {}) {
         const update = {};
 
         // do end-of-scene frequency updates
@@ -841,9 +823,19 @@ class PTUItem extends Item {
 
         // do end-of-scene rules updates
         for (const rule of this.rules) {
+            if (rule.ignored) continue;
             const ruleUpdate = {};
-            rule.onSceneEnd({}, update, ruleUpdate);
-            if (Object.keys(ruleUpdate).length > 0) {
+            try {
+                rule.onSceneEnd?.(actorUpdates, update, ruleUpdate);
+            } catch (error) {
+                console.error(`PTU | Failed to execute onSceneEnd on rule element ${rule.key} (${this.name}):`, error);
+                continue;
+            }
+            if (
+                Object.keys(ruleUpdate).length > 0 &&
+                rule.sourceIndex !== null &&
+                rule.sourceIndex < this._source.system.rules.length
+            ) {
                 update["system.rules"] ??= foundry.utils.deepClone(this._source.system.rules);
                 Object.assign(update["system.rules"][rule.sourceIndex], ruleUpdate);
             }
@@ -865,8 +857,9 @@ class PTUItem extends Item {
      * 
      * @param {object} config 
      * @param {boolean} config.doUpdates - Whether to apply the updates or just return them.
+     * @param {object} [config.actorUpdates] - Shared actor update accumulator when invoked from PTUActor.
      */
-    async onDayEnd({ doUpdates = true }={}) {
+    async onDayEnd({ doUpdates = true, actorUpdates = {} } = {}) {
         const update = {};
 
         // do end-of-day frequency updates
@@ -882,9 +875,19 @@ class PTUItem extends Item {
 
         // do end-of-day rules updates
         for (const rule of this.rules) {
+            if (rule.ignored) continue;
             const ruleUpdate = {};
-            rule.onDayEnd({}, update, ruleUpdate);
-            if (Object.keys(ruleUpdate).length > 0) {
+            try {
+                rule.onDayEnd?.(actorUpdates, update, ruleUpdate);
+            } catch (error) {
+                console.error(`PTU | Failed to execute onDayEnd on rule element ${rule.key} (${this.name}):`, error);
+                continue;
+            }
+            if (
+                Object.keys(ruleUpdate).length > 0 &&
+                rule.sourceIndex !== null &&
+                rule.sourceIndex < this._source.system.rules.length
+            ) {
                 update["system.rules"] ??= foundry.utils.deepClone(this._source.system.rules);
                 Object.assign(update["system.rules"][rule.sourceIndex], ruleUpdate);
             }

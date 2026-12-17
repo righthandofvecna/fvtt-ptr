@@ -1,3 +1,149 @@
+/**
+ * Apply a standardized rule-element value operation (`add`, `subtract`, `remove`,
+ * `multiply`, `downgrade`, `upgrade`, `override`) to a current value.
+ *
+ * Shared by AELikeRuleElement, InstantChangeRuleElement, and GrantItemRuleElement.
+ *
+ * @param {*} current
+ * @param {*} change
+ * @param {string} mode
+ * @param {object} [options]
+ * @param {(s: string) => string} [options.resolveString] Optional resolver for string values inside override objects
+ * @returns {{ ok: true, value: *, arrayAction?: "push"|"remove" } | { ok: false, reason: "path"|"value"|"mode" }}
+ */
+function applyValueOperation(current, change, mode, { resolveString } = {}) {
+    const isNumericString = (v) => typeof v === "string" && v.trim() !== "" && !Number.isNaN(Number(v));
+    const isNumericTarget = typeof current === "number" || current === undefined || current === null;
+
+    let coerced = change;
+    if (["add", "subtract", "multiply", "downgrade", "upgrade"].includes(mode) && isNumericString(coerced)) {
+        coerced = Number(coerced);
+    } else if (mode === "remove" && isNumericTarget && isNumericString(coerced)) {
+        coerced = Number(coerced);
+    }
+
+    switch (mode) {
+        case "multiply": {
+            if (!(typeof coerced === "number" && isNumericTarget)) {
+                return { ok: false, reason: "path" };
+            }
+            return { ok: true, value: Math.trunc((current ?? 0) * coerced) };
+        }
+        case "add": {
+            if (Array.isArray(current)) {
+                if (current.every((e) => typeof e === typeof coerced)) {
+                    return { ok: true, value: coerced, arrayAction: "push" };
+                }
+                return { ok: false, reason: "value" };
+            }
+            if (typeof coerced === "number" && isNumericTarget) {
+                return { ok: true, value: (current ?? 0) + coerced };
+            }
+            return { ok: false, reason: "value" };
+        }
+        case "subtract":
+        case "remove": {
+            if (Array.isArray(current)) {
+                if (current.every((e) => typeof e === typeof coerced)) {
+                    return { ok: true, value: coerced, arrayAction: "remove" };
+                }
+                return { ok: false, reason: "value" };
+            }
+            if (typeof coerced === "number" && isNumericTarget) {
+                return { ok: true, value: (current ?? 0) - coerced };
+            }
+            return { ok: false, reason: "value" };
+        }
+        case "downgrade": {
+            if (!(typeof coerced === "number" && isNumericTarget)) {
+                return { ok: false, reason: "path" };
+            }
+            return { ok: true, value: Math.min(current ?? 0, coerced) };
+        }
+        case "upgrade": {
+            if (!(typeof coerced === "number" && isNumericTarget)) {
+                return { ok: false, reason: "path" };
+            }
+            return { ok: true, value: Math.max(current ?? 0, coerced) };
+        }
+        case "override": {
+            if (typeof coerced === "object" && coerced !== null) {
+                const cloned = foundry.utils.deepClone(coerced);
+                if (resolveString) {
+                    for (const [key, val] of Object.entries(cloned)) {
+                        if (typeof val === "string") cloned[key] = resolveString(val);
+                    }
+                }
+                return { ok: true, value: cloned };
+            }
+            return { ok: true, value: coerced };
+        }
+        default:
+            return { ok: false, reason: "mode" };
+    }
+}
+
+/**
+ * Synchronously dispatch a lifecycle hook across active (non-ignored) rule elements,
+ * isolating errors per rule so one failing rule cannot abort remaining rules.
+ *
+ * @param {RuleElementPTU[]} rules
+ * @param {string} hookName
+ * @param {...*} args
+ */
+function dispatchRuleHook(rules, hookName, ...args) {
+    for (const rule of rules ?? []) {
+        if (rule.ignored) continue;
+        try {
+            rule[hookName]?.(...args);
+        } catch (error) {
+            console.error(`PTU | Failed to execute ${hookName} on rule element ${rule.key} (${rule.item?.name}):`, error);
+        }
+    }
+}
+
+/**
+ * Asynchronously dispatch a lifecycle hook across active (non-ignored) rule elements,
+ * isolating errors per rule so one failing rule cannot abort remaining rules.
+ *
+ * @param {RuleElementPTU[]} rules
+ * @param {string} hookName
+ * @param {...*} args
+ */
+async function dispatchRuleHookAsync(rules, hookName, ...args) {
+    for (const rule of rules ?? []) {
+        if (rule.ignored) continue;
+        try {
+            await rule[hookName]?.(...args);
+        } catch (error) {
+            console.error(`PTU | Failed to execute ${hookName} on rule element ${rule.key} (${rule.item?.name}):`, error);
+        }
+    }
+}
+
+/**
+ * Extract, deduplicate, and dispatch Reminder chat messages for a given trigger context.
+ *
+ * @param {object} params - Same parameters as `extractReminders`.
+ */
+async function dispatchReminders(params) {
+    try {
+        const reminders = (await extractReminders(params)).filter(Boolean);
+        const seenIds = new Set();
+        const seenTemplates = new Set();
+        for (const { template, content, speaker, whisper, flags } of reminders) {
+            const reminderId = flags?.ptu?.reminder?.id;
+            if (reminderId && seenIds.has(reminderId)) continue;
+            if (template && seenTemplates.has(template)) continue;
+            if (reminderId) seenIds.add(reminderId);
+            if (template) seenTemplates.add(template);
+            await ChatMessage.create({ content, speaker, whisper, flags });
+        }
+    } catch (err) {
+        console.error("PTU | Failed to dispatch reminder messages:", err);
+    }
+}
+
 function extractModifiers(synthetics, selectors, options = {}) {
     const { modifierAdjustments, statisticsModifiers } = synthetics;
     const modifiers = Array.from(new Set(selectors))
@@ -172,12 +318,20 @@ async function extractWeatherBoundEffects({ origin, item, domains, options, roll
     return results;
 }
 
-export { extractEphemeralEffects, extractApplyEffects, extractReminders, extractHealOnDamageDealt, extractDamageDice, extractNotes, extractModifierAdjustments, extractRollSubstitutions, extractModifiers, extractWeatherBoundEffects, processPreUpdateActorHooks }
-
-globalThis.extractEphemeralEffects = extractEphemeralEffects;
-globalThis.extractReminders = extractReminders;
-globalThis.extractDamageDice = extractDamageDice;
-globalThis.extractNotes = extractNotes;
-globalThis.extractModifierAdjustments = extractModifierAdjustments;
-globalThis.extractRollSubstitutions = extractRollSubstitutions;
-globalThis.extractModifiers = extractModifiers;
+export {
+    applyValueOperation,
+    dispatchRuleHook,
+    dispatchRuleHookAsync,
+    dispatchReminders,
+    extractEphemeralEffects,
+    extractApplyEffects,
+    extractReminders,
+    extractHealOnDamageDealt,
+    extractDamageDice,
+    extractNotes,
+    extractModifierAdjustments,
+    extractRollSubstitutions,
+    extractModifiers,
+    extractWeatherBoundEffects,
+    processPreUpdateActorHooks,
+};

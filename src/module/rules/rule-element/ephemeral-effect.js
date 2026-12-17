@@ -15,8 +15,16 @@ class EphemeralEffectRuleElement extends RuleElementPTU {
         };
     }
 
-    afterPrepareData() {
-        for (const selector of this.resolveInjectedProperties(this.selectors)) {
+    /** @override */
+    beforePrepareData() {
+        if (this.ignored) return;
+
+        const selectors = this.resolveSelectors();
+        if (selectors.length === 0) {
+            return this.failValidation("must have at least one selector");
+        }
+
+        for (const selector of selectors) {
             const deferredEffect = this.#createDeferredEffect();
             const synthetics = (this.actor.synthetics.ephemeralEffects[selector] ??= { target: [], origin: [] });
             synthetics[this.affects].push(deferredEffect);
@@ -26,11 +34,6 @@ class EphemeralEffectRuleElement extends RuleElementPTU {
     #createDeferredEffect() {
         return async (params = {}) => {
             if (!this.test(params.test ?? this.actor.getRollOptions())) {
-                return null;
-            }
-
-            if(this.selectors.length === 0) {
-                this.failValidation("must have at least one selector");
                 return null;
             }
 

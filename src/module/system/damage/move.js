@@ -1,5 +1,5 @@
 import { CheckModifier, PTUModifier } from "../../actor/modifiers.js";
-import { extractModifiers } from "../../rules/helpers.js";
+import { dispatchRuleHookAsync, extractModifiers } from "../../rules/helpers.js";
 import { DamageModifiersDialog } from "./dialog.js";
 import { resolveDbFormula } from "../../../util/value-resolver.js";
 
@@ -118,9 +118,7 @@ class PTUMoveDamage {
         }, {})).reduce((a, b) => a + b, 0);
         options.add(`damage-base:${damageBase}`)
 
-        for(const rule of actor.rules.filter(r => !r.ignored)) {
-            rule.beforeRoll?.(domains, {options: options});
-        }
+        await dispatchRuleHookAsync(actor.rules, "beforeRoll", { domains, rollOptions: options });
 
         const dice = await (async () => {
             const db = CONFIG.PTU.data.dbData[damageBase];

@@ -1,6 +1,7 @@
-import { sluggify } from "../../../util/misc.js";
 import { PTUModifier } from "../../actor/modifiers.js";
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { extractModifiers } from "../helpers.js";
+import { buildItemDomains } from "../pipeline.js";
 import { RuleElementPTU } from "./base.js";
 
 class ApplyEffectRuleElement extends RuleElementPTU {
@@ -28,6 +29,7 @@ class ApplyEffectRuleElement extends RuleElementPTU {
             range: new ResolvableValueField({ required: false, nullable: false, initial: undefined }),
             even: new fields.BooleanField({ required: false, nullable: false, initial: false }),
             linked: new fields.BooleanField({ required: false, nullable: false, initial: false }),
+            overwrites: new fields.ObjectField({ required: false, nullable: false, initial: undefined }),
         };
     }
 
@@ -37,7 +39,7 @@ class ApplyEffectRuleElement extends RuleElementPTU {
 
         const uuid = this.resolveInjectedProperties(this.uuid);
 
-        const selectors = this.selectors.map(s => this.resolveInjectedProperties(s)).filter(s => !!s);
+        const selectors = this.resolveSelectors();
         if (selectors.length === 0) {
             return this.failValidation("must have at least one selector");
         }
@@ -73,15 +75,12 @@ class ApplyEffectRuleElement extends RuleElementPTU {
                     ]
                     if (this.actor?.synthetics) {
                         modifiers.push(
-                            ...extractModifiers(this.actor?.synthetics, [
-                                "effect-range",
-                                this.item?.id ? `${this.item.id}-effect-range` : [],
-                                this.item?.slug ? `${this.item.slug}-effect-range` : [],
-                                this.item?.system?.category ? `${sluggify(this.item.system.category)}-effect-range` : [],
-                                this.item?.system?.type ? `${sluggify(this.item.system.type)}-effect-range` : [],
-                                this.item?.system?.frequency?.type ? `${this.item.system.frequency.type}-effect-range` : [],
-                            ].flat(), { test: options.test ?? this.actor.getRollOptions() })
-                        )
+                            ...extractModifiers(
+                                this.actor.synthetics,
+                                ["effect-range", ...buildItemDomains(this.item, "effect-range")],
+                                { test: options.test ?? this.actor.getRollOptions() }
+                            )
+                        );
                     }
 
                     return Number(Object.values(

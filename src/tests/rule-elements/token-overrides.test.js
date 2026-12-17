@@ -78,6 +78,34 @@ TestRegistry.register(CATEGORY, "TokenImage | sets synthetics.tokenOverrides.tex
     }
 });
 
+TestRegistry.register(CATEGORY, "TokenImage | merges texture properties across multiple TokenImage rules", async () => {
+    let actor = await createTestPokemonNoSpecies();
+    try {
+        await addEffectWithRules(actor, [
+            {
+                key: "TokenImage",
+                value: "systems/ptu/static/images/test-override.png",
+            },
+            {
+                key: "TokenImage",
+                scale: 1.5,
+            },
+        ]);
+
+        actor = game.actors.get(actor.id);
+        const texture = actor.synthetics.tokenOverrides.texture;
+        assertDefined(texture, "synthetics.tokenOverrides.texture should be defined");
+        assertEqual(texture.src, "systems/ptu/static/images/test-override.png",
+            "First TokenImage src should be preserved when second TokenImage sets scale");
+        assertEqual(texture.scaleX, 1.5, "Second TokenImage should set scaleX");
+        assertEqual(texture.scaleY, 1.5, "Second TokenImage should set scaleY");
+
+        await deleteTestActor(actor);
+    } catch (err) {
+        throw err;
+    }
+});
+
 // -----------------------------------------------------------------
 // TokenLight
 // -----------------------------------------------------------------

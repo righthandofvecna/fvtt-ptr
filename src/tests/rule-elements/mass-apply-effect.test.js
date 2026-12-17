@@ -32,11 +32,12 @@ TestRegistry.register(CATEGORY, "MassApplyEffect | rule element is registered an
 });
 
 // -----------------------------------------------------------------
-// Party mode: applies effect to party actors and respects includeSelf
+// Allies mode: applies effect to allied actors and respects includeSelf
 // -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "MassApplyEffect | party mode applies effect to party actors", async () => {
-    let sourceActor = await createTestPokemonNoSpecies({ system: { alliance: "opposition" } });
+    let sourceActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
     let targetActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
+    let enemyActor = await createTestPokemonNoSpecies({ system: { alliance: "opposition" } });
     try {
         const effectItem = await findItemInCompendium({ type: "effect", name: "Burned" });
         if (!effectItem) throw new Error("Could not find 'Burned' in the effects compendium.");
@@ -54,21 +55,27 @@ TestRegistry.register(CATEGORY, "MassApplyEffect | party mode applies effect to 
         const applied = targetActor.items.find(i => i.flags?.ptu?.massApplyEffect);
         assertDefined(applied, "Effect should have been applied to the party-alliance target actor");
 
-        // The source actor (opposition) should NOT have received the effect
+        // The source actor should NOT have received the effect when includeSelf is false
         sourceActor = game.actors.get(sourceActor.id);
         const appliedToSource = sourceActor.items.find(i => i.flags?.ptu?.massApplyEffect);
-        assert(!appliedToSource, "Effect should not be applied to the source (opposition) actor");
+        assert(!appliedToSource, "Effect should not be applied to the source actor when includeSelf is false");
+
+        // An opposition actor should NOT have received the effect
+        enemyActor = game.actors.get(enemyActor.id);
+        const appliedToEnemy = enemyActor.items.find(i => i.flags?.ptu?.massApplyEffect);
+        assert(!appliedToEnemy, "Effect should not be applied to an opposition actor");
     } finally {
         await deleteTestActor(sourceActor);
         await deleteTestActor(targetActor);
+        await deleteTestActor(enemyActor);
     }
 });
 
 // -----------------------------------------------------------------
-// Party mode: removes effect when source item is removed
+// Allies mode: removes effect when source item is removed
 // -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "MassApplyEffect | party mode removes effect when source item is deleted", async () => {
-    let sourceActor = await createTestPokemonNoSpecies({ system: { alliance: "opposition" } });
+    let sourceActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
     let targetActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
     try {
         const effectItem = await findItemInCompendium({ type: "effect", name: "Burned" });
@@ -107,7 +114,7 @@ TestRegistry.register(CATEGORY, "MassApplyEffect | party mode removes effect whe
 // Deletion protection: cannot manually delete a mass-apply-effect item
 // -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "MassApplyEffect | mass-apply-effect items cannot be manually deleted", async () => {
-    let sourceActor = await createTestPokemonNoSpecies({ system: { alliance: "opposition" } });
+    let sourceActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
     let targetActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
     try {
         const effectItem = await findItemInCompendium({ type: "effect", name: "Burned" });

@@ -1,43 +1,43 @@
+import { ResolvableValueField } from "../../system/schema-data-fields.js";
 import { RuleElementPTU } from "./base.js";
 
 export class TempHPRuleElement extends RuleElementPTU {
-    constructor(data, item, options = {}) {
-        const { removeOnDelete, value } = data;
-        super(data, item, options);
-
-        this.removeOnDelete = !!(removeOnDelete ?? true);
-        this.value = value;
+    /** @override */
+    static defineSchema() {
+        const { fields } = foundry.data;
+        return {
+            ...super.defineSchema(),
+            value: new ResolvableValueField({ required: true, nullable: false, initial: undefined }),
+            removeOnDelete: new fields.BooleanField({ required: false, nullable: false, initial: true }),
+        };
     }
 
     /** @override */
     onCreate(actorUpdates) {
-        if(this.ignored) return;
+        if (!this.test()) return;
 
-        const updatedActorData = foundry.utils.mergeObject(this.actor._source, actorUpdates, {inplace: false});
-        const value = this.resolveValue(this.value)
+        const updatedActorData = foundry.utils.mergeObject(this.actor._source, actorUpdates, { inplace: false });
+        const value = this.resolveValue(this.value);
 
-        const rollOptions = Array.from(new Set(this.actor.getRollOptions()));
-
-        if(!this.predicate.test(rollOptions)) return;
-        if(typeof value !== "number") return this.failValidation("Temporary HP requires a non-zero value field");
+        if (typeof value !== "number") return this.failValidation("Temporary HP requires a non-zero value field");
 
         const currentTempHP = Number(foundry.utils.getProperty(updatedActorData, "system.tempHp.value")) || 0;
-        if(value > currentTempHP) {
+        if (value > currentTempHP) {
             foundry.utils.mergeObject(actorUpdates, {
-                "system.tempHp.value": value, 
+                "system.tempHp.value": value,
                 "system.tempHp.max": value,
                 "system.tempHp.source": this.item.uuid
             });
             this.broadcast(value, currentTempHP);
         }
-    }    
+    }
 
     /** @override */
     onDelete(actorUpdates) {
-        const updatedActorData = foundry.utils.mergeObject(this.actor._source, actorUpdates, {inplace: false});
-        if(!this.removeOnDelete) return;
+        if (this.ignored || !this.removeOnDelete) return;
+        const updatedActorData = foundry.utils.mergeObject(this.actor._source, actorUpdates, { inplace: false });
 
-        if(foundry.utils.getProperty(updatedActorData, "system.tempHp.source") === this.item.uuid) {
+        if (foundry.utils.getProperty(updatedActorData, "system.tempHp.source") === this.item.uuid) {
             foundry.utils.mergeObject(actorUpdates, {
                 "system.tempHp.value": 0,
                 "system.tempHp.-=source": null

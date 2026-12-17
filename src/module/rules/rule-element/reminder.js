@@ -1,5 +1,4 @@
 import { RuleElementPTU } from "./base.js";
-import { PTUPredicate } from "../../system/index.js";
 import { PredicateField } from "../../system/schema-data-fields.js";
 
 /**
@@ -8,25 +7,6 @@ import { PredicateField } from "../../system/schema-data-fields.js";
  * private chat messages to owners when selectors trigger.
  */
 class ReminderRuleElement extends RuleElementPTU {
-    constructor(source, item, options = {}) {
-        const messagePredicate = source.messagePredicate ?? undefined;
-        if(!(messagePredicate instanceof PTUPredicate)) {
-            if(messagePredicate === undefined || messagePredicate.length === 0) {
-                source.messagePredicate = new PTUPredicate();
-            } 
-            else {
-                if(Array.isArray(messagePredicate)) {
-                    source.messagePredicate = new PTUPredicate(...messagePredicate);
-                }
-                else {
-                    source.messagePredicate = new PTUPredicate(messagePredicate);
-                }
-            }
-            
-        }
-        super(source, item, options);
-    }
-
     /** @override */
     static defineSchema() {
         const { fields } = foundry.data;
@@ -47,11 +27,11 @@ class ReminderRuleElement extends RuleElementPTU {
     beforePrepareData() {
         if (this.ignored) return;
 
-        const selectors = (this.selectors ?? []).map(s => this.resolveInjectedProperties(s)).filter(s => !!s);
+        const selectors = this.resolveSelectors();
         if (selectors.length === 0) return this.failValidation("must have at least one selector");
 
         // Stable ID for mute-map keys; computed once, shared across all selector buckets.
-        const reminderId = `${this.actor.uuid}:${this.item.uuid}:${this.sourceIndex ?? 0}`;
+        const reminderId = this.ruleId;
 
         for (const selector of selectors) {
             const construct = async (options = {}) => {

@@ -1,4 +1,4 @@
-import { extractApplyEffects, extractReminders, extractWeatherBoundEffects } from "./helpers.js";
+import { dispatchReminders, extractApplyEffects, extractWeatherBoundEffects } from "./helpers.js";
 import { sendPendingWeatherMessage, computeWeatherMode } from "../message/weather-apply.js";
 
 /**
@@ -160,29 +160,15 @@ async function applyPostAttackEffects({
         if (effects.length > 0) await createEffectsAndNotify(createOn ?? actor, effects);
 
         // Reminder (target side)
-        try {
-            const reminders = (await extractReminders({
-                affects: "target",
-                origin,
-                target: actor,
-                item,
-                domains: targetDomains,
-                options: targetOptions,
-                roll,
-            })).filter(Boolean);
-            const seenIds = new Set();
-            const seenTemplates = new Set();
-            for (const { template, content, speaker, whisper, flags } of reminders) {
-                const reminderId = flags?.ptu?.reminder?.id;
-                if (reminderId && seenIds.has(reminderId)) continue;
-                if (template && seenTemplates.has(template)) continue;
-                if (reminderId) seenIds.add(reminderId);
-                if (template) seenTemplates.add(template);
-                await ChatMessage.create({ content, speaker, whisper, flags });
-            }
-        } catch (err) {
-            console.error("PTU | Failed to create target reminder messages:", err);
-        }
+        await dispatchReminders({
+            affects: "target",
+            origin,
+            target: actor,
+            item,
+            domains: targetDomains,
+            options: targetOptions,
+            roll,
+        });
     }
 
     // ── Origin-side effects ─────────────────────────────────────────────────
@@ -202,29 +188,15 @@ async function applyPostAttackEffects({
     if (originEffects.length > 0) await createEffectsAndNotify(origin, originEffects);
 
     // Reminder (origin side)
-    try {
-        const reminders = (await extractReminders({
-            affects: "origin",
-            origin,
-            target: targets[0]?.actor ?? origin,
-            item,
-            domains: originDomains,
-            options: originOptions,
-            roll,
-        })).filter(Boolean);
-        const seenIds = new Set();
-        const seenTemplates = new Set();
-        for (const { template, content, speaker, whisper, flags } of reminders) {
-            const reminderId = flags?.ptu?.reminder?.id;
-            if (reminderId && seenIds.has(reminderId)) continue;
-            if (template && seenTemplates.has(template)) continue;
-            if (reminderId) seenIds.add(reminderId);
-            if (template) seenTemplates.add(template);
-            await ChatMessage.create({ content, speaker, whisper, flags });
-        }
-    } catch (err) {
-        console.error("PTU | Failed to create origin reminder messages:", err);
-    }
+    await dispatchReminders({
+        affects: "origin",
+        origin,
+        target: targets[0]?.actor ?? origin,
+        item,
+        domains: originDomains,
+        options: originOptions,
+        roll,
+    });
 
     // ── Weather-bound effects (allies / enemies / all) ───────────────────────
     try {

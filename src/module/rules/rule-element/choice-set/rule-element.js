@@ -1,43 +1,37 @@
 import { isItemUUID, isObject, sluggify } from "../../../../util/misc.js";
 import { PTUItem } from "../../../item/base.js";
 import { PTUPredicate } from "../../../system/predication.js";
-import { PredicateField } from "../../../system/schema-data-fields.js";
+import { PredicateField, ResolvableValueField } from "../../../system/schema-data-fields.js";
 import { RuleElementPTU } from "../base.js";
 import { ChoiceSetPrompt } from "./prompt.js";
 
 class ChoiceSetRuleElement extends RuleElementPTU {
     constructor(data, item, options) {
-        const tempChoices = data.choices;
-        const tempSelection = data.selection;
-
         super(data, item, options);
-        
-        this.flag = this.#setDefaultFlag(this.data);
-        this.choices = this.data.choices ?? tempChoices;
+
+        this.flag = this.#setDefaultFlag(this);
         this.selection =
-            typeof (data.selection ?? tempSelection) === "string" || typeof (data.selection ?? tempSelection) === "number" || isObject(data.selection ?? tempSelection)
-                ? data.selection ?? tempSelection
+            typeof this.selection === "string" || typeof this.selection === "number" || isObject(this.selection)
+                ? this.selection
                 : null;
 
         if (isObject(this.choices) && !Array.isArray(this.choices) && !("query" in this.choices)) {
             this.choices.predicate = new PTUPredicate(this.choices.predicate ?? []);
         }
 
+        this.prompt = typeof this.prompt === "string" ? this.resolveInjectedProperties(this.prompt) : this.prompt;
+        this.suppressSiblingRules = false;
 
-        this.prompt = typeof data.prompt === "string" ? this.resolveInjectedProperties(data.prompt) : data.prompt;
         // Assign the selection to a flag on the parent item
         if (this.selection !== null) {
             const resolvedFlag = this.resolveInjectedProperties(this.flag);
             item.flags.ptu.rulesSelections[resolvedFlag] = this.selection;
             this.#setRollOption(this.selection);
-        }
-        else if (!this.allowNoSelection && this.test()) {
-            // If there is no selection, disable all other rule elements on the item until a selection is made
+        } else if (!this.allowNoSelection && this.test()) {
+            // If there is no selection, signal PTUItem.prepareRuleElements to ignore sibling rule instances
+            // without mutating raw item.system.rules source data.
             this.ignored = true;
-
-            for (const ruleData of this.item.system.rules) {
-                ruleData.ignored = true;
-            }
+            this.suppressSiblingRules = true;
         }
     }
 
@@ -45,6 +39,8 @@ class ChoiceSetRuleElement extends RuleElementPTU {
     static defineSchema() {
         return {
             ...super.defineSchema(),
+            choices: new ResolvableValueField({ required: false, nullable: true, initial: null }),
+            selection: new ResolvableValueField({ required: false, nullable: true, initial: null }),
             prompt: new foundry.data.fields.StringField({ required: false, blank: false, nullable: true, initial: "PTU.RuleElement.Prompt.Default" }),
             adjustName: new foundry.data.fields.BooleanField({ required: false, nullable: false, initial: true }),
             allowedDrops: new foundry.data.fields.SchemaField(

@@ -1,5 +1,5 @@
 import { PTUCondition } from "../item/index.js";
-import { extractApplyEffects, extractReminders } from "../rules/helpers.js";
+import { dispatchReminders, dispatchRuleHookAsync, extractApplyEffects } from "../rules/helpers.js";
 
 class PTUCombatant extends Combatant {
     get encounter() {
@@ -103,9 +103,7 @@ class PTUCombatant extends Combatant {
         if (!encounter || !actor) return;
 
         const actorUpdates = {};
-        for (const rule of actor.rules) {
-            await rule.onTurnStart?.(actorUpdates);
-        }
+        await dispatchRuleHookAsync(actor.rules, "onTurnStart", actorUpdates);
         const paralyzed = actor.conditions.active.find(c => c.slug == "paralysis");
         if (paralyzed) await PTUCondition.HandleParalyzed(actor, paralyzed);
         const hyperMode = actor.conditions.active.find(c => c.slug == "hyper-mode");
@@ -126,20 +124,10 @@ class PTUCombatant extends Combatant {
 
         // Dispatch turn-start domain for Reminder and ApplyEffect rule elements.
         const startOptions = actor.getRollOptions();
-        const startReminders = (await extractReminders({
+        await dispatchReminders({
             affects: "origin", origin: actor, target: actor, item: null,
             domains: ["turn-start"], options: startOptions, roll: null,
-        })).filter(Boolean);
-        const seenStartIds = new Set();
-        const seenStartTemplates = new Set();
-        for (const { template, content, speaker, whisper, flags } of startReminders) {
-            const reminderId = flags?.ptu?.reminder?.id;
-            if (reminderId && seenStartIds.has(reminderId)) continue;
-            if (template && seenStartTemplates.has(template)) continue;
-            if (reminderId) seenStartIds.add(reminderId);
-            if (template) seenStartTemplates.add(template);
-            await ChatMessage.create({ content, speaker, whisper, flags });
-        }
+        });
 
         const startEffects = await extractApplyEffects({
             affects: "origin", origin: actor, target: actor, item: null,
@@ -180,29 +168,17 @@ class PTUCombatant extends Combatant {
         }
 
         const actorUpdates = {};
-        for (const rule of actor.rules) {
-            await rule.onTurnEnd?.(actorUpdates);
-        }
+        await dispatchRuleHookAsync(actor.rules, "onTurnEnd", actorUpdates);
         if (Object.keys(actorUpdates).length) {
             await actor.update(actorUpdates);
         }
 
         // Dispatch turn-end domain for Reminder and ApplyEffect rule elements.
         const endOptions = actor.getRollOptions();
-        const endReminders = (await extractReminders({
+        await dispatchReminders({
             affects: "origin", origin: actor, target: actor, item: null,
             domains: ["turn-end"], options: endOptions, roll: null,
-        })).filter(Boolean);
-        const seenEndIds = new Set();
-        const seenEndTemplates = new Set();
-        for (const { template, content, speaker, whisper, flags } of endReminders) {
-            const reminderId = flags?.ptu?.reminder?.id;
-            if (reminderId && seenEndIds.has(reminderId)) continue;
-            if (template && seenEndTemplates.has(template)) continue;
-            if (reminderId) seenEndIds.add(reminderId);
-            if (template) seenEndTemplates.add(template);
-            await ChatMessage.create({ content, speaker, whisper, flags });
-        }
+        });
 
         const endEffects = await extractApplyEffects({
             affects: "origin", origin: actor, target: actor, item: null,

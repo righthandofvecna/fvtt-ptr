@@ -56,19 +56,19 @@ class HealOnDamageDealtRuleElement extends RuleElementPTU {
     beforePrepareData() {
         if (this.ignored) return;
 
-        const selectors = (this.selectors ?? [])
-            .map(s => this.resolveInjectedProperties(s))
-            .map(s => s
-                .replaceAll("{id}", this.item.id ?? "")
-                .replaceAll("{slug}", this.item.slug ?? "")
+        const selectors = this.resolveSelectors(
+            (this.selectors ?? []).map(s =>
+                typeof s === "string"
+                    ? s.replaceAll("{id}", this.item.id ?? "").replaceAll("{slug}", this.item.slug ?? "")
+                    : s
             )
-            .filter(s => !!s);
+        );
 
         if (selectors.length === 0) {
             return this.failValidation("must have at least one selector");
         }
 
-        const healId = `${this.actor.uuid}:${this.item.uuid}:${this.sourceIndex ?? 0}`;
+        const healId = this.ruleId;
 
         for (const selector of selectors) {
             const construct = (options = {}) => {

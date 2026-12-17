@@ -19,25 +19,8 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      */
     constructor(source, item, options = {}) {
         source.label ??= item.name;
-        // Setup predicate if necessary
-        const predicate = source.predicate ?? undefined;
-        if(!(predicate instanceof PTUPredicate)) {
-            if(predicate === undefined || predicate.length === 0) {
-                source.predicate = new PTUPredicate();
-            } 
-            else {
-                if(Array.isArray(predicate)) {
-                    source.predicate = new PTUPredicate(...predicate);
-                }
-                else {
-                    source.predicate = new PTUPredicate(predicate);
-                }
-            }
-            
-        }
+        super(source, { strict: false });
 
-        super(source, {strict: false});
-        
         /** @type {PTUItem} */
         this.item = item;
         // Always suppress warnings if the actor has no ID (and is therefore a temporary clone)
@@ -45,30 +28,25 @@ class RuleElementPTU extends foundry.abstract.DataModel {
         this.sourceIndex = options.sourceIndex ?? null;
 
         const validActorType = RuleElementPTU.validActorTypes.includes(item.actor.type);
-        if(!validActorType) { 
+        if (!validActorType) {
             console.warn(`PTU | RuleElementPTU | Invalid actor type for rule element: ${source.key}`, item.actor.type);
+            this.ignored = true;
             return;
         }
 
-        this.label = typeof source.label === "string" ? game.i18n.localize(this.resolveInjectedProperties(source.label)) : item.name;
-        this.data = {
-            ...source,
-            predicate: Array.isArray(source.predicate) ? source.predicate : undefined,
-            label: this.label,
-            removeUponCreate: Boolean(source.removeUponCreate ?? false)
-        }
+        this.label = typeof source.label === "string"
+            ? game.i18n.localize(this.resolveInjectedProperties(source.label))
+            : item.name;
 
-        if(this.invalid) {
+        if (this.invalid) {
             this.ignored = true;
-        }
-        else if(item instanceof CONFIG.PTU.Item.documentClass) {
-            this.ignored ??= false
-        }
-        else {
+        } else if (item instanceof CONFIG.PTU.Item.documentClass) {
+            this.ignored ??= false;
+        } else {
             this.ignored = true;
         }
 
-        if(this.item?.enabled !== undefined) {
+        if (this.item?.enabled !== undefined) {
             this.ignored = !this.item.enabled;
         }
     }
@@ -76,18 +54,24 @@ class RuleElementPTU extends foundry.abstract.DataModel {
     /** @override */
     static defineSchema() {
         return {
-            key: new foundry.data.fields.StringField({type: String, required: true, nullable: false, blank:false, initial: undefined}),
-            slug: new foundry.data.fields.StringField({type: String, required: false, nullable: true}),
-            label: new foundry.data.fields.StringField({type: String, required: true, nullable: false, blank: false, initial: undefined}),
-            priority: new foundry.data.fields.NumberField({type: Number, required: false, nullable: false, integer: true, initial: 100}),
-            ignored: new foundry.data.fields.BooleanField({type: Boolean, required: false, nullable: false, initial: false}),
+            key: new foundry.data.fields.StringField({ type: String, required: true, nullable: false, blank: false, initial: undefined }),
+            slug: new foundry.data.fields.StringField({ type: String, required: false, nullable: true }),
+            label: new foundry.data.fields.StringField({ type: String, required: true, nullable: false, blank: false, initial: undefined }),
+            priority: new foundry.data.fields.NumberField({ type: Number, required: false, nullable: false, integer: true, initial: 100 }),
+            ignored: new foundry.data.fields.BooleanField({ type: Boolean, required: false, nullable: false, initial: false }),
+            removeUponCreate: new foundry.data.fields.BooleanField({ type: Boolean, required: false, nullable: false, initial: false }),
             predicate: new PredicateField(),
-        }
+        };
     }
 
     /** @type {PTUActor} */
     get actor() {
         return this.item.actor;
+    }
+
+    /** Stable identifier for this rule element instance (used for synthetic deduplication and mute keys). */
+    get ruleId() {
+        return `${this.actor.uuid}:${this.item.uuid}:${this.sourceIndex ?? 0}`;
     }
 
     get token() {
@@ -131,19 +115,24 @@ class RuleElementPTU extends foundry.abstract.DataModel {
     afterPrepareData() {};
 
     /**
-     * Run just prior to a check roll, passing along roll options already accumulated
-     * @param domains Applicable predication domains for pending check
-     * @param rollOptions Currently accumulated roll options for the pending check
+     * Run just prior to a check roll.
+     * @param {object} context
+     * @param {PTUDiceCheck} [context.check]
+     * @param {string[]} context.domains
+     * @param {Set<string>|string[]} context.rollOptions
      */
-    beforeRoll(domains, rollOptions) {};
+    async beforeRoll(context) {};
 
     /**
-     * Run following a check roll, passing along roll options already accumulated
-     * @param domains Applicable selectors for the pending check
-     * @param domains Applicable predication domains for pending check
-     * @param rollOptions Currently accumulated roll options for the pending check
+     * Run following a check roll.
+     * @param {object} context
+     * @param {PTUDiceCheck} [context.check]
+     * @param {string[]} context.domains
+     * @param {Set<string>|string[]} context.rollOptions
+     * @param {Roll[]} [context.rolls]
+     * @param {Roll} [context.roll]
      */
-    async afterRoll(params) {};
+    async afterRoll(context) {};
 
     /** Runs before the rule's parent item's owning actor is updated */
     preUpdateActor() {
@@ -237,20 +226,24 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      * Runs after an item holding this rule is removed from an actor. This method is used for cleaning up any values
      * on the actorData or token objects (e.g., removing temp HP).
      *
-     * @param actorData data of the actor that holds the item
-     * @param item the removed item data
      * @param actorUpdates see onCreate
-     * @param tokens see onCreate
      */
     onDelete(actorUpdates) {};
-
-    /** An optional method for excluding damage modifiers and extra dice */
-    applyDamageExclusion(weapon, modifiers) {};
-
 
     /* -------------------------------------------- */
 
     /* Base Implementations */
+
+    /**
+     * Resolve injected properties across a list of selector strings, filtering out blanks.
+     * @param {string[]} [selectors]
+     * @returns {string[]}
+     */
+    resolveSelectors(selectors = this.selectors) {
+        return (selectors ?? [])
+            .map((s) => this.resolveInjectedProperties(s))
+            .filter((s) => typeof s === "string" && s.length > 0 && !/\bundefined\b/.test(s));
+    }
 
     test(options) {
         if(this.ignored) return false;
@@ -286,19 +279,21 @@ class RuleElementPTU extends foundry.abstract.DataModel {
             return source.map((element) => this.resolveInjectedProperties(element, {actor, item}));
         }
 
-        // If the source is an object, resolve each value
+        // If the source is an object, clone before resolving each value so templates are never mutated in-place
         if (typeof source === "object") {
-            for(const [key, value] of Object.entries(source)) {
-                source[key] = this.resolveInjectedProperties(value, {actor, item});
+            const resolved = {};
+            for (const [key, value] of Object.entries(source)) {
+                resolved[key] = this.resolveInjectedProperties(value, { actor, item });
             }
+            return resolved;
         }
 
         // If the source is a string, parse it for injected properties
-        if(typeof source === "string") {
+        if (typeof source === "string") {
             const regex = /{(actor|item|trainer|rule)\|([^\{\}]*)}/g;
             function replaceFunc(_match, key, prop) {
-                const data = (()=>{
-                    if (key === "rule") return this.data;
+                const data = (() => {
+                    if (key === "rule") return this;
                     if (key === "actor") return actor;
                     if (key === "trainer") return actor.trainer;
                     if (key === "item") return item;
@@ -428,6 +423,7 @@ class RuleElementPTU extends foundry.abstract.DataModel {
 
 function isBracketedValue(value) {
     return (
+        value !== null &&
         typeof value === "object" &&
         Array.isArray(value.brackets) &&
         (typeof value.field === "string" || !("fields" in value))

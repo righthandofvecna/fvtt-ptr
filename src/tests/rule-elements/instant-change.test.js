@@ -84,3 +84,51 @@ TestRegistry.register(CATEGORY, "InstantChange | onTurnStart updates actor when 
         throw err;
     }
 });
+
+// -----------------------------------------------------------------
+// Multiple InstantChange rules targeting the same path stack cleanly
+// -----------------------------------------------------------------
+TestRegistry.register(CATEGORY, "InstantChange | multiple rules on the same path stack on the same trigger", async () => {
+    let actor = await createTestPokemonNoSpecies();
+    try {
+        await addEffectWithRules(actor, [
+            {
+                key: "InstantChange",
+                trigger: "onTurnStart",
+                mode: "add",
+                path: "system.health.injuries",
+                value: 1,
+            },
+            {
+                key: "InstantChange",
+                trigger: "onTurnStart",
+                mode: "add",
+                path: "system.health.injuries",
+                value: 2,
+            },
+        ]);
+
+        actor = game.actors.get(actor.id);
+        const beforeInjuries = actor.system.health.injuries ?? 0;
+
+        const updates = {};
+        for (const rule of actor.rules) {
+            if (rule.key === "InstantChange" && rule.trigger === "onTurnStart") {
+                await rule.onTurnStart?.(updates);
+            }
+        }
+
+        if (Object.keys(updates).length > 0) {
+            await actor.update(updates);
+            actor = game.actors.get(actor.id);
+        }
+
+        const afterInjuries = actor.system.health.injuries ?? 0;
+        assertEqual(afterInjuries, beforeInjuries + 3,
+            "Two InstantChange rules (+1 and +2) should stack to +3");
+
+        await deleteTestActor(actor);
+    } catch (err) {
+        throw err;
+    }
+});

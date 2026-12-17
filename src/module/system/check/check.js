@@ -8,7 +8,7 @@ import { PTUToken } from "../../canvas/token/index.js";
 import { CheckDialog } from "./dialogs/dialog.js";
 import { PTUTokenDocument } from "../../canvas/token/document.js";
 import { CheckModifier } from "../../actor/modifiers.js";
-import { extractReminders } from "../../rules/helpers.js";
+import { dispatchRuleHookAsync, extractModifiers, extractReminders } from "../../rules/helpers.js";
 import { buildOutcomeOptions } from "../../rules/pipeline.js";
 import { sluggify } from "../../../util/misc.js";
 
@@ -149,9 +149,11 @@ class PTUDiceCheck {
      * Any code that should be executed before the roll is made
      */
     async beforeRoll() {
-        for(const rule of this.actor.rules.filter(r => !r.ignored)) {
-            await rule.beforeRollAsync?.(this);
-        }
+        await dispatchRuleHookAsync(this.actor.rules, "beforeRoll", {
+            check: this,
+            domains: this.selectors,
+            rollOptions: this.targetOptions,
+        });
     }
 
     /**
@@ -329,9 +331,12 @@ class PTUDiceCheck {
      * Any code that should be executed after the roll is made
      */
     async afterRoll() {
-        for(const rule of this.actor.rules.filter(r => !r.ignored)) {
-            await rule.afterRollAsync?.(this, this.rolls);
-        }
+        await dispatchRuleHookAsync(this.actor.rules, "afterRoll", {
+            check: this,
+            domains: this.selectors,
+            rollOptions: this.targetOptions,
+            rolls: this.rolls,
+        });
     }
 
     /**

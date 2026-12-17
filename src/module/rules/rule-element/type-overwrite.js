@@ -1,12 +1,15 @@
+import { ResolvableValueField } from "../../system/schema-data-fields.js";
 import { RuleElementPTU } from "./base.js";
 
 export class TypeOverwriteRuleElement extends RuleElementPTU {
-  constructor(data, item, options = {}) {
-    const { value, overwrite } = data;
-    super(data, item, options);
-
-    this.value = value;
-    this.overwrite = overwrite ?? false;
+  /** @override */
+  static defineSchema() {
+    const { fields } = foundry.data;
+    return {
+      ...super.defineSchema(),
+      value: new ResolvableValueField({ required: true, nullable: false, initial: undefined }),
+      overwrite: new fields.BooleanField({ required: false, nullable: false, initial: false }),
+    };
   }
 
   /** @override */
@@ -33,7 +36,7 @@ export class TypeOverwriteRuleElement extends RuleElementPTU {
     if (!this.test()) return;
 
     const typeSet = isArray ? new Set(type.flatMap(v => v.split(','))) : new Set([type].flatMap(v => v.split(',')));
-    const realTypes = typeSet.map(t => t.trim()).filter(t => !!t && CONFIG.PTU.data.typeEffectiveness[t]);
+    const realTypes = Array.from(typeSet).map(t => t.trim()).filter(t => !!t && CONFIG.PTU.data.typeEffectiveness[t]);
 
     if (this.overwrite) {
       for(const type of this.actor.types) {

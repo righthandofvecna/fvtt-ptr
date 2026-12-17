@@ -6,13 +6,16 @@ class PredicateField extends foundry.data.fields.ArrayField {
             ...options,
             required: true,
             nullable: false,
-            initial: new PTUPredicate(),
+            initial: () => new PTUPredicate(),
         });
     }
 
     /** @override */
     _cast(value) {
-        return value;
+        if (value instanceof PTUPredicate) return value;
+        if (value === undefined || value === null) return new PTUPredicate();
+        if (Array.isArray(value)) return new PTUPredicate(...value);
+        return new PTUPredicate(value);
     }
 
     /** @override */
@@ -64,7 +67,7 @@ class ResolvableValueField extends foundry.data.fields.DataField {
     /** @override */
     _cleanType(value) {
         if (typeof value === "string") return value.trim();
-        if (typeof value === "object" && Array.isArray(value.brackets)) {
+        if (value !== null && typeof value === "object" && Array.isArray(value.brackets)) {
             value.field ??= "actor|system.level.total";
         }
 

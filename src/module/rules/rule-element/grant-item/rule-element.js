@@ -1,6 +1,7 @@
 import { PTUItem } from "../../../item/index.js";
 import { MigrationList } from "../../../migration/index.js";
 import { MigrationRunner } from "../../../migration/runner/index.js";
+import { applyValueOperation } from "../../helpers.js";
 import { RuleElementPTU } from "../base.js";
 
 class GrantItemRuleElement extends RuleElementPTU {
@@ -108,7 +109,8 @@ class GrantItemRuleElement extends RuleElementPTU {
         const existingItem = this.actor.items.find((i) => i.sourceId === uuid || (grantedItem.type === "condition" && i.slug === grantedItem.slug));
         if (!this.allowduplicate && existingItem) {
             if (this.replaceSelf) {
-                pendingItems.splice(pendingItems.indexOf(existingItem), 1);
+                const idx = pendingItems.indexOf(itemSource);
+                if (idx !== -1) pendingItems.splice(idx, 1);
             }
             //this.#setGrantFlags(itemSource, existingItem);
 
@@ -116,7 +118,7 @@ class GrantItemRuleElement extends RuleElementPTU {
         }
 
         if (!this.actor?.allowedItemTypes.includes(grantedItem.type)) {
-            ui.notifications.error(`PTU | ${source.type.capitalize()}s cannot be added to ${actor.name}`);
+            ui.notifications.error(`PTU | ${grantedItem.type.capitalize()}s cannot be added to ${this.actor.name}`);
             return [];
         }
 
@@ -267,56 +269,20 @@ class GrantItemRuleElement extends RuleElementPTU {
             // Parse the value: try JSON, then coerce to number, fall back to raw string
             let value = mod.value;
             try { value = JSON.parse(value); } catch { /* not JSON — keep as string */ }
-            if (typeof value === "string" && value !== "" && !isNaN(Number(value))) {
-                value = Number(value);
-            }
 
             const current = foundry.utils.getProperty(itemSource, key);
+            const result = applyValueOperation(current, value, mod.operation ?? "override", {
+                resolveString: (v) => this.resolveInjectedProperties(v),
+            });
+            if (!result.ok) continue;
 
-            switch (mod.operation) {
-                case "add": {
-                    if (Array.isArray(current)) {
-                        if (!current.includes(value)) current.push(value);
-                    } else if (typeof current === "number" && typeof value === "number") {
-                        foundry.utils.setProperty(itemSource, key, current + value);
-                    } else {
-                        foundry.utils.setProperty(itemSource, key, (current ?? 0) + (value ?? 0));
-                    }
-                    break;
-                }
-                case "subtract":
-                case "remove": {
-                    if (Array.isArray(current)) {
-                        const idx = current.indexOf(value);
-                        if (idx !== -1) current.splice(idx, 1);
-                    } else if (typeof current === "number" && typeof value === "number") {
-                        foundry.utils.setProperty(itemSource, key, current - value);
-                    }
-                    break;
-                }
-                case "multiply": {
-                    if (typeof current === "number" && typeof value === "number") {
-                        foundry.utils.setProperty(itemSource, key, Math.trunc(current * value));
-                    }
-                    break;
-                }
-                case "upgrade": {
-                    if (typeof current === "number" && typeof value === "number") {
-                        foundry.utils.setProperty(itemSource, key, Math.max(current, value));
-                    }
-                    break;
-                }
-                case "downgrade": {
-                    if (typeof current === "number" && typeof value === "number") {
-                        foundry.utils.setProperty(itemSource, key, Math.min(current, value));
-                    }
-                    break;
-                }
-                case "override":
-                default: {
-                    foundry.utils.setProperty(itemSource, key, value);
-                    break;
-                }
+            if (result.arrayAction === "push" && Array.isArray(current)) {
+                if (!current.includes(result.value)) current.push(result.value);
+            } else if (result.arrayAction === "remove" && Array.isArray(current)) {
+                const idx = current.indexOf(result.value);
+                if (idx !== -1) current.splice(idx, 1);
+            } else {
+                foundry.utils.setProperty(itemSource, key, result.value);
             }
         }
     }

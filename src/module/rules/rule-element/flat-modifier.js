@@ -31,7 +31,7 @@ class FlatModifierRuleElement extends RuleElementPTU {
 
         const slug = this.slug ?? sluggify(this.reducedLabel);
 
-        const selectors = this.selectors.map(s => this.resolveInjectedProperties(s)).filter(s => !!s);
+        const selectors = this.resolveSelectors();
         if (selectors.length === 0) {
             return this.failValidation("must have at least one selector");
         }

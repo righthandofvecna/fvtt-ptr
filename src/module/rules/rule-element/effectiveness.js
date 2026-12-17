@@ -52,20 +52,15 @@ class EffectivenessRuleElement extends RuleElementPTU {
         }
 
         const construct = (options = {}) => {
-            if(this.ignored) return null;
+            if (!this.test(options.test)) return null;
+            if (resolvedValue === 1) return null;
 
-            const predicate = new PTUPredicate(this.resolveInjectedProperties(this.predicate));
-            const test = predicate.test(options.test);
-
-            if(!test) return null;
-            if(resolvedValue === 1) return null;
-
-            if(resolvedValue === 0) return new ImmunityData({type: resolvedType, source: this.item.uuid});
-            if(resolvedValue > 1) return new WeaknessData({type: resolvedType, value: resolvedValue, source: this.item.uuid});
-            if(resolvedValue < 1) return new ResistanceData({type: resolvedType, value: resolvedValue, source: this.item.uuid});
+            if (resolvedValue === 0) return new ImmunityData({ type: resolvedType, source: this.item.uuid });
+            if (resolvedValue > 1) return new WeaknessData({ type: resolvedType, value: resolvedValue, source: this.item.uuid });
+            if (resolvedValue < 1) return new ResistanceData({ type: resolvedType, value: resolvedValue, source: this.item.uuid });
 
             return null;
-        } 
+        }; 
 
         this.actor.synthetics.effectiveness.push(construct);
     }

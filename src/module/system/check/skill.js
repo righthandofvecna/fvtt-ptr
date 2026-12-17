@@ -1,5 +1,6 @@
 import { sluggify } from "../../../util/misc.js";
 import { PTUDiceModifier, PTUModifier, StatisticDiceModifier, StatisticModifier } from "../../actor/modifiers.js";
+import { extractModifiers } from "../../rules/helpers.js";
 import { PTUDiceCheck, eventToRollParams } from "./check.js";
 import { CheckDialog } from "./dialogs/dialog.js";
 import { DiceCheckDialog } from "./dialogs/diceDialog.js";

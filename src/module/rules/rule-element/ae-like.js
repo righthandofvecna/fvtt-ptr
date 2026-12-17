@@ -1,5 +1,6 @@
 import { PTUModifier } from "../../actor/modifiers.js";
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { applyValueOperation } from "../helpers.js";
 import { RuleElementPTU } from "./base.js";
 
 class AELikeRuleElement extends RuleElementPTU {
@@ -41,7 +42,7 @@ class AELikeRuleElement extends RuleElementPTU {
             typeof this.path === "string" &&
             this.path.length > 0 &&
             [this.path, this.path.replace(/\.\w+$/, ""), this.path.replace(/\.?\w+\.\w+$/, "")].some(
-                (path) => typeof foundry.utils.getProperty(actor, path) !== undefined
+                (path) => typeof foundry.utils.getProperty(actor, path) !== "undefined"
             );
         if (!pathIsValid) return this._warn("path");
     }
@@ -68,36 +69,29 @@ class AELikeRuleElement extends RuleElementPTU {
     }
 
     /** @override */
-    beforeRoll(_domains, rollOptions) {
-        if (!this.ignored && this.phase == "beforeRoll") {
-            this.apply(rollOptions);
+    async beforeRoll(context = {}) {
+        if (this.ignored || this.phase !== "beforeRoll") return;
+
+        const check = context.check ?? null;
+        const rollOptions = context.rollOptions ?? check?.targetOptions;
+
+        if (check) {
+            if (!this.test(rollOptions)) return;
+            if (check.selectors.includes(this.path)) {
+                const current = check.statistic.totalModifier;
+                const change = this.resolveValue(this.value);
+                const newValue = this.getNewValue(current, change);
+                if (this.ignored || newValue === null) return;
+
+                check.statistic.push(new PTUModifier({
+                    label: this.label,
+                    modifier: newValue - current
+                }));
+                return check;
+            }
         }
-    }
 
-    /** 
-     * @override 
-     * @param {PTUDiceCheck} check
-     * */
-    async beforeRollAsync(check) {
-        if(this.ignored || this.phase !== "beforeRoll") return;
-
-        if(!this.test(check.targetOptions)) return;
-
-        if(check.selectors.includes(this.path)) {
-            const current = check.statistic.totalModifier;
-            const change = this.resolveValue(this.value);
-            const newValue = this.getNewValue(current, change);
-            if(this.ignored) return;
-
-            check.statistic.push(new PTUModifier({
-                label: this.label,
-                modifier: newValue - current
-            }))
-            return check;
-        }
-        else {
-            return this.apply(check.targetOptions);
-        }
+        return this.apply(rollOptions);
     }
 
     apply(rollOptions) {
@@ -111,22 +105,29 @@ class AELikeRuleElement extends RuleElementPTU {
 
         const { actor } = this;
         const current = foundry.utils.getProperty(actor, path);
-        const change = this.resolveValue(this.value)
-        const newValue = this.getNewValue(current, change);
+        const change = this.resolveValue(this.value);
+        const result = applyValueOperation(current, change, this.mode, {
+            resolveString: (v) => this.resolveInjectedProperties(v),
+        });
+        if (!result.ok) {
+            this._warn(result.reason, result.reason === "value" ? change : undefined);
+            return;
+        }
         if (this.ignored) return;
 
-        if (this.mode === "add" && Array.isArray(current)) {
-            if (!current.includes(newValue)) {
-                current.push(newValue);
-                return;
+        if (result.arrayAction === "push" && Array.isArray(current)) {
+            if (!current.includes(result.value)) {
+                current.push(result.value);
             }
+            return;
         }
-        if (["subtract", "remove"].includes(this.mode) && Array.isArray(current)) {
-            current.splice(current.indexOf(newValue), 1);
+        if (result.arrayAction === "remove" && Array.isArray(current)) {
+            const idx = current.indexOf(result.value);
+            if (idx !== -1) current.splice(idx, 1);
             return;
         }
         try {
-            foundry.utils.setProperty(actor, path, newValue);
+            foundry.utils.setProperty(actor, path, result.value);
             this._logChange(change);
         } catch (error) {
             console.warn(error);
@@ -134,72 +135,14 @@ class AELikeRuleElement extends RuleElementPTU {
     }
 
     getNewValue(current, change) {
-        const addOrSubtract = (value) => {
-            if(typeof value === "string") {
-                const test = Number(value);
-                if(!isNaN(test)) value = test;
-            }
-            
-            // A numeric add is valid if the change value is a number and the current value is a number or nullish
-            const isNumericAdd =
-                typeof value === "number" && (typeof current === "number" || current === undefined || current === null);
-            // An array add is valid if the current value is an array and either empty or consisting of all elements
-            // of the same type as the change value
-            const isArrayAdd = Array.isArray(current) && current.every((e) => typeof e === typeof value);
-
-            if (isNumericAdd) {
-                return (current ?? 0) + value;
-            } else if (isArrayAdd) {
-                return value;
-            }
-            this._warn("value", value);
+        const result = applyValueOperation(current, change, this.mode, {
+            resolveString: (v) => this.resolveInjectedProperties(v),
+        });
+        if (!result.ok) {
+            this._warn(result.reason, result.reason === "value" ? change : undefined);
             return null;
-        };
-
-        switch (this.mode) {
-            case "multiply": {
-                if (!(typeof change === "number" && (typeof current === "number" || current === undefined))) {
-                    this._warn("path");
-                    return null;
-                }
-                return Math.trunc((current ?? 0) * change);
-            }
-            case "add": {
-                return addOrSubtract(change);
-            }
-            case "subtract":
-            case "remove": {
-                const addedChange =
-                    (typeof current === "number" || current === undefined) && typeof change === "number"
-                        ? -1 * change
-                        : change;
-                return addOrSubtract(addedChange);
-            }
-            case "downgrade": {
-                if (!(typeof change === "number" && (typeof current === "number" || current === undefined))) {
-                    this._warn("path");
-                    return null;
-                }
-                return Math.min(current ?? 0, change);
-            }
-            case "upgrade": {
-                if (!(typeof change === "number" && (typeof current === "number" || current === undefined))) {
-                    return this._warn("path");
-                }
-                return Math.max(current ?? 0, change);
-            }
-            case "override": {
-                // Resolve all values if the override is an object
-                if (typeof change === "object") {
-                    for (const [key, value] of Object.entries(change)) {
-                        if (typeof value === "string") change[key] = this.resolveInjectedProperties(value);
-                    }
-                }
-                return change;
-            }
-            default:
-                return null;
         }
+        return result.value;
     }
 
     // Log changes to actor.system.changes set.
