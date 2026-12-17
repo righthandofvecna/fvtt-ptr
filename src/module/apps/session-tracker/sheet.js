@@ -192,10 +192,12 @@ export class PTUSessionEndApp extends HandlebarsApplicationMixin(ApplicationV2) 
         });
     }
 
-    // ─── Actions ──────────────────────────────────────────────────────────────
+    /* --------------------------------------------------------------------- */
+    /*  Actions                                                              */
+    /* --------------------------------------------------------------------- */
 
     static async #addPokemon() {
-        // Handled via Tagify — this action is a fallback no-op
+        // Handled via Tagify; this action is a fallback no-op
     }
 
     static async #submitAwards() {
@@ -215,8 +217,9 @@ export class PTUSessionEndApp extends HandlebarsApplicationMixin(ApplicationV2) 
         await Promise.all(updates);
 
         // Clear the session tracking, then immediately re-populate with any
-        // Pokémon currently placed on the active scene — done as a single write
-        // to avoid the async race between clear() and multiple record() calls.
+        // Pokémon currently placed on the active scene.
+        // done as a single write to avoid the async race between clear() and
+        // multiple record() calls.
         const activeScene = game.scenes?.active;
         const sceneActorIds = [];
         if (activeScene) {

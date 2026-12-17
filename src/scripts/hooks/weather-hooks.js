@@ -25,7 +25,7 @@ export const WeatherHooks = {
         });
 
         // Re-apply weather effects when the active scene changes
-        // updateScene fires twice (old scene active:false, new scene active:true) — only react to activation
+        // updateScene fires twice (old scene active:false, new scene active:true); only react to activation
         Hooks.on("updateScene", (_scene, changes, _options, _userId) => {
             if (!game.user.isGM) return;
             if (!changes.active) return;

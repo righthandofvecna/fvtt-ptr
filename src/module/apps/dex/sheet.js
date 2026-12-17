@@ -155,7 +155,7 @@ class PTUDexSheet extends FormApplication {
             });
             target.classList.remove("owned");
             target.classList.add("seen");
-            return //ui.notifications.info(game.i18n.format("PTU.DexSheet.Notifications.Unowned", { name: Handlebars.helpers.formatSlug(id) }))
+            return;
         }
         if (isSeen && positive) {
             this.actor.update({
@@ -164,7 +164,7 @@ class PTUDexSheet extends FormApplication {
             });
             target.classList.remove("seen");
             target.classList.add("owned");
-            return //ui.notifications.info(game.i18n.format("PTU.DexSheet.Notifications.Owned", { name: Handlebars.helpers.formatSlug(id) }))
+            return;
         }
         if (isSeen && !positive) {
             this.actor.update({
@@ -172,7 +172,7 @@ class PTUDexSheet extends FormApplication {
             });
             target.classList.remove("seen");
             $(target).find(".dex-item-name").text("???");
-            return //ui.notifications.info(game.i18n.format("PTU.DexSheet.Notifications.Unseen", { name: Handlebars.helpers.formatSlug(id) }))
+            return;
         }
         if (!isSeen && !isOwned && positive) {
             this.actor.update({
@@ -180,7 +180,6 @@ class PTUDexSheet extends FormApplication {
             });
             target.classList.add("seen");
             $(target).find(".dex-item-name").text(Handlebars.helpers.formatSlug(id));
-            return //ui.notifications.info(game.i18n.format("PTU.DexSheet.Notifications.Seen", { name: Handlebars.helpers.formatSlug(id) }))
         }
     }
 

@@ -65,12 +65,6 @@ export const ItemListerInlineEnricher = {
           }
 
 
-          // for (const pName of Object.keys(pValues)) {
-          //     a.setAttribute(`compendium-filter-setting-${pName}`, Array.from(pValues[pName]).join(","))
-          // }
-          // a.innerHTML = `<i class="fas fa-th-list"></i>`
-          // a.insertAdjacentText("beforeend", displayText?.replace("{","")?.replace("}","") || `${tabName} Search`)
-
           return span;
         }
       });

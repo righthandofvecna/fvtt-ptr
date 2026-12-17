@@ -94,7 +94,7 @@ async function createEffectsAndNotify(actor, effects) {
  *
  * This is the single authoritative place for post-attack effect logic. Adding a new
  * cross-cutting concern (new roll options, new synthetic types) only requires editing
- * this function — both the status-move path (attack.js) and the damaging-move path
+ * this function. Both the status-move path (attack.js) and the damaging-move path
  * (damage.js) call it.
  *
  * What this function does per call:
@@ -133,7 +133,7 @@ async function applyPostAttackEffects({
 
 
 
-    // ── Per-target effects ──────────────────────────────────────────────────
+    // Per-target effects
     for (const { actor, createOn, outcome } of targets) {
         if (!actor) continue;
 
@@ -171,7 +171,7 @@ async function applyPostAttackEffects({
         });
     }
 
-    // ── Origin-side effects ─────────────────────────────────────────────────
+    // Origin-side effects
     // Merge all outcome options seen across targets so the origin can react to any of them.
     const originOptions = [...messageOptions, ...Object.keys(optionsAddedByTargets)];
 
@@ -198,7 +198,7 @@ async function applyPostAttackEffects({
         roll,
     });
 
-    // ── Weather-bound effects (allies / enemies / all) ───────────────────────
+    // Weather-bound effects (allies, enemies, and all)
     try {
         const weatherEffects = await extractWeatherBoundEffects({
             origin,

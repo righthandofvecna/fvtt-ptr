@@ -1,11 +1,10 @@
 import { AttackRoll } from "./rolls/attack-roll.js";
 import { CaptureRoll } from "./rolls/capture-roll.js";
-import { CheckModifiersDialog } from "./dialogs/dialog.js";
+import { CheckModifiersDialog, CheckDialog } from "./dialogs/dialog.js";
 import { CheckDiceModifiersDialog } from "./dialogs/diceDialog.js";
 import { InitiativeRoll } from "./rolls/initiative-roll.js";
 import { CheckRoll } from "./rolls/roll.js";
 import { PTUToken } from "../../canvas/token/index.js";
-import { CheckDialog } from "./dialogs/dialog.js";
 import { PTUTokenDocument } from "../../canvas/token/document.js";
 import { CheckModifier } from "../../actor/modifiers.js";
 import { dispatchRuleHookAsync, extractModifiers, extractReminders } from "../../rules/helpers.js";
@@ -78,9 +77,9 @@ class PTUDiceCheck {
         return this._rollCls;
     }
 
-    /* -------------------------------------------- */
-    /* Preperation                                  */
-    /* -------------------------------------------- */
+    /* --------------------------------------------------------------------- */
+    /* Preparation                                                           */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Prepares all contexts for the check
@@ -142,9 +141,9 @@ class PTUDiceCheck {
         return this;
     }
 
-    /* -------------------------------------------- */
-    /* Execution                                    */
-    /* -------------------------------------------- */
+    /* --------------------------------------------------------------------- */
+    /* Execution                                                             */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Any code that should be executed before the roll is made
@@ -639,23 +638,21 @@ class PTUCheck {
             if (rollOptions.has("fortune") && rollOptions.has("misfortune")) {
                 return ["1d20", ["PTU.Trait.Fortune", "PTU.Trait.Misfortune"]];
             }
-            else if (substitution) {
+            if (substitution) {
                 const extraTag = game.i18n.format("PTU.Check.Substitution", { substitution: substitution.label, type: substitution.effectType == "fortune" ? "PTU.Trait.Fortune" : "PTU.Trait.Misfortune" })
 
                 return [substitution.value.toString(), [extraTag]];
             }
-            else if (context.rollTwice === "keep-higher") {
+            if (context.rollTwice === "keep-higher") {
                 return ["2d20kh", ["PTU.Trait.Fortune"]];
             }
-            else if (context.rollTwice === "keep-lower") {
+            if (context.rollTwice === "keep-lower") {
                 return ["2d20kl", ["PTU.Trait.Misfortune"]]
             }
-            else if (context.type === "capture-calculation") {
+            if (context.type === "capture-calculation") {
                 return ["1d100", []];
             }
-            else {
-                return ["1d20", []];
-            }
+            return ["1d20", []];
         })();
         extraTags.push(...tagsFromDice);
 

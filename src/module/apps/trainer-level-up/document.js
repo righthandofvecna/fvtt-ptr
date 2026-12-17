@@ -53,7 +53,6 @@ export class TrainerLevelUpData {
         this.bonusFilters = {};
     }
 
-    // ─── Computed getters ─────────────────────────────────────────────────────
 
     get level() {
         return this.actor.system.level.current;
@@ -91,7 +90,6 @@ export class TrainerLevelUpData {
         }));
     }
 
-    // ─── Bonus items ──────────────────────────────────────────────────────────
 
     get pendingBonusItems() {
         const entries = this.progression.bonusItems ?? [];
@@ -151,7 +149,6 @@ export class TrainerLevelUpData {
         return `${count > 1 ? count + " " : ""}Any ${typeName}${suffix}`;
     }
 
-    // ─── Skill background ─────────────────────────────────────────────────────
 
     get backgroundStatus() {
         const bg = this.actor.system.background ?? {};
@@ -180,14 +177,13 @@ export class TrainerLevelUpData {
         });
     }
 
-    // ─── Data loading ─────────────────────────────────────────────────────────
 
     async load() {
         const cb = game.ptu.compendiumBrowser;
         if (!cb.tabs.feats.isInitialized) await cb.tabs.feats.init();
         if (!cb.tabs.edges.isInitialized) await cb.tabs.edges.init();
 
-        // Store raw compendium data — ownership filtering is applied dynamically in
+        // Store raw compendium data; ownership filtering is applied dynamically in
         // getAvailableFeatures/getAvailableEdges so that the list updates correctly
         // after feats/edges are added during the same session.
         this._compendiumFeatures = cb.tabs.feats.indexData ?? [];
@@ -220,7 +216,6 @@ export class TrainerLevelUpData {
         this.isLoaded = true;
     }
 
-    // ─── Item lists ───────────────────────────────────────────────────────────
 
     /**
      * Pre-compute class counts, keyword sets, and prereq context from the actor's
@@ -381,7 +376,6 @@ export class TrainerLevelUpData {
         return Object.keys(this._skillEdgeUuids).length > 0;
     }
 
-    // ─── Mutations ────────────────────────────────────────────────────────────
 
     async incrementStat(statKey) {
         if (this.unspentStatPoints <= 0) return;

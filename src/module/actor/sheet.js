@@ -165,13 +165,13 @@ class PTUActorSheet extends foundry.appv1.sheets.ActorSheet {
             const folderId = game.settings.get("ptu", "worldNotesFolder");
             if (!folderId) {
                 if (game.user.isGM) return game.ptu.macros.initializeWorldNotes();
-                else return null;
+                return null;
             }
 
             const folder = game.folders.get(folderId);
             if (!folder) {
                 if (game.user.isGM) return game.ptu.macros.initializeWorldNotes();
-                else return null;
+                return null;
             }
 
             return folder;
@@ -252,7 +252,7 @@ class PTUActorSheet extends foundry.appv1.sheets.ActorSheet {
             return ui.notifications.info(`${actor.name} Gained ${amount} Poké (New Total: ${actor.system.money})`);
         }
         // Case 2 - Items (including effects and conditions)
-        else if (data.type === "Item" && data.uuid) {
+        if (data.type === "Item" && data.uuid) {
             const item = await fromUuid(data.uuid);
             if (!item) return ui.notifications.error("Invalid item dropped");
 
@@ -263,19 +263,19 @@ class PTUActorSheet extends foundry.appv1.sheets.ActorSheet {
                     if (typeof item.apply === "function") {
                         await item.apply([actor]);
                         return ui.notifications.info(`Applied ${item.name} to ${actor.name}`);
-                    } else {
-                        // Fallback: create the item on the actor
-                        await actor.createEmbeddedDocuments("Item", [item.toObject()]);
-                        return ui.notifications.info(`Added ${item.name} to ${actor.name}`);
                     }
+                    // Fallback: create the item on the actor
+                    await actor.createEmbeddedDocuments("Item", [item.toObject()]);
+                    return ui.notifications.info(`Added ${item.name} to ${actor.name}`);
                 } catch (error) {
                     console.error("PTU | Error applying effect/condition:", error);
                     ui.notifications.error(`Failed to apply ${item.name} to ${actor.name}`);
                     return false;
                 }
             }
-            // For other items, use the standard drop handling
-            const fakeEvent = new Event("drop"); // For some reason, the event loses its data when passed to the item drop handler, so we have to create a new one and attach the data manually
+            // For other items, use the standard drop handling.
+            // For some reason, the event loses its data when passed to the item drop handler, so create a new one with the data attached.
+            const fakeEvent = new Event("drop");
             Object.defineProperty(fakeEvent, "target", {
                 get: () => target,
             })
@@ -286,9 +286,7 @@ class PTUActorSheet extends foundry.appv1.sheets.ActorSheet {
             });
             return super._onDrop(fakeEvent);
         }
-        else {
-            return super._onDrop(event);
-        }
+        return super._onDrop(event);
     }
 }
 

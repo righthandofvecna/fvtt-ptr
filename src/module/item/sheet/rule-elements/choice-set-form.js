@@ -50,7 +50,7 @@ class ChoiceSetForm extends RuleElementForm {
 
   /** @override */
   activateListeners(html) {
-    // Mode switcher — converts choices structure and re-renders
+    // Mode switcher: converts choices structure and re-renders
     html.querySelector("[data-action=choices-mode]")?.addEventListener("change", (event) => {
       event.stopPropagation();
       const newMode = event.target.value;

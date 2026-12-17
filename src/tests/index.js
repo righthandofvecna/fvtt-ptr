@@ -1,7 +1,7 @@
 /**
  * PTU Integration Test Suite
  *
- * Entry point — imports all test files (which self-register) and exposes the
+ * Entry point: imports all test files (which self-register) and exposes the
  * public API that is attached to `game.ptu.tests` in GamePTU.onReady().
  *
  * Usage from a Foundry macro:
@@ -12,7 +12,6 @@ import { TestRegistry } from "./registry.js";
 import { TestRunner } from "./runner.js";
 import { PTUTestApp } from "./app.js";
 
-// ---- import all test suites so they self-register ----
 import "./rule-elements/ae-like.test.js";
 import "./rule-elements/flat-modifier.test.js";
 import "./rule-elements/roll-option.test.js";
@@ -31,18 +30,14 @@ import "./rule-elements/choice-set.test.js";
 import "./rule-elements/action-point.test.js";
 import "./rule-elements/mass-apply-effect.test.js";
 
-// ---- combat integration tests ----
 import "./combat/combat-integration.test.js";
 import "./combat/double-strike.test.js";
 import "./combat/unlinked-token.test.js";
 
-// ---- generation integration tests ----
 import "./generation/generation.test.js";
 
-// ---- prerequisite-checker tests ----
 import "./prerequisites/prereq-checker.test.js";
 
-// ---- token-panel tests ----
 import "./token-panel.test.js";
 
 /** Singleton app instance reused across opens. */

@@ -1063,7 +1063,7 @@ export class NpcQuickBuildData {
                     RETURN.met = true;
                     return RETURN;
                 }
-                else return RETURN;
+                return RETURN;
             }
         }
 
@@ -1079,8 +1079,8 @@ export class NpcQuickBuildData {
                 if (skills.filter(k => rank <= skillsComputed[k] ?? 0).length >= n) {
                     RETURN.met = true;
                     return RETURN;
-                } 
-                else return RETURN;
+                }
+                return RETURN;
             }
         }
 

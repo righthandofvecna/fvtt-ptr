@@ -147,7 +147,6 @@ export const pokeballShapes = {
                             <use xlink:href="#heart" class="outline " fill="#FDECF4"></use>
                         </svg>
                         </div>`,
-/*********************************************************************************************** */
     "greatball-stripes": `<div name="highlight" style="
                                 display: block;
                                 position: absolute;

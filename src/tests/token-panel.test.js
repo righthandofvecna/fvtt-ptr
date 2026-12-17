@@ -19,16 +19,14 @@ const CATEGORY = "token-panel";
 /** Skip test with a console warning if no active scene is loaded. */
 function requireScene() {
     if (!canvas?.scene) {
-        console.warn("PTU Tests | Skipping token-panel test — no active scene.");
+        console.warn("PTU Tests | Skipping token-panel test; no active scene.");
         return false;
     }
     return true;
 }
 
-// ===========================================================================
 // TEST 1 – Actor attacks: Maneuver keyword present on a Maneuver move.
-// (No scene needed — exercises the data model, not the panel UI.)
-// ===========================================================================
+// (No scene needed; exercises the data model, not the panel UI.)
 TestRegistry.register(
     CATEGORY,
     "Token Panel | Maneuver move has 'Maneuver' keyword in actor.attacks",
@@ -86,10 +84,8 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST 2 – Token Panel getData() correctly splits Maneuver moves.
 // (Requires an active scene so a token can be selected.)
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Token Panel | getData() puts Maneuver moves in maneuvers[], not attacks[]",
@@ -162,9 +158,7 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST 3 – show.maneuvers defaults to falsy (hidden) in getData().
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Token Panel | show.maneuvers defaults to hidden in getData()",

@@ -8,8 +8,7 @@
  */
 import { sluggify } from "./misc.js";
 
-// ─── Regex constants ─────────────────────────────────────────────────────────
-// NOTE: Do NOT use /g flag on these — they are NOT safe to call async with /g.
+// NOTE: Do NOT use /g flag on these; they are NOT safe to call async with /g.
 
 const SINGLE_MIN_SKILL_RANK_RE = /(?<rank>(Pathetic)|(Untrained)|(Novice)|(Adept)|(Expert)|(Master)|(Virtuoso)) (?<skill>.+)/i;
 const ANY_N_SKILLS_AT_RE = /(any )?(?<n>([0-9]+)|(A)|(One)|(Two)|(Three)|(Four)|(Five)|(Six)|(Seven)|(Eight)|(Nine)) Skills? at (?<rank>(Untrained)|(Novice)|(Adept)|(Expert)|(Master)|(Virtuoso))( Rank)?/i;
@@ -50,7 +49,6 @@ const STAT_NAME_MAP = {
     speed: 'spd',
 };
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
 
 /**
  * Normalize a string for comparison: lowercased and with common alternative
@@ -94,7 +92,6 @@ function getSkillKey(name) {
     );
 }
 
-// ─── Rank number lookup ───────────────────────────────────────────────────────
 
 const RANK_SLUG_TO_NUM = {
     pathetic: 1,
@@ -110,7 +107,6 @@ function rankNameToNum(rankName) {
     return RANK_SLUG_TO_NUM[rankName.toLowerCase()] ?? 0;
 }
 
-// ─── Actor context ────────────────────────────────────────────────────────────
 
 /**
  * Build a lookup context from an actor for fast prerequisite checking.
@@ -210,7 +206,6 @@ export function buildActorPrereqContext(actor) {
     };
 }
 
-// ─── Core check ──────────────────────────────────────────────────────────────
 
 /**
  * Check a single prerequisite text string against the actor context.
@@ -272,7 +267,7 @@ export function checkSinglePrereq(text, ctx, testDict={}) {
             if (skillKeys.length > 0) {
                 return skillKeys.some(k => (ctx.skills[k] ?? 1) >= rankNeeded);
             }
-            // No recognisable skill names found — fall through to other patterns
+            // No recognisable skill names found; fall through to other patterns
         }
         if (rankNeeded && skillMatch.groups.skill.toLowerCase().includes(" and ")) {
             const rankPrefix = new RegExp(`^${skillMatch.groups.rank}\\s+`, 'i');
@@ -282,7 +277,7 @@ export function checkSinglePrereq(text, ctx, testDict={}) {
             if (skillKeys.length > 0) {
                 return skillKeys.every(k => (ctx.skills[k] ?? 1) >= rankNeeded);
             }
-            // No recognisable skill names found — fall through to other patterns
+            // No recognisable skill names found; fall through to other patterns
         }
     }
 
@@ -459,14 +454,11 @@ export function meetsPrereqsForActor(item, actor) {
 export function meetsPrereqsWithContext(item, ctx) {
     // The compendium browser moves class prerequisites out of item.prerequisites
     // and into item.class (sluggified). However, for CLASS feats themselves
-    // (keywords includes "Class"), item.class is the name of what they ARE —
+    // (keywords includes "Class"), item.class is the name of what they ARE;
     // not a prerequisite. Only check item.class as a prereq for non-class feats.
     if (item.class && !item.keywords?.includes("Class")) {
-        // item.class is a slug (e.g. "type-ace" or "type-ace-bug"). Check against:
-        //  - itemSlugs: system.slug values on owned items
-        //  - itemNameSlugs: sluggify(item.name) for owned items, plus sluggified
-        //    base names (parenthetical stripped) so owning "Type Ace (Bug)" matches
-        //    both class slug "type-ace-bug" AND base class slug "type-ace".
+        // item.class is a slug like "type-ace-bug". itemNameSlugs also includes stripped base
+        // slugs (e.g. "type-ace") so "Type Ace (Bug)" matches both the specific and base class.
         if (!ctx.itemNames.has(item.class) && !ctx.itemSlugs.has(item.class)
             && !ctx.itemNameSlugs?.has(item.class)) {
             return false;

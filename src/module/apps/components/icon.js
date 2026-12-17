@@ -15,7 +15,7 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
     this.#shadowRoot = this.attachShadow({ mode: "closed" });
   }
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /**
    * The HTML tag named used by this element.
@@ -23,7 +23,7 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
    */
   static tagName = "ptu-icon";
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /** @inheritDoc */
   static CSS = `
@@ -37,12 +37,12 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
     }
   `;
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /** @override */
   static observedAttributes = ["src"];
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /**
    * Cached SVG files by SRC.
@@ -50,7 +50,7 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
    */
   static #svgCache = new Map();
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /**
    * The custom element's form and accessibility internals.
@@ -58,7 +58,7 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
    */
   #internals;
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /**
    * Shadow root that contains the icon.
@@ -66,7 +66,7 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
    */
   #shadowRoot;
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /**
    * Path to the SVG source file.
@@ -80,14 +80,14 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
     this.setAttribute("src", src);
   }
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /** @inheritDoc */
   _adoptStyleSheet(sheet) {
     this.#shadowRoot.adoptedStyleSheets = [sheet];
   }
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /** @inheritDoc */
   connectedCallback() {
@@ -95,7 +95,7 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
     this.#setSVG(this.src);
   }
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /**
    * Fetch an SVG element from a source.
@@ -116,7 +116,7 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
     return this.#svgCache.get(src);
   }
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /**
    * Clean non-image content from the SVG.
@@ -126,12 +126,11 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
     svg.querySelectorAll("script, foreignObject").forEach(el => el.remove());
     svg.querySelectorAll("*").forEach(el => Array.from(el.attributes).forEach(attr => {
       if ( attr.name.startsWith("on") ) el.removeAttribute(attr.name);
-      // eslint-disable-next-line no-script-url
       if ( attr.value && attr.value.trim().toLowerCase().startsWith("javascript:") ) el.removeAttribute(attr.name);
     }));
   }
 
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
 
   /**
    * Set the internal contents to an SVG image at the provided path.
@@ -161,9 +160,9 @@ export default class IconElement extends AdoptedStyleSheetMixin(MaybeAdoptable) 
     } else if ( input ) input.remove();
   }
 
-  /* -------------------------------------------- */
-  /*  Event Listeners and Handlers                */
-  /* -------------------------------------------- */
+  /* --------------------------------------------------------------------- */
+  /*  Event Listeners and Handlers                                         */
+  /* --------------------------------------------------------------------- */
 
   /** @inheritDoc */
   attributeChangedCallback(name, oldValue, newValue) {

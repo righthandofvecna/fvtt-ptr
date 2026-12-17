@@ -34,7 +34,7 @@
  *     reference:   "ptu.references",
  *     spiritaction:"ptu.spirit-actions",
  *   },
- *   // PTU already registers "devMode" — reuse it
+ *   // PTU already registers "devMode"; reuse it
  *   devModeSettingKey: "devMode",
  * });
  */
@@ -48,12 +48,12 @@ import * as ptr1eGH from "./ptr1e.js";
  * Configure and register the GithubSync module with Foundry.
  *
  * Registers two settings under `config.systemId`:
- *  - `identitySettingKey` (default "github-identity") — client-scoped, hidden
- *  - "github-dev-mode" — world-scoped Boolean, visible in settings UI
+ *  - `identitySettingKey` (default "github-identity"): client-scoped, hidden
+ *  - "github-dev-mode": world-scoped Boolean, visible in settings UI
  *    (skipped if `devModeSettingKey` points to an existing setting)
  *
  * Registers a `devMode` Handlebars helper that returns the dev-mode setting
- * value (safe to call even if the helper was already registered — it will be
+ * value (safe to call even if the helper was already registered: it will be
  * overwritten with the same function).
  *
  * @param {import("./config.js").GithubSyncConfig} options
@@ -79,7 +79,7 @@ function registerGithubSync(options) {
         default: "",
     });
 
-    // Dev-mode toggle — only register if the caller hasn't provided an existing key
+    // Only register dev-mode if the caller hasn't provided an existing key.
     if (!config.devModeSettingKey) {
         game.settings.register(config.systemId, "github-dev-mode", {
             name: "GitHub Sync: Developer Mode",
@@ -90,7 +90,6 @@ function registerGithubSync(options) {
             default: false,
             requiresReload: true,
         });
-        // Patch config so the manager/sheet can read the correct key
         config.devModeSettingKey = "github-dev-mode";
     }
 

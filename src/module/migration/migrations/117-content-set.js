@@ -46,7 +46,7 @@ export class Migration117ContentSet extends MigrationBase {
             source.name = nameResult.clean;
             source.system.contentSet = nameResult.contentSet;
         } else {
-            // No suffix — ensure the field exists with default value
+            // No suffix found; ensure the field exists with default value
             source.system.contentSet ??= "";
         }
 

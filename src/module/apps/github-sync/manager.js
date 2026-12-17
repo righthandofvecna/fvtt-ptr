@@ -1,6 +1,6 @@
 /**
  * @file manager.js
- * GithubSyncManager — static utility class containing all business logic for
+ * GithubSyncManager: static utility class containing all business logic for
  * the in-Foundry GitHub commit/PR workflow.
  *
  * Ported from PTR2e's GithubManager (src/module/apps/github.ts) and made
@@ -38,9 +38,9 @@ class GithubSyncManager {
         return GithubSyncManager.#lastWarnings;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    //  Setup
-    // ─────────────────────────────────────────────────────────────────────────
+    /* --------------------------------------------------------------------- */
+    /*  Setup                                                                */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Store a resolved config object. Called once during system init.
@@ -58,8 +58,9 @@ class GithubSyncManager {
         return GithubSyncManager.#config;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    //  Document resolution
+    /* --------------------------------------------------------------------- */
+    /*  Document resolution                                                  */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Returns true if this item is eligible to be committed:
@@ -81,19 +82,6 @@ class GithubSyncManager {
         if (!item.pack) return false;
         
         return validPacks.has(item.pack);
-
-        // World item — check if it was imported from one of the valid packs.
-        // Source UUID format: "Compendium.<systemId>.<packName>.Item.<id>"
-        // const sourceId =
-        //     item.flags?.core?.sourceId ?? item._stats?.compendiumSource;
-        // if (sourceId) {
-        //     const parts = sourceId.split(".");
-        //     if (parts[0] === "Compendium" && parts.length >= 3) {
-        //         return validPacks.has(`${parts[1]}.${parts[2]}`);
-        //     }
-        // }
-
-        // return false;
     }
 
     /**
@@ -111,7 +99,8 @@ class GithubSyncManager {
         if (!journal.pack) return false;
         return journal.pack === journalPackId;
     }
-    // ─────────────────────────────────────────────────────────────────────────
+
+    /* --------------------------------------------------------------------- */
 
     /**
      * Find the compendium item that corresponds to a live world item.
@@ -173,9 +162,9 @@ class GithubSyncManager {
         return null;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    //  Diffing & merging
-    // ─────────────────────────────────────────────────────────────────────────
+    /* --------------------------------------------------------------------- */
+    /*  Diffing & merging                                                    */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Compute a clean diff between a live item and its compendium source.
@@ -221,17 +210,15 @@ class GithubSyncManager {
 
         const maintainTopLevelFields = ["_id", "_key", "_stats", "ownership", "folder", "sort"];
 
-        // Explicitly restore every top-level field that must keep its pack/GitHub
-        // value and must never be derived from or overwritten by the live world item.
-        // We do this explicitly rather than relying on mergeObject carrying them
-        // through, because `pack.getDocument().toObject()` may not expose all source
-        // fields depending on the Foundry version.
+        // Restore top-level fields that must keep their pack value and must not be
+        // overwritten by the live item. mergeObject alone may not carry them through
+        // depending on the Foundry version.
         for (const field of maintainTopLevelFields) {
             if (Object.hasOwn(packItem, field)) data[field] = packItem[field];
             else delete data[field];
         }
 
-        // flags.core.sourceId is a Foundry compendium pointer — not present in
+        // flags.core.sourceId is a Foundry compendium pointer; not present in
         // GitHub source files and meaningless outside Foundry.
         if (data.flags?.core?.sourceId) delete data.flags.core.sourceId;
         if (fu.isEmpty(data.flags?.core)) delete data.flags?.core;
@@ -291,9 +278,9 @@ class GithubSyncManager {
         return GithubSyncManager.config.diffCleanup(diff, packJournalData);
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    //  Commit flow
-    // ─────────────────────────────────────────────────────────────────────────
+    /* --------------------------------------------------------------------- */
+    /*  Commit flow                                                          */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Thin wrapper so this method can be used as an AppV2 sheet action where
@@ -314,7 +301,7 @@ class GithubSyncManager {
      *     (merge/diff → transform → validateDocument).
      *  4. Aggregate all errors and warnings across every blob.
      *     Unresolvable/non-compendium UUID references become warnings.
-     *  5. If ANY errors exist: show them and abort — nothing is staged.
+     *  5. If ANY errors exist: show them and abort; nothing is staged.
      *  6. Stage all blobs (primary first, dependencies silently).
      *  7. Open the commit manager UI.
      *
@@ -326,7 +313,7 @@ class GithubSyncManager {
 
         if (!GithubSyncManager.isCommittableItem(document)) {
             ui.notifications.error(
-                `Cannot commit this item to GitHub — it must be imported from or opened directly from a supported compendium pack.`
+                `Cannot commit this item to GitHub; it must be imported from or opened directly from a supported compendium pack.`
             );
             return;
         }
@@ -359,11 +346,11 @@ class GithubSyncManager {
         if (button) button.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Committing…`;
         try {
 
-        // ── Authenticate first, before any server document fetches ──────────────────
+        // Authenticate first, before any server document fetches
         const identity = await GithubSyncManager.#ensureAuthenticated();
         if (!identity) return; // #ensureAuthenticated already notified
 
-        // ── Resolve transitive dependencies ───────────────────────────────────
+        // Resolve transitive dependencies
         const { committable, invalid } = await GithubSyncManager.#collectReferencedItems(
             document,
             new Set([document.uuid]),
@@ -385,7 +372,7 @@ class GithubSyncManager {
             return;
         }
 
-        // ── Prepare all blobs upfront (no staging yet) ────────────────────────
+        // Prepare all blobs upfront (no staging yet)
         let primaryBlob;
         try {
             primaryBlob = await GithubSyncManager.#prepareItemBlob(document);
@@ -413,7 +400,7 @@ class GithubSyncManager {
             if (blob) depBlobs.push({ item: dep, blob });
         }
 
-        // ── Aggregate validation results ──────────────────────────────────────
+        // Aggregate validation results
         const allErrors = [
             ...primaryBlob.errors,
             ...invalid.map(({uuid, originName, originUuid}) =>
@@ -433,14 +420,14 @@ class GithubSyncManager {
 
         if (allErrors.length) {
             for (const err of allErrors) ui.notifications.error(err);
-            return; // abort — nothing staged
+            return; // abort; nothing staged
         }
 
         GithubSyncManager.#lastWarnings = allWarnings;
 
-        // ── Stage all blobs ───────────────────────────────────────────────────
+        // Stage all blobs
         if (primaryBlob.data === null) {
-            ui.notifications.info("No changes detected — nothing to commit.");
+            ui.notifications.info("No changes detected; nothing to commit.");
             return;
         }
 
@@ -493,7 +480,7 @@ class GithubSyncManager {
     static async commitJournalToGithub(journal, button = null) {
         if (!GithubSyncManager.isCommittableJournal(journal)) {
             ui.notifications.error(
-                "Cannot commit this journal to GitHub — it must be opened directly from the configured journals compendium pack."
+                "Cannot commit this journal to GitHub; it must be opened directly from the configured journals compendium pack."
             );
             return;
         }
@@ -505,7 +492,7 @@ class GithubSyncManager {
         }
         try {
 
-        // ── Authenticate first, before any server document fetches ──────────────────
+        // Authenticate first, before any server document fetches
         const identity = await GithubSyncManager.#ensureAuthenticated();
         if (!identity) return; // #ensureAuthenticated already notified
 
@@ -527,7 +514,7 @@ class GithubSyncManager {
         GithubSyncManager.#lastWarnings = blob.warnings;
 
         if (blob.data === null) {
-            ui.notifications.info("No changes detected — nothing to commit.");
+            ui.notifications.info("No changes detected; nothing to commit.");
             return;
         }
 
@@ -548,7 +535,7 @@ class GithubSyncManager {
 
     /**
      * Validate a document (and all its transitive referenced dependencies)
-     * against the full commit pipeline — without staging anything.
+     * against the full commit pipeline without staging anything.
      *
      * Useful from macros or the console to pre-check an item before committing:
      *   `await game.ptu.github.validateItem(item)`
@@ -616,8 +603,8 @@ class GithubSyncManager {
      * @param {Item} document   The item whose references to collect
      * @param {Set<string>} visited  UUID strings already visited (cycle guard)
      * @returns {Promise<{ committable: Item[], invalid: string[] }>}
-     *   `committable` — resolved items that can be committed.
-     *   `invalid`     — UUIDs that could not be resolved or are not in a known pack.
+     *   `committable` :: resolved items that can be committed.
+     *   `invalid`     :: UUIDs that could not be resolved or are not in a known pack.
      */
     /**
      * Recursively collect all transitive documents referenced by `document`.
@@ -629,8 +616,8 @@ class GithubSyncManager {
      * @param {string} originName    Name of the referencing item (for error context)
      * @param {string} originUuid    UUID of the referencing item (for error context)
      * @returns {Promise<{ committable: Item[], invalid: Array<{uuid: string, originName: string, originUuid: string}> }>}
-     *   `committable` — resolved items that can be committed.
-     *   `invalid`     — objects with uuid, originName, originUuid for missing/invalid references.
+     *   `committable` :: resolved items that can be committed.
+     *   `invalid`     :: objects with uuid, originName, originUuid for missing/invalid references.
      */
     static async #collectReferencedItems(document, visited, originName, originUuid) {
         const { getReferencedDocuments } = GithubSyncManager.config;
@@ -672,7 +659,7 @@ class GithubSyncManager {
      * @param {Item} item
      * @returns {Promise<{ data: object, diff: object, errors: string[], warnings: string[] }|null>}
      *   Returns `null` if a hard infrastructure error (e.g. pack not found)
-     *   prevented preparation — in which case a user-facing notification has
+     *   prevented preparation, in which case a user-facing notification has
      *   already been shown.
      */
     static async #prepareItemBlob(item) {
@@ -689,7 +676,7 @@ class GithubSyncManager {
 
         let data, diff;
         if (!serverData) {
-            // New item — not on the server yet
+            // New item, not on the server yet
             data = GithubSyncManager.#stripMetadata(item.toObject());
             diff = {};
         } else {
@@ -698,7 +685,7 @@ class GithubSyncManager {
             diff = GithubSyncManager.getDiffableItem(itemData, serverData);
 
             if (fu.isEmpty(diff)) {
-                // No changes — skip this item silently
+                // No changes, skip this item silently
                 return { data: null, diff: null, errors: [], warnings: [] };
             }
 
@@ -765,7 +752,7 @@ class GithubSyncManager {
 
         let data, diff;
         if (!serverData) {
-            // New journal — not on the server yet
+            // New journal, not on the server yet
             data = GithubSyncManager.#stripJournalMetadata(journal.toObject());
             diff = {};
         } else {
@@ -863,15 +850,15 @@ class GithubSyncManager {
     /** Open the commit manager UI (lazily, to avoid circular imports). */
     static #openSheet() {
         if (!GithubSyncManager.SheetClass) {
-            console.warn("GithubSync | SheetClass not set — cannot open commit manager UI.");
+            console.warn("GithubSync | SheetClass not set; cannot open commit manager UI.");
             return;
         }
         new GithubSyncManager.SheetClass().render(true);
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    //  Identity / authentication
-    // ─────────────────────────────────────────────────────────────────────────
+    /* --------------------------------------------------------------------- */
+    /* Identity / authentication                                             */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Resolve (or generate) the user's identity token.
@@ -887,7 +874,7 @@ class GithubSyncManager {
      */
     /**
      * Ensure the user is authenticated with GitHub before making any server
-     * document fetches. Calls GET /auth — a lightweight endpoint that returns
+     * document fetches. Calls GET /auth, a lightweight endpoint that returns
      * { success: true } if the identity is GitHub-linked, or { auth_url } if
      * OAuth is required. Polls until auth completes or times out.
      *
@@ -923,10 +910,10 @@ class GithubSyncManager {
             if (json.auth_url) {
                 if (retries === 0) {
                     window.open(json.auth_url, "_blank");
-                    ui.notifications.info("GitHub sign-in required — complete authentication in the browser window that just opened.");
+                    ui.notifications.info("GitHub sign-in required; complete authentication in the browser window that just opened.");
                 }
                 if (retries >= 60) {
-                    ui.notifications.error("GitHub authentication timed out — please try again.");
+                    ui.notifications.error("GitHub authentication timed out; please try again.");
                     return null;
                 }
                 retries++;
@@ -935,7 +922,7 @@ class GithubSyncManager {
             }
 
             if (!response.ok || !json.success) {
-                ui.notifications.error("GitHub authentication failed — please try again.");
+                ui.notifications.error("GitHub authentication failed; please try again.");
                 return null;
             }
 
@@ -968,7 +955,7 @@ class GithubSyncManager {
 
             if (resp.status === 202) return stored;
             if (resp.status === 200) {
-                // Token is stale — clear and fall through to re-identify
+                // Token is stale; clear and fall through to re-identify
                 await game.settings.set(systemId, identitySettingKey, "");
             } else {
                 const body = await resp.text().catch(() => "(unreadable)");
@@ -1023,9 +1010,9 @@ class GithubSyncManager {
         return null;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    //  API calls
-    // ─────────────────────────────────────────────────────────────────────────
+    /* --------------------------------------------------------------------- */
+    /*  API calls                                                            */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Fetch the server's current version of a document from the GitHub source
@@ -1161,7 +1148,7 @@ class GithubSyncManager {
             return { success: true, blobs: [] };
         }
         if (!result.success) {
-            // 404 means no pending commit — treat as empty, not an error
+            // 404 means no pending commit; treat as empty, not an error
             if (result.status === 404) {
                 ui.notifications.info("Nothing sent to the server: it may already be up to date?", { permanent: true });
                 return { success: true, blobs: [] };
@@ -1173,9 +1160,9 @@ class GithubSyncManager {
         return result;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    //  Internal helpers
-    // ─────────────────────────────────────────────────────────────────────────
+    /* --------------------------------------------------------------------- */
+    /*  Internal helpers                                                     */
+    /* --------------------------------------------------------------------- */
 
     /**
      * POST to `{apiUrl}/commit` with identity header. If the server responds
@@ -1183,7 +1170,7 @@ class GithubSyncManager {
      *
      * @param {string} identity   Decoded identity token
      * @param {object} body       JSON-serialisable request body
-     * @param {boolean} [retry]   Internal — true on the second attempt
+     * @param {boolean} [retry]   Internal; true on the second attempt
      * @returns {Promise<object|null>}
      */
     static async #authenticatedFetch(identity, body, retries = 0) {
@@ -1213,7 +1200,7 @@ class GithubSyncManager {
         // Server requests GitHub OAuth before it can proceed
         if (json.auth_url) {
             if (retries >= 60) {
-                ui.notifications.error("GitHub authentication timed out — please try again.");
+                ui.notifications.error("GitHub authentication timed out; please try again.");
                 return null;
             }
             // Poll every 5 seconds until the server's OAuth callback has completed.

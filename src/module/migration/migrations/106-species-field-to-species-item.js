@@ -27,7 +27,6 @@ export class Migration106SpeciesFieldToSpeciesItem extends MigrationBase {
 
                 delete actor.system.species;
                 actor.system["-=species"] = null;
-                return;
             }
         }
     }

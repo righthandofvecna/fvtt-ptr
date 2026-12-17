@@ -17,7 +17,9 @@ export class PTUSessionTracker {
      */
     static BASE_COSTS = [3, 3, 3, 6, 12];
 
-    // ─── Tracking ────────────────────────────────────────────────────────────
+    /* --------------------------------------------------------------------- */
+    /*  Tracking                                                             */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Record a Pokémon as interacted with this session.
@@ -61,7 +63,9 @@ export class PTUSessionTracker {
         game.settings.set("ptu", this.SETTING, []);
     }
 
-    // ─── Friendship maths ─────────────────────────────────────────────────────
+    /* --------------------------------------------------------------------- */
+    /*  Friendship math                                                      */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Returns the FP-cost multiplier based on the lowest friendship the Pokémon
@@ -127,7 +131,7 @@ export class PTUSessionTracker {
                 fp = 0;
                 friendship = Math.min(5, friendship + 1);
             } else {
-                fp = Math.max(0, fp); // clamp — FP cannot be negative
+                fp = Math.max(0, fp); // FP cannot be negative
             }
         } else {
             fp = Math.max(0, fp);

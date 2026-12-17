@@ -56,7 +56,7 @@ export const ContentSetRedirects = {
                     const uuid = `Compendium.${pack.collection}.Item.${entry._id}`;
 
                     if (!contentSet) {
-                        // Base PTU item — register its slug → UUID
+                        // Base PTU item; register its slug -> UUID
                         if (slug) baseSlugToUUID.set(slug, uuid);
                     } else if (activeSetKeys.includes(contentSet) && replacesSlug) {
                         overrideItems.push({ contentSet, replacesSlug, uuid });

@@ -195,7 +195,7 @@ function formatEffectHtml(rawEffect) {
 
 /**
  * Sort class features: fewest total prerequisites first, then alphabetically.
- * Topological order is enforced — a feat never appears before its class-feature prerequisites.
+ * Topological order is enforced; a feat never appears before its class-feature prerequisites.
  * The class feat's own name is ignored as an intra-class prerequisite.
  *
  * @param {object[]} features
@@ -206,7 +206,7 @@ function formatEffectHtml(rawEffect) {
 function sortClassFeatures(features, featByName, classFeatNameLc) {
     const nameSet = new Set(features.map(f => f.name.toLowerCase()));
 
-    /** True if prereqStr is an intra-class feature dependency. */
+    /** @type {function(string): boolean} */
     function isIntraClassPrereq(prereqStr) {
         if (prereqStr.toLowerCase() === classFeatNameLc) return false;
         const linked = featByName.get(prereqStr.toLowerCase());
@@ -227,11 +227,7 @@ function sortClassFeatures(features, featByName, classFeatNameLc) {
     }
 
     // Priority: fewest effective prerequisites first, then alphabetical name.
-    // Exact class-feat-name prerequisites count as 0 (implicit for all class features).
-    // "N Classname Features" prerequisites count as N.
-    // Skill prerequisites count as 1 + a fractional offset by rank:
-    //   Novice 1.01, Adept 1.02, Expert 1.03, Master 1.04
-    // Everything else counts as 1.
+    // Skill prerequisites count as 1 + a fractional rank offset (novice 0.01, adept 0.02, etc.).
     const SKILL_TIER_BONUS = { novice: 0.01, adept: 0.02, expert: 0.03, master: 0.04 };
 
     function prereqWeight(prereqStr) {
@@ -331,7 +327,6 @@ async function buildClassSummaryElement(rawClassName) {
     const needsCount = allItems.length - automatedCount;
     const pct = allItems.length > 0 ? Math.round((automatedCount / allItems.length) * 100) : 0;
 
-    // ── Class heading ─────────────────────────────────────────────────────────
     const header = document.createElement("div");
     header.classList.add("class-summary-header");
 
@@ -340,7 +335,7 @@ async function buildClassSummaryElement(rawClassName) {
     titleEl.textContent = classFeat.name;
     header.appendChild(titleEl);
 
-    // Automation — simple text line, no bar
+    // Automation: simple text line, no bar
     const autoText = document.createElement("p");
     autoText.classList.add("automation-text");
     autoText.innerHTML =
@@ -350,10 +345,8 @@ async function buildClassSummaryElement(rawClassName) {
     header.appendChild(autoText);
     container.appendChild(header);
 
-    // ── Class feat entry ──────────────────────────────────────────────────────
     container.appendChild(await buildFeatureEntry(classFeat, true));
 
-    // ── Class features ────────────────────────────────────────────────────────
     if (classFeatures.length > 0) {
         const featuresSection = document.createElement("div");
         featuresSection.classList.add("class-features-section");
@@ -383,7 +376,6 @@ async function buildFeatureEntry(feat, isClassFeat) {
     entry.classList.add("class-feature-entry");
     if (isClassFeat) entry.classList.add("class-feat-entry");
 
-    // ── Heading row: clickable feature name + automation badge ────────────────
     const headRow = document.createElement("div");
     headRow.classList.add("feature-head-row");
 
@@ -409,7 +401,6 @@ async function buildFeatureEntry(feat, isClassFeat) {
     headRow.appendChild(autoBadge);
     entry.appendChild(headRow);
 
-    // ── Metadata stack: [Tags], Prerequisites, Frequency – Action ─────────────
     const tags = getBookTags(feat);
     const prereqs = feat.prerequisites.filter(Boolean);
     const freqText = formatFrequency(feat);
@@ -445,7 +436,6 @@ async function buildFeatureEntry(feat, isClassFeat) {
         entry.appendChild(meta);
     }
 
-    // ── Description ───────────────────────────────────────────────────────────
     if (feat.effect) {
         const desc = document.createElement("div");
         desc.classList.add("feature-desc");

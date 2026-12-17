@@ -27,7 +27,7 @@ class PTUKeywordJournalPageSheet extends foundry.appv1.sheets.JournalTextPageShe
     async getData(options = {}) {
         const data = await super.getData(options);
 
-        // Disable collaborative editing — keyword pages are GM-authored content
+        // Disable collaborative editing; keyword pages are GM-authored content
         // and the collaboration ProseMirror plugin requires DOM layout that our
         // custom template doesn't provide, causing console errors.
         if (data.editor) data.editor.collaborate = false;
@@ -186,7 +186,7 @@ class KeywordRuleElementDialog extends HandlebarsApplicationMixin(ApplicationV2)
 
         for (const el of form.elements) {
             if (!el.name) continue;
-            // Skip unchecked radio buttons — only the checked one should contribute
+            // Skip unchecked radio buttons -- only the checked one should contribute
             if (el.type === "radio" && !el.checked) continue;
 
             let value = el.type === "checkbox" ? el.checked : el.value;
@@ -196,7 +196,7 @@ class KeywordRuleElementDialog extends HandlebarsApplicationMixin(ApplicationV2)
             }
 
             if (el.name === wholeRuleKey) {
-                wholeRuleValue = value; // Default textarea — the entire rule as a JSON string
+                wholeRuleValue = value; // Default textarea -- the entire rule as a JSON string
             } else if (el.name.startsWith(prefix)) {
                 const fieldPath = el.name.slice(prefix.length);
                 foundry.utils.setProperty(ruleData, fieldPath, value);
@@ -208,7 +208,7 @@ class KeywordRuleElementDialog extends HandlebarsApplicationMixin(ApplicationV2)
         this._isSaving = true;
         try {
             if (wholeRuleValue !== null) {
-                // Default textarea template — treat the whole value as JSON for the rule
+                // Default textarea template -- treat the whole value as JSON for the rule
                 try {
                     rules[this.index] = JSON.parse(wholeRuleValue);
                 } catch (err) {
@@ -217,7 +217,7 @@ class KeywordRuleElementDialog extends HandlebarsApplicationMixin(ApplicationV2)
                 }
             } else {
                 rules[this.index] = foundry.utils.mergeObject(rules[this.index] ?? {}, ruleData);
-                // NOTE: Do NOT call _ruleForm._updateObject here — that method
+                // NOTE: Do NOT call _ruleForm._updateObject here -- that method
                 // converts Tagify-formatted data (e.g. [{value:"x"}] → ["x"]),
                 // but Tagify is not initialized in this dialog so the selectors/
                 // predicate fields are already in their final plain-JS format.

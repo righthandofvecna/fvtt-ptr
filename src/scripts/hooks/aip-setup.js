@@ -20,23 +20,6 @@ export const AutocompleteInlinePropertiesSetup = {
                             // Add more field configs if necessary
                         ]
                     },
-                    // {
-                    //     name: "PTUItemSheet", // this _must_ be the class name of the `Application` you want it to apply to
-                    //     fieldConfigs: [
-                    //         {
-                    //             selector: `input.selectors`,
-                    //             showButton: true,
-                    //             allowHotkey: true,
-                    //             dataMode: DATA_MODE.CUSTOM,
-                    //             customDataGetter: [
-                    //                 "initiative",
-                    //                 "attack-roll",
-                    //                 "damage-roll"
-                    //             ]
-                    //         },
-                    //         // Add more field configs if necessary
-                    //     ]
-                    // }
                 ]
             };
         

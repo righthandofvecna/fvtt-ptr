@@ -600,7 +600,7 @@ function CreateWeightedBag() {
     }
 
     bag.getRandom = function () {
-        var r = Math.random() * bag.accumulatedWeight;
+        const r = Math.random() * bag.accumulatedWeight;
         return bag.entries.find(function (entry) {
             return entry.accumulatedWeight >= r;
         }).object;

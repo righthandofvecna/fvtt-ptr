@@ -230,10 +230,6 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      */
     onDelete(actorUpdates) {};
 
-    /* -------------------------------------------- */
-
-    /* Base Implementations */
-
     /**
      * Resolve injected properties across a list of selector strings, filtering out blanks.
      * @param {string[]} [selectors]

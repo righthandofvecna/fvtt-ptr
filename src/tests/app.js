@@ -72,7 +72,6 @@ export class PTUTestApp extends HandlebarsApplicationMixin(ApplicationV2) {
     _isRunning = false;
     _runner = new TestRunner();
 
-    // ---------- public API ----------
 
     /**
      * Programmatically run all tests (can be called before or after rendering).
@@ -82,7 +81,6 @@ export class PTUTestApp extends HandlebarsApplicationMixin(ApplicationV2) {
         await this._runTests(TestRegistry.all);
     }
 
-    // ---------- internal ----------
 
     async _runTests(entries) {
         if (this._isRunning) return;
@@ -108,7 +106,6 @@ export class PTUTestApp extends HandlebarsApplicationMixin(ApplicationV2) {
         return `${entry.category}::${entry.name}`;
     }
 
-    // ---------- AppV2 overrides ----------
 
     /** @override */
     async _prepareContext(options) {

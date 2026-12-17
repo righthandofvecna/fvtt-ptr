@@ -201,7 +201,7 @@ class CombatXPDialog extends FormApplication {
     }
 
     /**
-     * Mulberry32 PRNG — returns a function that produces floats in [0, 1).
+     * Mulberry32 PRNG, returns a function that produces floats in [0, 1).
      * @param {number} seed
      * @returns {() => number}
      */

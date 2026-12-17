@@ -1,5 +1,5 @@
 /**
- * Integration tests for Pokémon generation — covering getMinLevelFromPredicate
+ * Integration tests for Pokémon generation -- covering getMinLevelFromPredicate
  * and the PokemonGenerator evolution-selection logic.
  */
 import { TestRegistry } from "../registry.js";
@@ -9,9 +9,7 @@ import { PokemonGenerator } from "../../module/actor/pokemon/generator.js";
 
 const CATEGORY = "generation";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// getMinLevelFromPredicate — unit-style checks
-// ─────────────────────────────────────────────────────────────────────────────
+// getMinLevelFromPredicate; unit-style checks
 
 TestRegistry.register(CATEGORY, "getMinLevelFromPredicate | empty array returns 1", () => {
     assertEqual(getMinLevelFromPredicate([]), 1, "Empty predicate should return 1");
@@ -44,12 +42,10 @@ TestRegistry.register(CATEGORY, "getMinLevelFromPredicate | nested or-predicate 
     assertEqual(getMinLevelFromPredicate(predicate), 8, "Should extract level from nested or-predicate");
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// PokemonGenerator — evolution selection (Weedle → Kakuna → Beedrill chain)
-// ─────────────────────────────────────────────────────────────────────────────
+// PokemonGenerator: evolution selection (Weedle → Kakuna → Beedrill chain)
 
 /**
- * Helper — load a species from the compendium and run the generator at the
+ * Helper; load a species from the compendium and run the generator at the
  * given level. Returns the generator after prepare() completes.
  * @param {string} speciesName
  * @param {number} level

@@ -1,5 +1,7 @@
 {
     "less.compile": {
         "main": ["main.less"]
-    }
+    },
+    "eslint.useFlatConfig": true,
+    "eslint.validate": ["javascript"]
 }

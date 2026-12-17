@@ -1,11 +1,11 @@
 /**
  * @file sheet.js
- * GithubSyncSheet — ApplicationV2 window for the "GitHub Commit Manager" UI.
+ * GithubSyncSheet: ApplicationV2 window for the "GitHub Commit Manager" UI.
  *
  * Ported from PTR2e's GithubSheet and made generic. The template path is
  * derived from the GithubSyncManager config so it works in any system.
  *
- * This is a standalone dialog window and does NOT extend any item sheet — it
+ * This is a standalone dialog window and does NOT extend any item sheet; it
  * is safe to use with systems that still use AppV1 item sheets (Foundry v13
  * supports both APIs simultaneously).
  */

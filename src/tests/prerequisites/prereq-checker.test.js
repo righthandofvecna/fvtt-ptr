@@ -12,7 +12,6 @@ import { sluggify } from "../../util/misc.js";
 
 const CATEGORY = "prerequisites";
 
-// ─── Context helpers ──────────────────────────────────────────────────────────
 
 /**
  * Build a minimal prereq context.
@@ -61,7 +60,6 @@ function makeCtx({ level = 10, skills = {}, itemNames = [], itemSlugs = [], type
     };
 }
 
-// ─── Empty / trivial ─────────────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | Empty string is always met", () => {
     assert(checkSinglePrereq("", makeCtx()), "Empty prerequisite should always pass");
@@ -75,7 +73,6 @@ TestRegistry.register(CATEGORY, "Prereq | Unrecognised text returns false", () =
     );
 });
 
-// ─── Level checks ─────────────────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | Level X met when actor level >= X", () => {
     const ctx = makeCtx({ level: 10 });
@@ -84,7 +81,6 @@ TestRegistry.register(CATEGORY, "Prereq | Level X met when actor level >= X", ()
     assert(!checkSinglePrereq("Level 11", ctx), "Level 11 should not be met at level 10");
 });
 
-// ─── Single skill rank ────────────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | Single skill rank met when skill value >= rank", () => {
     const ctx = makeCtx({ skills: { intuition: 6, combat: 4 } });
@@ -98,7 +94,6 @@ TestRegistry.register(CATEGORY, "Prereq | Master Pokémon Education met when pok
     assert(checkSinglePrereq("Master Pokémon Education", ctx), "Master Pokémon Education should be met at rank 6");
 });
 
-// ─── OR skill prerequisites (regression for rank-prefix stripping bug) ────────
 
 TestRegistry.register(
     CATEGORY,
@@ -138,7 +133,6 @@ TestRegistry.register(
     }
 );
 
-// ─── AND skill prerequisites ──────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | Skill AND requires all skills to meet rank", () => {
     const ctxBoth = makeCtx({ skills: { intuition: 6, combat: 6 } });
@@ -153,7 +147,6 @@ TestRegistry.register(CATEGORY, "Prereq | Skill AND requires all skills to meet 
     );
 });
 
-// ─── "Any N Skills at RANK" ───────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'Any N Skills at RANK' counts all qualifying skills", () => {
     // Give 3 skills at Master (6) and 2 at lower ranks
@@ -166,7 +159,6 @@ TestRegistry.register(CATEGORY, "Prereq | 'Any N Skills at RANK' counts all qual
     assert(checkSinglePrereq("One Skill at Master", ctx), "One Skill at Master: met with 3 master skills");
 });
 
-// ─── Multi-skill OR with same rank (real game format) ────────────────────────
 
 TestRegistry.register(
     CATEGORY,
@@ -180,10 +172,9 @@ TestRegistry.register(
         assert(checkSinglePrereq("Adept Command or Guile or Pokémon Education", onlyPokEd), "Met via pokemonEd=4");
         assert(!checkSinglePrereq("Adept Command or Guile or Pokémon Education", noneAdept), "Not met (none at Adept)");
     },
-    { description: "Real game format: 'Adept X or Y or Z' — all share the same rank." }
+    { description: "Real game format: 'Adept X or Y or Z' -- all share the same rank." }
 );
 
-// ─── "N of SKILLS at RANK" (real game format) ────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'Two of X or Y at Novice' requires owning two at that rank", () => {
     // Real example: "Two of Charm or Command or Guile or Intuition or Intimidate at Novice"
@@ -216,7 +207,7 @@ TestRegistry.register(CATEGORY, "Prereq | 'N of SKILLS at RANK or higher' suffix
 });
 
 TestRegistry.register(CATEGORY, "Prereq | Category skill check matches skills by i18n label", () => {
-    // "An Education Skill at Master Rank" — any skill whose label contains "education"
+    // "An Education Skill at Master Rank" -- any skill whose label contains "education"
     // pokemonEd localizes to "Pokémon Education", generalEd to "General Education", etc.
     const ctxMet    = makeCtx({ skills: { pokemonEd: 6 } });
     const ctxNotMet = makeCtx({ skills: { pokemonEd: 4 } });
@@ -230,7 +221,6 @@ TestRegistry.register(CATEGORY, "Prereq | Category skill check matches skills by
     );
 });
 
-// ─── "N of FEAT1 or FEAT2 ..." ───────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'N of Feat1 or Feat2' requires owning at least N items", () => {
     const ctxTwo = makeCtx({ itemNames: ["Alpha Strike", "Beta Pulse"] });
@@ -249,7 +239,6 @@ TestRegistry.register(CATEGORY, "Prereq | 'N of Feat1 or Feat2' requires owning 
     );
 });
 
-// ─── General OR clause (feat items) ──────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | General OR between item names (non-skill)", () => {
     const ctx = makeCtx({ itemNames: ["Feat Beta"] });
@@ -257,7 +246,6 @@ TestRegistry.register(CATEGORY, "Prereq | General OR between item names (non-ski
     assert(!checkSinglePrereq("Feat Alpha or Feat Gamma", ctx), "OR: NOT met when actor has neither option");
 });
 
-// ─── Item name / slug check ───────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | Item name match is case/diacritic-insensitive", () => {
     const ctx = makeCtx({ itemNames: ["Battle Intuition"] });
@@ -277,7 +265,6 @@ TestRegistry.register(CATEGORY, "Prereq | Specific parenthetical does NOT match 
     );
 });
 
-// ─── meetsPrereqsWithContext ──────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "meetsPrereqsWithContext | no prerequisites always passes", () => {
     const ctx = makeCtx();
@@ -328,7 +315,6 @@ TestRegistry.register(CATEGORY, "checkSinglePrereq | base class prereq text sati
     assert(!checkSinglePrereq("Type Ace (Ice)", ctx), "Prereq 'Type Ace (Ice)' NOT met when actor only owns 'Type Ace (Bug)'");
 });
 
-// ─── Type-Linked Class prerequisites ────────────────────────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'A Type-Linked Class' matches any Type Linked keyword", () => {
     const ctxGeneric  = makeCtx({ typeLinkedKeywords: ["Type Linked"] });
@@ -348,7 +334,6 @@ TestRegistry.register(CATEGORY, "Prereq | 'A Water-Type-Linked Class' matches on
     assert(!checkSinglePrereq("A Water-Type-Linked Class", ctxGeneric),"NOT met when actor only has generic 'Type Linked'");
 });
 
-// ─── Typed Pokémon prerequisites ─────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'N [Different] TYPE Type Pokemon' counts typed pokémon", () => {
     const ctx = makeCtx({ typedPokemonCounts: { Dark: 2, Water: 1 } });
@@ -360,7 +345,6 @@ TestRegistry.register(CATEGORY, "Prereq | 'N [Different] TYPE Type Pokemon' coun
     assert(!checkSinglePrereq("1 Fire Type Pokemon", ctx),             "1 Fire NOT met with 0 fire pokémon");
 });
 
-// ─── Typed Pokémon prerequisites ──────────────────────────────────────────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'N Pokémon with STAT of AMOUNT' checks stat totals", () => {
     // Trainer has 3 pokémon with atk totals: 120, 90, 75
@@ -376,7 +360,6 @@ TestRegistry.register(CATEGORY, "Prereq | 'N Pokémon with STAT of AMOUNT' check
     // Unknown stat name should assume met
     assert( !checkSinglePrereq("1 Pokémon with Wizardry of 9000", ctx), "Unknown stat assumes unmet");
 });
-// ─── Class feature count prerequisites ────────────────────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'N CLASS Features' counts items by system.class", () => {
     // Actor has 5 Skirmisher features and 3 Type Ace features
@@ -399,7 +382,6 @@ TestRegistry.register(CATEGORY, "Prereq | 'N TYPE ACE (FIRE) Features' also coun
     assert( checkSinglePrereq("3 Type Ace Features", ctxBase),         "3 Type Ace Features: met with 3");
 });
 
-// ─── Friendship Pokémon prerequisites ─────────────────────────────────────────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'N Friendship X Pokemon' counts pokémon with friendship >= X", () => {
     // 3 pokémon with friendship 5, 4, 2
@@ -417,7 +399,6 @@ TestRegistry.register(CATEGORY, "Prereq | 'N Friendship X Pokemon' counts pokém
     );
 });
 
-// ─── Keyword tag prerequisites ────────────────────────────────────────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'N Features with the [KEYWORD] tag' counts items by keyword", () => {
     const ctx = makeCtx({ featuresByKeyword: { Orders: 3, Branch: 1 } });
@@ -429,7 +410,6 @@ TestRegistry.register(CATEGORY, "Prereq | 'N Features with the [KEYWORD] tag' co
     assert( checkSinglePrereq("at least two Features with the [Orders] Tag", ctx),
         "'at least two': met");
 });
-// ─── "All A or B options" grouped prerequisites ───────────────────────────────────────────────────────
 
 TestRegistry.register(CATEGORY, "Prereq | 'All A or B options' – A group satisfied passes", () => {
     // Simulates: all A-options pass, B-options are not checked

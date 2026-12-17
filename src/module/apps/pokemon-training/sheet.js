@@ -189,7 +189,6 @@ class PTUPokemonTrainingSheet extends FormApplication {
 
         // Otherwise the actor is our trainer
         this.trainer = actor;
-        return;
     }
 
     #loadFolders(strict) {

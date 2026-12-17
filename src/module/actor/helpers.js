@@ -19,9 +19,7 @@ function calcBaseStats(stats, speciesData, nature, baseStatModifier, ignoreStage
 
 function _calcBaseStat(speciesData, nature, statKey) {
     if (speciesData == null) return 0;
-    return true ?
-        _fetchSpecieStat(speciesData, statKey) :
-        _calculateStatWithNature(nature, statKey, _fetchSpecieStat(speciesData, statKey));
+    return _fetchSpecieStat(speciesData, statKey);
 }
 
 function _fetchSpecieStat(specie, stat) {
@@ -48,12 +46,10 @@ function calculateOldStatTotal(levelUpPoints, stats, { twistedPower, ignoreStage
 
         if ((value["stage"]?.value + value["stage"]?.mod) > 0) {
             value["total"] = Math.floor(sub * (value["stage"]?.value + value["stage"]?.mod) * 0.2 + sub);
+        } else if (key == "hp") {
+            value["total"] = sub;
         } else {
-            if (key == "hp") {
-                value["total"] = sub;
-            } else {
-                value["total"] = Math.ceil(sub * (value["stage"]?.value + value["stage"]?.mod) * 0.1 + sub);
-            }
+            value["total"] = Math.ceil(sub * (value["stage"]?.value + value["stage"]?.mod) * 0.1 + sub);
         }
     }
 
@@ -323,12 +319,10 @@ function calculatePTStatTotal(levelUpPoints, level, stats, { twistedPower, ignor
 
         if ((value["stage"]?.value + value["stage"]?.mod) > 0) {
             value["total"] = Math.floor(sub * (value["stage"]?.value + value["stage"]?.mod) * 0.2 + sub);
+        } else if (key == "hp") {
+            value["total"] = sub;
         } else {
-            if (key == "hp") {
-                value["total"] = sub;
-            } else {
-                value["total"] = Math.ceil(sub * (value["stage"]?.value + value["stage"]?.mod) * 0.1 + sub);
-            }
+            value["total"] = Math.ceil(sub * (value["stage"]?.value + value["stage"]?.mod) * 0.1 + sub);
         }
     }
 

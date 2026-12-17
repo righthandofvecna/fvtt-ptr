@@ -101,7 +101,7 @@ class MigrationSummary extends Application {
                 this.options.troubleshoot = false;
                 this.render(false);
             } catch {
-                return;
+                // ignore re-migration errors
             }
         });
 

@@ -40,7 +40,7 @@ export const RenderChatMessage = {
 
                     if (!originActor?.synthetics?.applyEffects) return;
 
-                    // Use the domains stored at send-time — this correctly handles phantom items
+                    // Use the domains stored at send-time; this correctly handles phantom items
                     // (non-materialized spirit actions) whose UUIDs cannot be resolved via fromUuid().
                     const domains = message.flags?.ptu?.context?.domains ?? ["apply-effects"];
 

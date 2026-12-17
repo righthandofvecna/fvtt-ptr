@@ -59,48 +59,46 @@ class PTUMoveDamage {
             });
             modifiers.push(modifier);
         }
-        else {
-            if(domains.includes("physical-damage")) {
-                const attackModValue = actor.system.stats.atk.total;
+        else if(domains.includes("physical-damage")) {
+            const attackModValue = actor.system.stats.atk.total;
+            const modifier = new PTUModifier({
+                slug: "physical-damage",
+                label: "Attack Stat",
+                type: move.system.type,
+                category: "Physical",
+                modifier: attackModValue,
+            })
+            modifiers.push(modifier);
+            if(actor.system.modifiers.damageBonus.physical?.total != 0) {
                 const modifier = new PTUModifier({
-                    slug: "physical-damage",
-                    label: "Attack Stat",
+                    slug: "physical-damage-bonus",
+                    label: "Damage Bonus",
                     type: move.system.type,
                     category: "Physical",
-                    modifier: attackModValue,
+                    modifier: actor.system.modifiers.damageBonus.physical.total,
                 })
                 modifiers.push(modifier);
-                if(actor.system.modifiers.damageBonus.physical?.total != 0) {
-                    const modifier = new PTUModifier({
-                        slug: "physical-damage-bonus",
-                        label: "Damage Bonus",
-                        type: move.system.type,
-                        category: "Physical",
-                        modifier: actor.system.modifiers.damageBonus.physical.total,
-                    })
-                    modifiers.push(modifier);
-                }
             }
-            else if(domains.includes("special-damage")) {
-                const specialAttackModValue = actor.system.stats.spatk.total;
+        }
+        else if(domains.includes("special-damage")) {
+            const specialAttackModValue = actor.system.stats.spatk.total;
+            const modifier = new PTUModifier({
+                slug: "special-damage",
+                label: "Special Attack Stat",
+                type: move.system.type,
+                category: "Special",
+                modifier: specialAttackModValue,
+            })
+            modifiers.push(modifier);
+            if(actor.system.modifiers.damageBonus.special?.total != 0) {
                 const modifier = new PTUModifier({
-                    slug: "special-damage",
-                    label: "Special Attack Stat",
+                    slug: "special-damage-bonus",
+                    label: "Damage Bonus",
                     type: move.system.type,
                     category: "Special",
-                    modifier: specialAttackModValue,
+                    modifier: actor.system.modifiers.damageBonus.special.total,
                 })
                 modifiers.push(modifier);
-                if(actor.system.modifiers.damageBonus.special?.total != 0) {
-                    const modifier = new PTUModifier({
-                        slug: "special-damage-bonus",
-                        label: "Damage Bonus",
-                        type: move.system.type,
-                        category: "Special",
-                        modifier: actor.system.modifiers.damageBonus.special.total,
-                    })
-                    modifiers.push(modifier);
-                }
             }
         }
 

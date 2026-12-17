@@ -87,8 +87,8 @@ class PTUCondition extends BaseEffectPTU {
 
         if (this.persistent) {
             // TODO: Add game setting to automate applying damage & rolling recovery
-            const autoApplyDamage = true ? true : false;
-            const autoRollRecovery = true ? true : false;
+            const autoApplyDamage = true;
+            const autoRollRecovery = true;
 
             if (this.persistent.formula) {
                 const roll = await this.persistent.damage().evaluate();

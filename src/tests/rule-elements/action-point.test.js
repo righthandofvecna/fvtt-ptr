@@ -21,92 +21,72 @@ const CATEGORY = "rule-elements";
 
 // ActionPoint requires trainer actors because it accesses system.ap in onCreate.
 
-// -----------------------------------------------------------------
 // afterPrepareData: registers drained entry in synthetics.apAdjustments
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "ActionPoint | registers drained entry in synthetics.apAdjustments", async () => {
     let actor = await createTestTrainer();
-    try {
-        // Use a predicate that prevents onCreate from running (it checks predicate explicitly)
-        // but afterPrepareData does NOT check predicates, so apAdjustments still gets populated.
-        await addEffectWithRules(actor, [{
-            key: "ActionPoint",
-            drainedValue: 1,
-            boundValue: 0,
-            predicate: ["action-point-test-predicate-skip-oncreate"],
-        }]);
+    // Use a predicate that prevents onCreate from running (it checks predicate explicitly)
+    // but afterPrepareData does NOT check predicates, so apAdjustments still gets populated.
+    await addEffectWithRules(actor, [{
+        key: "ActionPoint",
+        drainedValue: 1,
+        boundValue: 0,
+        predicate: ["action-point-test-predicate-skip-oncreate"],
+    }]);
 
-        actor = game.actors.get(actor.id);
+    actor = game.actors.get(actor.id);
 
-        const drained = actor.synthetics.apAdjustments?.drained ?? [];
-        assertGreaterThan(drained.length, 0,
-            "synthetics.apAdjustments.drained should have at least one entry after ActionPoint");
+    const drained = actor.synthetics.apAdjustments?.drained ?? [];
+    assertGreaterThan(drained.length, 0,
+        "synthetics.apAdjustments.drained should have at least one entry after ActionPoint");
 
-        await deleteTestActor(actor);
-    } catch (err) {
-        throw err;
-    }
+    await deleteTestActor(actor);
 });
 
-// -----------------------------------------------------------------
 // afterPrepareData: registers bound entry in synthetics.apAdjustments
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "ActionPoint | registers bound entry in synthetics.apAdjustments", async () => {
     let actor = await createTestTrainer();
-    try {
-        await addEffectWithRules(actor, [{
-            key: "ActionPoint",
-            drainedValue: 0,
-            boundValue: 2,
-            predicate: ["action-point-test-predicate-skip-oncreate"],
-        }]);
+    await addEffectWithRules(actor, [{
+        key: "ActionPoint",
+        drainedValue: 0,
+        boundValue: 2,
+        predicate: ["action-point-test-predicate-skip-oncreate"],
+    }]);
 
-        actor = game.actors.get(actor.id);
+    actor = game.actors.get(actor.id);
 
-        const bound = actor.synthetics.apAdjustments?.bound ?? [];
-        assertGreaterThan(bound.length, 0,
-            "synthetics.apAdjustments.bound should have at least one entry after ActionPoint");
+    const bound = actor.synthetics.apAdjustments?.bound ?? [];
+    assertGreaterThan(bound.length, 0,
+        "synthetics.apAdjustments.bound should have at least one entry after ActionPoint");
 
-        await deleteTestActor(actor);
-    } catch (err) {
-        throw err;
-    }
+    await deleteTestActor(actor);
 });
 
-// -----------------------------------------------------------------
 // onCreate: reduces trainer's AP value (no predicate, so onCreate fires)
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "ActionPoint | onCreate reduces trainer system.ap.value", async () => {
     let actor = await createTestTrainer();
-    try {
-        const apBefore = actor.system.ap?.value ?? 0;
+    const apBefore = actor.system.ap?.value ?? 0;
 
-        // No predicate: onCreate will fire and attempt to reduce AP.
-        await addEffectWithRules(actor, [{
-            key: "ActionPoint",
-            drainedValue: 1,
-            boundValue: 0,
-        }]);
+    // No predicate: onCreate will fire and attempt to reduce AP.
+    await addEffectWithRules(actor, [{
+        key: "ActionPoint",
+        drainedValue: 1,
+        boundValue: 0,
+    }]);
 
-        // Actor update from onCreate is async (fire-and-forget); allow the DB write to settle.
-        await new Promise(resolve => setTimeout(resolve, 200));
-        actor = game.actors.get(actor.id);
-        const apAfter = actor.system.ap?.value ?? 0;
+    // Actor update from onCreate is async (fire-and-forget); allow the DB write to settle.
+    await new Promise(resolve => setTimeout(resolve, 200));
+    actor = game.actors.get(actor.id);
+    const apAfter = actor.system.ap?.value ?? 0;
 
-        // AP value should be lower or equal.
-        if (apAfter > apBefore) {
-            throw new Error(`Expected AP to decrease or stay the same, but it went from ${apBefore} to ${apAfter}`);
-        }
-
-        await deleteTestActor(actor);
-    } catch (err) {
-        throw err;
+    // AP value should be lower or equal.
+    if (apAfter > apBefore) {
+        throw new Error(`Expected AP to decrease or stay the same, but it went from ${apBefore} to ${apAfter}`);
     }
+
+    await deleteTestActor(actor);
 });
 
-// ============================================================
 // AP cost item automation tests (use / bind / drain)
-// ============================================================
 
 /** Minimal feat system fields required for the item to be valid. */
 function minFeatSystem(apOverrides = {}) {
@@ -117,9 +97,7 @@ function minFeatSystem(apOverrides = {}) {
     };
 }
 
-// -----------------------------------------------------------------
 // Migration 122: ap.bind:false → ap.type:"use"
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "Migration122 | ap.bind:false converts to ap.type:use", async () => {
     const migration = new Migration122APCostType();
     const item = { type: "feat", system: { ap: { cost: 3, bind: false } } };
@@ -128,9 +106,7 @@ TestRegistry.register(CATEGORY, "Migration122 | ap.bind:false converts to ap.typ
     assert(!("bind" in item.system.ap), "bind property should be removed after migration");
 });
 
-// -----------------------------------------------------------------
 // Migration 122: ap.bind:true → ap.type:"bind"
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "Migration122 | ap.bind:true converts to ap.type:bind", async () => {
     const migration = new Migration122APCostType();
     const item = { type: "feat", system: { ap: { cost: 2, bind: true } } };
@@ -139,9 +115,7 @@ TestRegistry.register(CATEGORY, "Migration122 | ap.bind:true converts to ap.type
     assert(!("bind" in item.system.ap), "bind property should be removed after migration");
 });
 
-// -----------------------------------------------------------------
 // Migration 122: already-migrated items are skipped
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "Migration122 | already-migrated items are not changed", async () => {
     const migration = new Migration122APCostType();
     const item = { type: "feat", system: { ap: { cost: 1, type: "drain" } } };
@@ -149,9 +123,7 @@ TestRegistry.register(CATEGORY, "Migration122 | already-migrated items are not c
     assertEqual(item.system.ap.type, "drain", "type should remain 'drain' on already-migrated item");
 });
 
-// -----------------------------------------------------------------
 // AP "use" mode: consume() deducts ap.cost from actor.system.ap.value
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "AP use | consume() deducts ap.cost from actor AP", async () => {
     let actor = await createTestTrainer();
     try {
@@ -179,9 +151,7 @@ TestRegistry.register(CATEGORY, "AP use | consume() deducts ap.cost from actor A
     }
 });
 
-// -----------------------------------------------------------------
 // AP sufficiency check: isUsageProhibited() blocks when AP < cost
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "AP use | isUsageProhibited() blocks when AP is insufficient", async () => {
     let actor = await createTestTrainer();
     try {
@@ -204,9 +174,7 @@ TestRegistry.register(CATEGORY, "AP use | isUsageProhibited() blocks when AP is 
     }
 });
 
-// -----------------------------------------------------------------
 // AP bind direct (no apply-effects): _applyAPEffectIfNeeded creates an effect
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "AP bind direct | _applyAPEffectIfNeeded() creates AP effect on actor", async () => {
     let actor = await createTestTrainer();
     try {
@@ -238,9 +206,7 @@ TestRegistry.register(CATEGORY, "AP bind direct | _applyAPEffectIfNeeded() creat
     }
 });
 
-// -----------------------------------------------------------------
 // AP drain direct (no apply-effects): creates effect with drainedValue set
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "AP drain direct | _applyAPEffectIfNeeded() creates AP effect with drain value", async () => {
     let actor = await createTestTrainer();
     try {
@@ -272,9 +238,7 @@ TestRegistry.register(CATEGORY, "AP drain direct | _applyAPEffectIfNeeded() crea
     }
 });
 
-// -----------------------------------------------------------------
 // AP bind via synthetics: _prepareAPSynthetics registers origin construct
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "AP bind via synthetics | registers origin construct for apply-effects selector", async () => {
     let actor = await createTestTrainer();
     try {

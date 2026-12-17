@@ -188,7 +188,7 @@ export class CompendiumBrowserSpeciesTab extends CompendiumBrowserTab {
                 ...result,
                 [sluggify(source)]: {
                     label: source,
-                    selected: source === "PTR Core Dex" ? true : false
+                    selected: source === "PTR Core Dex"
                 }
             }),
             {}
@@ -358,14 +358,6 @@ export class CompendiumBrowserSpeciesTab extends CompendiumBrowserTab {
                     values: {},
                 },
             },
-            // selects: {
-            //     form: {
-            //         isExpanded: false,
-            //         label: "PTU.CompendiumBrowser.FilterOptions.HasForm",
-            //         options: {"yes": "Yes", "no": "No"},
-            //         selected: ""
-            //     },
-            // },
             order: {
                 by: "number",
                 direction: "asc",

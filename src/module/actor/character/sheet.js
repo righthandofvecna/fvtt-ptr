@@ -25,13 +25,10 @@ export class PTUCharacterSheet extends PTUActorSheet {
 			scrollY: [".sheet-body"]
 		});
 
-		// If compact style is enabled
-		if (true) {
-			options.classes.push('compact');
-			options.template = 'systems/ptu/static/templates/actor/trainer-sheet-compact.hbs';
-			options.width = 900;
-			options.height = 650;
-		}
+		options.classes.push('compact');
+		options.template = 'systems/ptu/static/templates/actor/trainer-sheet-compact.hbs';
+		options.width = 900;
+		options.height = 650;
 
 		return options;
 	}
@@ -40,7 +37,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		return this.actor.flags.ptu.theme || "default";
 	}
 
-	/* -------------------------------------------- */
+	/* ----------------------------------------------------------------------- */
 
 	/** @override */
 	async getData() {
@@ -225,8 +222,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 		return sheetData;
 	}
-
-	/* -------------------------------------------- */
+	/* ----------------------------------------------------------------------- */
 
 	/** @override */
 	activateListeners(html) {
@@ -447,8 +443,8 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		updateParams[binding] = value;
 		if (item) { item.update(updateParams, {}); }
 	}
-
-	/* -------------------------------------------- */
+	
+	/* ----------------------------------------------------------------------- */
 
 	/** @override */
 	async _onDropItem(event, data) {

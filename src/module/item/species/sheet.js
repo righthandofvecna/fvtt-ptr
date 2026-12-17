@@ -304,15 +304,13 @@ class PTUSpeciesSheet extends PTUItemSheet {
                     return this.item.update({"system.abilities": abilities});
                 }
                 // move to different subtype
-                else {
-                    const abilities = this.item.system.abilities;
-                    const ability = abilities[subtype][index];
-                    if (!ability || abilities[itemSubtype]?.find(a => a.slug == ability.slug)) return;
-                    abilities[subtype].splice(index, 1);
-                    if (targetIndex !== undefined) abilities[itemSubtype].splice(targetIndex, 0, ability);
-                    else abilities[itemSubtype].push(ability);
-                    return this.item.update({"system.abilities": abilities});
-                }
+                const abilities = this.item.system.abilities;
+                const ability = abilities[subtype][index];
+                if (!ability || abilities[itemSubtype]?.find(a => a.slug == ability.slug)) return;
+                abilities[subtype].splice(index, 1);
+                if (targetIndex !== undefined) abilities[itemSubtype].splice(targetIndex, 0, ability);
+                else abilities[itemSubtype].push(ability);
+                return this.item.update({"system.abilities": abilities});
             }
 
             if (category == "move") {
@@ -330,17 +328,15 @@ class PTUSpeciesSheet extends PTUItemSheet {
                     return this.item.update({"system.moves": moves});
                 }
                 // move to different subtype
-                else {
-                    const moves = this.item.system.moves;
-                    const move = moves[subtype][index];
-                    if (!move || moves[itemSubtype]?.find(m => m.slug == move.slug)) return;
-                    if (subtype == "level") delete move.level;
-                    if (itemSubtype == "level") move.level = 1;
-                    moves[subtype].splice(index, 1);
-                    if (targetIndex !== undefined) moves[itemSubtype].splice(targetIndex, 0, move);
-                    else moves[itemSubtype].push(move);
-                    return this.item.update({"system.moves": moves});
-                }
+                const moves = this.item.system.moves;
+                const move = moves[subtype][index];
+                if (!move || moves[itemSubtype]?.find(m => m.slug == move.slug)) return;
+                if (subtype == "level") delete move.level;
+                if (itemSubtype == "level") move.level = 1;
+                moves[subtype].splice(index, 1);
+                if (targetIndex !== undefined) moves[itemSubtype].splice(targetIndex, 0, move);
+                else moves[itemSubtype].push(move);
+                return this.item.update({"system.moves": moves});
             }
 
             return;
@@ -451,9 +447,7 @@ class PTUSpeciesSheet extends PTUItemSheet {
                     if(move.level && !isNaN(Number(move.level))) {
                         move.level = Number(move.level);
                     }
-                    else {
-                        if(""+move.level.toLowerCase() != "evo" ) move.level = "Evo";
-                    }
+                    else if (""+move.level.toLowerCase() != "evo") move.level = "Evo";
                     return move;
                 })
                 .sort((a, b) => {

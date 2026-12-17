@@ -114,65 +114,13 @@ function _registerPTUHelpers() {
 
     //     const highlightShape = styles.highlightShape ? CONFIG.PTU.data.sheetThemes.shapes[styles.highlightShape] ?? "" : "";
 
-    //     // Return the constructed styles
-    //     return new Handlebars.SafeString(`
-    //         <div name="top" style="width: 100%;
-    //             height: 100%;
-    //             display: block;
-    //             position: absolute;
-    //             z-index: 1;
-    //             background: ${styles.backgroundColor};
-    //             clip-path: polygon(0 0, 52% 0, 22% 100%, 0% 100%);">
-    //         </div>
-    //         <div name ="bottom" style="
-    //             width: 100%;
-    //             height: 100%;
-    //             display: block;
-    //             position: absolute;
-    //             z-index: 0;
-    //             background: linear-gradient(45deg, ${styles.gradientColors});
-    //             clip-path: polygon(100% 0, 45% 0, 15% 100%, 100% 100%);">
-    //         </div>
-    //         ${highlightShape}
-    //         <div name="toplight" style="width: 100%;
-    //             height: 100%;
-    //             display: block;
-    //             position: absolute;
-    //             z-index: 1;
-    //             background: ${styles.topLightColor};
-    //             clip-path: polygon(0 0, 44% 0, 14% 100%, 0% 100%);">
-    //             </div>
-    //         <div name="band" style="width: 100%;
-    //             height: 100%;
-    //             display: block;
-    //             position: absolute;
-    //             z-index: 0;
-    //             background: ${styles.bandColor};
-    //             clip-path: polygon(0 0, 52% 0, 22% 100%, 0% 100%);
-    //             transform: translateY(0%) translateX(2%);">
-    //         </div>
-    //     `);
-    // });
 
     // Handlebars.registerHelper("pokeBallHeaderStyle", function (pokeball) {
     //     const styles = game.settings.get("ptu", "pokeballBackgroundThemes") ? (CONFIG.PTU.data.sheetThemes.styles[pokeball] || CONFIG.PTU.data.sheetThemes.defaultStyle) : CONFIG.PTU.data.sheetThemes.defaultStyle;
     //     return new Handlebars.SafeString(`${styles.backgroundColor}`);
     // });
 
-    // Handlebars.registerHelper("pokeBallHighlightStyle", function (pokeball) {
-    //     const styles = game.settings.get("ptu", "pokeballBackgroundThemes") ? (CONFIG.PTU.data.sheetThemes.styles[pokeball] || CONFIG.PTU.data.sheetThemes.defaultStyle) : CONFIG.PTU.data.sheetThemes.defaultStyle;
-    //     if(styles.highlight) return new Handlebars.SafeString(`${styles.backgroundColor}`);
-    //     return new Handlebars.SafeString(`black`);
-    // });
 
-    //     Handlebars.registerHelper("itemDescription", function (name) {
-    //         if (!name) return "";
-    //         if (name || 0 !== name.length) {
-    //             let item = game.ptu.data.items.find(i => i.name.toLowerCase().includes(name.toLowerCase()));
-    //             if (item) return item.system.effect;
-    //         }
-    //         return "";
-    //     });
     Handlebars.registerHelper("getDb", function (db) {
         return CONFIG.PTU.data.dbData[db];
     });
@@ -224,29 +172,6 @@ function _registerPTUHelpers() {
         return id ? types[id] : types;
     })
 
-    //     Handlebars.registerHelper("calcFrequencyIconPath", function (frequency, currentUseCount) {
-    //         const basePath = "systems/ptu/static/images/icons/";
-    //         const useCount = Number(currentUseCount);
-    //         switch (frequency) {
-    //             case "At-Will":
-    //             case "":
-    //                 return basePath + "AtWill" + ".png";
-    //             case "EOT":
-    //                 return basePath + (useCount == 0 ? "EOT_1" : "EOT_0") + ".png";
-    //             case "Scene":
-    //                 return basePath + (useCount >= 1 ? "Scene1_0" : "Scene1_1") + ".png";
-    //             case "Scene x2":
-    //                 return basePath + (useCount >= 2 ? "Scene2_0" : useCount == 1 ? "Scene2_1" : "Scene2_2") + ".png";
-    //             case "Scene x3":
-    //                 return basePath + (useCount >= 3 ? "Scene3_0" : useCount == 2 ? "Scene3_1" : useCount == 1 ? "Scene3_2" : "Scene3_3") + ".png";
-    //             case "Daily":
-    //                 return basePath + (useCount >= 1 ? "daily1_0" : "daily1_1") + ".png";
-    //             case "Daily x2":
-    //                 return basePath + (useCount >= 2 ? "daily2_0" : useCount == 1 ? "daily2_1" : "daily2_2") + ".png";
-    //             case "Daily x3":
-    //                 return basePath + (useCount >= 3 ? "daily3_0" : useCount == 2 ? "daily3_1" : useCount == 1 ? "daily3_2" : "daily3_3") + ".png";
-    //         }
-    //     })
 
     Handlebars.registerHelper("natureCheck", function (nature, stat) {
         let statUp = CONFIG.PTU.data.natureData[nature][0] == keyToNatureStat(stat);
@@ -297,48 +222,16 @@ function _registerPTUHelpers() {
             , "");
     });
 
-    //     Handlebars.registerHelper("toReadableEffectMode", function (effectId) {
-    //         return Object.entries(CONST.ACTIVE_EFFECT_MODES).reduce((obj, e) => {
-    //             obj[e[1]] = game.i18n.localize("EFFECT.MODE_" + e[0]);
-    //             return obj;
-    //         }, {})[effectId]
-    //     })
 
     //     Handlebars.registerHelper('getEffectivenessColor', function (effectiveness) {
     //         const value = Number(effectiveness);
     //         if (isNaN(value)) return "regular";
 
-    //         if (value === -1) return "none";
-    //         if (value < 1) {
-    //             if (value == 0) {
-    //                 return "immune";
-    //             }
-    //             if (value <= 0.25) {
-    //                 return "doubly_resisted";
-    //             }
-    //             return "resisted";
-    //         }
-    //         if (value > 1) {
-    //             if (value >= 2) {
-    //                 return "doubly_effective";
-    //             }
-    //             return "effective";
-    //         }
-    //         return "regular";
-    //     })
 
     //     Handlebars.registerHelper("getStat", function (species, statKey) {
     //         const speciesStats = game.ptu.utils.species.get(species);
     //         if (!speciesStats) return 0;
 
-    //         const renamingDict = {
-    //             "hp": "HP",
-    //             "atk": "Attack",
-    //             "def": "Defense",
-    //             "spatk": "Special Attack",
-    //             "spdef": "Special Defense",
-    //             "spd": "Speed"
-    //         };
 
     //         let key = renamingDict[statKey];
     //         if (!key) key = statKey;
@@ -389,8 +282,8 @@ function _registerPTUHelpers() {
 
 function _registerBasicHelpers() {
     Handlebars.registerHelper("concat", function () {
-        var outStr = '';
-        for (var arg in arguments) {
+        let outStr = '';
+        for (let arg in arguments) {
             if (typeof arguments[arg] != 'object') {
                 outStr += arguments[arg];
             }
@@ -450,7 +343,7 @@ function _registerBasicHelpers() {
     Handlebars.registerHelper('contains', function (needle, haystack) {
         needle = Handlebars.escapeExpression(needle);
         haystack = Handlebars.escapeExpression(haystack);
-        return (haystack.indexOf(needle) > -1) ? true : false;
+        return (haystack.indexOf(needle) > -1);
     });
 
     Handlebars.registerHelper('ifContains', function (needle, haystack, options) {
@@ -473,17 +366,15 @@ function _registerBasicHelpers() {
         const stringValue = String(value);
         const decimalIndex = stringValue.indexOf('.');
         if (decimalIndex === -1) {
-            // No decimal point found, add the specified number of decimal places
+            // No decimal point found
             return `${stringValue}.${'0'.repeat(decimals)}`;
-        } else {
-            // Decimal point found, pad the decimal places up to the specified number
-            const numDecimals = stringValue.length - decimalIndex - 1;
-            if (numDecimals < decimals) {
-                return `${stringValue}${'0'.repeat(decimals - numDecimals)}`;
-            } else {
-                return stringValue;
-            }
         }
+        // Pad the decimal places up to the specified number
+        const numDecimals = stringValue.length - decimalIndex - 1;
+        if (numDecimals < decimals) {
+            return `${stringValue}${'0'.repeat(decimals - numDecimals)}`;
+        }
+        return stringValue;
     });
 
     Handlebars.registerHelper("diceResult", function (roll, term) {

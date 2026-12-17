@@ -21,7 +21,7 @@
  *   `{ move: "ptu.moves", ability: "ptu.abilities" }`.
  *   Only document types present here can be committed.
  *
- * OPTIONAL — integration hooks
+ * OPTIONAL: integration hooks
  * @property {string} [identitySettingKey]
  *   Client-scoped setting key used to cache the user's identity token.
  *   Defaults to "github-identity". Registered automatically by
@@ -37,7 +37,7 @@
  *   Value sent as the `X-Powered-By` HTTP header. Defaults to
  *   `"FoundryVTT {systemId}"`.
  *
- * OPTIONAL — system-specific callbacks
+ * OPTIONAL: system-specific callbacks
  * @property {(item: object, packItem: object) => boolean} [blockedItems]
  *   Return `true` to prevent a specific item from being committed. Use this
  *   for system-specific exclusion rules (e.g. PTR2e's Core Afflictions).

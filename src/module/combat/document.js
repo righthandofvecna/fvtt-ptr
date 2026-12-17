@@ -59,11 +59,9 @@ class PTUCombat extends Combat {
                             ? resolveTie()
                             : super._sortCombatants(a, b);
         }
-        else {
-            return typeof a.initiative === "number" && typeof b.initiative === "number" && a.initiative === b.initiative
-                ? resolveTie()
-                : super._sortCombatants(a, b);
-        }
+        return typeof a.initiative === "number" && typeof b.initiative === "number" && a.initiative === b.initiative
+            ? resolveTie()
+            : super._sortCombatants(a, b);
     }
 
     /** @override */

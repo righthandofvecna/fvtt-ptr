@@ -268,7 +268,7 @@ class GrantItemRuleElement extends RuleElementPTU {
 
             // Parse the value: try JSON, then coerce to number, fall back to raw string
             let value = mod.value;
-            try { value = JSON.parse(value); } catch { /* not JSON — keep as string */ }
+            try { value = JSON.parse(value); } catch { /* not JSON, keep as string */ }
 
             const current = foundry.utils.getProperty(itemSource, key);
             const result = applyValueOperation(current, value, mod.operation ?? "override", {

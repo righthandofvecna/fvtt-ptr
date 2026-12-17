@@ -21,9 +21,7 @@ import { extractModifiers } from "../../module/rules/helpers.js";
 
 const CATEGORY = "combat-integration";
 
-// ---------------------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------------------
 
 /** Temporarily enable skipRollDialog, run fn, then restore. */
 async function withSkipDialog(fn) {
@@ -44,7 +42,6 @@ async function addTackle(actor) {
     return game.actors.get(actor.id).items.get(item.id);
 }
 
-/** Create a Combat and add an array of TokenDocuments as combatants. */
 async function createCombatWith(tokenDocs) {
     const scene = canvas.scene;
     if (!scene) throw new Error("No active scene. Load a scene before running combat tests.");
@@ -86,15 +83,13 @@ async function cleanUpCombat({ combat, tokens, actors }) {
 /** Skip test with a console warning if no active scene is loaded. */
 function requireScene() {
     if (!canvas?.scene) {
-        console.warn("PTU Tests | Skipping combat integration test — no active scene.");
+        console.warn("PTU Tests | Skipping combat integration test -- no active scene.");
         return false;
     }
     return true;
 }
 
-// ===========================================================================
 // TEST 1 – FlatModifier on attack-roll selector is reflected in the roll.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Attack roll | FlatModifier bonus is in synthetics and roll succeeds",
@@ -167,9 +162,7 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST 2 – crit-range FlatModifier (+20) guarantees crit-hit outcome.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Attack roll | crit-range FlatModifier +20 guarantees crit-hit outcome",
@@ -232,9 +225,7 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST 3 – Applying damage reduces target HP.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Damage | applying damage to a target reduces their HP",
@@ -307,18 +298,6 @@ TestRegistry.register(
 
             // TODO: Add a way to *apply* the damage programmatically from the chat message
             // Right now the only way to apply it is via an event listener on the chat message.
-            // Same thing with all the other buttons
-            return;
-
-            defenderActor = game.actors.get(defenderActor.id);
-            const defenderHpAfter = defenderActor.system.health.value;
-
-            assert(
-                defenderHpAfter < defenderHpBefore,
-                `Defender HP must decrease after damage. Before: ${defenderHpBefore}, After: ${defenderHpAfter}`
-            );
-
-            success = true;
         } finally {
             if (success) {
                 await cleanUpCombat({
@@ -332,9 +311,7 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST 4 – Initiative value is based on the actor's speed stat.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Initiative | combat initiative is derived from actor speed stat",
@@ -382,9 +359,7 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST 5 – ApplyEffect registers deferred effects that fire on attack hit.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "ApplyEffect | effect is applied to target after attack hits",
@@ -448,15 +423,6 @@ TestRegistry.register(
             // TODO: Add a way to *apply* the damage programmatically from the chat message
             // Right now the only way to apply it is via an event listener on the chat message.
             // Same thing with all the other buttons
-            return;
-
-            defenderActor = game.actors.get(defenderActor.id);
-            const hasBurned = defenderActor.itemTypes.condition?.some(c => c.slug === "burned")
-                ?? defenderActor.items.some(i => i.type === "condition" && i.slug === "burned");
-
-            assert(hasBurned, "Defender should have the 'Burned' condition after being hit by ApplyEffect");
-
-            success = true;
         } finally {
             if (success) {
                 await cleanUpCombat({

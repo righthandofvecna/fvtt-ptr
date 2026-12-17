@@ -286,29 +286,28 @@ class PTUToken extends foundry.canvas.placeables.Token {
                         strokeThickness: 4,
                     },
                 ];
-            } else {
-                const [change, details] = Object.entries(params)[0];
-                const isAdded = change === "create";
-                const sign = isAdded ? "+ " : "- ";
-                const appendedNumber = !(/ \d+$/.test(details.name)) && details.value ? ` ${details.value}` : "";
-                const content = `${sign}${details.name}${appendedNumber}`;
-                const anchorDirection = isAdded ? CONST.TEXT_ANCHOR_POINTS.TOP : CONST.TEXT_ANCHOR_POINTS.BOTTOM;
-                const textStyle = this._getTextStyle();
-
-                return [
-                    this.center,
-                    content,
-                    {
-                        fill: textStyle.fill,
-                        fontSize: textStyle.fontSize,
-                        stroke: textStyle.stroke,
-                        strokeThickness: textStyle.strokeThickness,
-                        anchor: anchorDirection,
-                        direction: anchorDirection,
-                        jitter: 0.25,
-                    },
-                ];
             }
+            const [change, details] = Object.entries(params)[0];
+            const isAdded = change === "create";
+            const sign = isAdded ? "+ " : "- ";
+            const appendedNumber = !(/ \d+$/.test(details.name)) && details.value ? ` ${details.value}` : "";
+            const content = `${sign}${details.name}${appendedNumber}`;
+            const anchorDirection = isAdded ? CONST.TEXT_ANCHOR_POINTS.TOP : CONST.TEXT_ANCHOR_POINTS.BOTTOM;
+            const textStyle = this._getTextStyle();
+
+            return [
+                this.center,
+                content,
+                {
+                    fill: textStyle.fill,
+                    fontSize: textStyle.fontSize,
+                    stroke: textStyle.stroke,
+                    strokeThickness: textStyle.strokeThickness,
+                    anchor: anchorDirection,
+                    direction: anchorDirection,
+                    jitter: 0.25,
+                },
+            ];
         })();
         if (!scrollingTextArgs) return;
 
@@ -327,7 +326,7 @@ class PTUToken extends foundry.canvas.placeables.Token {
         if (this === target) return 0;
 
         if (canvas.grid.type !== CONST.GRID_TYPES.SQUARE) {
-            // Hex and gridless grids may not have measureDistance — return NaN to skip range checks
+            // Hex and gridless grids may not have measureDistance; return NaN to skip range checks
             if (typeof canvas.grid.measureDistance !== "function") return NaN;
             return canvas.grid.measureDistance(this.position, target.position);
         }
@@ -417,10 +416,10 @@ class PTUToken extends foundry.canvas.placeables.Token {
 
         return this.distanceTo(flankee) <= 1;
     }
-
-    /* -------------------------------------------- */
-    /*  Event Handlers                              */
-    /* -------------------------------------------- */
+    
+    /* --------------------------------------------------------------------- */
+    /* Event Handlers                                                        */
+    /* --------------------------------------------------------------------- */
 
     /** @override */
     _onControl(options = {}) {

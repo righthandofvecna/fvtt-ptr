@@ -466,7 +466,6 @@ export class TokenPanel extends Application {
                 }
                 if (pool.length == 1) {
                     this.trainer = pool[0];
-                    return;
                 }
             })()
         }

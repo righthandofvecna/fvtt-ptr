@@ -38,15 +38,13 @@ async function addDoubleKick(actor) {
 
 function requireScene() {
     if (!canvas?.scene) {
-        console.warn("PTU Tests | Skipping Double Strike integration test — no active scene.");
+        console.warn("PTU Tests | Skipping Double Strike integration test; no active scene.");
         return false;
     }
     return true;
 }
 
-// ===========================================================================
 // TEST 1 – Pure helper logic for combining & indexing strike outcomes.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Helpers | combineStrikeOutcomes, summarizeStrikes, doubleStrikeRollIndex",
@@ -74,9 +72,7 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST 2 – Double Strike attack roll makes 2 rolls & records per-strike outcomes.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Attack roll | Double Kick makes two Attack Rolls and records two strikes",
@@ -144,9 +140,7 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST 3 – Double Strike damage roll builds all 5 variants with correct DBs.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Damage roll | Double Kick builds 5 variants with doubled DB and non-doubled crit DB",

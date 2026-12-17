@@ -37,7 +37,7 @@ class InstantChangeRuleElement extends RuleElementPTU {
                 ],
                 initial: "onTurnStart",
             }),
-            /** Selectors matched against check.selectors — only meaningful when trigger is "onRoll". */
+            /** Selectors matched against check.selectors. Only meaningful when trigger is "onRoll". */
             selectors: new fields.ArrayField(
                 new fields.StringField({ required: true, blank: false, initial: undefined }),
                 { required: false, nullable: false, initial: [] }
@@ -59,9 +59,9 @@ class InstantChangeRuleElement extends RuleElementPTU {
         };
     }
 
-    /* -------------------------------------------- */
-    /* Trigger hooks                                */
-    /* -------------------------------------------- */
+    /* --------------------------------------------------------------------- */
+    /* Trigger hooks                                                         */
+    /* --------------------------------------------------------------------- */
 
     /** @override */
     onCreate(actorUpdates) {
@@ -122,9 +122,9 @@ class InstantChangeRuleElement extends RuleElementPTU {
         }
     }
 
-    /* -------------------------------------------- */
-    /* Core logic                                   */
-    /* -------------------------------------------- */
+    /* --------------------------------------------------------------------- */
+    /* Core logic                                                            */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Compute the new value and merge it into actorUpdates.

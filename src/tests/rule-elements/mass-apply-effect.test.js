@@ -7,9 +7,7 @@ import { findItemInCompendium } from "../../util/misc.js";
 
 const CATEGORY = "rule-elements";
 
-// -----------------------------------------------------------------
 // Static: rule element is registered and not ignored
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "MassApplyEffect | rule element is registered and not ignored", async () => {
     let actor = await createTestPokemonNoSpecies();
     try {
@@ -31,9 +29,7 @@ TestRegistry.register(CATEGORY, "MassApplyEffect | rule element is registered an
     }
 });
 
-// -----------------------------------------------------------------
 // Allies mode: applies effect to allied actors and respects includeSelf
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "MassApplyEffect | party mode applies effect to party actors", async () => {
     let sourceActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
     let targetActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
@@ -71,9 +67,7 @@ TestRegistry.register(CATEGORY, "MassApplyEffect | party mode applies effect to 
     }
 });
 
-// -----------------------------------------------------------------
 // Allies mode: removes effect when source item is removed
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "MassApplyEffect | party mode removes effect when source item is deleted", async () => {
     let sourceActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
     let targetActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
@@ -110,9 +104,7 @@ TestRegistry.register(CATEGORY, "MassApplyEffect | party mode removes effect whe
     }
 });
 
-// -----------------------------------------------------------------
 // Deletion protection: cannot manually delete a mass-apply-effect item
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "MassApplyEffect | mass-apply-effect items cannot be manually deleted", async () => {
     let sourceActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });
     let targetActor = await createTestPokemonNoSpecies({ system: { alliance: "party" } });

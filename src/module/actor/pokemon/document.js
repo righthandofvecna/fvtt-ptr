@@ -86,7 +86,7 @@ class PTUPokemonActor extends PTUActor {
         const modifier = commandSkill.modifier?.total ?? 0;
         const minimumRoll = diceCount + modifier;
 
-        if (dc <= minimumRoll) return; // Guaranteed pass — skip the roll.
+        if (dc <= minimumRoll) return; // Guaranteed pass, skip the roll.
 
         const commandAction = trainer.attributes.skills?.command;
         if (!commandAction) return;

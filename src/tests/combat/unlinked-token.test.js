@@ -19,7 +19,7 @@ const CATEGORY = "combat-integration";
 /** Skip test with a console warning if no active scene is loaded. */
 function requireScene() {
     if (!canvas?.scene) {
-        console.warn("PTU Tests | Skipping unlinked-token test — no active scene.");
+        console.warn("PTU Tests | Skipping unlinked-token test; no active scene.");
         return false;
     }
     return true;
@@ -36,9 +36,7 @@ async function withSkipDialog(fn) {
     }
 }
 
-// ===========================================================================
 // TEST – message.actor resolves a world (linked) actor UUID.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "ChatMessagePTU | message.actor resolves world actor UUID",
@@ -71,10 +69,8 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST – message.actor resolves an unlinked token's synthetic actor UUID.
 // (Requires an active scene)
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "ChatMessagePTU | message.actor resolves unlinked token actor UUID",
@@ -84,7 +80,7 @@ TestRegistry.register(
         let actor, tokenDoc, msg;
         try {
             actor = await createTestPokemonNoSpecies();
-            // Place an unlinked token — synthetic actor UUID differs from world actor UUID.
+            // Place an unlinked token -- synthetic actor UUID differs from world actor UUID.
             tokenDoc = await placeToken(actor, canvas.scene, { actorLink: false });
 
             const syntheticActor = tokenDoc.actor;
@@ -126,9 +122,7 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST – message.item resolves a world actor item UUID via context.item.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "ChatMessagePTU | message.item resolves world actor item UUID via context",
@@ -167,10 +161,8 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST – Attack roll outcomes are keyed by token UUID, not actor ID.
 // (Requires an active scene and compendium access)
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Attack outcomes | context.outcomes is keyed by token UUID after an attack roll",
@@ -234,9 +226,9 @@ TestRegistry.register(
 
             assertDefined(attackMsg, "Attack roll should produce a chat message");
 
-            // The attack roll stores per-target outcomes in two places:
-            //   1. context.targets[i].outcome and context.targets[i].token (flags)
-            //   2. rolls[0].options.outcomes (roll options), keyed by token UUID
+            // The attack roll stores per-target outcomes in context.targets[i].outcome and
+            // context.targets[i].token (flags), and in rolls[0].options.outcomes (roll options)
+            // keyed by token UUID.
 
             const contextTargets = attackMsg.flags?.ptu?.context?.targets ?? [];
             assert(contextTargets.length > 0, "context.targets should have at least one entry after targeting a defender");
@@ -280,9 +272,7 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST – message.actor returns null (not throw) for a message with no attack flag.
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "ChatMessagePTU | message.actor returns null when no attack flag is present",
@@ -297,17 +287,15 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST – Full end-to-end: damage application works from an unlinked token.
 //
 // This is the primary regression test for the unlinked-token damage fix.
 // It verifies that an attack roll made by an unlinked token produces a message
 // whose `message.actor` resolves correctly, and that damage can be applied
-// from that message to a target — which previously failed because message.actor
+// from that message to a target; which previously failed because message.actor
 // returned null for non-linked token UUIDs.
 //
 // (Requires an active scene and compendium access)
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Unlinked token | damage application from unlinked attacker reduces defender HP",
@@ -378,7 +366,6 @@ TestRegistry.register(
             );
             assertDefined(tackle, "Tackle should appear on the synthetic actor");
 
-            // ---- Roll attack ----
             let attackMsg = null;
             await withSkipDialog(async () => {
                 await tackle.roll({
@@ -415,7 +402,6 @@ TestRegistry.register(
                 `Attack should hit with +100 accuracy bonus. Got: '${attackOutcome}'`
             );
 
-            // ---- Roll damage ----
             let damageMsg = null;
             await withSkipDialog(async () => {
                 await attackMsg.attack.damage({
@@ -429,11 +415,9 @@ TestRegistry.register(
 
             assertDefined(damageMsg, "Damage roll should produce a chat message");
 
-            // ---- Apply damage ----
             const defTargets = attackMsg.targets.map(t => ({ ...t, outcome: attackOutcome }));
             await applyDamageFromMessage({ message: damageMsg, targets: defTargets, mode: "full" });
 
-            // ---- Verify HP decreased ----
             const defenderHpAfter = game.actors.get(defenderActor.id).system.health.value;
             assert(
                 defenderHpAfter < defenderHpBefore,
@@ -451,7 +435,6 @@ TestRegistry.register(
     }
 );
 
-// ===========================================================================
 // TEST – Damage roll outcomes are keyed by token UUID (not actor ID).
 //
 // Regression test for the bug where damage()'s outcomes dict was keyed by
@@ -459,7 +442,6 @@ TestRegistry.register(
 // causing all damage-card targets to show "miss" regardless of the attack roll.
 //
 // (Requires an active scene and compendium access)
-// ===========================================================================
 TestRegistry.register(
     CATEGORY,
     "Damage outcomes | damage message outcomes are keyed by token UUID and reflect the attack result",
@@ -510,7 +492,6 @@ TestRegistry.register(
             );
             assertDefined(tackle, "Tackle should be on the attacker");
 
-            // --- Roll attack ---
             let attackMsg = null;
             await withSkipDialog(async () => {
                 const atk = await waitForCanvasToken(attackerToken);
@@ -538,7 +519,6 @@ TestRegistry.register(
             // "Scene.xxx.Token.yyy" would be nested into { Scene: { ... } }).
             const defenderTokenId = defenderToken.id;
 
-            // --- Roll damage ---
             let damageMsg = null;
             await withSkipDialog(async () => {
                 await tackle.damage({
@@ -551,9 +531,9 @@ TestRegistry.register(
             });
             assertDefined(damageMsg, "Damage roll should produce a chat message");
 
-            // 1. Damage message flags must have outcomes keyed by token.id (short ID, no dots),
-            //    not by actor.id (which could collide for unlinked tokens) or token UUID
-            //    (which Foundry would expand due to dot-notation path handling).
+            // Damage message flags must have outcomes keyed by token.id (short ID, no dots),
+            // not by actor.id (which could collide for unlinked tokens) or token UUID
+            // (which Foundry would expand due to dot-notation path handling).
             const damageOutcomes = damageMsg.flags?.ptu?.context?.outcomes ?? {};
             const damageOutcomeKeys = Object.keys(damageOutcomes);
             assert(damageOutcomeKeys.length > 0, "damage flags.ptu.context.outcomes should have at least one entry");
@@ -569,14 +549,14 @@ TestRegistry.register(
                 `Damage outcome key must not be the actor's short ID "${defenderActor.id}"; it should be the token's short ID "${defenderTokenId}"`
             );
 
-            // 2. The outcome value at the token ID must match the attack outcome (hit, not null/miss).
+            // The outcome value at the token ID must match the attack outcome (hit, not null/miss).
             const damageOutcomeValue = damageOutcomes[defenderTokenId];
             assert(
                 damageOutcomeValue === "hit" || damageOutcomeValue === "crit-hit",
                 `damage outcomes["${defenderTokenId}"] should be "hit" or "crit-hit", got "${damageOutcomeValue}"`
             );
 
-            // 3. The damage message targets must also carry the correct outcome (not null/miss).
+            // The damage message targets must also carry the correct outcome (not null/miss).
             const damageMsgTargets = damageMsg.flags?.ptu?.context?.targets ?? [];
             assert(damageMsgTargets.length > 0, "Damage message should have at least one context target");
 

@@ -21,9 +21,8 @@ export class TypeOverwriteRuleElement extends RuleElementPTU {
 
     if (source.overwrite ?? false) {
       return valLabel;
-    } else {
-      return `+${valLabel}`;
     }
+    return `+${valLabel}`;
   }
 
   /** @override */

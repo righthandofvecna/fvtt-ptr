@@ -36,7 +36,7 @@ class EffectivenessRuleElement extends RuleElementPTU {
                 return Math.log2(num) % 1 === 0;
             }
             if (num < 0.5) return isValidValue(num/0.5);
-            else return num === 0.5;
+            return num === 0.5;
         }
 
         if(!isValidValue(resolvedValue)) {

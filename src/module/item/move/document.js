@@ -68,7 +68,7 @@ class PTUMove extends PTUItem {
     }
 
     /**
-     * Numeric DB value suitable for UI display — formula resolved with no target (using fallback defaults), STAB applied.
+     * Numeric DB value suitable for UI display; formula resolved with no target (using fallback defaults), STAB applied.
      * Returns null if undamaging or formula is unresolvable.
      * @returns {number|null}
      */
@@ -85,7 +85,7 @@ class PTUMove extends PTUItem {
         if (!this.isDamaging) return null;
         const raw = String(this.system.damageBase).trim();
         if (isNaN(Number(raw))) {
-            // Formula DB — preStab/postStab are resolved at roll time
+            // Formula DB: preStab/postStab are resolved at roll time
             return {
                 preStab: null,
                 postStab: null,

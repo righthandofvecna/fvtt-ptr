@@ -1,6 +1,6 @@
-/* -------------------------------------------- */
-/*  System Setting Initialization               */
-/* -------------------------------------------- */
+/* --------------------------------------------------------------------- */
+/*  System Setting Initialization                                        */
+/* --------------------------------------------------------------------- */
 
 import { MigrationRunner } from "../../migration/runner/index.js";
 import { AutomationSettings } from "./automation.js";
@@ -12,16 +12,6 @@ import { VariantSettings } from "./variant.js";
 import { DevelopmentSettings } from "./development.js";
 
 export function registerSettings() {
-    // // game.settings.register("ptu", "errata", {
-    // //     name: "PTU Errata",
-    // //     hint: "The FVTT PTU System has been created using the latest Community Erratas in mind. If you would like to disable some of the errata's changes, specifically when it comes to automation, you can disable this option.",
-    // //     scope: "world",
-    // //     config: true,
-    // //     type: Boolean,
-    // //     default: true,
-    // //     
-    // //     onChange: debouncedReload
-    // // });
 
     game.settings.registerMenu("ptu", "variant", {
         name: "PTU.Settings.Variant.Name",
@@ -324,78 +314,11 @@ export function registerSettings() {
     });
 
 
-    // // game.settings.register("ptu", "nonOwnerCanSeeTabs", {
-    // //     name: "Non-owners can see Sheet Tabs",
-    // //     hint: "Allow players with Limited/Observer permissions to browse tabs in a Pokémon/Trainer's full sheet",
-    // //     scope: "world",
-    // //     config: true,
-    // //     type: Boolean,
-    // //     default: false,
-    // //     
-    // // });
 
-    // game.settings.register("ptu", "pokeball-prompts", {
-    //     name: "GM Setting: Request permission from GM when using Pokeballs",
-    //     hint: "This will prompt the GM to allow or deny the use of a Pokeball or capturing a pokemon.",
-    //     scope: "world",
-    //     config: true,
-    //     type: Number,
-    //     choices: {
-    //         1: "Always ask",
-    //         2: "Only ask for capture",
-    //         3: "Only ask for Pokéball throw",
-    //         4: "Never Ask"
-    //     },
-    //     default: 1,
-    //     
-    // })
 
-    // // game.settings.register("ptu", "auto-add-to-dex", {
-    // //     name: "Automatically add pokemon to Seen",
-    // //     hint: "Automatically add pokemon to player's seen list when scanned with pokedex",
-    // //     scope: "world",
-    // //     config: true,
-    // //     type: Boolean,
-    // //     default: true,
-    // //     
-    // // });
 
-    // game.settings.register("ptu", "move-effectiveness-visible", {
-    //     name: "Move Effectiveness",
-    //     hint: "Whether the players will be able to see how effective their Pokémon's moves are",
-    //     scope: "world",
-    //     config: true,
-    //     type: Number,
-    //     choices: {
-    //         1: "Disable Effectiveness",
-    //         2: "Visible to GMs Only",
-    //         3: "Visible on Seen Pokémon Only (Checks Pokédex)",
-    //         4: "Visible on owned Pokémon Only (Checks Pokédex)",
-    //         5: "Always Visible"
-    //     },
-    //     default: 1,
-    //     
-    // })
 
-    // game.settings.register("ptu", "removeVolatileConditionsAfterCombat", {
-    //     name: "Remove Conditions after Combat",
-    //     hint: "Automatically remove Volatile Conditions after Combat",
-    //     scope: "world",
-    //     config: true,
-    //     type: Boolean,
-    //     default: true,
-    //     
-    // });
 
-    // // game.settings.register("ptu", "ignoreVirtuosoLimit", {
-    // //     name: "Ignore Virtuoso Limit",
-    // //     hint: "Allow Skill Dice pool to go above 6 dice.",
-    // //     scope: "world",
-    // //     config: true,
-    // //     type: Boolean,
-    // //     default: false,
-    // //     
-    // // });
 
     game.settings.register("ptu", "heldItemChances", {
         name: "Held Item Generation Chances",
@@ -430,164 +353,20 @@ export function registerSettings() {
         default: []
     });
 
-    //#region Animations & Sound
-    // game.settings.register("ptu", "typeEffectivenessCustomImageDirectory", {
-    //     name: "Custom Type Image Directory",
-    //     hint: "Directory from which Images for Custom Types are attempted to load. Looks for [CaseSensitiveTypeName]IC.webp.",
-    //     scope: "world",
-    //     config: true,
-    //     type: String,
-    //     default: "custom_types/",
-    //     filePicker: true,
-    //     
-    // })
 
-    // game.settings.register("ptu", "enableMoveAnimations", {
-    //     name: "Enable Move Animations",
-    //     hint: "This will play an animated effect on the field between user and target tokens when moves are used. Requires the Sequencer module and JB2A's Animated Assets.",
-    //     scope: "world",
-    //     config: true,
-    //     type: Boolean,
-    //     default: true,
-    //     
-    // });
 
-    // game.settings.register("ptu", "dramaticTiming", {
-    //     name: "Enable Dramatic... Timing!",
-    //     hint: "This will delay pushing the results of a move to chat for a brief moment in order to reveal success or failure at the same time as its animation shows a hit or miss.",
-    //     scope: "world",
-    //     config: true,
-    //     type: Boolean,
-    //     default: true,
-    //     
-    // });
 
-    // game.settings.register("ptu", "playPokemonCriesOnDrop", {
-    //     name: "Play Pokémon Cry when dragged from Dex and on turn start",
-    //     hint: "This will play a Pokémon's cry when it is drag-and-dropped from the pokedex compendium, and in combat at the start of a Pokemon's turn.",
-    //     scope: "world",
-    //     config: true,
-    //     type: Boolean,
-    //     default: false,
-    //     
-    // });
 
-    // game.settings.register("ptu", "PokemonShinySound", {
-    //     name: "Shiny Pokémon Sound Effect",
-    //     hint: "The sound effect that will play when a shiny Pokémon is encountered.",
-    //     scope: "world",
-    //     config: true,
-    //     type: String,
-    //     choices: { //TODO: find sounds for let's go and sun/moon
-    //         "": "None",
-    //         "systems/ptu/sounds/shiny_sparkles_sounds/Gen 2 Shiny Sparkles.mp3": "Gen 2 (Gold/Silver/Crystal)",
-    //         "systems/ptu/sounds/shiny_sparkles_sounds/Gen 3 Shiny Sparkles.mp3": "Gen 3 (Ruby/Sapphire/Emerald)",
-    //         "systems/ptu/sounds/shiny_sparkles_sounds/Gen 4 Shiny Sparkles.mp3": "Gen 4 (Diamond/Pearl/Platinum/Heart Gold/Soul Silver)",
-    //         "systems/ptu/sounds/shiny_sparkles_sounds/Gen 5 Shiny Sparkles.mp3": "Gen 5 (Black/White/Black 2/White 2)",
-    //         "systems/ptu/sounds/shiny_sparkles_sounds/Gen 6 Shiny Sparkles.mp3": "Gen 6 (X/Y/Omega Ruby/Alpha Sapphire)",
-    //         //"systems/ptu/sounds/shiny_sparkles_sounds/Gen 7 Shiny Sparkles.mp3": "Gen 7 (Sun/Moon/Ultra Sun/Ultra Moon)",
-    //         "systems/ptu/sounds/shiny_sparkles_sounds/Gen 8 Shiny Sparkles.mp3": "Gen 8 (Sword/Shield)",
-    //         "systems/ptu/sounds/shiny_sparkles_sounds/Gen 9 Shiny Sparkles.mp3": "Gen 9 (Scarlet/Violet)",
-    //         "systems/ptu/sounds/shiny_sparkles_sounds/legends-arceus-shiny-By-tuna.voicemod.net.mp3": "Legends Arceus",
-    //         //"systems/ptu/sounds/shiny_sparkles_sounds/": "Let's go Pikachu/Eevee",
-    //     },
-    //     default: 4,
-    //     
-    // })
 
-    // game.settings.register("ptu", "pokemonCryDirectory", {
-    //     name: "Pokémon Cry Directory",
-    //     hint: "The directory where the user can upload mp3 or wav files (named as the lowercase name of the pokémon).",
-    //     scope: "world",
-    //     config: true,
-    //     type: String,
-    //     default: "pokemon_cries/",
-    //     filePicker: true,
-    //     
-    // });
 
-    // game.settings.register("ptu", "playMoveSounds", {
-    //     name: "Play Move Sounds",
-    //     hint: "This will play a move's sound effect when it's used.",
-    //     scope: "world",
-    //     config: true,
-    //     type: Boolean,
-    //     default: true,
-    //     
-    // });
 
-    // game.settings.register("ptu", "moveSoundDirectory", {
-    //     name: "Move Sound Directory",
-    //     hint: "The directory where the user can upload mp3 or wav files (named as the lowercase name of the move) to be used by scripts or modules.",
-    //     scope: "world",
-    //     config: true,
-    //     type: String,
-    //     default: "pokemon_sounds/",
-    //     filePicker: true,
-    //     
-    // });
 
-    // game.settings.register("ptu", "usePokeballAnimationOnDragOut", {
-    //     name: "Use an animated pokeball effect when dragging an owned pokemon onto a field with their trainer present.",
-    //     hint: "Disable this if you are having problems with the effects.",
-    //     scope: "world",
-    //     config: true,
-    //     type: Boolean,
-    //     default: true
-    // });
 
-    // game.settings.register("ptu", "useEvolutionAnimation", {
-    //     name: "Use an animated evolution effect when a pokemon evolves.",
-    //     hint: "Disable this if you are having problems with the effects.",
-    //     scope: "world",
-    //     config: true,
-    //     type: Boolean,
-    //     
-    //     default: true
-    // })
 
-    // game.settings.register("ptu", "usePokeballSoundsOnDragOut", {
-    //     name: "Enable Pokéball Sounds.",
-    //     hint: "Enable/Disable pokeball related sounds like when you send out a pokemon",
-    //     scope: "client",
-    //     config: true,
-    //     type: Boolean,
-    //     default: true
-    // });
-    //#endregion
 
     // Move Master Settings
 
-    // game.settings.register("ptu", "autoApplyInjuries", {
-    //     name: "Auto-Apply Injuries",
-    //     hint: "",
-    //     scope: "world",
-    //     config: true,
-    //     type: String,
-    //     choices: {
-    //         "true": "Automatically Apply Injuries Upon Applying Damage",
-    //         "false": "Don't Automatically Apply Injuries"
-    //     },
-    //     default: "true",
-    //     
-    // });
 
-    // game.settings.register("ptu", "currentWeather", {
-    //     name: "Current Weather",
-    //     hint: "This is usually set via internal scripts, but it's exposed here if you need to change it manually.",
-    //     scope: "world",
-    //     config: true,
-    //     type: String,
-    //     choices: {
-    //         "Clear": "Clear",//"Clear Weather is the default weather, conferring no innate bonuses or penalties of any sort.",
-    //         "Sunny": "Sunny",//"While Sunny, Fire-Type Attacks gain a +5 bonus to Damage Rolls, and Water-Type Attacks suffer a -5 Damage penalty.",
-    //         "Rainy": "Rainy",//"While Rainy, Water-Type Attacks gain a +5 bonus to Damage Rolls, and Fire-Type Attacks suffer a -5 Damage penalty.",
-    //         "Hail": "Hail",//"While it is Hailing, all non-Ice Type Pokémon lose a Tick of Hit Points at the beginning of their turn.",
-    //         "Sandstorm": "Sandstorm"//"While it is Sandstorming, all non-Ground, Rock, or Steel Type Pokémon lose a Tick of Hit Points at the beginning of their turn.",
-    //     },
-    //     default: "Clear",
-    //     
-    // });
 
     game.settings.register("ptu", "customItemIconDirectory", {
         name: "Custom Item Icons Directory",
@@ -602,16 +381,7 @@ export function registerSettings() {
 
     // Always leave homebrow options at the bottom:
 
-    // game.settings.register("ptu", "showMovementIcons", {
-    //     name: "Show Movement Icons",
-    //     hint: "Show movement icons above controlled tokens.",
-    //     scope: "client",
-    //     config: true,
-    //     type: Boolean,
-    //     default: true
-    // })
 
-    //#region AutoAnimations        
     game.settings.register("autoanimations", "playonDamageCore", {
         name: "Play Animation on Damage Rolls",
         hint: "Automatically play animations on damage rolls",
@@ -647,7 +417,6 @@ export function registerSettings() {
         type: Boolean,
         default: false
     })
-    //#endregion
 
 }
 

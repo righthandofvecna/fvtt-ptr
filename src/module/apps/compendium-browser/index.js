@@ -459,51 +459,12 @@ class CompendiumBrowser extends Application {
                         return;
                     }
 
-                    // for (const [key, source] of Object.entries(this.packLoader.sourcesSettings.sources)) {
-                    //     if (!source || source.name === null || source.name === undefined || source.name.trim() === "") {
-                    //         delete this.packLoader.sourcesSettings.sources[key]; // just to make sure we clean up
-                    //         continue;
-                    //     }
-                    //     source.load = formData.has(`source-${key}`);
-                    // }
-
-                    // this.packLoader.sourcesSettings.showEmptySources = formData.has("show-empty-sources");
-                    // this.packLoader.sourcesSettings.showUnknownSources = formData.has("show-unknown-sources");
-                    // this.packLoader.sourcesSettings.ignoreAsGM = formData.has("ignore-as-gm");
-                    // await game.settings.set("ptu", "compendiumBrowserSources", this.packLoader.sourcesSettings);
-
                     await this.#resetInitializedTabs();
                     this.render(true);
                     ui.notifications.info("Settings saved");
                 });
 
                 // const sourceSearch = form.querySelector("input[data-element=setting-sources-search]");
-                // const sourceToggle = form.querySelector("input[data-action=setting-sources-toggle-visible]");
-                // const sourceSettings = form.querySelectorAll("label[data-element=setting-source]");
-
-                // sourceSearch?.addEventListener("input", () => {
-                //     const value = sourceSearch.value?.trim().toLocaleLowerCase(game.i18n.lang);
-
-                //     for (const element of sourceSettings) {
-                //         const name = element.dataset.name?.toLocaleLowerCase(game.i18n.lang);
-                //         const shouldBeHidden = !(value === null || value === undefined || value.trim() === "") && !(name === null || name === undefined || name.trim() === "") && !name.includes(value);
-
-                //         element.classList.toggle("hidden", shouldBeHidden);
-                //     }
-
-                //     if (sourceToggle) {
-                //         sourceToggle.checked = false;
-                //     }
-                // });
-
-                // sourceToggle?.addEventListener("click", () => {
-                //     for (const element of sourceSettings) {
-                //         const checkbox = element.querySelector("input[type=checkbox]");
-                //         if (!element.classList.contains("hidden") && checkbox) {
-                //             checkbox.checked = sourceToggle.checked;
-                //         }
-                //     }
-                // });
             }
             return;
         }

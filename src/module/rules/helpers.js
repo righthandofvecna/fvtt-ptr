@@ -291,7 +291,7 @@ async function processPreUpdateActorHooks(changed, { pack }) {
  * Extract apply-effects with weather-targeting affects ("allies", "enemies", "all")
  * from the origin actor's synthetics.
  *
- * Returns an array of `{ effectData, affects }` objects — one per resolved effect.
+ * Returns an array of `{ effectData, affects }` objects, one per resolved effect.
  *
  * @param {object} params
  * @param {PTUActor} params.origin

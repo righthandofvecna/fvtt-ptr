@@ -222,11 +222,11 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
         form.addEventListener("change", event => {
             const input = event.target;
             if (!input.name) return;
-            // Skip tagify inputs and button-set links — each has its own handler above
+            // Skip tagify inputs and button-set links; each has its own handler above
             if (input.closest('.tagify')) return;
             if (input.matches('.ptu-tagify')) return;
             if (input.closest('.button-set')) return;
-            // Skip the habitat source select — handled above
+            // Skip the habitat source select; handled above
             if (input.id === "sourceSelect") return;
             if (input.id === "featureSourceSelect") return;
             if (input.id === "edgeSourceSelect") return;

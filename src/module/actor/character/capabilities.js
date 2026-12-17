@@ -13,7 +13,7 @@ function calculateTrainerCapabilities(trainerSkills, items, speedCombatStages, m
     let calcOverlandSpeed = function () {
         if ((trainerSkills.survival.value.total > trainerSkills.athletics.value.total || trainerSkills.survival.value.total > trainerSkills.acrobatics.value.total) && mods["Traveler"]) {
             if (trainerSkills.athletics.value.total > trainerSkills.acrobatics.value.total) return Math.floor((trainerSkills.athletics.value.total + trainerSkills.survival.value.total) / 2);
-            else return Math.floor((trainerSkills.acrobatics.value.total + trainerSkills.survival.value.total) / 2);
+            return Math.floor((trainerSkills.acrobatics.value.total + trainerSkills.survival.value.total) / 2);
         }
         return Math.floor((trainerSkills.athletics.value.total + trainerSkills.acrobatics.value.total) / 2)
     }

@@ -142,7 +142,6 @@ export class PTUTrainerLevelUpSheet extends HandlebarsApplicationMixin(Applicati
         super._onRender(context, options);
         const html = this.element;
 
-        // ── Stat distribution ─────────────────────────────────────────────────
         html.querySelectorAll('.stat-increment').forEach(btn => {
             btn.addEventListener('click', async ev => {
                 ev.preventDefault();
@@ -161,7 +160,6 @@ export class PTUTrainerLevelUpSheet extends HandlebarsApplicationMixin(Applicati
             });
         });
 
-        // ── Regular feature/edge lists ────────────────────────────────────────
         // Filter client-side without re-rendering (fast)
         const featureSearch = html.querySelector('.feature-search');
         if (featureSearch) {
@@ -203,7 +201,6 @@ export class PTUTrainerLevelUpSheet extends HandlebarsApplicationMixin(Applicati
             });
         });
 
-        // ── Bonus item option selection ───────────────────────────────────────
         html.querySelectorAll('.bonus-option-radio').forEach(radio => {
             radio.addEventListener('change', ev => {
                 const bonusIdx = parseInt(radio.dataset.bonusIndex);
@@ -253,7 +250,6 @@ export class PTUTrainerLevelUpSheet extends HandlebarsApplicationMixin(Applicati
             });
         });
 
-        // ── Skill background ──────────────────────────────────────────────────
         const saveBgBtn = html.querySelector('.save-background');
         if (saveBgBtn) {
             saveBgBtn.addEventListener('click', async ev => {

@@ -90,7 +90,7 @@ export const Init = {
             registerSettings();
             registerTemplates();
 
-            // GitHub Sync — in-app commit/PR workflow for content contributors
+            // GitHub Sync: in-app commit/PR workflow for content contributors
             registerGithubSync({
                 systemId: "ptu",
                 apiUrl: "https://vecna.ddns.net/ptr1e-github-foundry-sync",

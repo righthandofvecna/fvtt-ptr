@@ -179,11 +179,9 @@ class PTUActor extends Actor {
         if (!game.settings.get("ptu", "homebrew.shadowType")) {
             delete effectiveness["Shadow"];
         }
-        else {
-            if (this.types.includes("Shadow")) effectiveness["Shadow"] = 0.5;
-            else if (this.types.includes("Untyped")) effectiveness["Shadow"] = 1;
-            else effectiveness["Shadow"] = 2;
-        }
+        else if (this.types.includes("Shadow")) effectiveness["Shadow"] = 0.5;
+        else if (this.types.includes("Untyped")) effectiveness["Shadow"] = 1;
+        else effectiveness["Shadow"] = 2;
 
         const effectivenessMod = (() => {
             const mod = this.system.modifiers?.resistanceSteps?.total ?? 0;
@@ -222,15 +220,15 @@ class PTUActor extends Actor {
     get primaryUpdater() {
         const activeUsers = game.users.filter((u) => u.active);
 
-        // 1. The first active GM, sorted by ID
+        // First active GM, sorted by ID
         const firstGM = game.users.activeGM;
         if (firstGM) return firstGM;
 
-        // 2. The user with this actor assigned
+        // User with this actor assigned
         const primaryPlayer = this.isToken ? null : activeUsers.find((u) => u.character?.id === this.id);
         if (primaryPlayer) return primaryPlayer;
 
-        // 3. Anyone who can update the actor
+        // Anyone who can update the actor
         const firstUpdater = activeUsers
             .filter((u) => this.canUserModify(u, "update"))
             .sort((a, b) => (a.id > b.id ? 1 : -1))
@@ -780,10 +778,9 @@ class PTUActor extends Actor {
         return this.getRollOptions(domains).filter(o => o.startsWith(prefix));
     }
 
-    // Disable Active Effects as they are replaced by RuleElements
-    /** @override */
+    /** Disable Active Effects as they are replaced by RuleElements
+     * @override */
     applyActiveEffects() {
-        return;
     }
 
     isUsageProhibited({ notify = true } = {}) {
@@ -1054,7 +1051,6 @@ class PTUActor extends Actor {
             if (breakdown.length || notes.length) {
                 return foundry.applications.handlebars.renderTemplate("systems/ptu/static/templates/chat/damage/damage-taken-flavor.hbs", { breakdown, notes });
             }
-            return;
         })();
 
         const appliedDamage = canUndoDamage
@@ -1260,9 +1256,10 @@ class PTUActor extends Actor {
         return { updates, totalApplied: appliedToTempDecrease + appliedToHP, tempHpIncreased: appliedToTempIncrease };
     }
 
-    /* -------------------------------------------- */
-    /* Event Handlers                               */
-    /* -------------------------------------------- */
+    /* ----------------------------------------------------------------------- */
+    /* Event Handlers                                                          */
+    /* ----------------------------------------------------------------------- */
+    
     /** @override */
     _onUpdate(data, options, userId) {
         super._onUpdate(data, options, userId);
@@ -1427,9 +1424,9 @@ class PTUActor extends Actor {
         await this.reset();
     }
 
-    /* -------------------------------------------- */
-    /* Moves                                        */
-    /* -------------------------------------------- */
+    /* ----------------------------------------------------------------------- */
+    /* Moves                                                                   */
+    /* ----------------------------------------------------------------------- */
 
     /**
      * Build the synthetic struggle items for this actor based on roll options.
@@ -1774,10 +1771,10 @@ class PTUActor extends Actor {
         return action;
     }
 
-    /* -------------------------------------------- */
-    /* Rolls                                        */
-    /* -------------------------------------------- */
-
+    /* ----------------------------------------------------------------------- */
+    /* Rolls                                                                   */
+    /* ----------------------------------------------------------------------- */
+    
     /**
      * @typedef {Object} TargetContext
      * @property {PTUActor} actor The actor that is the target of the check
@@ -2105,9 +2102,9 @@ class PTUActor extends Actor {
         }
     }
 
-    /* -------------------------------------------- */
-    /* Conditions                                   */
-    /* -------------------------------------------- */
+    /* ----------------------------------------------------------------------- */
+    /* Conditions                                                              */
+    /* ----------------------------------------------------------------------- */
 
     getCondition(slugOrKey, { all } = { all: false }) {
         const conditions = this.conditions.filter((c) => c.key === slugOrKey || c.slug === slugOrKey);
@@ -2117,9 +2114,8 @@ class PTUActor extends Actor {
                 const [valueA, valueB] = [conditionA.value ?? 0, conditionB.value ?? 0];
                 return valueA > valueB ? -1 : valueA < valueB ? 1 : 0;
             });
-        } else {
-            return conditions.find((c) => c.active) ?? null;
         }
+        return conditions.find((c) => c.active) ?? null;
     }
 
     hasCondition(...slugs) {

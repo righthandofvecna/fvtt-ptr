@@ -21,13 +21,10 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			scrollY: [".sheet-body"]
 		});
 
-		// If compact style is enabled
-		if (true) {
-			options.classes.push('compact');
-			options.template = 'systems/ptu/static/templates/actor/pokemon-sheet-compact.hbs';
-			options.width = 900;
-			options.height = 650;
-		}
+		options.classes.push('compact');
+		options.template = 'systems/ptu/static/templates/actor/pokemon-sheet-compact.hbs';
+		options.width = 900;
+		options.height = 650;
 
 		return options;
 	}

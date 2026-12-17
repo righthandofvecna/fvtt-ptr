@@ -380,15 +380,12 @@ class PokeballItem extends PTUItemItem {
 
     async roll(event) {
         //TODO: Request GM throw roll
-
-        // Step 1: Roll to-hit
         return this.action.roll({ event, callback: (...args) => this.requestGmRoll(event, args) });
     }
 
     async requestGmRoll(event, args) {
         //TODO
-
-        if (true) return this.rollCapture(event, args);
+        return this.rollCapture(event, args);
     }
 
     async rollCapture(event, args) {

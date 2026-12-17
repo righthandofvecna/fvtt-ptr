@@ -61,14 +61,14 @@ export const Ready = {
             * along with this program.  If not, see <http://www.gnu.org/licenses/>.
             */
             (function ($) {
-                var splitterCount = 0;
-                var splitters = [];
-                var currentSplitter = null; // Reference to current splitter during events.
-                var dragStartPosition = null;
-                var disableClick = false;
+                let splitterCount = 0;
+                let splitters = [];
+                let currentSplitter = null; // Reference to current splitter during events.
+                let dragStartPosition = null;
+                let disableClick = false;
 
                 $.fn.enhsplitter = function (options, arg1) {
-                    var data = this.data('splitter');
+                    let data = this.data('splitter');
                     if (data) {
                         if (typeof options === 'string') {
                             currentSplitter = data;
@@ -101,7 +101,7 @@ export const Ready = {
                                 return this;
 
                             } else if (options == 'uncollapse') {
-                                var saved = currentSplitter.data('savedPosition');
+                                let saved = currentSplitter.data('savedPosition');
                                 currentSplitter.setPosition(saved || currentSplitter.settings.position);
                                 currentSplitter.data('savedPosition', null);
                                 currentSplitter = null;
@@ -109,7 +109,7 @@ export const Ready = {
 
                             } else if (options == 'visible') {
                                 currentSplitter.settings.invisible = !arg1;
-                                var splitterBar = currentSplitter.children('.splitter_bar');
+                                let splitterBar = currentSplitter.children('.splitter_bar');
                                 if (currentSplitter.settings.invisible) {
                                     splitterBar.addClass('splitter-invisible');
                                     currentSplitter.splitterSize = 0;
@@ -147,14 +147,14 @@ export const Ready = {
                         return data;
                     }
 
-                    var settings = $.extend({}, $.fn.enhsplitter.defaults, options);
+                    let settings = $.extend({}, $.fn.enhsplitter.defaults, options);
 
-                    var id = splitterCount++;
-                    var self;
-                    var panelOne;
-                    var panelTwo;
-                    var splitter;
-                    var handle;
+                    let id = splitterCount++;
+                    let self;
+                    let panelOne;
+                    let panelTwo;
+                    let splitter;
+                    let handle;
 
                     // Wrap the existing child elements in invisible panels. These prevent unknown CSS from messing with the
                     // positioning code - padding, borders, etc. easily break the splitter.
@@ -181,7 +181,7 @@ export const Ready = {
                         this.css('height', settings.height);
                     }
 
-                    var containerSize = settings.vertical ? this.width() : this.height();
+                    let containerSize = settings.vertical ? this.width() : this.height();
 
                     if (typeof settings.minSize !== 'undefined') { settings.leftMinSize = settings.rightMinSize = settings.minSize; }
                     if (typeof settings.maxSize !== 'undefined') { settings.leftMaxSize = settings.rightMaxSize = settings.maxSize; }
@@ -199,7 +199,7 @@ export const Ready = {
                     settings.rightMaxSize = (settings.rightMaxSize < 0 ? 0 : (settings.rightMaxSize > containerSize ? containerSize : settings.rightMaxSize));
 
                     // Verify minimum sizes.
-                    var totalSize = settings.leftMinSize + settings.rightMinSize;
+                    let totalSize = settings.leftMinSize + settings.rightMinSize;
                     if (totalSize > containerSize) {
                         // User has set the left and right minimums too high. Proportionally reduce them.
                         settings.leftMinSize = containerSize * (settings.leftMinSize / totalSize);
@@ -238,7 +238,7 @@ export const Ready = {
                         splitterSizeHalf: settings.invisible ? 0 : (settings.vertical ? splitter.outerWidth() / 2 : splitter.outerHeight() / 2),
 
                         refresh: function () {
-                            var newSize = self.settings.vertical ? self.width() : self.height();
+                            let newSize = self.settings.vertical ? self.width() : self.height();
                             if (self.containerSize != newSize) {
                                 self.containerSize = newSize;
                                 self.setPosition(self.currentPosition);
@@ -279,16 +279,16 @@ export const Ready = {
                             if (typeof position === 'number') {
                                 return position;
                             } else if (typeof position === 'string') {
-                                var match = position.match(/^([0-9\.]+)(px|%)?$/);
+                                let match = position.match(/^([0-9\.]+)(px|%)?$/);
                                 if (match) {
                                     if (match[2] && match[2] == '%') {
-                                        var splitter = currentSplitter || self;
+                                        let splitter = currentSplitter || self;
                                         return (splitter.containerSize * +match[1]) / 100;
                                     }
                                     return +match[1]; // assume pixels for ANY suffix except '%', or lack thereof.
-                                } else {
+                                } 
                                     throw 'Invalid parameter: self.translatePosition(' + position + ') - bad string (only numbers allowed, with optional suffixes "px" or "%")';
-                                }
+                                
                             } else {
                                 throw 'Invalid parameter: self.translatePosition(' + position + ') - bad type (only string/number allowed)';
                             }
@@ -301,8 +301,8 @@ export const Ready = {
                             splitters.splice(id, 1);
                             splitterCount--;
                             splitter.remove();
-                            var not_null = false;
-                            for (var i = splitters.length; i--;) {
+                            let not_null = false;
+                            for (let i = splitters.length; i--;) {
                                 if (splitters[i] !== null) {
                                     not_null = true;
                                     break;
@@ -399,12 +399,10 @@ export const Ready = {
                                                 currentSplitter.data('savedPosition', self.translatePosition(currentSplitter.settings.position));
                                                 disableClick = false;
                                             }
-                                        } else {
-                                            if (currentSplitter.currentPosition >= (currentSplitter.containerSize - currentSplitter.settings.rightMinSize - currentSplitter.splitterSize - 5)) {
+                                        } else if (currentSplitter.currentPosition >= (currentSplitter.containerSize - currentSplitter.settings.rightMinSize - currentSplitter.splitterSize - 5)) {
                                                 currentSplitter.data('savedPosition', self.translatePosition(currentSplitter.settings.position));
                                                 disableClick = false;
                                             }
-                                        }
                                     }
                                     $('.splitter_mask').remove();
                                     currentSplitter.settings.onDragEnd(e, currentSplitter);
@@ -417,7 +415,7 @@ export const Ready = {
                                 if (currentSplitter !== null) {
                                     currentSplitter.data('savedPosition', null);
 
-                                    var position = (currentSplitter.settings.vertical) ? e.pageX : e.pageY;
+                                    let position = (currentSplitter.settings.vertical) ? e.pageX : e.pageY;
                                     if (e.originalEvent && e.originalEvent.changedTouches) {
                                         position = (currentSplitter.settings.vertical) ? e.originalEvent.changedTouches[0].pageX : e.originalEvent.changedTouches[0].pageY;
                                     }

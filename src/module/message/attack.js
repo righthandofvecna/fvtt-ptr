@@ -128,7 +128,7 @@ async function applyEffectsFromAttack({ message, targets }) {
         roll: rollResult,
     });
 
-    // Do NOT mark the message resolved — keep the Apply Effects button available
+    // Do NOT mark the message resolved; keep the Apply Effects button available
     // for repeated use, consistent with the no-roll usage message behaviour.
 }
 

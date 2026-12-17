@@ -109,10 +109,6 @@ class PTUItem extends Item {
         return this.system.referenceEffect ?? null;
     }
 
-    get schemaVersion() {
-        return Number(this.system.schema?.version) || null;
-    }
-
     get isClass() {
         return this.img.includes("class");
     }
@@ -311,7 +307,7 @@ class PTUItem extends Item {
         }
 
         if (update && required) return this.update(source);
-        else return source;
+        return source;
     }
 
     /** @override */
@@ -576,7 +572,7 @@ class PTUItem extends Item {
             selectors.push(...resolvedSelectors);
             if (rule.linked) anyLinked = true;
         }
-        if (selectors.length === 0) return; // no apply-effects REs — handled in use()
+        if (selectors.length === 0) return; // no apply-effects REs; handled in use()
 
         const item = this;
         const cost = ap.cost;

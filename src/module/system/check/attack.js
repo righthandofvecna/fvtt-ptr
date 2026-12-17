@@ -18,9 +18,9 @@ class PTUAttackCheck extends PTUDiceCheck {
         return AttackRoll;
     }
 
-    /* -------------------------------------------- */
-    /* Preperation                                  */
-    /* -------------------------------------------- */
+    /* --------------------------------------------------------------------- */
+    /* Preparation                                                           */
+    /* --------------------------------------------------------------------- */
 
     /** @override */
     async prepareContexts(attackStatistic = null) {
@@ -60,7 +60,7 @@ class PTUAttackCheck extends PTUDiceCheck {
             }));
         }
 
-        // Out of range check — only applies for square grids; hex and gridless are skipped
+        // Out of range check, only applies for square grids; hex and gridless are skipped
         if (
             !this.isSelfAttack &&
             game.settings.get("ptu", "automation.failAttackIfOutOfRange") &&
@@ -126,9 +126,9 @@ class PTUAttackCheck extends PTUDiceCheck {
         return this;
     }
 
-    /* -------------------------------------------- */
-    /* Execution                                    */
-    /* -------------------------------------------- */
+    /* --------------------------------------------------------------------- */
+    /* Execution                                                             */
+    /* --------------------------------------------------------------------- */
 
     /**
      * @override 
@@ -331,9 +331,9 @@ class PTUAttackCheck extends PTUDiceCheck {
         return roll;
     }
 
-    /* -------------------------------------------- */
-    /* Fail Checks                                  */
-    /* -------------------------------------------- */
+    /* --------------------------------------------------------------------- */
+    /* Fail Checks                                                           */
+    /* --------------------------------------------------------------------- */
 
     /**
      * Checks whether evaluation should be halted due to the attack lacking the required targets.
