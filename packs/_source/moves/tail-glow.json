@@ -2,10 +2,9 @@
   "name": "Tail Glow",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/BugIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "Raise the user's Special Attack by 3 Combat Stages.",
+    "effect": "Raise the user's Special Attack by 3 Combat Stages. *Grants @UUID[Compendium.ptu.capabilities.Item.v4OOr4KlIO0DKw5r]{Glow}.",
     "snippet": "",
     "rules": [
       {
@@ -15,7 +14,16 @@
         "selectors": "{item|id}-damage-dealt",
         "uuid": "Compendium.ptu.effects.Item.i7axyfULMSmDT42u",
         "range": "1",
-        "value": ""
+        "value": "",
+        "linked": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:glow"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.v4OOr4KlIO0DKw5r"
       }
     ],
     "enabled": true,
@@ -93,7 +101,10 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
