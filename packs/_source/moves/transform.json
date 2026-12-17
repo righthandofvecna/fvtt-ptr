@@ -2,12 +2,20 @@
   "name": "Transform",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "The user targets a Pokémon within 10 meters and assumes the form of the target. It gains all of the target's Moves, Abilities, and Capabilities; and copies its weight and height. Transform lasts until the user is switched out, Fainted, or until the end of the encounter. The user may choose to end the Transformation on its turn as a free action, regaining its previous Move List. The user's Stats do not change from using Transform. Transform cannot miss.",
+    "effect": "The user targets a Pokémon within 10 meters and assumes the form of the target. It gains all of the target's Moves, Abilities, and Capabilities; and copies its weight and height. Transform lasts until the user is switched out, Fainted, or until the end of the encounter. The user may choose to end the Transformation on its turn as a free action, regaining its previous Move List. The user's Stats do not change from using Transform. Transform cannot miss. *Grants @UUID[Compendium.ptu.capabilities.Item.hGur8js8vWsnHvDI]{Shapeshifter}.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:shapeshifter"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.hGur8js8vWsnHvDI"
+      }
+    ],
     "enabled": true,
     "slug": "transform",
     "contentSet": "",
@@ -83,7 +91,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon with this Capability can change their shape at will, taking on different forms as a Standard Action. When using this Capability, the user cannot increase or decrease its total mass by more than 50%, and they cannot replicate complex machines such as computers or phones. They may take on the appearance of these devices, but they will appear simplified in comparison. They can, however, transform into other moving forms such as acting as someone’s prosthetic limb, a living lever or pulley system, or a Pokémon comparable in size. Note in this last case that the Shapeshifter doesn’t gain any qualities of that Pokémon without actually using the Move Transform! Anyone closely examining a Shapeshifter Pokémon may determine its true nature with a Perception Check opposed by the Pokémon’s Stealth. If a Pokémon learns the Move Transform and does not have the Shapeshifter Capability, they gain Shapeshifter.",
+    "effect": "Pokémon with this Capability can change their shape at will, taking on different forms as a Standard Action. When using this Capability, the user cannot increase or decrease its total mass by more than 50%, and they cannot replicate complex machines such as computers or phones. They may take on the appearance of these devices, but they will appear simplified in comparison. They can, however, transform into other moving forms such as acting as someone’s prosthetic limb, a living lever or pulley system, or a Pokémon comparable in size. Note in this last case that the Shapeshifter doesn’t gain any qualities of that Pokémon without actually using the Move @UUID[Compendium.ptu.moves.Item.pN7pRkPFKKPF9vPi]{Transform}! Anyone closely examining a Shapeshifter Pokémon may determine its true nature with a Perception Check opposed by the Pokémon’s Stealth. If a Pokémon learns the Move Transform and does not have the Shapeshifter Capability, they gain Shapeshifter.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -42,7 +42,7 @@
       "ppCost": null
     },
     "actionCost": {
-      "standard": false,
+      "standard": true,
       "rapid": false,
       "shift": false,
       "free": false,
@@ -57,12 +57,17 @@
   },
   "_id": "hGur8js8vWsnHvDI",
   "effects": [],
-  "folder": null,
   "sort": 8700000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
