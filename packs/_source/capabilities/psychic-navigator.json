@@ -9,7 +9,7 @@
     "rules": [],
     "enabled": true,
     "slug": "psychic-navigator",
-    "contentSet": "",
+    "contentSet": "do-porygon-dream-of-mareep",
     "replacesSlug": "",
     "schema": {
       "version": 0.122,
@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -56,10 +56,9 @@
     "leagueLegal": false
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "no-automation-needed",
       "devNote": "",
       "showInTokenPanel": false
     }

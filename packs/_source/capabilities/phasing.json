@@ -42,9 +42,9 @@
       "ppCost": null
     },
     "actionCost": {
-      "standard": false,
+      "standard": true,
       "rapid": false,
-      "shift": false,
+      "shift": true,
       "free": false,
       "extended": false
     },
@@ -71,6 +71,11 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
-  "folder": null
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  }
 }
