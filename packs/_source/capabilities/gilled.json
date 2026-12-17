@@ -71,6 +71,11 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
-  "flags": {}
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  }
 }

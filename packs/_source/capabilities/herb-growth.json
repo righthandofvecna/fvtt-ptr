@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon of at least Level 20 with this Capability may produce a Revival Herb once a day as an Extended Action. This Herb may be harvested by a Trainer.",
+    "effect": "Pokémon of at least Level 20 with this Capability may produce a @UUID[Compendium.ptu.items.Item.Qr4cNnGJVou1A9yQ]{Revival Herb} once a day as an Extended Action. This Herb may be harvested by a Trainer.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -29,8 +29,8 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
-      "max": 0,
+      "type": "daily",
+      "max": 1,
       "custom": "",
       "modifiers": {
         "priorityLimited": false,
@@ -46,7 +46,7 @@
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
@@ -57,12 +57,18 @@
   },
   "_id": "1RQbR6z2tls0Yy6r",
   "effects": [],
-  "folder": null,
   "sort": 100000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon of at least Level 30 with this Capability can produce a Heart Scale item once a week as an Extended Action.",
+    "effect": "Pokémon of at least Level 30 with this Capability can produce a @UUID[Compendium.ptu.items.Item.MVgde5bSqt7dgxDk]{Heart Scale} item once a week as an Extended Action.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -29,9 +29,9 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "custom",
       "max": 0,
-      "custom": "",
+      "custom": "Weekly",
       "modifiers": {
         "priorityLimited": false,
         "priorityAdvanced": false,
@@ -46,7 +46,7 @@
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
@@ -57,12 +57,18 @@
   },
   "_id": "Yw0jfhpjGW6wnHks",
   "effects": [],
-  "folder": null,
   "sort": 6700000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

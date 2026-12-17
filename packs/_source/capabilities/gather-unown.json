@@ -71,6 +71,11 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
-  "folder": null
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "Up to the GM to generate the Unown",
+      "showInTokenPanel": false
+    }
+  }
 }
