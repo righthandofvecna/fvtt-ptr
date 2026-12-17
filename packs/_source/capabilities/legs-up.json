@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Once per round, when using an Attack of Opportunity, as a Free Action the user can make a Trip Combat Maneuver against the triggering target.",
+    "effect": "Once per round, when using an @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attack of Opportunity}, as a Free Action the user can make a @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Trip Combat Maneuver} against the triggering target.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -45,7 +45,7 @@
       "standard": false,
       "rapid": false,
       "shift": false,
-      "free": false,
+      "free": true,
       "extended": false
     },
     "ap": {
@@ -57,12 +57,17 @@
   },
   "_id": "fW9BULMVPwGOpIqv",
   "effects": [],
-  "folder": null,
   "sort": 8300000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon with the Lifesense Capability can sense the location, number, and general size of living beings (including plant life) around them for up to 5 meters, almost as if they could see through the ground. They are immune to being blinded.",
+    "effect": "Pokémon with the Lifesense Capability can sense the location, number, and general size of living beings (including plant life) around them for up to 5 meters, almost as if they could see through the ground. They are immune to being @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blinded}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -57,12 +57,17 @@
   },
   "_id": "GMdVFw84glGqsOfb",
   "effects": [],
-  "folder": null,
   "sort": 3200000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
