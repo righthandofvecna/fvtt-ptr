@@ -39,6 +39,7 @@ import "./generation/generation.test.js";
 import "./prerequisites/prereq-checker.test.js";
 
 import "./token-panel.test.js";
+import "./item-use.test.js";
 
 /** Singleton app instance reused across opens. */
 let _app = null;

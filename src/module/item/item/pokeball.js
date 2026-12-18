@@ -374,6 +374,7 @@ class PokeballItem extends PTUItemItem {
 
 
     async use(options = {}) {
+        if (!this.actor) return;
         if (this.isUsageProhibited()) return;
         return this.roll(options.event);
     }

@@ -340,8 +340,9 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		// Covers the .item-icon.rollable elements rendered by item-display-partial for non-move items.
 		// Phantom items are used directly (without materializing), matching phantom struggle behaviour.
 		html.find('.item .item-icon').click(async (event) => {
+			event.preventDefault();
 			const itemId = $(event.currentTarget).closest("li.item").data("item-id");
-			const item = this._getOwnedItemByRealId(itemId) ?? this.actor.phantomItems?.get(itemId);
+			const item = this._getOwnedItemByRealId(itemId) ?? this.actor.phantomItems?.get(itemId) ?? this.actor.attacks?.get(itemId);
 			if (!item?.use) return;
 			await item.use({ event });
 		});
@@ -392,30 +393,32 @@ export class PTUPokemonSheet extends PTUActorSheet {
 	_contextMenu(html) {
 		// Convert jQuery object to HTMLElement for v13 compatibility
 		const htmlElement = html instanceof jQuery ? html[0] : html;
-		
+		const resolveItem = (el) => {
+			const itemId = el.dataset.itemId;
+			return this._getOwnedItemByRealId(itemId) ?? this.actor.phantomItems?.get(itemId) ?? this.actor.attacks?.get(itemId);
+		};
+
 		foundry.applications.ux.ContextMenu.implementation.create(this, htmlElement, ".item", [
 			{
 				name: "Roll",
 				icon: '<i class="fas fa-dice"></i>',
+				condition: (el) => !!resolveItem(el)?.rollable,
+				callback: (el) => resolveItem(el)?.use?.({}),
+			},
+			{
+				name: "Use",
+				icon: '<i class="fas fa-bolt"></i>',
 				condition: (el) => {
-					const item = this._getOwnedItemByRealId(el.dataset.itemId) ?? this.actor.attacks?.get(el.dataset.itemId);
-					return !!item?.rollable;
+					const item = resolveItem(el);
+					return !!item && !item.rollable && !!item.usable;
 				},
-				callback: this.#onMoveRoll.bind(this),
+				callback: (el) => resolveItem(el)?.use?.({}),
 			},
 			{
 				name: "Send to Chat",
 				icon: '<i class="fas fa-comment"></i>',
-				condition: (el) => {
-					const itemId = el.dataset.itemId;
-					return !!this._getOwnedItemByRealId(itemId) || !!this.actor.phantomItems?.get(itemId);
-				},
-				callback: (ev) => {
-					const li = ev.closest('.item');
-					const itemId = li.dataset.itemId;
-					const item = this._getOwnedItemByRealId(itemId) ?? this.actor.phantomItems?.get(itemId);
-					return item?.sendToChat?.();
-				}
+				condition: (el) => !!resolveItem(el),
+				callback: (el) => resolveItem(el)?.sendToChat?.(),
 			},
 			{
 				name: "Edit",
@@ -547,57 +550,5 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			domains: []
 		});
 		return await statistic.roll({ skipDialog: false })
-	}
-
-	#onMoveRoll(event) {
-		event.preventDefault();
-
-		const li = $(event.currentTarget).parents('.item');
-		const itemId = li.data('itemId');
-		const item = this.actor.items.get(itemId);
-		if (!item) throw new Error(`Item ${itemId} not found`);
-		if (item.type !== "move") throw new Error(`Item ${itemId} is not a move`);
-
-		return this._onMoveRoll(item, { event });
-	}
-
-	async _onMoveRoll(move, { event } = {}) {
-		if (!move) return;
-		if (move.type !== "move") throw new Error(`Item ${itemId} is not a move`);
-
-		if (event?.ctrlKey) {
-			return move?.sendToChat?.();
-		}
-
-		const bonus = [];
-		if (event?.shiftKey) {
-			const extra = await new Promise((resolve, reject) => {
-				Dialog.confirm({
-					title: `Accuracy Modifier`,
-					content: `<input type="text" name="accuracy-modifier" value="0"></input>`,
-					yes: async (html) => {
-						const bonusTxt = html.find('input[name="accuracy-modifier"]').val()
-
-						const bonus = !isNaN(Number(bonusTxt)) ? Number(bonusTxt) : parseInt((await (new Roll(bonusTxt)).roll()).total);
-						if (!isNaN(bonus)) {
-							return resolve(bonus);
-						}
-						return reject();
-					}
-				});
-			});
-			if (extra) {
-				bonus.push({
-					value: extra,
-					label: `with ${extra} accuracy modifier`
-				})
-			}
-		}
-
-		if (event?.altKey) {
-			//TODO: Implement using AP for pokemon; currently there is no link between trainer & pokemon
-		}
-
-		return move.execute({ bonus });
 	}
 }

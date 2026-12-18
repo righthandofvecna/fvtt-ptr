@@ -17,7 +17,7 @@ class PTUHotBar extends foundry.applications.ui.Hotbar {
                 return macro;
             }
 
-            if (doc.type === "move") {
+            if (doc.type === "move" || (doc.isOwned && (doc.rollable || doc.usable))) {
                 const command = `const item = await fromUuid("${doc.uuid}"); await item?.use?.();`;
                 let macro = game.macros.find(m => m.name === doc.name && m.command === command);
                 if (!macro) {

@@ -78,7 +78,7 @@ async function sendUsageMessage({ item, actor }) {
         `target:number:${currentTargets.length}`,
     ])).sort();
 
-    await ChatMessage.create({
+    return await ChatMessage.create({
         content,
         flavor: flavorParts.join(""),
         speaker,

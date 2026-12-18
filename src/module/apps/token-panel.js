@@ -290,13 +290,13 @@ export class TokenPanel extends Application {
         for (const action of $html.find(".action")) {
             action.addEventListener("click", (event) => {
                 const itemId = event.currentTarget.dataset.id;
-                const item = this.actor.items.get(itemId) ?? this.actor.phantomItems?.get(itemId);
+                const item = this.actor.items.get(itemId) ?? this.actor.phantomItems?.get(itemId) ?? this.actor.attacks?.get(itemId);
                 if (!item) return;
                 item.use({ event });
             });
             action.addEventListener("contextmenu", (event) => {
                 const itemId = event.currentTarget.dataset.id;
-                const item = this.actor.items.get(itemId) ?? this.actor.phantomItems?.get(itemId);
+                const item = this.actor.items.get(itemId) ?? this.actor.phantomItems?.get(itemId) ?? this.actor.attacks?.get(itemId);
                 return item?.sheet?.render?.({force: true});
             });
         }

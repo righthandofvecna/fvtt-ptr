@@ -67,9 +67,10 @@ class PTUItem extends Item {
     get onCooldown() {
         if (!this.system.frequency?.type) return false;
         const freq = CONFIG.PTU.data.frequencies[this.system.frequency.type];
+        if (!freq) return false;
         if (freq.eot && (this.flags.ptu.eot ?? 0) > 0) return true;
-        if (!game.settings.get("ptu", "variant.usePP") && freq.limited && this.flags.ptu.used >= (this.system.frequency.max ?? 1)) return true;
-        if (game.settings.get("ptu", "variant.usePP") && this.effectivePpCost > (this.actor.system.pp?.value ?? 0)) return true;
+        if (!game.settings.get("ptu", "variant.usePP") && freq.limited && (this.flags.ptu.used ?? 0) >= (this.system.frequency.max ?? 1)) return true;
+        if (game.settings.get("ptu", "variant.usePP") && this.effectivePpCost > (this.actor?.system?.pp?.value ?? 0)) return true;
         return false;
     }
 
@@ -90,7 +91,9 @@ class PTUItem extends Item {
     }
 
     get usable() {
-        return false;
+        if (!this.actor) return false;
+        if (["effect", "condition", "species", "recipe"].includes(this.type)) return false;
+        return this.system.frequency?.type !== "static";
     }
 
     get canStack() {
@@ -635,7 +638,7 @@ class PTUItem extends Item {
         if (!this.actor) return false;
         if (this.actor.isUsageProhibited({ notify })) return true;
         const rollOptions = new Set(Object.keys(this.actor?.flags?.ptu?.rollOptions?.all ?? {}));
-        if (rollOptions.has("condition:disabled") && rollOptions.has(`condition:disabled:${this.item.slug}`)) {
+        if (rollOptions.has("condition:disabled") && rollOptions.has(`condition:disabled:${this.slug}`)) {
             if (notify) ui.notifications.warn("PTU.Action.DisabledMove", { localize: true });
             return true;
         }
@@ -661,7 +664,7 @@ class PTUItem extends Item {
         if (this.isUsageProhibited()) return;
         await this.consume();
         await this._applyAPEffectIfNeeded();
-        await sendUsageMessage({ item: this, actor: this.actor });
+        return await sendUsageMessage({ item: this, actor: this.actor });
     }
 
     /**
@@ -694,7 +697,7 @@ class PTUItem extends Item {
         // and increment the number of uses if the frequency is Scene or Daily
         const updates = {};
         const freq = CONFIG.PTU.data.frequencies[this.system.frequency?.type];
-        if (game.combat?.active && freq.eot) {
+        if (game.combat?.active && freq?.eot) {
             updates["flags.ptu.eot"] = 2;
         }
 
@@ -705,11 +708,11 @@ class PTUItem extends Item {
                 const currentPP = this.actor.system.pp?.value ?? this.actor.system.pp?.max ?? 0;
                 await this.actor.update({ "system.pp.value": Math.max(0, currentPP - ppCost) });
             }
-        } else if (freq.limited) {
+        } else if (freq?.limited) {
             updates["flags.ptu.used"] = (this.flags.ptu.used ?? 0) + 1;
         }
-        
-        if (Object.keys(updates).length > 0) await this.update(updates);
+
+        if (Object.keys(updates).length > 0 && !this.flags?.ptu?.phantom) await this.update(updates);
 
         // AP deduction for "use" mode (immediate spend, no persistent effect needed)
         const ap = this.system.ap;

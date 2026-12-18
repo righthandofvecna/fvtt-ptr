@@ -18,7 +18,7 @@ class PTUSpiritAction extends PTUItem {
       await this.actor.update({ "system.spirit.value": current - cost });
     }
 
-    await super.use(options);
+    return await super.use(options);
   }
 }
 

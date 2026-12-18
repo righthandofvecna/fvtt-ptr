@@ -3,7 +3,6 @@ import { PTUCondition, PTUItem } from '../index.js';
 import { PTUAttackCheck } from '../../system/check/attack.js';
 import { PTUDamageCheck } from '../../system/check/damage.js';
 import { resolveDbFormula } from '../../../util/value-resolver.js';
-import { sendUsageMessage } from '../../message/usage.js';
 import { RuleElements } from "../../rules/index.js";
 class PTUMove extends PTUItem {
     get rollable() {
@@ -11,7 +10,7 @@ class PTUMove extends PTUItem {
     }
 
     get usable() {
-        return !this.rollable && this.system.frequency?.type !== "static";
+        return !!this.actor && !this.rollable && this.system.frequency?.type !== "static";
     }
 
     get showInTokenPanel() {
@@ -339,6 +338,7 @@ class PTUMove extends PTUItem {
 
     /** @override */
     async use(options = {}) {
+        if (!this.actor) return;
         if (this.isUsageProhibited()) return;
         // Rollable moves: run the attack check, then optionally chain damage.
         if (this.rollable) {
@@ -348,6 +348,7 @@ class PTUMove extends PTUItem {
                 token: options.token,
                 callback: async (rolls, targets, msg, event) => {
                     await this.consume();
+                    await this._applyAPEffectIfNeeded();
 
                     if (!this.isDamaging) {
                         // The message may be flagged resolved=true when autoRollDamage is
@@ -376,14 +377,14 @@ class PTUMove extends PTUItem {
 
         if (this.system.frequency?.type === "static") return;
 
-        const conditions = new Set(this.actor.getFilteredRollOptions("condition"))
+        const message = await super.use(options);
+
+        const conditions = new Set(this.actor.getFilteredRollOptions("condition"));
         if (conditions.has("condition:confused")) {
             await PTUCondition.HandleConfusion(this, this.actor);
         }
 
-        // Send a usage message so that ApplyEffect Rule Elements with the
-        // "apply-effects" selector have an entry point for this move.
-        await sendUsageMessage({ item: this, actor: this.actor });
+        return message;
     }
 }
 
