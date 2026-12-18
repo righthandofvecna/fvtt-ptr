@@ -324,7 +324,7 @@ class PTUMove extends PTUItem {
         this.rules.push(new ApplyEffect({
           key: "ApplyEffect",
           ignored: false,
-          predicate: "",
+          predicate: [],
           uuid: this.referenceEffect,
           affects,
           selectors: [`${this.id}-apply-effects`],
