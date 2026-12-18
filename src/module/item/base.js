@@ -4,6 +4,30 @@ import { dispatchReminders, dispatchRuleHook, dispatchRuleHookAsync } from "../r
 import { sluggify } from "../../util/misc.js"
 import { sendUsageMessage } from "../message/usage.js";
 
+const IGNORED_CONTENT_KEYS = new Set([
+  "_id", "sort", "folder", "ownership", "type", "effects",
+  "system.enabled", "system.origin", "system.quantity", "system.free",
+  "system.notes", "system.useCount", "system.stab", "system.damageBonus",
+  "system.expired", "system.target", "system.context", "system.badge",
+  "system.value", "system.active", "system.owned",
+]);
+
+function hasContentChange(changed) {
+  for (const key of Object.keys(foundry.utils.flattenObject(changed))) {
+    if (
+      key.startsWith("flags.")
+      || key.startsWith("_stats.")
+      || key.startsWith("system.schema")
+      || key.startsWith("system.start")
+    ) {
+      continue;
+    }
+    if (IGNORED_CONTENT_KEYS.has(key)) continue;
+    return true;
+  }
+  return false;
+}
+
 class PTUItem extends Item {
 
   get sourceId() {
@@ -464,6 +488,17 @@ class PTUItem extends Item {
 
   /** @override */
   async _preUpdate(changed, options, user) {
+    // Track non-flag edits separately from _stats.modifiedTime so routine flag
+    // writes (used, eot, grants, exclusions) do not flag items as customized.
+    if (
+      !this.pack
+      && !options?.skipContentModified
+      && (this._stats?.compendiumSource || this.flags?.core?.sourceId)?.startsWith("Compendium.")
+      && hasContentChange(changed)
+    ) {
+      foundry.utils.setProperty(changed, "flags.ptu.lastContentModified", Date.now());
+    }
+
     await dispatchRuleHookAsync(this.rules, "preUpdate", changed);
 
     await super._preUpdate(changed, options, user);
@@ -630,7 +665,7 @@ class PTUItem extends Item {
       updates.system.quantity = quantity;
     }
 
-    await this.update(updates, { diff: false, recursive: false });
+    await this.update(updates, { diff: false, recursive: false, skipContentModified: true });
     ui.notifications.info(`PTU | Item ${this.name} updated from compendium`);
   }
 
@@ -843,7 +878,7 @@ class PTUItem extends Item {
     // apply the updates if there are any
     if (Object.keys(update).length === 0) return;
     if (doUpdates) {
-      return this.update(update);
+      return this.update(update, { skipContentModified: true });
     }
     return {
       "_id": this.id,
@@ -895,7 +930,7 @@ class PTUItem extends Item {
     // apply the updates if there are any
     if (Object.keys(update).length === 0) return;
     if (doUpdates) {
-      return this.update(update);
+      return this.update(update, { skipContentModified: true });
     }
     return {
       "_id": this.id,

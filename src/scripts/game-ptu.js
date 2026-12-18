@@ -2,6 +2,7 @@ import { PokemonGenerator } from "../module/actor/pokemon/generator.js"
 import { GithubSyncManager } from "../module/apps/github-sync/manager.js"
 import { CompendiumBrowser } from "../module/apps/compendium-browser/index.js"
 import { MigrationSummary } from "../module/apps/migration-summary.js"
+import { DocumentMigrationApp, migrateDocuments } from "../module/apps/document-migration.js"
 import { TokenPanel } from "../module/apps/token-panel.js"
 import { StatusEffects } from "../module/canvas/status-effect.js"
 import { MigrationList } from "../module/migration/index.js"
@@ -45,7 +46,9 @@ const GamePTU = {
       migration: {
         MigrationList,
         MigrationRunner,
-        MigrationSummary
+        MigrationSummary,
+        DocumentMigrationApp,
+        migrateDocuments,
       },
       weather: Weather,
       pokemonTraining: PTUPokemonTrainingSheet,
@@ -55,6 +58,7 @@ const GamePTU = {
         pokedex,
         applyRest,
         dexSync,
+        migrateDocuments,
         initializeWorldNotes: (async () => {
           if (game.folders.getName("Actor Notes")) {
             return game.settings.set("ptu", "worldNotesFolder", game.folders.getName("Actor Notes").id)

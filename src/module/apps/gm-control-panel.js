@@ -1,3 +1,5 @@
+import { migrateDocuments } from "./document-migration.js";
+
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
 
 export class GMControlPanel extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -19,6 +21,7 @@ export class GMControlPanel extends HandlebarsApplicationMixin(ApplicationV2) {
       healAllActors: GMControlPanel.#healAllActors,
       rest: GMControlPanel.#rest,
       sessionEnd: GMControlPanel.#sessionEnd,
+      migrateDocuments: GMControlPanel.#migrateDocuments,
     },
   };
 
@@ -209,5 +212,9 @@ export class GMControlPanel extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #sessionEnd() {
     Hooks.callAll("ptu.sessionEnd");
+  }
+
+  static async #migrateDocuments() {
+    await migrateDocuments();
   }
 }
