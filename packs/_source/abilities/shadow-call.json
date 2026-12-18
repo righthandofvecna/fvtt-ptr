@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Last Chance Abilities are always associated with an Elemental Type. The user gains a +5 bonus to Damage Rolls when using attacks of that Type. This bonus increases to +10 when the user is under 1/3rd of their Maximum Hit Points.",
+    "effect": "The user gains a +5 bonus to Damage Rolls when using Shadow-Type attacks. This bonus increases to +10 when the user is under 1/3rd of their Maximum Hit Points.",
     "snippet": "",
     "rules": [
       {
@@ -34,7 +34,7 @@
     ],
     "enabled": true,
     "slug": "shadow-call",
-    "contentSet": "",
+    "contentSet": "shadow-playtest",
     "replacesSlug": "",
     "schema": {
       "version": 0.122,
@@ -52,7 +52,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Last Chance"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -84,13 +86,14 @@
     "automation": []
   },
   "effects": [],
-  "folder": null,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
