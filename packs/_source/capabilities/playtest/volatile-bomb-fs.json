@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The Pokémon loses 1 less spirit from using Self-Destruct or Explosion.",
+    "effect": "The Pokémon loses 1 less Spirit from using Self-Destruct or Explosion.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,9 +27,11 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "F&S"
+    ],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -57,7 +59,13 @@
   },
   "effects": [],
   "folder": "4yLFZsM42OJ7FDLn",
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
