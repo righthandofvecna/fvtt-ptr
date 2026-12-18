@@ -5,12 +5,12 @@ export class CompendiumBrowserEdgesTab extends CompendiumBrowserTab {
   constructor(browser) {
     super(browser);
 
-    this.searchFields = ["name", "prerequisites.label", "prerequisites.tier"]
+    this.searchFields = ["name", "prerequisites.label", "prerequisites.tier", "description"]
     this.storeFields = ["name", "uuid", "type", "source", "img", "prerequisites", "keywords", "automationStatus", "repeatable"];
 
     this.index = ["img", "system.source.value", "system.prerequisites", "system.keywords", "system.slug", "system.contentSet", "system.replacesSlug", "flags.ptu.automationStatus"];
     // Optional fields: fetched when present but not required for hasAllIndexFields
-    this.optionalIndex = ["system.repeatable"];
+    this.optionalIndex = ["system.repeatable", "system.effect"];
 
     this.filterData = this.prepareFilterData();
   }
@@ -59,7 +59,8 @@ export class CompendiumBrowserEdgesTab extends CompendiumBrowserTab {
           prerequisites: this.#prerequisitesStringToEntries(prerequisites),
           keywords: edgeData.system.keywords,
           repeatable: edgeData.system.repeatable ?? false,
-          automationStatus: edgeData.flags?.ptu?.automationStatus ?? "needs-automation"
+          automationStatus: edgeData.flags?.ptu?.automationStatus ?? "needs-automation",
+          description: this.sanitizeSearchText(edgeData.system.effect)
         })
       }
     }

@@ -5,10 +5,11 @@ export class CompendiumBrowserPokeEdgesTab extends CompendiumBrowserTab {
   constructor(browser) {
     super(browser);
 
-    this.searchFields = ["name", "prerequisites.label", "prerequisites.tier"]
+    this.searchFields = ["name", "prerequisites.label", "prerequisites.tier", "description"]
     this.storeFields = ["name", "uuid", "type", "source", "img", "prerequisites", "keywords", "automationStatus"];
 
     this.index = ["img", "system.source.value", "system.prerequisites", "system.keywords", "system.slug", "system.contentSet", "system.replacesSlug", "flags.ptu.automationStatus"];
+    this.optionalIndex = ["system.effect"];
 
     this.filterData = this.prepareFilterData();
   }
@@ -24,6 +25,7 @@ export class CompendiumBrowserPokeEdgesTab extends CompendiumBrowserTab {
   async loadData() {
     const abilities = [];
     const indexFields = foundry.utils.duplicate(this.index);
+    const fetchFields = [...indexFields, ...(this.optionalIndex ?? [])];
     const sources = new Set();
 
     const allKeywordsSeen = new Set();
@@ -31,7 +33,7 @@ export class CompendiumBrowserPokeEdgesTab extends CompendiumBrowserTab {
     for await (const { pack, index } of this.browser.packLoader.loadPacks(
       "Item",
       this.browser.loadedPacks(this.tabName),
-      indexFields
+      fetchFields
     )) {
       for (const edgeData of index) {
         if (edgeData.type !== "pokeedge") continue;
@@ -58,7 +60,8 @@ export class CompendiumBrowserPokeEdgesTab extends CompendiumBrowserTab {
           slug: edgeData.system.slug ?? "",
           contentSet: edgeData.system.contentSet ?? "",
           replacesSlug: edgeData.system.replacesSlug ?? "",
-          automationStatus: edgeData.flags?.ptu?.automationStatus ?? "needs-automation"
+          automationStatus: edgeData.flags?.ptu?.automationStatus ?? "needs-automation",
+          description: this.sanitizeSearchText(edgeData.system.effect)
         })
       }
     }

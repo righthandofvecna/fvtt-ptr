@@ -83,18 +83,35 @@ export class CompendiumBrowserTab {
     await this.browser.loadTab(this.tabName);
   }
 
+  #search(searchText) {
+    if (!this.searchFields.includes("description")) {
+      return this.searchEngine.search(searchText);
+    }
+
+    // Run fuzzy only on non-description fields to avoid noisy edit-distance matches in prose.
+    const exactResults = this.searchEngine.search(searchText, { fuzzy: false });
+    const nonDescriptionFields = this.searchFields.filter(f => f !== "description");
+    if (nonDescriptionFields.length === 0) return exactResults;
+
+    const fuzzyResults = this.searchEngine.search(searchText, { fields: nonDescriptionFields });
+    const seen = new Set(exactResults.map(r => r.id));
+    for (const result of fuzzyResults) {
+      if (!seen.has(result.id)) exactResults.push(result);
+    }
+    return exactResults;
+  }
+
+  #getFilteredData() {
+    const searchText = this.filterData.search.text;
+    const candidates = searchText ? this.#search(searchText) : this.indexData;
+    return this.sortResult(candidates.filter(this.filterIndexData.bind(this)));
+  }
+
   /** Filter indexData and return slice based on current scrollLimit */
   getIndexData(start) {
     if (!this.isInitialized) throw new Error("Cannot get index data before initializing");
 
-    const currentIndex = (() => {
-      const searchText = this.filterData.search.text;
-      if (searchText) {
-        const searchResult = this.searchEngine.search(searchText);
-        return this.sortResult(searchResult.filter(this.filterIndexData.bind(this)));
-      }
-      return this.sortResult(this.indexData.filter(this.filterIndexData.bind(this)));
-    })();
+    const currentIndex = this.#getFilteredData();
     this.totalItemCount = currentIndex.length;
     return currentIndex.slice(start, this.scrollLimit);
   }
@@ -103,12 +120,7 @@ export class CompendiumBrowserTab {
   getAllFilteredData() {
     if (!this.isInitialized) throw new Error("Cannot get index data before initializing");
 
-    const searchText = this.filterData.search.text;
-    if (searchText) {
-      const searchResult = this.searchEngine.search(searchText);
-      return this.sortResult(searchResult.filter(this.filterIndexData.bind(this)));
-    }
-    return this.sortResult(this.indexData.filter(this.filterIndexData.bind(this)));
+    return this.#getFilteredData();
   }
 
   /** Returns a clean copy of the filterData for this tab. Initializes the tab if necessary. */
@@ -261,6 +273,14 @@ export class CompendiumBrowserTab {
   /*
      * Shared functions
      */
+
+  sanitizeSearchText(text) {
+    if (!text) return "";
+    return text
+      .replace(/@[A-Za-z]+\[[^\]]*\](?:\{([^}]*)\})?/g, (_match, label) => label ? ` ${label} ` : " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&[a-zA-Z#0-9]+;/g, " ");
+  }
 
   nameTransform(data) {
     if (!game.settings.get("ptu", "contentSetsEnabled") && CONFIG.PTU.contentSets[data.system.contentSet]?.short) {

@@ -5,10 +5,11 @@ export class CompendiumBrowserAbilitiesTab extends CompendiumBrowserTab {
   constructor(browser) {
     super(browser);
 
-    this.searchFields = ["name"]
+    this.searchFields = ["name", "description"]
     this.storeFields = ["name", "uuid", "type", "source", "img", "keywords", "automationStatus"];
 
     this.index = ["img", "system.source.value", "system.keywords", "system.slug", "system.contentSet", "system.replacesSlug", "flags.ptu.automationStatus"];
+    this.optionalIndex = ["system.effect"];
 
     this.filterData = this.prepareFilterData();
   }
@@ -24,6 +25,7 @@ export class CompendiumBrowserAbilitiesTab extends CompendiumBrowserTab {
   async loadData() {
     const abilities = [];
     const indexFields = foundry.utils.duplicate(this.index);
+    const fetchFields = [...indexFields, ...(this.optionalIndex ?? [])];
     const sources = new Set();
 
     const allKeywordsSeen = new Set();
@@ -31,7 +33,7 @@ export class CompendiumBrowserAbilitiesTab extends CompendiumBrowserTab {
     for await (const { pack, index } of this.browser.packLoader.loadPacks(
       "Item",
       this.browser.loadedPacks(this.tabName),
-      indexFields
+      fetchFields
     )) {
       for (const abilityData of index) {
         if (abilityData.type !== "ability") continue;
@@ -55,7 +57,8 @@ export class CompendiumBrowserAbilitiesTab extends CompendiumBrowserTab {
           slug: abilityData.system.slug ?? "",
           contentSet: abilityData.system.contentSet ?? "",
           replacesSlug: abilityData.system.replacesSlug ?? "",
-          automationStatus: abilityData.flags?.ptu?.automationStatus ?? "needs-automation"
+          automationStatus: abilityData.flags?.ptu?.automationStatus ?? "needs-automation",
+          description: this.sanitizeSearchText(abilityData.system.effect)
         })
       }
     }

@@ -5,12 +5,12 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
   constructor(browser) {
     super(browser);
 
-    this.searchFields = ["name", "prerequisites.label", "prerequisites.tier", "class"]
+    this.searchFields = ["name", "prerequisites.label", "prerequisites.tier", "class", "description"]
     this.storeFields = ["name", "uuid", "type", "source", "img", "prerequisites", "class", "classPretty", "keywords", "automationStatus", "repeatable"];
 
     this.index = ["img", "system.source.value", "system.prerequisites", "system.class", "system.keywords", "system.slug", "system.contentSet", "system.replacesSlug", "flags.ptu.automationStatus"];
     // Optional fields: fetched when present but not required for hasAllIndexFields
-    this.optionalIndex = ["system.repeatable"];
+    this.optionalIndex = ["system.repeatable", "system.effect"];
 
     this.filterData = this.prepareFilterData();
   }
@@ -68,7 +68,8 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
           contentSet: featData.system.contentSet ?? "",
           replacesSlug: featData.system.replacesSlug ?? "",
           repeatable: featData.system.repeatable ?? false,
-          automationStatus: featData.flags?.ptu?.automationStatus ?? "needs-automation"
+          automationStatus: featData.flags?.ptu?.automationStatus ?? "needs-automation",
+          description: this.sanitizeSearchText(featData.system.effect)
         })
         if (_class) classes.add(_class);
 

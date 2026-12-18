@@ -7,10 +7,11 @@ export class CompendiumBrowserSpeciesTab extends CompendiumBrowserTab {
   constructor(browser) {
     super(browser);
 
-    this.searchFields = ["name"]
+    this.searchFields = ["name", "description"]
     this.storeFields = ["name", "uuid", "type", "source", "img", "types", "number", "moves", "abilities", "capabilities", "keywords", "habitats", "eggGroups"]
 
     this.index = ["system.source.value", "system.types", "system.number", "system.moves", "system.abilities", "system.capabilities", "system.keywords", "system.habitats", "system.breeding.eggGroups"];
+    this.optionalIndex = ["system.dexentry"];
 
     this.capabilitesMinMax = {}
     FILTERABLE_CAPABILITIES.forEach(cap => this.capabilitesMinMax[cap] = { "min": 100, "max": -10 })
@@ -29,6 +30,7 @@ export class CompendiumBrowserSpeciesTab extends CompendiumBrowserTab {
   async loadData() {
     const species = [];
     const indexFields = foundry.utils.duplicate(this.index);
+    const fetchFields = [...indexFields, ...(this.optionalIndex ?? [])];
     const sources = new Set();
 
     const allMoveSlugsSeen = new Set()
@@ -41,7 +43,7 @@ export class CompendiumBrowserSpeciesTab extends CompendiumBrowserTab {
     for await (const { pack, index } of this.browser.packLoader.loadPacks(
       "Item",
       this.browser.loadedPacks(this.tabName),
-      indexFields
+      fetchFields
     )) {
       for (const speciesData of index) {
         if (speciesData.type !== "species") continue;
@@ -122,6 +124,7 @@ export class CompendiumBrowserSpeciesTab extends CompendiumBrowserTab {
           habitats: habitats,
           eggGroups: eggGroups,
           keywords: speciesData.system.keywords,
+          description: this.sanitizeSearchText(speciesData.system.dexentry),
         })
       }
     }
