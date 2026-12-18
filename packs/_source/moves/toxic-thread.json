@@ -2,10 +2,9 @@
   "name": "Toxic Thread",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/PoisonIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "The target is Poisoned and receives -1 Speed Combat Stage. If the target is already Poisoned, they instead lose a Tick of Hit Points and receive -2 Speed Combat Stages.\n\n@UUID[Compendium.ptu.effects.Item.T0v32qQRuZnSVXaD]",
+    "effect": "The target is Poisoned and receives -1 Speed Combat Stage. If the target is already Poisoned, they instead lose a Tick of Hit Points and receive -2 Speed Combat Stages.\n*Grants @UUID[Compendium.ptu.capabilities.Item.FgI0NCLyoQbTmVvh]{Threaded}.\n\n@UUID[Compendium.ptu.effects.Item.T0v32qQRuZnSVXaD]",
     "snippet": "",
     "rules": [
       {
@@ -17,7 +16,8 @@
         "uuid": "Compendium.ptu.effects.Item.xaW6x2QsUXCFCNFO",
         "range": "1",
         "value": "",
-        "affects": "target"
+        "affects": "target",
+        "linked": false
       },
       {
         "key": "ApplyEffect",
@@ -30,7 +30,8 @@
         "uuid": "Compendium.ptu.effects.Item.T0v32qQRuZnSVXaD",
         "range": "1",
         "value": "",
-        "affects": "target"
+        "affects": "target",
+        "linked": false
       },
       {
         "key": "ApplyEffect",
@@ -41,7 +42,16 @@
         "affects": "target",
         "predicate": {
           "not": "target:types:poison"
-        }
+        },
+        "linked": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:threaded"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.FgI0NCLyoQbTmVvh"
       }
     ],
     "enabled": true,
@@ -122,7 +132,10 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
