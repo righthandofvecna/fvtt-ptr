@@ -16,7 +16,7 @@
 const HIT_OUTCOMES = new Set(["hit", "crit-hit", "blocked-crit"]);
 
 function isHitOutcome(outcome) {
-    return HIT_OUTCOMES.has(outcome);
+  return HIT_OUTCOMES.has(outcome);
 }
 
 /**
@@ -26,12 +26,12 @@ function isHitOutcome(outcome) {
  * @returns {string|null}
  */
 function combineStrikeOutcomes(strikes) {
-    if (!Array.isArray(strikes) || strikes.length === 0) return null;
-    if (strikes.includes("crit-hit")) return "crit-hit";
-    if (strikes.includes("blocked-crit")) return "blocked-crit";
-    if (strikes.includes("hit")) return "hit";
-    if (strikes.every(s => s === "crit-miss")) return "crit-miss";
-    return "miss";
+  if (!Array.isArray(strikes) || strikes.length === 0) return null;
+  if (strikes.includes("crit-hit")) return "crit-hit";
+  if (strikes.includes("blocked-crit")) return "blocked-crit";
+  if (strikes.includes("hit")) return "hit";
+  if (strikes.every(s => s === "crit-miss")) return "crit-miss";
+  return "miss";
 }
 
 /**
@@ -40,16 +40,16 @@ function combineStrikeOutcomes(strikes) {
  * @returns {{hits: number, crits: number}}
  */
 function summarizeStrikes(strikes, outcome = null) {
-    if (!Array.isArray(strikes) || strikes.length === 0) {
-        return {
-            hits: isHitOutcome(outcome) ? 1 : 0,
-            crits: outcome === "crit-hit" ? 1 : 0
-        };
-    }
+  if (!Array.isArray(strikes) || strikes.length === 0) {
     return {
-        hits: strikes.filter(isHitOutcome).length,
-        crits: strikes.filter(s => s === "crit-hit").length
+      hits: isHitOutcome(outcome) ? 1 : 0,
+      crits: outcome === "crit-hit" ? 1 : 0
     };
+  }
+  return {
+    hits: strikes.filter(isHitOutcome).length,
+    crits: strikes.filter(s => s === "crit-hit").length
+  };
 }
 
 /**
@@ -57,17 +57,17 @@ function summarizeStrikes(strikes, outcome = null) {
  * @returns {number} The index of the damage roll to use for a Double Strike damage message
  */
 function doubleStrikeRollIndex({ hits, crits }) {
-    if (hits >= 2) return 2 + Math.min(Math.max(crits, 0), 2);
-    return crits > 0 ? 1 : 0;
+  if (hits >= 2) return 2 + Math.min(Math.max(crits, 0), 2);
+  return crits > 0 ? 1 : 0;
 }
 
 /** Hits & crits represented by each of the five Double Strike damage rolls. */
 const DOUBLE_STRIKE_VARIANTS = [
-    { index: 0, hits: 1, crits: 0 },
-    { index: 1, hits: 1, crits: 1 },
-    { index: 2, hits: 2, crits: 0 },
-    { index: 3, hits: 2, crits: 1 },
-    { index: 4, hits: 2, crits: 2 },
+  { index: 0, hits: 1, crits: 0 },
+  { index: 1, hits: 1, crits: 1 },
+  { index: 2, hits: 2, crits: 0 },
+  { index: 3, hits: 2, crits: 1 },
+  { index: 4, hits: 2, crits: 2 },
 ];
 
 export { isHitOutcome, combineStrikeOutcomes, summarizeStrikes, doubleStrikeRollIndex, DOUBLE_STRIKE_VARIANTS }

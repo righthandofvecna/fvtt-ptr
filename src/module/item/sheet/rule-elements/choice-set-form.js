@@ -21,10 +21,10 @@ class ChoiceSetForm extends RuleElementForm {
       choices = await Promise.all(this.rule.choices.map(async (c) => {
         c.predicate ??= [];
         return {
-        ...c,
-        link: await fromUuid(c.value).then(item=>item.linkHtml).catch(() => ""),
-        predicateIsMultiple: Array.isArray(c.predicate) && c.predicate.every(p => typeof p === "string" || (isObject(p) && Object.keys(p).length === 1 && typeof p.value === "string")),
-      }}));
+          ...c,
+          link: await fromUuid(c.value).then(item=>item.linkHtml).catch(() => ""),
+          predicateIsMultiple: Array.isArray(c.predicate) && c.predicate.every(p => typeof p === "string" || (isObject(p) && Object.keys(p).length === 1 && typeof p.value === "string")),
+        }}));
     }
     else if (typeof choices === "string") choicesMode = "path";
     else if (isObject(choices) && choices.ownedItems) choicesMode = "ownedItems";

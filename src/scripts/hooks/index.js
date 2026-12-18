@@ -35,45 +35,45 @@ import { EffectTrackerHooks } from "./effect-tracker-hooks.js";
 import { SessionTrackerHooks } from "./session-tracker-hooks.js";
 
 export const PtuHooks = {
-    listen() {
-        const listeners = [
-            // Add your listeners here
-            DefineCustomElements,
-            Init,
-            ActorButtons,
-            RenderTokenHUD,
-            DropCanvasData,
-            ItemPilesHooks,
-            Ready,
-            DeleteToken,
-            AutocompleteInlinePropertiesSetup,
-            GetSceneControlButtons,
-            CompendiumBrowserInlineEnricher,
-            ItemListerInlineEnricher,
-            TagifySheets,
-            PokeDollarEnricher,
-            RenderChatMessage,
-            TrainerPokemonSync,
-            AdvancementPending,
-            HomebrewConfigSettings,
-            GMControlPanelHook,
-            QuickInsertCompat,
-            ChatContextMenu,
-            Keywords,
-            LowHpReminder,
-            WeatherHooks,
-            MassApplyEffectHooks,
-            MacroLinkContext,
-            LinkedEffects,
-            ConditionalContentEnricher,
-            TrainerProgressionEnricher,
-            ClassSummaryEnricher,
-            Tooltips,
-            MathEnricher,
-            AutoRecovery,
-            EffectTrackerHooks,
-            SessionTrackerHooks,
-        ]
-        for(const listener of listeners) listener.listen();
-    }
+  listen() {
+    const listeners = [
+      // Add your listeners here
+      DefineCustomElements,
+      Init,
+      ActorButtons,
+      RenderTokenHUD,
+      DropCanvasData,
+      ItemPilesHooks,
+      Ready,
+      DeleteToken,
+      AutocompleteInlinePropertiesSetup,
+      GetSceneControlButtons,
+      CompendiumBrowserInlineEnricher,
+      ItemListerInlineEnricher,
+      TagifySheets,
+      PokeDollarEnricher,
+      RenderChatMessage,
+      TrainerPokemonSync,
+      AdvancementPending,
+      HomebrewConfigSettings,
+      GMControlPanelHook,
+      QuickInsertCompat,
+      ChatContextMenu,
+      Keywords,
+      LowHpReminder,
+      WeatherHooks,
+      MassApplyEffectHooks,
+      MacroLinkContext,
+      LinkedEffects,
+      ConditionalContentEnricher,
+      TrainerProgressionEnricher,
+      ClassSummaryEnricher,
+      Tooltips,
+      MathEnricher,
+      AutoRecovery,
+      EffectTrackerHooks,
+      SessionTrackerHooks,
+    ]
+    for(const listener of listeners) listener.listen();
+  }
 }

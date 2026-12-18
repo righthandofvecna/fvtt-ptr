@@ -14,91 +14,91 @@ const CATEGORY = "rule-elements";
 
 // TokenName
 TestRegistry.register(CATEGORY, "TokenName | sets synthetics.tokenOverrides.name", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    await addEffectWithRules(actor, [{
-        key: "TokenName",
-        value: "Test Override Name",
-    }]);
+  let actor = await createTestPokemonNoSpecies();
+  await addEffectWithRules(actor, [{
+    key: "TokenName",
+    value: "Test Override Name",
+  }]);
 
-    actor = game.actors.get(actor.id);
-    assertEqual(actor.synthetics.tokenOverrides.name, "Test Override Name",
-        "TokenName should set synthetics.tokenOverrides.name");
+  actor = game.actors.get(actor.id);
+  assertEqual(actor.synthetics.tokenOverrides.name, "Test Override Name",
+    "TokenName should set synthetics.tokenOverrides.name");
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });
 
 TestRegistry.register(CATEGORY, "TokenName | predicate prevents name override when not met", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    await addEffectWithRules(actor, [{
-        key: "TokenName",
-        value: "Should Not Apply",
-        predicate: ["self:level:50"],
-    }]);
+  let actor = await createTestPokemonNoSpecies();
+  await addEffectWithRules(actor, [{
+    key: "TokenName",
+    value: "Should Not Apply",
+    predicate: ["self:level:50"],
+  }]);
 
-    actor = game.actors.get(actor.id);
-    const name = actor.synthetics.tokenOverrides.name;
-    if (name === "Should Not Apply") {
-        throw new Error("TokenName with failing predicate should NOT set tokenOverrides.name");
-    }
+  actor = game.actors.get(actor.id);
+  const name = actor.synthetics.tokenOverrides.name;
+  if (name === "Should Not Apply") {
+    throw new Error("TokenName with failing predicate should NOT set tokenOverrides.name");
+  }
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });
 
 // TokenImage
 TestRegistry.register(CATEGORY, "TokenImage | sets synthetics.tokenOverrides.texture.src", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    // Use a valid image-extension path (doesn't need to be a real file for the test).
-    await addEffectWithRules(actor, [{
-        key: "TokenImage",
-        value: "systems/ptu/static/images/test-override.png",
-    }]);
+  let actor = await createTestPokemonNoSpecies();
+  // Use a valid image-extension path (doesn't need to be a real file for the test).
+  await addEffectWithRules(actor, [{
+    key: "TokenImage",
+    value: "systems/ptu/static/images/test-override.png",
+  }]);
 
-    actor = game.actors.get(actor.id);
-    const texture = actor.synthetics.tokenOverrides.texture;
-    assertDefined(texture, "synthetics.tokenOverrides.texture should be defined after TokenImage");
-    assertEqual(texture.src, "systems/ptu/static/images/test-override.png",
-        "TokenImage should set texture.src");
+  actor = game.actors.get(actor.id);
+  const texture = actor.synthetics.tokenOverrides.texture;
+  assertDefined(texture, "synthetics.tokenOverrides.texture should be defined after TokenImage");
+  assertEqual(texture.src, "systems/ptu/static/images/test-override.png",
+    "TokenImage should set texture.src");
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });
 
 TestRegistry.register(CATEGORY, "TokenImage | merges texture properties across multiple TokenImage rules", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    await addEffectWithRules(actor, [
-        {
-            key: "TokenImage",
-            value: "systems/ptu/static/images/test-override.png",
-        },
-        {
-            key: "TokenImage",
-            scale: 1.5,
-        },
-    ]);
+  let actor = await createTestPokemonNoSpecies();
+  await addEffectWithRules(actor, [
+    {
+      key: "TokenImage",
+      value: "systems/ptu/static/images/test-override.png",
+    },
+    {
+      key: "TokenImage",
+      scale: 1.5,
+    },
+  ]);
 
-    actor = game.actors.get(actor.id);
-    const texture = actor.synthetics.tokenOverrides.texture;
-    assertDefined(texture, "synthetics.tokenOverrides.texture should be defined");
-    assertEqual(texture.src, "systems/ptu/static/images/test-override.png",
-        "First TokenImage src should be preserved when second TokenImage sets scale");
-    assertEqual(texture.scaleX, 1.5, "Second TokenImage should set scaleX");
-    assertEqual(texture.scaleY, 1.5, "Second TokenImage should set scaleY");
+  actor = game.actors.get(actor.id);
+  const texture = actor.synthetics.tokenOverrides.texture;
+  assertDefined(texture, "synthetics.tokenOverrides.texture should be defined");
+  assertEqual(texture.src, "systems/ptu/static/images/test-override.png",
+    "First TokenImage src should be preserved when second TokenImage sets scale");
+  assertEqual(texture.scaleX, 1.5, "Second TokenImage should set scaleX");
+  assertEqual(texture.scaleY, 1.5, "Second TokenImage should set scaleY");
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });
 
 // TokenLight
 TestRegistry.register(CATEGORY, "TokenLight | sets synthetics.tokenOverrides.light", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    await addEffectWithRules(actor, [{
-        key: "TokenLight",
-        value: { dim: 6, bright: 3 },
-    }]);
+  let actor = await createTestPokemonNoSpecies();
+  await addEffectWithRules(actor, [{
+    key: "TokenLight",
+    value: { dim: 6, bright: 3 },
+  }]);
 
-    actor = game.actors.get(actor.id);
-    const light = actor.synthetics.tokenOverrides.light;
-    assertDefined(light, "synthetics.tokenOverrides.light should be set after TokenLight");
-    assertEqual(light.dim, 6, "TokenLight dim radius should be 6");
-    assertEqual(light.bright, 3, "TokenLight bright radius should be 3");
+  actor = game.actors.get(actor.id);
+  const light = actor.synthetics.tokenOverrides.light;
+  assertDefined(light, "synthetics.tokenOverrides.light should be set after TokenLight");
+  assertEqual(light.dim, 6, "TokenLight dim radius should be 6");
+  assertEqual(light.bright, 3, "TokenLight bright radius should be 3");
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });

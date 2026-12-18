@@ -8,21 +8,21 @@
  * @returns {Promise<TokenDocument>} The created token document.
  */
 async function placeToken(actor, scene, tokenData = {}) {
-    scene ??= canvas?.scene ?? game.scenes.viewed;
-    if (!scene) throw new Error("No active scene found. Please load a scene before running token tests.");
+  scene ??= canvas?.scene ?? game.scenes.viewed;
+  if (!scene) throw new Error("No active scene found. Please load a scene before running token tests.");
 
-    const [token] = await scene.createEmbeddedDocuments("Token", [
-        foundry.utils.mergeObject({
-            actorId: actor.id,
-            actorLink: true,
-            x: 100,
-            y: 100,
-            width: 1,
-            height: 1,
-            name: actor.name,
-        }, tokenData)
-    ]);
-    return token;
+  const [token] = await scene.createEmbeddedDocuments("Token", [
+    foundry.utils.mergeObject({
+      actorId: actor.id,
+      actorLink: true,
+      x: 100,
+      y: 100,
+      width: 1,
+      height: 1,
+      name: actor.name,
+    }, tokenData)
+  ]);
+  return token;
 }
 
 /**
@@ -36,16 +36,16 @@ async function placeToken(actor, scene, tokenData = {}) {
  * @throws {Error} If the token doesn't appear within the timeout.
  */
 async function waitForCanvasToken(tokenDoc, timeout = 3000) {
-    const start = Date.now();
-    while (Date.now() - start < timeout) {
-        const token = canvas?.tokens?.get(tokenDoc.id);
-        if (token) return token;
-        await new Promise(r => setTimeout(r, 50));
-    }
-    throw new Error(
-        `Canvas token for "${tokenDoc.name}" (id: ${tokenDoc.id}) did not appear within ${timeout}ms. ` +
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    const token = canvas?.tokens?.get(tokenDoc.id);
+    if (token) return token;
+    await new Promise(r => setTimeout(r, 50));
+  }
+  throw new Error(
+    `Canvas token for "${tokenDoc.name}" (id: ${tokenDoc.id}) did not appear within ${timeout}ms. ` +
         `Is a scene loaded and active?`
-    );
+  );
 }
 
 /**
@@ -54,11 +54,11 @@ async function waitForCanvasToken(tokenDoc, timeout = 3000) {
  * @param {TokenDocument|null|undefined} token
  */
 async function removeToken(token) {
-    if (!token) return;
-    const parent = token.parent ?? token.scene;
-    if (!parent) return;
-    const existing = parent.tokens?.get(token.id);
-    if (existing) await existing.delete();
+  if (!token) return;
+  const parent = token.parent ?? token.scene;
+  if (!parent) return;
+  const existing = parent.tokens?.get(token.id);
+  if (existing) await existing.delete();
 }
 
 export { placeToken, waitForCanvasToken, removeToken };

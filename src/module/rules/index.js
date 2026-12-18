@@ -20,69 +20,69 @@ import { HealOnDamageDealtRuleElement } from "./rule-element/heal-on-damage-deal
 import { MassApplyEffectRuleElement } from "./rule-element/mass-apply-effect.js";
 
 class RuleElements {
-    static builtin = {
-        "ActiveEffectLike": AELikeRuleElement,
-        "GrantItem": GrantItemRuleElement,
-        "RollOption": RollOptionRuleElement,
-        "ChoiceSet": ChoiceSetRuleElement,
-        "FlatModifier": FlatModifierRuleElement,
-        "TokenImage": TokenImageRuleElement,
-        "TokenName": TokenNameRuleElement,
-        "TokenLight": TokenLightRuleElement,
-        "TemporarySpecies": TemporarySpeciesRuleElement,
-        "TypeOverwrite": TypeOverwriteRuleElement,
-        "TempHP": TempHPRuleElement,
-        "Effectiveness": EffectivenessRuleElement,
-        "EphemeralEffect": EphemeralEffectRuleElement,
-        "ActionPoint": ActionPointsRuleElement,
-        "ApplyEffect": ApplyEffectRuleElement,
-        "Reminder": ReminderRuleElement,
-        "HealOnDamageDealt": HealOnDamageDealtRuleElement,
-        "InstantChange": InstantChangeRuleElement,
-        "MassApplyEffect": MassApplyEffectRuleElement,
-    }
+  static builtin = {
+    "ActiveEffectLike": AELikeRuleElement,
+    "GrantItem": GrantItemRuleElement,
+    "RollOption": RollOptionRuleElement,
+    "ChoiceSet": ChoiceSetRuleElement,
+    "FlatModifier": FlatModifierRuleElement,
+    "TokenImage": TokenImageRuleElement,
+    "TokenName": TokenNameRuleElement,
+    "TokenLight": TokenLightRuleElement,
+    "TemporarySpecies": TemporarySpeciesRuleElement,
+    "TypeOverwrite": TypeOverwriteRuleElement,
+    "TempHP": TempHPRuleElement,
+    "Effectiveness": EffectivenessRuleElement,
+    "EphemeralEffect": EphemeralEffectRuleElement,
+    "ActionPoint": ActionPointsRuleElement,
+    "ApplyEffect": ApplyEffectRuleElement,
+    "Reminder": ReminderRuleElement,
+    "HealOnDamageDealt": HealOnDamageDealtRuleElement,
+    "InstantChange": InstantChangeRuleElement,
+    "MassApplyEffect": MassApplyEffectRuleElement,
+  }
 
-    static custom = {}
+  static custom = {}
 
-    static get all() {
-        return {...RuleElements.builtin, ...RuleElements.custom};
-    }
+  static get all() {
+    return {...RuleElements.builtin, ...RuleElements.custom};
+  }
     
-    static getRuleElementDocument(key) {
-        return RuleElements.custom[key] ?? RuleElements.builtin[key];
+  static getRuleElementDocument(key) {
+    return RuleElements.custom[key] ?? RuleElements.builtin[key];
+  }
+
+  static fromSource(source, item, options = {}) {
+    source = foundry.utils.deepClone(source);
+    const RuleElementDocument = RuleElements.getRuleElementDocument(source.key);
+    if (!RuleElementDocument) {
+      console.warn(`PTU | RuleElements | Unrecognized rule element: ${source.key} on item ${item.name} (${item.uuid})`);
+      return null;
     }
 
-    static fromSource(source, item, options = {}) {
-        source = foundry.utils.deepClone(source);
-        const RuleElementDocument = RuleElements.getRuleElementDocument(source.key);
-        if (!RuleElementDocument) {
-            console.warn(`PTU | RuleElements | Unrecognized rule element: ${source.key} on item ${item.name} (${item.uuid})`);
-            return null;
-        }
-
-        try {
-            return new RuleElementDocument(source, item, options);
-        } catch (error) {
-            if (!options.suppressWarnings) {
-                console.warn(`PTU | RuleElements | Error creating rule element: ${source.key} on item ${item.name} (${item.uuid})`, error);
-            }
-            return null;
-        }
+    try {
+      return new RuleElementDocument(source, item, options);
+    } catch (error) {
+      if (!options.suppressWarnings) {
+        console.warn(`PTU | RuleElements | Error creating rule element: ${source.key} on item ${item.name} (${item.uuid})`, error);
+      }
+      return null;
     }
+  }
 
-    static fromOwnedItem(item, options = {}) {
-        const rules = [];
-        // if(!item.system.rules) throw new Error(`PTU | Item ${item.name} (${item.uuid}) does not have a rules object`);
-        for(const [sourceIndex, source] of item.system.rules?.entries() ?? [].entries()) {
-            if (typeof source.key !== "string") {
-                console.error(`PTU | RuleElements | Invalid rule key: ${source.key} on item ${item.name} (${item.uuid})`);
-                continue;
-            }
-            const rule = RuleElements.fromSource(source, item, {...(options ?? {}), sourceIndex});
-            if(rule) rules.push(rule);
-        }
-        return rules;
+  static fromOwnedItem(item, options = {}) {
+    const rules = [];
+    // if(!item.system.rules) throw new Error(`PTU | Item ${item.name} (${item.uuid}) does not have a rules object`);
+    for(const [sourceIndex, source] of item.system.rules?.entries() ?? [].entries()) {
+      if (typeof source.key !== "string") {
+        console.error(`PTU | RuleElements | Invalid rule key: ${source.key} on item ${item.name} (${item.uuid})`);
+        continue;
+      }
+      const rule = RuleElements.fromSource(source, item, {...(options ?? {}), sourceIndex});
+      if(rule) rules.push(rule);
     }
+    return rules;
+  }
 }
 
 export { RuleElements, RuleElementPTU, MassApplyEffectRuleElement }

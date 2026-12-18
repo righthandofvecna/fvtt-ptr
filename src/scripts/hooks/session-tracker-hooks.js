@@ -2,34 +2,34 @@ import { PTUSessionTracker } from "../../module/apps/session-tracker/tracker.js"
 import { PTUSessionEndApp } from "../../module/apps/session-tracker/sheet.js";
 
 export const SessionTrackerHooks = {
-    listen() {
-        Hooks.on("createToken", (tokenDoc) => {
-            if (!game.user.isGM) return;
-            const actor = tokenDoc.actor;
-            PTUSessionTracker.record(actor);
-        });
+  listen() {
+    Hooks.on("createToken", (tokenDoc) => {
+      if (!game.user.isGM) return;
+      const actor = tokenDoc.actor;
+      PTUSessionTracker.record(actor);
+    });
 
-        Hooks.on("createCombatant", (combatant) => {
-            if (!game.user.isGM) return;
-            const actor = combatant.actor;
-            PTUSessionTracker.record(actor);
-        });
+    Hooks.on("createCombatant", (combatant) => {
+      if (!game.user.isGM) return;
+      const actor = combatant.actor;
+      PTUSessionTracker.record(actor);
+    });
 
-        Hooks.on("createChatMessage", (message) => {
-            if (!game.user.isGM) return;
-            const actorId = message.speaker?.actor;
-            if (!actorId) return;
-            const actor = game.actors.get(actorId);
-            PTUSessionTracker.record(actor);
-        });
+    Hooks.on("createChatMessage", (message) => {
+      if (!game.user.isGM) return;
+      const actorId = message.speaker?.actor;
+      if (!actorId) return;
+      const actor = game.actors.get(actorId);
+      PTUSessionTracker.record(actor);
+    });
 
-        Hooks.on("ptu.sessionEnd", () => {
-            if (!game.user.isGM) return;
-            let app = Object.values(ui.windows).find(
-                w => w instanceof PTUSessionEndApp
-            );
-            if (!app) app = new PTUSessionEndApp();
-            app.render({ force: true });
-        });
-    },
+    Hooks.on("ptu.sessionEnd", () => {
+      if (!game.user.isGM) return;
+      let app = Object.values(ui.windows).find(
+        w => w instanceof PTUSessionEndApp
+      );
+      if (!app) app = new PTUSessionEndApp();
+      app.render({ force: true });
+    });
+  },
 };

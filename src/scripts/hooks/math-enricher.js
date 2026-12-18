@@ -32,7 +32,7 @@ export const MathEnricher = {
           // resolve injected dependencies
           let resolved = RuleElementPTU.prototype.resolveInjectedProperties.call({item}, paramString, { actor, item });
           try {
-              resolved = Roll.safeEval(resolved);
+            resolved = Roll.safeEval(resolved);
           } catch { }
           span.innerText = resolved ?? displayText ?? "None";
 

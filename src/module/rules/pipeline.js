@@ -10,22 +10,22 @@ import { sendPendingWeatherMessage, computeWeatherMode } from "../message/weathe
  * @returns {string[]}
  */
 function buildOutcomeOptions(outcome) {
-    const opts = [];
-    switch (outcome) {
-        case "crit-hit":
-            opts.push("attack:outcome:crit-hit");
-            // fall through
-        case "hit":
-            opts.push("attack:outcome:hit");
-            break;
-        case "crit-miss":
-            opts.push("attack:outcome:crit-miss");
-            // fall through
-        case "miss":
-            opts.push("attack:outcome:miss");
-            break;
-    }
-    return opts;
+  const opts = [];
+  switch (outcome) {
+    case "crit-hit":
+      opts.push("attack:outcome:crit-hit");
+      // fall through
+    case "hit":
+      opts.push("attack:outcome:hit");
+      break;
+    case "crit-miss":
+      opts.push("attack:outcome:crit-miss");
+      // fall through
+    case "miss":
+      opts.push("attack:outcome:miss");
+      break;
+  }
+  return opts;
 }
 
 /**
@@ -37,20 +37,20 @@ function buildOutcomeOptions(outcome) {
  * @returns {string[]}
  */
 function buildItemDomains(item, suffix) {
-    if (!item) return [];
-    const domains = [];
-    if (item.id) domains.push(`${item.id}-${suffix}`);
-    if (item.slug) domains.push(`${item.slug}-${suffix}`);
-    if (item.type === "move") {
-        if (item.system.category) {
-            domains.push(`${item.system.category.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
-        }
-        if (item.system.type) {
-            domains.push(`${item.system.type.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
-        }
-        domains.push(`${item.system.frequency?.type ?? "at-will"}-${suffix}`);
+  if (!item) return [];
+  const domains = [];
+  if (item.id) domains.push(`${item.id}-${suffix}`);
+  if (item.slug) domains.push(`${item.slug}-${suffix}`);
+  if (item.type === "move") {
+    if (item.system.category) {
+      domains.push(`${item.system.category.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
     }
-    return domains;
+    if (item.system.type) {
+      domains.push(`${item.system.type.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
+    }
+    domains.push(`${item.system.frequency?.type ?? "at-will"}-${suffix}`);
+  }
+  return domains;
 }
 
 /**
@@ -61,11 +61,11 @@ function buildItemDomains(item, suffix) {
  * @param {string}   groupId
  */
 function stampLinkedGroup(effects, groupId) {
-    for (const e of effects) {
-        if (foundry.utils.getProperty(e, "flags.ptu.linked")) {
-            foundry.utils.setProperty(e, "flags.ptu.linkedGroup", groupId);
-        }
+  for (const e of effects) {
+    if (foundry.utils.getProperty(e, "flags.ptu.linked")) {
+      foundry.utils.setProperty(e, "flags.ptu.linkedGroup", groupId);
     }
+  }
 }
 
 /**
@@ -76,17 +76,17 @@ function stampLinkedGroup(effects, groupId) {
  * @param {object[]} effects  Array of item data objects.
  */
 async function createEffectsAndNotify(actor, effects) {
-    const newItems = await actor.createEmbeddedDocuments("Item", effects);
-    if (newItems.length > 0) {
-        await ChatMessage.create({
-            content: await foundry.applications.handlebars.renderTemplate(
-                "systems/ptu/static/templates/chat/damage/effects-applied.hbs",
-                { target: actor, effects: newItems }
-            ),
-            speaker: ChatMessage.getSpeaker({ actor }),
-            whisper: ChatMessage.getWhisperRecipients("GM"),
-        });
-    }
+  const newItems = await actor.createEmbeddedDocuments("Item", effects);
+  if (newItems.length > 0) {
+    await ChatMessage.create({
+      content: await foundry.applications.handlebars.renderTemplate(
+        "systems/ptu/static/templates/chat/damage/effects-applied.hbs",
+        { target: actor, effects: newItems }
+      ),
+      speaker: ChatMessage.getSpeaker({ actor }),
+      whisper: ChatMessage.getWhisperRecipients("GM"),
+    });
+  }
 }
 
 /**
@@ -119,116 +119,116 @@ async function createEffectsAndNotify(actor, effects) {
  * @param {string}   [params.linkedGroupId]    Shared ID for linked-effect grouping; auto-generated if omitted.
  */
 async function applyPostAttackEffects({
-    origin,
-    item,
-    targets,
-    targetDomains,
-    originDomains,
-    messageOptions,
-    roll,
-    linkedGroupId,
+  origin,
+  item,
+  targets,
+  targetDomains,
+  originDomains,
+  messageOptions,
+  roll,
+  linkedGroupId,
 }) {
-    linkedGroupId ??= foundry.utils.randomID();
-    const optionsAddedByTargets = {};
+  linkedGroupId ??= foundry.utils.randomID();
+  const optionsAddedByTargets = {};
 
 
 
-    // Per-target effects
-    for (const { actor, createOn, outcome } of targets) {
-        if (!actor) continue;
+  // Per-target effects
+  for (const { actor, createOn, outcome } of targets) {
+    if (!actor) continue;
 
 
-        const outcomeOptions = buildOutcomeOptions(outcome);
-        for (const o of outcomeOptions) optionsAddedByTargets[o] = true;
-        const targetOptions = [...messageOptions, ...outcomeOptions];
+    const outcomeOptions = buildOutcomeOptions(outcome);
+    for (const o of outcomeOptions) optionsAddedByTargets[o] = true;
+    const targetOptions = [...messageOptions, ...outcomeOptions];
 
-        // ApplyEffect (target side)
-        const effects = await extractApplyEffects({
-                affects: "target",
-                origin,
-                target: actor,
-                item,
-                domains: targetDomains,
-                options: targetOptions,
-                roll,
-            });
-        // Stamp the origin actor UUID so rule elements on the effect can reference who applied it
-        for (const e of effects) {
-            foundry.utils.setProperty(e, "flags.ptu.originActorUUID", origin.uuid);
-        }
-        stampLinkedGroup(effects, linkedGroupId);
-        if (effects.length > 0) await createEffectsAndNotify(createOn ?? actor, effects);
-
-        // Reminder (target side)
-        await dispatchReminders({
-            affects: "target",
-            origin,
-            target: actor,
-            item,
-            domains: targetDomains,
-            options: targetOptions,
-            roll,
-        });
-    }
-
-    // Origin-side effects
-    // Merge all outcome options seen across targets so the origin can react to any of them.
-    const originOptions = [...messageOptions, ...Object.keys(optionsAddedByTargets)];
-
-    const originEffects = await extractApplyEffects({
-            affects: "origin",
-            origin,
-            target: origin,
-            item,
-            domains: originDomains,
-            options: originOptions,
-            roll,
-        });
-    stampLinkedGroup(originEffects, linkedGroupId);
-    if (originEffects.length > 0) await createEffectsAndNotify(origin, originEffects);
-
-    // Reminder (origin side)
-    await dispatchReminders({
-        affects: "origin",
-        origin,
-        target: targets[0]?.actor ?? origin,
-        item,
-        domains: originDomains,
-        options: originOptions,
-        roll,
+    // ApplyEffect (target side)
+    const effects = await extractApplyEffects({
+      affects: "target",
+      origin,
+      target: actor,
+      item,
+      domains: targetDomains,
+      options: targetOptions,
+      roll,
     });
-
-    // Weather-bound effects (allies, enemies, and all)
-    try {
-        const weatherEffects = await extractWeatherBoundEffects({
-            origin,
-            item,
-            domains: originDomains,
-            options: originOptions,
-            roll,
-        });
-        if (weatherEffects.length > 0) {
-            if (game.user.isGM) {
-                // Apply directly without an intermediate chat card.
-                // onChange on the settings fires updateGameState → applyWeatherEffectsToActors.
-                const { Weather } = await import("../apps/weather.js");
-                for (const { effectData, affects } of weatherEffects) {
-                    const mode = computeWeatherMode(affects, origin.system.alliance);
-                    await Weather.addEffect(effectData, { mode, originActorUUID: origin.uuid });
-                }
-            } else {
-                await sendPendingWeatherMessage({ origin, pendingEffects: weatherEffects });
-            }
-        }
-    } catch (err) {
-        console.error("PTU | Failed to extract/send weather-bound effects:", err);
+    // Stamp the origin actor UUID so rule elements on the effect can reference who applied it
+    for (const e of effects) {
+      foundry.utils.setProperty(e, "flags.ptu.originActorUUID", origin.uuid);
     }
+    stampLinkedGroup(effects, linkedGroupId);
+    if (effects.length > 0) await createEffectsAndNotify(createOn ?? actor, effects);
+
+    // Reminder (target side)
+    await dispatchReminders({
+      affects: "target",
+      origin,
+      target: actor,
+      item,
+      domains: targetDomains,
+      options: targetOptions,
+      roll,
+    });
+  }
+
+  // Origin-side effects
+  // Merge all outcome options seen across targets so the origin can react to any of them.
+  const originOptions = [...messageOptions, ...Object.keys(optionsAddedByTargets)];
+
+  const originEffects = await extractApplyEffects({
+    affects: "origin",
+    origin,
+    target: origin,
+    item,
+    domains: originDomains,
+    options: originOptions,
+    roll,
+  });
+  stampLinkedGroup(originEffects, linkedGroupId);
+  if (originEffects.length > 0) await createEffectsAndNotify(origin, originEffects);
+
+  // Reminder (origin side)
+  await dispatchReminders({
+    affects: "origin",
+    origin,
+    target: targets[0]?.actor ?? origin,
+    item,
+    domains: originDomains,
+    options: originOptions,
+    roll,
+  });
+
+  // Weather-bound effects (allies, enemies, and all)
+  try {
+    const weatherEffects = await extractWeatherBoundEffects({
+      origin,
+      item,
+      domains: originDomains,
+      options: originOptions,
+      roll,
+    });
+    if (weatherEffects.length > 0) {
+      if (game.user.isGM) {
+        // Apply directly without an intermediate chat card.
+        // onChange on the settings fires updateGameState → applyWeatherEffectsToActors.
+        const { Weather } = await import("../apps/weather.js");
+        for (const { effectData, affects } of weatherEffects) {
+          const mode = computeWeatherMode(affects, origin.system.alliance);
+          await Weather.addEffect(effectData, { mode, originActorUUID: origin.uuid });
+        }
+      } else {
+        await sendPendingWeatherMessage({ origin, pendingEffects: weatherEffects });
+      }
+    }
+  } catch (err) {
+    console.error("PTU | Failed to extract/send weather-bound effects:", err);
+  }
 }
 
 export {
-    buildOutcomeOptions,
-    buildItemDomains,
-    stampLinkedGroup,
-    createEffectsAndNotify,
-    applyPostAttackEffects,
+  buildOutcomeOptions,
+  buildItemDomains,
+  stampLinkedGroup,
+  createEffectsAndNotify,
+  applyPostAttackEffects,
 };

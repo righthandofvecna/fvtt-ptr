@@ -35,6 +35,7 @@ export default [
             "no-lonely-if": "warn",
             "no-unneeded-ternary": "warn",
             "no-useless-return": "warn",
+            "indent": ["warn", 2, { SwitchCase: 1 }],
         },
     },
 ];

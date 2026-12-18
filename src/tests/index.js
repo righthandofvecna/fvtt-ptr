@@ -45,42 +45,42 @@ import "./item-use.test.js";
 let _app = null;
 
 function getApp() {
-    if (!_app || _app._state < 0) _app = new PTUTestApp();
-    return _app;
+  if (!_app || _app._state < 0) _app = new PTUTestApp();
+  return _app;
 }
 
 /**
  * Public API attached to `game.ptu.tests`.
  */
 const PTUTests = {
-    /** The registry of all registered tests. */
-    registry: TestRegistry,
+  /** The registry of all registered tests. */
+  registry: TestRegistry,
 
-    /** A bare runner for programmatic use (no UI). */
-    runner: new TestRunner(),
+  /** A bare runner for programmatic use (no UI). */
+  runner: new TestRunner(),
 
-    /**
+  /**
      * Open the test suite dialog without running tests.
      * @returns {PTUTestApp}
      */
-    open() {
-        const app = getApp();
-        app.render({ force: true });
-        return app;
-    },
+  open() {
+    const app = getApp();
+    app.render({ force: true });
+    return app;
+  },
 
-    /**
+  /**
      * Open the test suite dialog and immediately run all tests.
      * @returns {Promise<PTUTestApp>}
      */
-    async run() {
-        const app = getApp();
-        app.render({ force: true });
-        // Small delay to let the dialog render before kicking off the run.
-        await new Promise(resolve => setTimeout(resolve, 150));
-        await app.runAll();
-        return app;
-    },
+  async run() {
+    const app = getApp();
+    app.render({ force: true });
+    // Small delay to let the dialog render before kicking off the run.
+    await new Promise(resolve => setTimeout(resolve, 150));
+    await app.runAll();
+    return app;
+  },
 };
 
 export { PTUTests, PTUTestApp, TestRegistry, TestRunner };

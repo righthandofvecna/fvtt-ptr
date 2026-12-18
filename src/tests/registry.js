@@ -11,10 +11,10 @@
  * module load time to add themselves.
  */
 class TestRegistry {
-    /** @type {Map<string, TestEntry[]>} */
-    static #tests = new Map();
+  /** @type {Map<string, TestEntry[]>} */
+  static #tests = new Map();
 
-    /**
+  /**
      * Register a test.
      *
      * @param {string} category - Grouping key, e.g. "rule-elements".
@@ -23,33 +23,33 @@ class TestRegistry {
      * @param {object} [options]
      * @param {string} [options.description]
      */
-    static register(category, name, fn, { description = "" } = {}) {
-        if (!this.#tests.has(category)) this.#tests.set(category, []);
-        this.#tests.get(category).push({ category, name, description, fn });
-    }
+  static register(category, name, fn, { description = "" } = {}) {
+    if (!this.#tests.has(category)) this.#tests.set(category, []);
+    this.#tests.get(category).push({ category, name, description, fn });
+  }
 
-    /** @returns {Map<string, TestEntry[]>} */
-    static get categories() {
-        return this.#tests;
-    }
+  /** @returns {Map<string, TestEntry[]>} */
+  static get categories() {
+    return this.#tests;
+  }
 
-    /** @returns {TestEntry[]} All registered tests, in registration order */
-    static get all() {
-        return [...this.#tests.values()].flat();
-    }
+  /** @returns {TestEntry[]} All registered tests, in registration order */
+  static get all() {
+    return [...this.#tests.values()].flat();
+  }
 
-    /**
+  /**
      * @param {string} category
      * @returns {TestEntry[]}
      */
-    static forCategory(category) {
-        return this.#tests.get(category) ?? [];
-    }
+  static forCategory(category) {
+    return this.#tests.get(category) ?? [];
+  }
 
-    /** Clears all registered tests (useful during hot-reload in development). */
-    static clear() {
-        this.#tests.clear();
-    }
+  /** Clears all registered tests (useful during hot-reload in development). */
+  static clear() {
+    this.#tests.clear();
+  }
 }
 
 export { TestRegistry };

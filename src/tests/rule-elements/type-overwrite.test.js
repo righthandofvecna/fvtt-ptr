@@ -17,72 +17,72 @@ const SPECIES = "rattata";
 
 // overwrite=true: replaces all typing
 TestRegistry.register(CATEGORY, "TypeOverwrite | overwrite=true replaces actor typing", async () => {
-    let actor = await createTestPokemon(SPECIES);
-    // Verify baseline
-    assertContains(actor.types, "Normal", "Rattata should start as Normal type");
+  let actor = await createTestPokemon(SPECIES);
+  // Verify baseline
+  assertContains(actor.types, "Normal", "Rattata should start as Normal type");
 
-    await addEffectWithRules(actor, [{
-        key: "TypeOverwrite",
-        value: "Fire",
-        overwrite: true,
-    }]);
+  await addEffectWithRules(actor, [{
+    key: "TypeOverwrite",
+    value: "Fire",
+    overwrite: true,
+  }]);
 
-    actor = game.actors.get(actor.id);
-    assertContains(actor.types, "Fire", "Actor types should include Fire after overwrite");
-    assertContains(actor.system.typing, "Fire", "Actor typing should include Fire after overwrite");
-    assert(actor.flags.ptu.rollOptions.all["self:types:fire"], "Roll options should include Fire after overwrite");
-    assertNotContains(actor.types, "Normal", "Normal type should be replaced");
-    assertNotContains(actor.system.typing, "Normal", "Normal type should be replaced in system typing");
-    assert(!actor.flags.ptu.rollOptions.all["self:types:normal"], "Roll options should not include Normal after overwrite");
+  actor = game.actors.get(actor.id);
+  assertContains(actor.types, "Fire", "Actor types should include Fire after overwrite");
+  assertContains(actor.system.typing, "Fire", "Actor typing should include Fire after overwrite");
+  assert(actor.flags.ptu.rollOptions.all["self:types:fire"], "Roll options should include Fire after overwrite");
+  assertNotContains(actor.types, "Normal", "Normal type should be replaced");
+  assertNotContains(actor.system.typing, "Normal", "Normal type should be replaced in system typing");
+  assert(!actor.flags.ptu.rollOptions.all["self:types:normal"], "Roll options should not include Normal after overwrite");
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });
 
 // overwrite=false: adds type without replacing
 TestRegistry.register(CATEGORY, "TypeOverwrite | overwrite=false adds a type alongside existing", async () => {
-    let actor = await createTestPokemon(SPECIES);
-    assertContains(actor.types, "Normal", "Rattata should start as Normal type");
+  let actor = await createTestPokemon(SPECIES);
+  assertContains(actor.types, "Normal", "Rattata should start as Normal type");
 
-    await addEffectWithRules(actor, [{
-        key: "TypeOverwrite",
-        value: "Fire",
-        overwrite: false,
-    }]);
+  await addEffectWithRules(actor, [{
+    key: "TypeOverwrite",
+    value: "Fire",
+    overwrite: false,
+  }]);
 
-    actor = game.actors.get(actor.id);
-    assertContains(actor.types, "Fire", "Fire type should be added");
-    assertContains(actor.system.typing, "Fire", "Actor typing should include Fire after adding");
-    assert(actor.flags.ptu.rollOptions.all["self:types:fire"], "Roll options should include Fire after adding");
-    assertContains(actor.types, "Normal", "Normal type should be retained with overwrite=false");
-    assertContains(actor.system.typing, "Normal", "Actor typing should still include Normal after adding");
-    assert(actor.flags.ptu.rollOptions.all["self:types:normal"], "Roll options should include Normal after adding");
+  actor = game.actors.get(actor.id);
+  assertContains(actor.types, "Fire", "Fire type should be added");
+  assertContains(actor.system.typing, "Fire", "Actor typing should include Fire after adding");
+  assert(actor.flags.ptu.rollOptions.all["self:types:fire"], "Roll options should include Fire after adding");
+  assertContains(actor.types, "Normal", "Normal type should be retained with overwrite=false");
+  assertContains(actor.system.typing, "Normal", "Actor typing should still include Normal after adding");
+  assert(actor.flags.ptu.rollOptions.all["self:types:normal"], "Roll options should include Normal after adding");
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });
 
 // Dual-type overwrite
 TestRegistry.register(CATEGORY, "TypeOverwrite | can set multiple types at once", async () => {
-    let actor = await createTestPokemon(SPECIES);
-    await addEffectWithRules(actor, [{
-        key: "TypeOverwrite",
-        value: ["Water", "Ice"],
-        overwrite: true,
-    }]);
+  let actor = await createTestPokemon(SPECIES);
+  await addEffectWithRules(actor, [{
+    key: "TypeOverwrite",
+    value: ["Water", "Ice"],
+    overwrite: true,
+  }]);
 
-    actor = game.actors.get(actor.id);
-    assertContains(actor.types, "Water", "Water type should be present");
-    assertContains(actor.system.typing, "Water", "Actor typing should include Water");
-    assert(actor.flags.ptu.rollOptions.all["self:types:water"], "Roll options should include Water after overwrite");
-    assertContains(actor.types, "Ice", "Ice type should be present");
-    assertContains(actor.system.typing, "Ice", "Actor typing should include Ice");
-    assert(actor.flags.ptu.rollOptions.all["self:types:ice"], "Roll options should include Ice after overwrite");
-    assertNotContains(actor.types, "Normal", "Normal type should be replaced");
-    assertNotContains(actor.system.typing, "Normal", "Normal type should be replaced in system typing");
-    assert(!actor.flags.ptu.rollOptions.all["self:types:normal"], "Roll options should not include Normal after overwrite");
-    assertEqual(actor.types.filter(t => t !== "Water" && t !== "Ice").length, 0,
-        "Only Water and Ice types should be present");
-    assertEqual(actor.system.typing.filter(t => t !== "Water" && t !== "Ice").length, 0,
-        "Only Water and Ice types should be present in system typing");
+  actor = game.actors.get(actor.id);
+  assertContains(actor.types, "Water", "Water type should be present");
+  assertContains(actor.system.typing, "Water", "Actor typing should include Water");
+  assert(actor.flags.ptu.rollOptions.all["self:types:water"], "Roll options should include Water after overwrite");
+  assertContains(actor.types, "Ice", "Ice type should be present");
+  assertContains(actor.system.typing, "Ice", "Actor typing should include Ice");
+  assert(actor.flags.ptu.rollOptions.all["self:types:ice"], "Roll options should include Ice after overwrite");
+  assertNotContains(actor.types, "Normal", "Normal type should be replaced");
+  assertNotContains(actor.system.typing, "Normal", "Normal type should be replaced in system typing");
+  assert(!actor.flags.ptu.rollOptions.all["self:types:normal"], "Roll options should not include Normal after overwrite");
+  assertEqual(actor.types.filter(t => t !== "Water" && t !== "Ice").length, 0,
+    "Only Water and Ice types should be present");
+  assertEqual(actor.system.typing.filter(t => t !== "Water" && t !== "Ice").length, 0,
+    "Only Water and Ice types should be present in system typing");
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });

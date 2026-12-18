@@ -7,9 +7,9 @@ import { currentTestContext } from "../runner.js";
  * @param {string} [fallback="Effect"]
  */
 function testItemName(fallback = "Effect") {
-    if (!currentTestContext) return `[TEST] ${fallback}`;
-    const short = currentTestContext.name.slice(0, 35);
-    return `[TEST] ${short}`;
+  if (!currentTestContext) return `[TEST] ${fallback}`;
+  const short = currentTestContext.name.slice(0, 35);
+  return `[TEST] ${short}`;
 }
 
 /**
@@ -23,18 +23,18 @@ function testItemName(fallback = "Effect") {
  * @returns {Promise<PTUItem>} The created embedded item.
  */
 async function addEffectWithRules(actor, rules, { name, extraSystem = {} } = {}) {
-    const effectName = name ?? testItemName();
-    const [created] = await actor.createEmbeddedDocuments("Item", [{
-        name: effectName,
-        type: "effect",
-        system: foundry.utils.mergeObject({
-            rules,
-            duration: { unit: "unlimited" },
-            slug: sluggify(effectName),
-            enabled: true,
-        }, extraSystem),
-    }]);
-    return created;
+  const effectName = name ?? testItemName();
+  const [created] = await actor.createEmbeddedDocuments("Item", [{
+    name: effectName,
+    type: "effect",
+    system: foundry.utils.mergeObject({
+      rules,
+      duration: { unit: "unlimited" },
+      slug: sluggify(effectName),
+      enabled: true,
+    }, extraSystem),
+  }]);
+  return created;
 }
 
 /**
@@ -49,16 +49,16 @@ async function addEffectWithRules(actor, rules, { name, extraSystem = {} } = {})
  * @returns {Promise<PTUItem>}
  */
 async function addItemWithRules(actor, type, rules, { name = "[TEST] Item", extraSystem = {} } = {}) {
-    const [created] = await actor.createEmbeddedDocuments("Item", [{
-        name,
-        type,
-        system: foundry.utils.mergeObject({
-            rules,
-            slug: sluggify(name),
-            enabled: true,
-        }, extraSystem),
-    }]);
-    return created;
+  const [created] = await actor.createEmbeddedDocuments("Item", [{
+    name,
+    type,
+    system: foundry.utils.mergeObject({
+      rules,
+      slug: sluggify(name),
+      enabled: true,
+    }, extraSystem),
+  }]);
+  return created;
 }
 
 export { addEffectWithRules, addItemWithRules };

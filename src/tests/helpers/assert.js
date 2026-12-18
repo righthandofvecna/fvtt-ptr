@@ -4,7 +4,7 @@
  * @param {string} [message]
  */
 function assert(condition, message = "Assertion failed") {
-    if (!condition) throw new Error(message);
+  if (!condition) throw new Error(message);
 }
 
 /**
@@ -14,9 +14,9 @@ function assert(condition, message = "Assertion failed") {
  * @param {string} [message]
  */
 function assertEqual(actual, expected, message) {
-    if (actual !== expected) {
-        throw new Error(message ?? `Expected ${JSON.stringify(expected)}, but got ${JSON.stringify(actual)}`);
-    }
+  if (actual !== expected) {
+    throw new Error(message ?? `Expected ${JSON.stringify(expected)}, but got ${JSON.stringify(actual)}`);
+  }
 }
 
 /**
@@ -26,9 +26,9 @@ function assertEqual(actual, expected, message) {
  * @param {string} [message]
  */
 function assertNotEqual(actual, unexpected, message) {
-    if (actual === unexpected) {
-        throw new Error(message ?? `Expected value to not equal ${JSON.stringify(unexpected)}`);
-    }
+  if (actual === unexpected) {
+    throw new Error(message ?? `Expected value to not equal ${JSON.stringify(unexpected)}`);
+  }
 }
 
 /**
@@ -39,9 +39,9 @@ function assertNotEqual(actual, unexpected, message) {
  * @param {string} [message]
  */
 function assertApprox(actual, expected, delta = 0.001, message) {
-    if (Math.abs(actual - expected) > delta) {
-        throw new Error(message ?? `Expected ${actual} to approximately equal ${expected} (±${delta})`);
-    }
+  if (Math.abs(actual - expected) > delta) {
+    throw new Error(message ?? `Expected ${actual} to approximately equal ${expected} (±${delta})`);
+  }
 }
 
 /**
@@ -51,11 +51,11 @@ function assertApprox(actual, expected, delta = 0.001, message) {
  * @param {string} [message]
  */
 function assertContains(collection, value, message) {
-    const has = Array.isArray(collection) ? collection.includes(value) : collection.has?.(value) ?? false;
-    if (!has) {
-        const repr = Array.isArray(collection) ? JSON.stringify(collection) : `[Set: ${[...collection].join(", ")}]`;
-        throw new Error(message ?? `Expected collection to contain ${JSON.stringify(value)}. Collection: ${repr}`);
-    }
+  const has = Array.isArray(collection) ? collection.includes(value) : collection.has?.(value) ?? false;
+  if (!has) {
+    const repr = Array.isArray(collection) ? JSON.stringify(collection) : `[Set: ${[...collection].join(", ")}]`;
+    throw new Error(message ?? `Expected collection to contain ${JSON.stringify(value)}. Collection: ${repr}`);
+  }
 }
 
 /**
@@ -65,10 +65,10 @@ function assertContains(collection, value, message) {
  * @param {string} [message]
  */
 function assertNotContains(collection, value, message) {
-    const has = Array.isArray(collection) ? collection.includes(value) : collection.has?.(value) ?? false;
-    if (has) {
-        throw new Error(message ?? `Expected collection to NOT contain ${JSON.stringify(value)}`);
-    }
+  const has = Array.isArray(collection) ? collection.includes(value) : collection.has?.(value) ?? false;
+  if (has) {
+    throw new Error(message ?? `Expected collection to NOT contain ${JSON.stringify(value)}`);
+  }
 }
 
 /**
@@ -77,9 +77,9 @@ function assertNotContains(collection, value, message) {
  * @param {string} [message]
  */
 function assertDefined(value, message) {
-    if (value === undefined || value === null) {
-        throw new Error(message ?? `Expected value to be defined, but got ${value}`);
-    }
+  if (value === undefined || value === null) {
+    throw new Error(message ?? `Expected value to be defined, but got ${value}`);
+  }
 }
 
 /**
@@ -89,9 +89,9 @@ function assertDefined(value, message) {
  * @param {string} [message]
  */
 function assertGreaterThan(actual, min, message) {
-    if (actual <= min) {
-        throw new Error(message ?? `Expected ${actual} to be greater than ${min}`);
-    }
+  if (actual <= min) {
+    throw new Error(message ?? `Expected ${actual} to be greater than ${min}`);
+  }
 }
 
 /**
@@ -101,19 +101,19 @@ function assertGreaterThan(actual, min, message) {
  * @param {string} [message]
  */
 function assertAtLeast(actual, min, message) {
-    if (actual < min) {
-        throw new Error(message ?? `Expected ${actual} to be at least ${min}`);
-    }
+  if (actual < min) {
+    throw new Error(message ?? `Expected ${actual} to be at least ${min}`);
+  }
 }
 
 export {
-    assert,
-    assertEqual,
-    assertNotEqual,
-    assertApprox,
-    assertContains,
-    assertNotContains,
-    assertDefined,
-    assertGreaterThan,
-    assertAtLeast,
+  assert,
+  assertEqual,
+  assertNotEqual,
+  assertApprox,
+  assertContains,
+  assertNotContains,
+  assertDefined,
+  assertGreaterThan,
+  assertAtLeast,
 };

@@ -14,35 +14,35 @@ const CATEGORY = "rule-elements";
 
 // Basic grant
 TestRegistry.register(CATEGORY, "TempHP | grants temporary HP when item is added", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    await addEffectWithRules(actor, [{
-        key: "TempHP",
-        value: 20,
-    }]);
+  let actor = await createTestPokemonNoSpecies();
+  await addEffectWithRules(actor, [{
+    key: "TempHP",
+    value: 20,
+  }]);
 
-    // TempHP.onCreate calls actor.update() without awaiting; allow the DB write to settle.
-    await new Promise(resolve => setTimeout(resolve, 200));
-    actor = game.actors.get(actor.id);
-    assertEqual(actor.system.tempHp?.value, 20, "TempHP should set system.tempHp.value to 20");
-    assertEqual(actor.system.tempHp?.max, 20, "TempHP should also set system.tempHp.max to 20");
+  // TempHP.onCreate calls actor.update() without awaiting; allow the DB write to settle.
+  await new Promise(resolve => setTimeout(resolve, 200));
+  actor = game.actors.get(actor.id);
+  assertEqual(actor.system.tempHp?.value, 20, "TempHP should set system.tempHp.value to 20");
+  assertEqual(actor.system.tempHp?.max, 20, "TempHP should also set system.tempHp.max to 20");
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });
 
 // Does not downgrade existing temp HP
 TestRegistry.register(CATEGORY, "TempHP | does not replace a higher existing temp HP value", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    // Add a high TempHP first.
-    await addEffectWithRules(actor, [{ key: "TempHP", value: 30 }], { name: "[TEST] TempHP High" });
-    await new Promise(resolve => setTimeout(resolve, 200));
-    actor = game.actors.get(actor.id);
-    assertEqual(actor.system.tempHp?.value, 30, "First TempHP should set value to 30");
+  let actor = await createTestPokemonNoSpecies();
+  // Add a high TempHP first.
+  await addEffectWithRules(actor, [{ key: "TempHP", value: 30 }], { name: "[TEST] TempHP High" });
+  await new Promise(resolve => setTimeout(resolve, 200));
+  actor = game.actors.get(actor.id);
+  assertEqual(actor.system.tempHp?.value, 30, "First TempHP should set value to 30");
 
-    // Adding a lower value should NOT overwrite the higher one.
-    await addEffectWithRules(actor, [{ key: "TempHP", value: 10 }], { name: "[TEST] TempHP Low" });
-    await new Promise(resolve => setTimeout(resolve, 200));
-    actor = game.actors.get(actor.id);
-    assertEqual(actor.system.tempHp?.value, 30, "Lower TempHP should not overwrite higher existing value");
+  // Adding a lower value should NOT overwrite the higher one.
+  await addEffectWithRules(actor, [{ key: "TempHP", value: 10 }], { name: "[TEST] TempHP Low" });
+  await new Promise(resolve => setTimeout(resolve, 200));
+  actor = game.actors.get(actor.id);
+  assertEqual(actor.system.tempHp?.value, 30, "Lower TempHP should not overwrite higher existing value");
 
-    await deleteTestActor(actor);
+  await deleteTestActor(actor);
 });

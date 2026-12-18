@@ -95,25 +95,25 @@ function slugify(name) {
  * @returns {Required<GithubSyncConfig>}
  */
 function createGithubSyncConfig(options) {
-    if (!options.systemId) throw new Error("GithubSync: systemId is required");
-    if (!options.apiUrl) throw new Error("GithubSync: apiUrl is required");
-    if (!options.documentTypes) throw new Error("GithubSync: documentTypes is required");
+  if (!options.systemId) throw new Error("GithubSync: systemId is required");
+  if (!options.apiUrl) throw new Error("GithubSync: apiUrl is required");
+  if (!options.documentTypes) throw new Error("GithubSync: documentTypes is required");
 
-    return {
-        identitySettingKey: "github-identity",
-        devModeSettingKey: null, // null = register own "github-dev-mode"
-        templatePath: `systems/${options.systemId}/static/templates/apps/github-sync.hbs`,
-        poweredByHeader: `FoundryVTT ${options.systemId}`,
-        blockedItems: () => false,
-        diffCleanup: (diff) => diff,
-        mergeCleanup: (data) => data,
-        validateDocument: () => ({ valid: true, errors: [], warnings: [] }),
-        getReferencedDocuments: () => [],
-        transform: (data) => data,
-        slugify,
-        getItemSlug: (item) => item.system?.slug ?? null,
-        ...options,
-    };
+  return {
+    identitySettingKey: "github-identity",
+    devModeSettingKey: null, // null = register own "github-dev-mode"
+    templatePath: `systems/${options.systemId}/static/templates/apps/github-sync.hbs`,
+    poweredByHeader: `FoundryVTT ${options.systemId}`,
+    blockedItems: () => false,
+    diffCleanup: (diff) => diff,
+    mergeCleanup: (data) => data,
+    validateDocument: () => ({ valid: true, errors: [], warnings: [] }),
+    getReferencedDocuments: () => [],
+    transform: (data) => data,
+    slugify,
+    getItemSlug: (item) => item.system?.slug ?? null,
+    ...options,
+  };
 }
 
 export { createGithubSyncConfig };

@@ -2,7 +2,7 @@
  * @file index.js
  * Public entry point for the GithubSync module.
  *
- * ─── Portability ────────────────────────────────────────────────────────────
+ * Portability
  * To use this in a different Foundry game system:
  *
  *   1. Copy the entire `github-sync/` folder to your system's source tree.
@@ -12,7 +12,7 @@
  *   4. Call `registerGithubSync({ ... })` during your `init` hook with your
  *      system's specific values (see JSDoc below).
  *   5. Optionally expose `manager` on your game namespace for macro/console use.
- * ────────────────────────────────────────────────────────────────────────────
+ *
  *
  * @example
  * // In your init hook:
@@ -60,47 +60,47 @@ import * as ptr1eGH from "./ptr1e.js";
  * @returns {{ manager: typeof GithubSyncManager, sheet: typeof GithubSyncSheet }}
  */
 function registerGithubSync(options) {
-    const config = createGithubSyncConfig(options);
+  const config = createGithubSyncConfig(options);
 
-    // ── Wire circular dependency: manager needs to open the sheet ────────────
-    GithubSyncManager.SheetClass = GithubSyncSheet;
+  // Wire circular dependency: manager needs to open the sheet
+  GithubSyncManager.SheetClass = GithubSyncSheet;
 
-    // ── Apply config ─────────────────────────────────────────────────────────
-    GithubSyncManager.configure(config);
+  // Apply config
+  GithubSyncManager.configure(config);
 
-    // ── Settings ─────────────────────────────────────────────────────────────
+  // Settings
 
-    // Cached identity token (client-scoped, never shown in settings UI)
-    game.settings.register(config.systemId, config.identitySettingKey, {
-        name: config.identitySettingKey,
-        scope: "client",
-        config: false,
-        type: String,
-        default: "",
+  // Cached identity token (client-scoped, never shown in settings UI)
+  game.settings.register(config.systemId, config.identitySettingKey, {
+    name: config.identitySettingKey,
+    scope: "client",
+    config: false,
+    type: String,
+    default: "",
+  });
+
+  // Only register dev-mode if the caller hasn't provided an existing key.
+  if (!config.devModeSettingKey) {
+    game.settings.register(config.systemId, "github-dev-mode", {
+      name: "GitHub Sync: Developer Mode",
+      hint: "Enables the 'Commit to GitHub' button on item sheets and the GitHub Commit Manager.",
+      scope: "world",
+      config: true,
+      type: Boolean,
+      default: false,
+      requiresReload: true,
     });
+    config.devModeSettingKey = "github-dev-mode";
+  }
 
-    // Only register dev-mode if the caller hasn't provided an existing key.
-    if (!config.devModeSettingKey) {
-        game.settings.register(config.systemId, "github-dev-mode", {
-            name: "GitHub Sync: Developer Mode",
-            hint: "Enables the 'Commit to GitHub' button on item sheets and the GitHub Commit Manager.",
-            scope: "world",
-            config: true,
-            type: Boolean,
-            default: false,
-            requiresReload: true,
-        });
-        config.devModeSettingKey = "github-dev-mode";
-    }
+  // Handlebars helper
+  // `{{#if (devMode)}}` in templates reads the dev-mode setting.
+  // Using the same helper name as PTR2e ("devMode") for template compatibility.
+  Handlebars.registerHelper("devMode", () =>
+    game.settings.get(config.systemId, config.devModeSettingKey)
+  );
 
-    // ── Handlebars helper ─────────────────────────────────────────────────────
-    // `{{#if (devMode)}}` in templates reads the dev-mode setting.
-    // Using the same helper name as PTR2e ("devMode") for template compatibility.
-    Handlebars.registerHelper("devMode", () =>
-        game.settings.get(config.systemId, config.devModeSettingKey)
-    );
-
-    return { manager: GithubSyncManager, sheet: GithubSyncSheet };
+  return { manager: GithubSyncManager, sheet: GithubSyncSheet };
 }
 
 export { registerGithubSync, GithubSyncManager, GithubSyncSheet, createGithubSyncConfig, ptr1eGH };
