@@ -36,15 +36,16 @@ class AELikeRuleElement extends RuleElementPTU {
   };
   static PHASES = ["applyAEs", "beforeDerived", "afterDerived", "beforeRoll"]
 
-  validateData() {
+  validateData(path = this.path) {
     const actor = this.item.actor;
     const pathIsValid =
-            typeof this.path === "string" &&
-            this.path.length > 0 &&
-            [this.path, this.path.replace(/\.\w+$/, ""), this.path.replace(/\.?\w+\.\w+$/, "")].some(
-              (path) => typeof foundry.utils.getProperty(actor, path) !== "undefined"
-            );
-    if (!pathIsValid) return this._warn("path");
+      typeof path === "string" &&
+      path.length > 0 &&
+      [path, path.replace(/\.\w+$/, ""), path.replace(/\.?\w+\.\w+$/, "")].some(
+        (candidate) => typeof foundry.utils.getProperty(actor, candidate) !== "undefined"
+      );
+    if (!pathIsValid) this._warn("path", path);
+    return pathIsValid;
   }
 
   /** @override */
@@ -95,13 +96,13 @@ class AELikeRuleElement extends RuleElementPTU {
   }
 
   apply(rollOptions) {
-    this.validateData();
     if (!this.test(rollOptions ?? this.actor.getRollOptions())) return;
 
     const path = this.resolveInjectedProperties(this.path);
 
     // Do not proceed if injected-property resolution failed
     if (/\bundefined\b/.test(path)) return;
+    if (!this.validateData(path)) return;
 
     const { actor } = this;
     const current = foundry.utils.getProperty(actor, path);
