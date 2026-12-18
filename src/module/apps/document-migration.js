@@ -299,11 +299,16 @@ function isOriginDisabledByContentSet(origin, activeContentSets) {
 /**
  * Scan world documents for compendium-sourced items that differ from their source.
  * @param {object} [options]
- * @param {boolean} [options.includeNPCs=false]
- * @param {boolean} [options.includeWorldItems=true]
+ * @param {Actor[]|null} [options.actors=null] Restrict actor scanning to these actors. When provided, defaults includeNPCs to true and includeWorldItems to false.
+ * @param {boolean} [options.includeNPCs] Include actors without a player owner. Defaults to false, or true when actors is provided.
+ * @param {boolean} [options.includeWorldItems] Include unowned world items. Defaults to true, or false when actors is provided.
  * @returns {Promise<Array<object>>}
  */
-export async function collectOutdatedDocuments({ includeNPCs = false, includeWorldItems = true } = {}) {
+export async function collectOutdatedDocuments({
+  actors = null,
+  includeNPCs = actors !== null,
+  includeWorldItems = actors === null,
+} = {}) {
   const activeContentSets = getActiveContentSetKeys();
   const pokeballImages = await buildPokeballImageMap();
   const originCache = new Map();
@@ -321,8 +326,12 @@ export async function collectOutdatedDocuments({ includeNPCs = false, includeWor
   }
 
   const candidates = [];
+  const actorList = actors === null ? game.actors.contents : actors;
+  const seenActorUuids = new Set();
 
-  for (const actor of game.actors.contents) {
+  for (const actor of actorList) {
+    if (!actor || seenActorUuids.has(actor.uuid)) continue;
+    seenActorUuids.add(actor.uuid);
     const isNPC = !actor.hasPlayerOwner;
     if (!includeNPCs && isNPC) continue;
     const isPokemon = actor.type === "pokemon";
@@ -715,8 +724,9 @@ export class DocumentMigrationApp extends HandlebarsApplicationMixin(Application
 
   constructor(options = {}) {
     super(options);
-    this._includeNPCs = Boolean(options.includeNPCs);
-    this._includeWorldItems = options.includeWorldItems ?? true;
+    this._actors = options.actors ?? null;
+    this._includeNPCs = options.includeNPCs ?? (this._actors !== null);
+    this._includeWorldItems = options.includeWorldItems ?? (this._actors === null);
     this._showExcluded = Boolean(options.showExcluded);
     this._searchQuery = "";
     this._entries = options.entries ?? [];
@@ -728,6 +738,7 @@ export class DocumentMigrationApp extends HandlebarsApplicationMixin(Application
 
     if (!this._loaded) {
       this._entries = await collectOutdatedDocuments({
+        actors: this._actors,
         includeNPCs: this._includeNPCs,
         includeWorldItems: this._includeWorldItems,
       });
@@ -952,24 +963,31 @@ export class DocumentMigrationApp extends HandlebarsApplicationMixin(Application
  * Scan world items and actors for compendium-sourced items that are out of date,
  * and open the review dialog so the GM can choose which items to update or exclude.
  * @param {object} [options]
- * @param {boolean} [options.includeNPCs=false]
- * @param {boolean} [options.includeWorldItems=true]
+ * @param {Actor[]|null} [options.actors=null] Restrict actor scanning to these actors. When provided, defaults includeNPCs to true and includeWorldItems to false.
+ * @param {boolean} [options.includeNPCs] Include actors without a player owner. Defaults to false, or true when actors is provided.
+ * @param {boolean} [options.includeWorldItems] Include unowned world items. Defaults to true, or false when actors is provided.
  * @param {boolean} [options.showExcluded=false]
  * @returns {Promise<DocumentMigrationApp|null>}
  */
-export async function migrateDocuments({ includeNPCs = false, includeWorldItems = true, showExcluded = false } = {}) {
+export async function migrateDocuments({
+  actors = null,
+  includeNPCs = actors !== null,
+  includeWorldItems = actors === null,
+  showExcluded = false,
+} = {}) {
   if (!game.user.isGM) {
     ui.notifications.warn(game.i18n.localize("PTU.DocumentMigration.Notify.GMOnly"));
     return null;
   }
 
-  const entries = await collectOutdatedDocuments({ includeNPCs, includeWorldItems });
+  const entries = await collectOutdatedDocuments({ actors, includeNPCs, includeWorldItems });
   if (entries.length === 0) {
     ui.notifications.info(game.i18n.localize("PTU.DocumentMigration.Notify.UpToDate"));
     return null;
   }
 
   const app = new DocumentMigrationApp({
+    actors,
     includeNPCs,
     includeWorldItems,
     showExcluded,
