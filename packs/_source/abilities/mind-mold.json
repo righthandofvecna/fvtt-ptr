@@ -49,7 +49,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Last Chance"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -82,14 +84,15 @@
   },
   "_id": "oZ75Wf86FFCmWwj0",
   "effects": [],
-  "folder": null,
   "sort": 44600000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
