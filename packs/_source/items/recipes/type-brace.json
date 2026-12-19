@@ -1,0 +1,50 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Type Brace",
+  "type": "recipe",
+  "_id": "UsCOta8F0XkK41Ua",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effects: You create a @UUID[Compendium.ptu.items.Item.czrGMUtwY24DquOI]{Type Brace}. The Type chosen must be one of the Types associated with the color of the shards used. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "type-brace",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Artificer"
+    ],
+    "category": "Pokémon Items",
+    "cost": "0",
+    "craftingCheck": "",
+    "result": "Type Brace",
+    "ingredients": [
+      {
+        "name": "Shards of the same Color ",
+        "quantity": 4
+      }
+    ],
+    "prerequisites": [
+      "Crystal Artificer"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

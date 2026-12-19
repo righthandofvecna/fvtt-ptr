@@ -2,9 +2,22 @@
   "name": "Rainbow Light",
   "system": {
     "origin": "Class Rework",
-    "effect": "Condition: You are wearing a Rainbow Gem\nEffects: You create a Rainbow lasting one full round. While this Rainbow persists, the Effect Range of all Allies is increased by +3.\n@UUID[Compendium.ptu.references.Item.bL7fkdXmofLXjoAn]{Rainbow Gem}\n@UUID[Compendium.ptu.references.Item.0I0O9vQIC5oxdItt]{Plate Crafter}",
+    "effect": "Condition: You are wearing a Rainbow Gem\nEffects: You create a Rainbow lasting one full round. While this Rainbow persists, the Effect Range of all Allies is increased by +3.\nRecipes - @UUID[Compendium.ptu.items.Item.zozkVcKmj70EoPoy]{Rainbow Gem}, @UUID[Compendium.ptu.items.Item.3LllHaCyz9mqfyzI]{Plate Crafter}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.zozkVcKmj70EoPoy"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.3LllHaCyz9mqfyzI"
+      }
+    ],
     "enabled": true,
     "slug": "rainbow-light-cr",
     "contentSet": "class-rework",
