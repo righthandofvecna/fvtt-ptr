@@ -2,9 +2,16 @@
   "name": "Culinary Appreciation",
   "system": {
     "origin": "",
-    "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot and gains the @UUID[Compendium.ptu.abilities.Item.r5RAP7wiKkOLZ81U] Ability.\nRecipe - @UUID[Compendium.ptu.references.Item.dyeL0hpSXSe1djBw]",
+    "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot and gains the @UUID[Compendium.ptu.abilities.Item.r5RAP7wiKkOLZ81U] Ability.\nRecipe - @UUID[Compendium.ptu.items.Item.dk2ErZsAXzX2ng1O]{Bait Mixer}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.dk2ErZsAXzX2ng1O"
+      }
+    ],
     "enabled": true,
     "slug": "culinary-appreciation",
     "contentSet": "",
@@ -88,6 +95,5 @@
     "exportSource": null
   },
   "sort": 39600000,
-  "_id": "aJbhGzlOBQa8Mcm6",
-  "folder": null
+  "_id": "aJbhGzlOBQa8Mcm6"
 }
