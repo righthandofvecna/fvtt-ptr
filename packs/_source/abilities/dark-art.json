@@ -50,7 +50,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Last Chance"
     ],
     "frequency": {
       "type": "static",
@@ -84,14 +85,15 @@
   },
   "_id": "StLm4zSKxiyuVWPL",
   "effects": [],
-  "folder": null,
   "sort": 25500000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
