@@ -62,7 +62,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": false,
-      "automationStatus": "completed",
+      "automationStatus": "no-automation-needed",
       "devNote": ""
     }
   },
@@ -76,7 +76,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 0,
   "ownership": {
     "default": 0

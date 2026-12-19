@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/types2/ElectricIC_Icon.png",
   "system": {
     "origin": "",
-    "effect": "Lower the target's Special Attack by 2 Combat Stages. *Grants Glow.",
+    "effect": "Lower the target's Special Attack by 2 Combat Stages. *Grants @UUID[Compendium.ptu.capabilities.Item.v4OOr4KlIO0DKw5r]{Glow}.",
     "snippet": "",
     "rules": [
       {
@@ -14,7 +14,16 @@
         "selectors": "{item|id}-apply-effects",
         "uuid": "Compendium.ptu.effects.Item.x7UpUaDg110bXO0g",
         "range": "",
-        "value": ""
+        "value": "",
+        "linked": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:glow"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.v4OOr4KlIO0DKw5r"
       }
     ],
     "enabled": true,
@@ -108,6 +117,5 @@
   "sort": 0,
   "ownership": {
     "default": 0
-  },
-  "folder": null
+  }
 }
