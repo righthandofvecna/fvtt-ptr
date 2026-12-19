@@ -71,9 +71,9 @@
       "ppCost": null
     },
     "actionCost": {
-      "standard": true,
+      "standard": false,
       "rapid": false,
-      "shift": false,
+      "shift": true,
       "free": false,
       "extended": false
     },
