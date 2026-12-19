@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Pester Balls: Shut Down",
+  "type": "recipe",
+  "_id": "BUnsVhfABbsF19r2",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create @UUID[Compendium.ptu.items.Item.1e63A4th1XwoZ3Xf]{Pester Balls} that can inflict @UUID[Compendium.ptu.items.Item.Orm2WwtIrG6zlUY6]{Paralysis} or @UUID[Compendium.ptu.items.Item.CpQ5BIJJrMtGu0zX]{Sleep}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "pester-balls-shut-down",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Chemist"
+    ],
+    "category": "Pokémon Items",
+    "cost": "50",
+    "craftingCheck": "",
+    "result": "Pester Ball (Paralysis) or Pester Ball (Sleep)",
+    "ingredients": [],
+    "prerequisites": [
+      "Caustic Chemistry"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
