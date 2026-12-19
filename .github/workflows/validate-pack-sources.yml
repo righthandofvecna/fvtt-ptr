@@ -40,7 +40,7 @@ jobs:
       - name: Check _id changes vs base branch
         run: |
           BASE_REF="origin/${{ github.base_ref }}"
-          git fetch origin "${{ github.base_ref }}" --depth=1
+          git fetch origin "${{ github.base_ref }}"
 
           CHANGED=$(git diff --name-only "$BASE_REF...HEAD" -- 'packs/_source/*.json' 'packs/_source/**/*.json')
 
