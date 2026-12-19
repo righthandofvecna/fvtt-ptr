@@ -1,0 +1,51 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Rainbow Gem",
+  "type": "recipe",
+  "_id": "zozkVcKmj70EoPoy",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create a Rainbow Gem that may crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or Off-Hand Item. This item has the same effect as a @CompSearch[Items keywords=Artificer Focus]{Focus}, except that as an Extended Action, any Trainer with Expert Occult Education Rank or higher may change which Stat the Rainbow Gem is attuned to.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "rainbow-gem",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Artificer"
+    ],
+    "category": "Pokémon Items",
+    "cost": "0",
+    "craftingCheck": "",
+    "result": "Rainbow Gem",
+    "ingredients": [
+      {
+        "name": "Shards of each Color",
+        "quantity": 2
+      }
+    ],
+    "prerequisites": [
+      "Rainbow Light",
+      "Expert Occult Education"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

@@ -74,7 +74,7 @@
   "flags": {
     "ptu": {
       "prereqBackup": "Basic Balls, Poké Ball Repair, Expert Technology Education",
-      "automationStatus": "needs-automation",
+      "automationStatus": "delete",
       "devNote": "Can be deleted in favor of Compendium.ptu.feats.Item.R6O1UULwZzsCJXyA",
       "showInTokenPanel": false
     }
@@ -90,6 +90,5 @@
     "exportSource": null
   },
   "sort": 23400000,
-  "_id": "M028wUlRhCcuOqZ3",
-  "folder": null
+  "_id": "M028wUlRhCcuOqZ3"
 }

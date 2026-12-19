@@ -2,9 +2,22 @@
   "name": "Fashionista",
   "system": {
     "origin": "",
-    "effect": "You may craft any Fashionista Recipe for which you qualify. \nSpecial - When you take Fashionista, choose two of Charm, Command, Guile, Intimidate, or Intuition to become your Fashionista Skills. The Skills you choose must be at Novice Rank or higher.\nRecipes - @UUID[Compendium.ptu.references.Item.FsaXK2dtt9kP3HlZ]{Contest Trends}, @UUID[Compendium.ptu.references.Item.SLL8cTfeP1QGMDS1]{Basic Fashion}:\n@UUID[Compendium.ptu.references.Item.I9chbUzgBCkDEgBh]{Adorable Fashion}(Charm), @UUID[Compendium.ptu.references.Item.MVI0NGm5VVWycmlr]{Elegant Fashion}(Intuition), @UUID[Compendium.ptu.references.Item.dNlnVU6YRG77EMqV]{Rad Fashion}(Command), @UUID[Compendium.ptu.references.Item.h0kk8W1FywL0n0V1]{Rough Fashion}(Intimidate), @UUID[Compendium.ptu.references.Item.4zgNsnxQRGQgNjuq]{Slick Fashion}(Guile)",
+    "effect": "Effect: You may craft any Fashionista Recipe for which you qualify. \nSpecial: When you take Fashionista, choose two of Charm, Command, Guile, Intimidate, or Intuition to become your Fashionista Skills. The Skills you choose must be at Novice Rank or higher.\nRecipes - @UUID[Compendium.ptu.items.Item.qtlplLqzCIR8MuqN]{Contest Trends}, @UUID[Compendium.ptu.items.Item.wEly81dOn40kLUY9]{Basic Fashion}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.qtlplLqzCIR8MuqN"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.wEly81dOn40kLUY9"
+      }
+    ],
     "enabled": true,
     "slug": "fashionista",
     "contentSet": "",
@@ -60,7 +73,7 @@
     "notes": "",
     "free": false,
     "repeatable": false,
-    "class": "",
+    "class": "Fashionista",
     "name": "Fashionista",
     "useCount": 0,
     "automation": []
@@ -90,6 +103,5 @@
     "exportSource": null
   },
   "sort": 29000000,
-  "_id": "QrSXkvNqHIQ8AJla",
-  "folder": null
+  "_id": "QrSXkvNqHIQ8AJla"
 }

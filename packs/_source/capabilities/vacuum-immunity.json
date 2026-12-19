@@ -9,7 +9,7 @@
     "rules": [],
     "enabled": true,
     "slug": "vacuum-immunity",
-    "contentSet": "",
+    "contentSet": "do-porygon-dream-of-mareep",
     "replacesSlug": "",
     "schema": {
       "version": 0.122,
@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -57,12 +57,17 @@
   },
   "_id": "XLDje7AhpKIiZ17N",
   "effects": [],
-  "folder": null,
   "sort": 6100000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

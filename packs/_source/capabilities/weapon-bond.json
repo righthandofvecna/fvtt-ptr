@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "As an Extended Action, Zacian and Zamazenta may use an Ancestral Sword (Zacian) or Ancestral Shield (Zamazenta) to become Crowned Sword or Crowned Shield Forme respectively.  \nWhile in Crowned Forme, the Pokemon may use a Move as though it were on its Movelist; for Zacian this is Behemoth Blade, and for Zamazenta this is Behemoth Bash.  \nThis form lasts until the Pokémon is Fainted or voluntarily relinquishes it as an Extended Action.",
+    "effect": "As an Extended Action, Zacian and Zamazenta may use an Ancestral Sword (Zacian) or Ancestral Shield (Zamazenta) to become Crowned Sword or Crowned Shield Forme respectively.  \nWhile in Crowned Forme, the Pokemon may use a Move as though it were on its Movelist; for Zacian this is @UUID[Compendium.ptu.moves.Item.o4Kb9IJL7ydqSXlq]{Behemoth Blade}, and for Zamazenta this is @UUID[Compendium.ptu.moves.Item.psMC6ud42v6sIi7K]{Behemoth Bash}.  \nThis form lasts until the Pokémon is Fainted or voluntarily relinquishes it as an Extended Action.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -46,7 +46,7 @@
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
@@ -57,12 +57,17 @@
   },
   "_id": "8tWVH8LvVJ4nsevN",
   "effects": [],
-  "folder": null,
   "sort": 1600000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

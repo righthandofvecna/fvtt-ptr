@@ -1,0 +1,50 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Chakra Crystal",
+  "type": "recipe",
+  "_id": "XjlMtb8swpPku2yk",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create a @CompSearch[Items \"Stat Booster\"]{Stat Booster}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "chakra-crystal",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Artificer"
+    ],
+    "category": "Pokémon Items",
+    "cost": "0",
+    "craftingCheck": "",
+    "result": "Stat Booster",
+    "ingredients": [
+      {
+        "name": "Shards of any Color",
+        "quantity": 6
+      }
+    ],
+    "prerequisites": [
+      "Crystal Resonance"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

@@ -33,7 +33,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Struggle"
+    ],
     "frequency": {
       "type": "static",
       "max": 0,
@@ -83,6 +85,5 @@
       "devNote": "",
       "showInTokenPanel": false
     }
-  },
-  "folder": null
+  }
 }

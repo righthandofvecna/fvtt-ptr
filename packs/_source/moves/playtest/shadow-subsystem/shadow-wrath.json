@@ -9,7 +9,7 @@
     "rules": [],
     "enabled": true,
     "slug": "shadow-wrath",
-    "contentSet": "",
+    "contentSet": "shadow-playtest",
     "replacesSlug": "",
     "schema": {
       "version": 0.122,
@@ -82,7 +82,9 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "no-automation-needed"
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

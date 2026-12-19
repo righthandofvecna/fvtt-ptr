@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Focused Fashion",
+  "type": "recipe",
+  "_id": "l3tWyOYhgsqUA6Ki",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You can create @UUID[Compendium.ptu.items.Item.VjGpohZK9IALAGDo]{Focus Bands} and @UUID[Compendium.ptu.items.Item.ZfsxzrZhl9B4gsqt]{Focus Sashes}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "focused-fashion",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Fashionista"
+    ],
+    "category": "Equipment, Pokémon Items",
+    "cost": "2000",
+    "craftingCheck": "",
+    "result": "Focus Band, Focus Sash",
+    "ingredients": [],
+    "prerequisites": [
+      "Style is Eternal"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

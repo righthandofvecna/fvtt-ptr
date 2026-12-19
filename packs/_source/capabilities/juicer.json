@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "When Shuckle is holding a berry, after 24 hours of that Berry going unused, it will be turned into Berry Juice and stored in the Shuckle’s shell. Shuckle may use Berry Juice as a Snack Item; if the juice is bottled, other Pokémon and Trainers may drink the Berry Juice as a Refreshment. If a Berry Juice item is left in the Shuckle’s shell unused for two weeks it solidifies and turns into a Rare Candy.",
+    "effect": "When Shuckle is holding a berry, after 24 hours of that Berry going unused, it will be turned into @UUID[Compendium.ptu.items.Item.7fMNsUfMhbr6ZB8W]{Berry Juice} and stored in the Shuckle’s shell. Shuckle may use Berry Juice as a Snack Item; if the juice is bottled, other Pokémon and Trainers may drink the Berry Juice as a Refreshment. If a Berry Juice item is left in the Shuckle’s shell unused for two weeks it solidifies and turns into a @UUID[Compendium.ptu.items.Item.35X4PEOomwgAFvwa]{Rare Candy}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,7 +27,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Producer"
+    ],
     "frequency": {
       "type": "at-will",
       "max": 0,
@@ -57,12 +59,17 @@
   },
   "_id": "9ONRxAztT4GErTHW",
   "effects": [],
-  "folder": null,
   "sort": 1800000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

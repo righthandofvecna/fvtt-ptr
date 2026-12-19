@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -59,12 +59,11 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": false,
-      "automationStatus": "needs-automation",
-      "devNote": ""
+      "automationStatus": "requires-system-changes",
+      "devNote": "Until terrain modifers can be differentiated on a per-terrain-type basis"
     }
   },
   "_id": "pWX1jPzShRjT2w5n",
-  "folder": null,
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",

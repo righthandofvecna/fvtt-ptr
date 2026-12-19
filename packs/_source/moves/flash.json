@@ -2,15 +2,16 @@
   "name": "Flash",
   "type": "move",
   "img": "/systems/ptu/css/images/types2/NormalIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "Lower the Accuracy of all legal targets by 1. *Grants Glow",
+    "effect": "Lower the Accuracy of all legal targets by 1. *Grants @UUID[Compendium.ptu.capabilities.Item.v4OOr4KlIO0DKw5r]{Glow}.",
     "snippet": "",
     "rules": [
       {
         "key": "GrantItem",
-        "predicate": [],
+        "predicate": {
+          "not": "capability:glow"
+        },
         "allowDuplicate": false,
         "uuid": "Compendium.ptu.capabilities.Item.v4OOr4KlIO0DKw5r",
         "flag": "glow"
@@ -22,7 +23,8 @@
         "uuid": "Compendium.ptu.effects.Item.MPgTZ8QcPNal4lC3",
         "range": "",
         "value": "",
-        "affects": "target"
+        "affects": "target",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -95,7 +97,9 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_id": "joekwsOGEcyJt9BB",

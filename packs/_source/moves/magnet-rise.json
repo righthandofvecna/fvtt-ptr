@@ -2,12 +2,20 @@
   "name": "Magnet Rise",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/ElectricIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "The user gains the Levitate Ability for 5 turns. Magnet Rise may be activated as a Rapid Action if the user is otherwise given an action that consumes a Command.",
+    "effect": "The user gains the Levitate Ability for 5 turns. Magnet Rise may be activated as a Rapid Action if the user is otherwise given an action that consumes a Command. *Grants @UUID[Compendium.ptu.capabilities.Item.O00WEaCeKskK8vY4]{Magnetic}.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:magnetic"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.O00WEaCeKskK8vY4"
+      }
+    ],
     "enabled": true,
     "slug": "magnet-rise",
     "contentSet": "",
@@ -85,7 +93,10 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

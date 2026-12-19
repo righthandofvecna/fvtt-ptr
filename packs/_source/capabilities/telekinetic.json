@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Telekinetic Pokémon and Trainers can move objects with their mind. They can lift things with Telekinesis as if they were using a Power Capability equal to their Focus Rank. When lifting Staggering Weights with Telekinesis, they roll Focus instead of Athletics, and the DC is 10 instead of 4. They can target objects up to 8 meters away. Count the combined weight of all objects when determining whether they can lift all of them. Using this Capability to lift the user’s Drag Weight or greater leaves discoverable psychic residue. Additionally, the user may use Struggle Attacks at a range of X, where X is the user’s Focus Rank. These Struggle Attacks deal Normal-Type Damage as usual, but the user may add their Special Attack instead of their Attack and have the attack deal Special Damage, if they wish. The user may perform the Disarm, Trip, and Push Maneuvers at the range of your Telekinetic Capability and using the Focus Skill for all opposed rolls. When the Push Maneuver is used this way, the user does not repeat the Push but instead Pushes the target a number of meters equal to half their Focus Rank.  If a Pokémon learns the Move Psychic or Telekinesis and does not have the Telekinetic Capability, they gain Telekinetic.",
+    "effect": "Telekinetic Pokémon and Trainers can move objects with their mind. They can lift things with Telekinesis as if they were using a Power Capability equal to their Focus Rank. When lifting Staggering Weights with Telekinesis, they roll Focus instead of Athletics, and the DC is 10 instead of 4. They can target objects up to 8 meters away. Count the combined weight of all objects when determining whether they can lift all of them. Using this Capability to lift the user’s Drag Weight or greater leaves discoverable psychic residue. Additionally, the user may use Struggle Attacks at a range of X, where X is the user’s Focus Rank. These Struggle Attacks deal Normal-Type Damage as usual, but the user may add their Special Attack instead of their Attack and have the attack deal Special Damage, if they wish. The user may perform the @UUID[Compendium.ptu.moves.Item.h0slhD40dRasSRXj]{Disarm}, @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Trip}, and @UUID[Compendium.ptu.moves.Item.79nCOdXheYY2AXTB]{Push} Maneuvers at the range of your Telekinetic Capability and using the Focus Skill for all opposed rolls. When the Push Maneuver is used this way, the user does not repeat the Push but instead Pushes the target a number of meters equal to half their Focus Rank.  If a Pokémon learns the Move @UUID[Compendium.ptu.moves.Item.mw0PcwRSYEbxYyWs]{Psychic} or @UUID[Compendium.ptu.moves.Item.tNexDVIwrtPBsV0u]{Telekinesis} and does not have the Telekinetic Capability, they gain Telekinetic.",
     "snippet": "",
     "rules": [
       {
@@ -77,6 +77,11 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
-  "folder": null
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "Telekinetic Struggle",
+      "showInTokenPanel": false
+    }
+  }
 }

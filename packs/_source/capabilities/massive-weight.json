@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user does not suffer fall damage when falling from a height of 12 meters or less. These creatures are considered to be 2 Weight Classes heavier when in a grapple and collision damage they suffer is instead passed onto whatever it was (or who) they collided into.",
+    "effect": "The user does not suffer fall damage when falling from a height of 12 meters or less. These creatures are considered to be 2 Weight Classes heavier when in a @UUID[Compendium.ptu.moves.Item.gBjnwPNmaFiIeqIs]{Grapple} and collision damage they suffer is instead passed onto whatever it was (or who) they collided into.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -57,12 +57,17 @@
   },
   "_id": "zKqdzjSzDVJuyZDZ",
   "effects": [],
-  "folder": null,
   "sort": 11000000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

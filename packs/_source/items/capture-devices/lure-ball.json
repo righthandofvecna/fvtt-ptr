@@ -2,7 +2,7 @@
   "name": "Lure Ball",
   "system": {
     "origin": "",
-    "effect": "-25 Modifier if the target was baited into the encounter with food.",
+    "effect": "-25 Modifier if the target was baited into the encounter with food.\nCraftable with @UUID[Compendium.ptu.edges.Item.83SDkFFlZImPrJUe]{Apricorn Balls} and a @UUID[Compendium.ptu.items.Item.sVqd4iABHBjGV4ky]{Blue Apricorn}.",
     "snippet": "",
     "rules": [
       {
@@ -37,7 +37,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Apricorn Balls"
     ],
     "frequency": {
       "type": "at-will",
@@ -65,7 +66,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "800",
     "consumable": "0",
     "modifier": null,

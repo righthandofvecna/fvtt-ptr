@@ -6,7 +6,7 @@
   "img": "systems/ptu/static/images/tera-types/tera-type-ghost.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "When this Pokémon Terastalizes, its typing changes to Ghost-type and gains STAB for that type. See @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.622Xcq3K1ZtkpNK9]{Terastal Phenomenon} for more details.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -24,14 +24,14 @@
         }
       }
     },
-    "referenceEffect": "",
+    "referenceEffect": "Compendium.ptu.effects.Item.xr0kyVEV7GYdc0Qr",
     "source": {
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -62,7 +62,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

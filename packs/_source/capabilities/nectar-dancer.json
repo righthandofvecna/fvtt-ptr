@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "When an Oricorio hatches, it takes the form of its mother, or father if the other parent was a Ditto. Oricorio may change forms by consuming Nectar as an Extended Action. This determines Oricorio's primary type. The standard Nectars are as follows:\n Red Nectar: Baile (Fire)\n Yellow Nectar: Pom Pom (Electric)\n Pink Nectar: Pa’u (Psychic)\n Purple Nectar: Sensu (Ghost)",
+    "effect": "When an Oricorio hatches, it takes the form of its mother, or father if the other parent was a Ditto. Oricorio may change forms by consuming Nectar as an Extended Action. This determines Oricorio's primary type. The standard Nectars are as follows:\n @UUID[Compendium.ptu.items.Item.o2mee1byKgb9EwSk]{Red Nectar}: Baile (Fire)\n @UUID[Compendium.ptu.items.Item.Ce2dk6NTeUN5LFb2]{Yellow Nectar}: Pom Pom (Electric)\n @UUID[Compendium.ptu.items.Item.7JYWymJiAv1RjQXE]{Pink Nectar}: Pa’u (Psychic)\n @UUID[Compendium.ptu.items.Item.WpdgV6Qa9NzH6JMu]{Purple Nectar}: Sensu (Ghost)",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -46,7 +46,7 @@
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
@@ -57,12 +57,17 @@
   },
   "_id": "5plnUE2uEsoznteA",
   "effects": [],
-  "folder": null,
   "sort": 1000000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "Automation found in the nectar types",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

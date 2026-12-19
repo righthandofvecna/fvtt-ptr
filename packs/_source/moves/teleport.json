@@ -9,7 +9,9 @@
     "rules": [
       {
         "key": "GrantItem",
-        "predicate": [],
+        "predicate": {
+          "not": "capability:teleporter"
+        },
         "allowDuplicate": false,
         "uuid": "Compendium.ptu.capabilities.Item.ylhIk5i0Xtp65asH"
       }
@@ -106,6 +108,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }

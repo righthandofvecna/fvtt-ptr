@@ -2,7 +2,7 @@
   "name": "Dive Ball",
   "system": {
     "origin": "",
-    "effect": "-25 Modifier if the target was found underwater or underground.",
+    "effect": "-25 Modifier if the target was found underwater or underground.\nCraftable with @UUID[Compendium.ptu.edges.Item.Ue3OQPNC87MVAOsV]{Artisan Balls}.",
     "snippet": "",
     "rules": [
       {
@@ -37,7 +37,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Artisan Balls"
     ],
     "frequency": {
       "type": "at-will",
@@ -65,7 +66,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "800",
     "consumable": "0",
     "modifier": null,

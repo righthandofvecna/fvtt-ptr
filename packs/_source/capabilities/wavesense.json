@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon with the Wavesense Capability can sense the location, number, and general size of all objects in water around them for up to 5 meters, almost as if they could see through the water. They are immune to being blinded in water.",
+    "effect": "Pokémon with the Wavesense Capability can sense the location, number, and general size of all objects in water around them for up to 5 meters, almost as if they could see through the water. They are immune to being @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blinded} in water.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -57,12 +57,17 @@
   },
   "_id": "drJ11za0H38dplKj",
   "effects": [],
-  "folder": null,
   "sort": 7900000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

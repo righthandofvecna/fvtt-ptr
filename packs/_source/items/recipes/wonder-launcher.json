@@ -1,0 +1,43 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Wonder Launcher",
+  "type": "recipe",
+  "_id": "zsLx1jpY3HkaQLNL",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create a @UUID[Compendium.ptu.items.Item.fjWY3tkAYRxxnF5p]{Wonder Launcher}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "wonder-launcher",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Gadgeteer"
+    ],
+    "category": "Equipment",
+    "cost": "5000",
+    "craftingCheck": "",
+    "result": "Wonder Launcher",
+    "ingredients": [],
+    "prerequisites": []
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

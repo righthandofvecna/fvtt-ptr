@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Dermal Augments",
+  "type": "recipe",
+  "_id": "1URs1ZTbqs4zWXP9",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may build and install the Dermal Plating @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.URXOXN8f0ra76uoM]{Augmentation} for @Poke[2000] and the Thermal-Optic Camo Augmentation for @Poke[4000]. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "dermal-augments",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Upgrader"
+    ],
+    "category": "Equipment",
+    "cost": "2000, 4000",
+    "craftingCheck": "",
+    "result": "Dermal Plating or Thermal-Optic Camo Augmentation",
+    "ingredients": [],
+    "prerequisites": [
+      "Experimental Designs"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

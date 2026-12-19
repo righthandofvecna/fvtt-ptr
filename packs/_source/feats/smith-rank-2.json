@@ -13,6 +13,12 @@
         "predicate": [],
         "phase": "applyAEs",
         "priority": null
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.FQXPZfev9W2G529r"
       }
     ],
     "enabled": true,
@@ -103,6 +109,5 @@
     "exportSource": null
   },
   "sort": 23200000,
-  "_id": "Lqv6TvOjd5Wt2UIl",
-  "folder": null
+  "_id": "Lqv6TvOjd5Wt2UIl"
 }

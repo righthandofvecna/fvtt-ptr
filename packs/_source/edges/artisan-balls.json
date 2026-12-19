@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/edge_icon.png",
   "system": {
     "origin": "",
-    "effect": "Allows you to craft @UUID[Compendium.ptu.items.Item.yJco0xyHka0Bfk0C]{Ultra Balls} or Specialty Balls for @Poke[375]. Requires access to a @UUID[Compendium.ptu.items.Item.pDHEUiwQcKCdHJAI]{Poké Ball Tool Box}.",
+    "effect": "Allows you to craft @UUID[Compendium.ptu.items.Item.yJco0xyHka0Bfk0C]{Ultra}, @UUID[Compendium.ptu.items.Item.Be5yPkNoR5HYkp9h]{Dive}, @UUID[Compendium.ptu.items.Item.vwGtLLZ0U1mbHzEk]{Dusk}, @UUID[Compendium.ptu.items.Item.2kThT4G7lRriGgkb]{Heal}, @UUID[Compendium.ptu.items.Item.okhcdkoCYYKcNHMD]{Luxury}, \n@UUID[Compendium.ptu.items.Item.2CqsSkD7AQQPDcgl]{Nest}, @UUID[Compendium.ptu.items.Item.BVXqYbshv4HIgOmA]{Net}, @UUID[Compendium.ptu.items.Item.3WZ1SjFAF8nSQfBn]{Quick}, @UUID[Compendium.ptu.items.Item.ZnKwJTJTk5p5S6LV]{Repeat}, or @UUID[Compendium.ptu.items.Item.DHGOva7RuJIosngC]{Timer} Balls for @Poke[375]. Requires access to a @UUID[Compendium.ptu.items.Item.pDHEUiwQcKCdHJAI]{Poké Ball Tool Box}.\n@CompSearch[Items keywords=\"Artisan Balls\"]{Artisan Balls}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.DvbVgAvAIEefGGEG"
+      }
+    ],
     "enabled": true,
     "slug": "artisan-balls",
     "contentSet": "",
@@ -84,6 +91,5 @@
     "exportSource": null
   },
   "_id": "Ue3OQPNC87MVAOsV",
-  "sort": 0,
-  "folder": null
+  "sort": 0
 }
