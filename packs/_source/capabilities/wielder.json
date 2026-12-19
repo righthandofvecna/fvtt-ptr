@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon with the Wielder Capability gain a +2 bonus to Disarming and cannot have their natural weapons disarmed or removed by moves such as Thief, Covet, Switcheroo, and Trick. Small Pokémon with this capability may additionally wield man-made Small Melee weapons, gaining all normal benefits. Medium and higher size category Pokémon may wield Large Melee weapons. These weapons occupy the Pokémon’s Held Item slot when Wielded. Pokémon Wielding Weapons can only ever get access to Adept Combat Rank Moves from Weapons, even if their Combat Skill would allow them to qualify for higher.",
+    "effect": "Pokémon with the Wielder Capability gain a +2 bonus to @UUID[Compendium.ptu.moves.Item.h0slhD40dRasSRXj]{Disarming} and cannot have their natural weapons disarmed or removed by moves such as @UUID[Compendium.ptu.moves.Item.cu9K3c625G2F54lh]{Thief}, @UUID[Compendium.ptu.moves.Item.Ys1GdaKIZDiaptNB]{Covet}, @UUID[Compendium.ptu.moves.Item.pC8ilNAXVjTxzi1Q]{Switcheroo}, and @UUID[Compendium.ptu.moves.Item.5f5SrSIiFCEOkSWm]{Trick}. Small Pokémon with this capability may additionally wield man-made Small Melee weapons, gaining all normal benefits. Medium and higher size category Pokémon may wield Large Melee weapons. These weapons occupy the Pokémon’s Held Item slot when Wielded. Pokémon Wielding Weapons can only ever get access to Adept Combat Rank Moves from Weapons, even if their Combat Skill would allow them to qualify for higher.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -57,12 +57,17 @@
   },
   "_id": "TCK4KX0iwhgf1PGe",
   "effects": [],
-  "folder": null,
   "sort": 5100000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
