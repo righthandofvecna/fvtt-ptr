@@ -2,9 +2,16 @@
   "name": "Jailbreaker",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: You may craft any Poké Ball Case Recipe for which you qualify.\n\n@UUID[Compendium.ptu.references.Item.YGBqoHCoHX8yesHt]{Basic Cases}",
+    "effect": "Effect: You may craft any Poké Ball Case Recipe for which you qualify.\n\nRecipe - @UUID[Compendium.ptu.items.Item.aFlOCQZclbviPlrM]{Basic Cases}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.aFlOCQZclbviPlrM"
+      }
+    ],
     "enabled": true,
     "slug": "jailbreaker-cr",
     "contentSet": "class-rework",
