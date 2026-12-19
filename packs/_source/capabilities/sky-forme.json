@@ -29,9 +29,9 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "custom",
       "max": 0,
-      "custom": "",
+      "custom": "Full",
       "modifiers": {
         "priorityLimited": false,
         "priorityAdvanced": false,
@@ -57,12 +57,18 @@
   },
   "_id": "tSqFsYh2JxRyjvk7",
   "effects": [],
-  "folder": null,
   "sort": 10100000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true,
+      "used": null
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
