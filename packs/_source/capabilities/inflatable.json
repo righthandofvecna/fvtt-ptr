@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "A Pokémon with the capability Inflatable can expand its size up to 125% of its normal size as a Standard Action. While Inflated, a Pokémon does not change its weight. When Inflated, Pokémon gain a -1 Penalty to Evasion, but become Blocking Terrain; you may not target through an Inflated Pokémon. Returning to normal size is a Shift Action. If a Pokémon learns the Move Growth or Stockpile and does not have the Inflatable Capability, they gain Inflatable. A Pokémon under the effects of Minimize may not become Inflated, and an Inflated Pokémon may not use the Move Minimize.",
+    "effect": "A Pokémon with the capability Inflatable can expand its size up to 125% of its normal size as a Standard Action. While Inflated, a Pokémon does not change its weight. When Inflated, Pokémon gain a -1 Penalty to Evasion, but become Blocking Terrain; you may not target through an Inflated Pokémon. Returning to normal size is a Shift Action. If a Pokémon learns the Move @UUID[Compendium.ptu.moves.Item.Bcv2CeJg9qU1q0Cb]{Growth} or @UUID[Compendium.ptu.moves.Item.VTgi7fLjJYUtu8GT]{Stockpile} and does not have the Inflatable Capability, they gain Inflatable. A Pokémon under the effects of @UUID[Compendium.ptu.moves.Item.UMrn1csxFsoMatFC]{Minimize} may not become Inflated, and an Inflated Pokémon may not use the Move Minimize.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -71,6 +71,11 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
-  "folder": null
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  }
 }
