@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Magnetic Pokémon can lightly manipulate magnetic fields. With this, they can repel or attract iron and/or steel, holding it to their body or pushing it away. Through this magnetic manipulation, they can also feel magnetic fields and discern magnetic north. If a Pokémon learns the Move Magnet Rise or Magnet Bomb, or gains the Magnet Pull Ability, and does not have the Magnetic Capability, they gain Magnetic.",
+    "effect": "Magnetic Pokémon can lightly manipulate magnetic fields. With this, they can repel or attract iron and/or steel, holding it to their body or pushing it away. Through this magnetic manipulation, they can also feel magnetic fields and discern magnetic north. If a Pokémon learns the Move @UUID[Compendium.ptu.moves.Item.N0EkteKIFV2WtAJ6]{Magnet Rise} or @UUID[Compendium.ptu.moves.Item.PyKNQmVYYDDxeL5J]{Magnet Bomb}, or gains the @UUID[Compendium.ptu.abilities.Item.74sIRYCg4JdBkxVx]{Magnet Pull} Ability, and does not have the Magnetic Capability, they gain Magnetic.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -77,6 +77,5 @@
       "devNote": "",
       "showInTokenPanel": false
     }
-  },
-  "folder": null
+  }
 }

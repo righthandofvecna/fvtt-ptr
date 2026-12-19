@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon of at least Level 20 with this Capability can produce a mushroom item once a day as an Extended Action. Roll 1d20 when this Capability is used. On a roll of 1-12, a Tiny Mushroom is produced. On a roll of 13-18, a Big Mushroom is produced. On a roll of 19-20, a Balm Mushroom is produced.",
+    "effect": "Pokémon of at least Level 20 with this Capability can produce a mushroom item once a day as an Extended Action. Roll 1d20 when this Capability is used. On a roll of 1-12, a @UUID[Compendium.ptu.items.Item.w5F8OjCc7rGRSlXz]{Tiny Mushroom} is produced. On a roll of 13-18, a @UUID[Compendium.ptu.items.Item.qjXGxkVxalQcIpuD]{Big Mushroom} is produced. On a roll of 19-20, a @UUID[Compendium.ptu.items.Item.zwuNF6cJs843IqJj]{Balm Mushroom} is produced.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,10 +27,12 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Producer"
+    ],
     "frequency": {
-      "type": "at-will",
-      "max": 0,
+      "type": "daily",
+      "max": 1,
       "custom": "",
       "modifiers": {
         "priorityLimited": false,
@@ -46,7 +48,7 @@
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
@@ -57,12 +59,18 @@
   },
   "_id": "QaSdSfiVl9s0Nov4",
   "effects": [],
-  "folder": null,
   "sort": 4700000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true,
+      "used": null
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
