@@ -2,7 +2,7 @@
   "name": "Timer Ball",
   "system": {
     "origin": "",
-    "effect": "-5 to the Modifier after every round since the beginning of the encounter, until the Modifier is -25.",
+    "effect": "-5 to the Modifier after every round since the beginning of the encounter, until the Modifier is -25.\nCraftable with @UUID[Compendium.ptu.edges.Item.Ue3OQPNC87MVAOsV]{Artisan Balls}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -26,7 +26,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Artisan Balls"
     ],
     "frequency": {
       "type": "at-will",
@@ -54,7 +55,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "800",
     "consumable": "0",
     "modifier": null,

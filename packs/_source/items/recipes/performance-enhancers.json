@@ -1,0 +1,50 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Performance Enhancers",
+  "type": "recipe",
+  "_id": "9e1do1T3QnYrF9hF",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create a @UUID[Compendium.ptu.items.Item.EOP9AI3BAO1mpo0q]{PP Up} or @UUID[Compendium.ptu.items.Item.hKIOclVchHCJQ57J]{Heart Booster}. If you have a @UUID[Compendium.ptu.items.Item.MVgde5bSqt7dgxDk]{Heart Scale}, you may destroy the Heart Scale to create a Heart Booster without paying the monetary cost.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "performance-enhancers",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Apothecary"
+    ],
+    "category": "Pokémon Items",
+    "cost": "4900",
+    "craftingCheck": "",
+    "result": "PP Up or Heart Booster",
+    "ingredients": [
+      {
+        "name": "Heart Scale",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [
+      "Medicinal Blend"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

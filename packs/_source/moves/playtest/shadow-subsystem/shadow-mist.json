@@ -9,7 +9,7 @@
     "rules": [],
     "enabled": true,
     "slug": "shadow-mist",
-    "contentSet": "",
+    "contentSet": "shadow-playtest",
     "replacesSlug": "",
     "schema": {
       "version": 0.122,
@@ -79,7 +79,10 @@
   "folder": "O2vsL1IY0u9DOERr",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

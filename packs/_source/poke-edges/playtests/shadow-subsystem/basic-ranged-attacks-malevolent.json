@@ -6,12 +6,12 @@
   "img": "systems/ptu/static/css/images/icons/poke_edge_icon.png",
   "system": {
     "origin": "",
-    "effect": "Struggle Attacks modified by @UUID[Item.dZL6XTvYS0QxzgZm]{Malevolent} may now be made at a range of up to 6 meters.",
+    "effect": "Struggle Attacks modified by @UUID[Compendium.ptu.capabilities.Item.8dCxKyU65xRu9gsW]{Malevolent} may now be made at a range of up to 6 meters.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "basic-ranged-attacks-malevolent",
-    "contentSet": "",
+    "contentSet": "shadow-playtest",
     "replacesSlug": "",
     "schema": {
       "version": 0.122,

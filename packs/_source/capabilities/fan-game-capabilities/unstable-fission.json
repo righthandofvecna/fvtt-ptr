@@ -1,7 +1,13 @@
 {
   "name": "Unstable Fission",
   "type": "capability",
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "effects": [],
   "_id": "gR2QhdTSR916Vcax",
   "system": {
@@ -26,7 +32,7 @@
     },
     "referenceEffect": "",
     "source": {
-      "value": "PTR Compendiums"
+      "value": "Uranium Expansion"
     },
     "stackSlugs": false,
     "keywords": [],
@@ -48,7 +54,7 @@
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,

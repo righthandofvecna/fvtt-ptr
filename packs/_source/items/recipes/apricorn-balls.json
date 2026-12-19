@@ -1,0 +1,42 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Apricorn Balls",
+  "type": "recipe",
+  "_id": "HyPfR5oA8ibccxTd",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "As an Extended Action, you may craft Apricorns into their corresponding Poké Ball. Use of this Feature requires access to a @UUID[Compendium.ptu.items.Item.pDHEUiwQcKCdHJAI].\n@CompSearch[Items keywords=\"Apricorn Balls\"]{Apricorn Balls}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "apricorn-balls",
+    "contentSet": "rework-2",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "category": "Poké Ball",
+    "cost": "0",
+    "craftingCheck": "",
+    "result": "An Apricorn Ball",
+    "ingredients": [],
+    "prerequisites": [
+      "Apricorn Balls"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

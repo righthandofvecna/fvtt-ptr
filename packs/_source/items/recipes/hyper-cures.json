@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Hyper Cures",
+  "type": "recipe",
+  "_id": "tJtti3H76NMoiAwW",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You can create @UUID[Compendium.ptu.items.Item.5P6ANxofYLtykhvN]{Full Heals} for @Poke[300], @UUID[Compendium.ptu.items.Item.4m1zVnoahZHlSVcd]{Hyper Potions} for @Poke[400], and @UUID[Compendium.ptu.items.Item.Tb8yKIXVEcWvhmvk]{Full Restores} for @Poke[700].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "hyper-cures",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Apothecary"
+    ],
+    "category": "Medical",
+    "cost": "300, 400, 700",
+    "craftingCheck": "",
+    "result": "Full Heal, Hyper Potion, or Full Restore",
+    "ingredients": [],
+    "prerequisites": [
+      "Medical Techniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

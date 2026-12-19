@@ -1,10 +1,47 @@
 {
-  "name": "Poke Ball Mods",
+  "name": "Poké Ball Mods",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: You may craft any of the Poké Ball Modifications listed below.\n\n@UUID[Compendium.ptu.references.Item.0oCW9CsYNjRA6WXn]{Poké Ball Modifications}",
+    "effect": "Effect: You may craft any of the Poké Ball Modifications listed below.\n\nRecipes - @UUID[Compendium.ptu.items.Item.YdGIptpqqylLY2Uj]{Habitat Modification}, @UUID[Compendium.ptu.items.Item.TAjE295xMMRPug0u]{Power Modification}, @UUID[Compendium.ptu.items.Item.9iyhUHKdzNXAioCp]{Type Modification}, @UUID[Compendium.ptu.items.Item.upRwzHadxsyTbpyi]{Fabulous Modification}, @UUID[Compendium.ptu.items.Item.Bt6K9zJnMMuIBSK2]{Learning Modification}, @UUID[Compendium.ptu.items.Item.cU0JnN0f5H54j2Z2]{Weather Modification}\n\n@CompSearch[Items keywords=\"Poke Ball Mods\"]{Poké Ball Mods}\n<blockquote>Note: Learning, Fabulous and Power Modification work once on a Pokémon.</blockquote>",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.YdGIptpqqylLY2Uj"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.TAjE295xMMRPug0u"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.9iyhUHKdzNXAioCp"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.upRwzHadxsyTbpyi"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.Bt6K9zJnMMuIBSK2"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.cU0JnN0f5H54j2Z2"
+      }
+    ],
     "enabled": true,
     "slug": "poke-ball-mods-cr",
     "contentSet": "class-rework",
@@ -76,7 +113,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "no-automation-needed",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },

@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Prerequisites: @UUID[Compendium.ptu.capabilities.Item.ExEQE9O4ZDdW3qTt]{Spirit Mending}\nMessiah: Special\nSigner: Free Action, Interrupt\nMessiah Trigger: A Trainer or Pokémon dies. \nMessiah Effect: Your divine powers allow you to intervene, saving the Target’s life. If used in combat as a Free Action interrupt, they are set to 5 Injuries that will heal at half the normal rate, and 50% HP. Until the end of combat, they have DR equal to their tick value, and may not be healed. If used out of combat, as an Extended Action, the target is set to 5 injuries and 1 HP. This Feature has one use, plus one additional time for each of the Level 5, 10, 20, 30, and 40 Character Advancement Level Trainer Tiers that you have reached.\nSigner Trigger: A Trainer or Pokémon is reduced below 0 HP.\nSigner Effect: The Target receives no further injuries after being reduced below 0 HP. If being Knocked Out alone would set them to 10 injuries, they instead are set to 9 Injuries.",
+    "effect": "Prerequisites: @UUID[Compendium.ptu.capabilities.Item.ExEQE9O4ZDdW3qTt]{Spirit Mending}\nMessiah: Special\nSigner: Free Action, Interrupt\nMessiah Trigger: A Trainer or Pokémon dies\nMessiah Effect: Your divine powers allow you to intervene, saving the Target’s life. If used in combat as a Free Action interrupt, they are set to 5 Injuries that will heal at half the normal rate, and 50% HP. Until the end of combat, they have DR equal to their tick value, and may not be healed. If used out of combat, as an Extended Action, the target is set to 5 injuries and 1 HP. This Feature has one use, plus one additional time for each of the Level 5, 10, 20, 30, and 40 Character Advancement Level Trainer Tiers that you have reached.\nSigner Trigger: A Trainer or Pokémon is reduced below 0 HP\nSigner Effect: The Target receives no further injuries after being reduced below 0 HP. If being Knocked Out alone would set them to 10 injuries, they instead are set to 9 Injuries.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -28,7 +28,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Legendary Blessing"
+    ],
     "frequency": {
       "type": "custom",
       "max": null,
@@ -57,7 +59,6 @@
     "leagueLegal": false
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "automationStatus": "needs-automation",

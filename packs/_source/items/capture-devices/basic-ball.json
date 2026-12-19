@@ -2,7 +2,7 @@
   "name": "Basic Ball",
   "system": {
     "origin": "",
-    "effect": "Basic Poké Ball; often called just a “Poké Ball”.",
+    "effect": "Basic Poké Ball; often called just a “Poké Ball”.\nCan be crafted with @UUID[Compendium.ptu.edges.Item.PTvClFCXvrCvVIzn]{Basic Balls}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -26,7 +26,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Basic Balls"
     ],
     "frequency": {
       "type": "at-will",
@@ -54,7 +55,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "250",
     "consumable": "0",
     "modifier": 0,

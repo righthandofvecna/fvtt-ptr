@@ -27,7 +27,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Producer"
+    ],
     "frequency": {
       "type": "at-will",
       "max": 0,
@@ -57,12 +59,17 @@
   },
   "_id": "UqRhLjENqm9Vsk2v",
   "effects": [],
-  "folder": null,
   "sort": 5700000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

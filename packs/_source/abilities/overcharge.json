@@ -28,7 +28,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Last Chance"
     ],
     "frequency": {
       "type": "static",
@@ -62,12 +63,17 @@
   },
   "_id": "vnoqYltwAJ6Z5Q9M",
   "effects": [],
-  "folder": null,
   "sort": 50800000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

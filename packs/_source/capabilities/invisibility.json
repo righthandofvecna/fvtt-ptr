@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon who have the Invisibility Capability can turn invisible as a Shift Action. Pokémon may not perform Moves while invisible. While invisible, you must roll +4 during Accuracy Checks to hit the Pokémon. When a Pokémon turns invisible, they can only remain invisible for up to 4 minutes or can turn visible again as a Free Action. After becoming visible, they must wait two plus the number of minutes they spent invisible before turning invisible again.",
+    "effect": "Pokémon who have the Invisibility Capability can turn invisible as a Shift Action. Pokémon may not perform Moves while invisible. While invisible, they have a +4 to Evasion. When a Pokémon turns invisible, they can only remain invisible for up to 4 minutes or can turn visible again as a Free Action. After becoming visible, they must wait two plus the number of minutes they spent invisible before turning invisible again.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -57,12 +57,17 @@
   },
   "_id": "6sANE4BU79H8FAUR",
   "effects": [],
-  "folder": null,
   "sort": 1200000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "Second sentence: \"While invisible, you must roll +4 during Accuracy Checks to hit the Pokémon.\" replaced with \"While invisible, they have a +4 to Evasion.\" -WW",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

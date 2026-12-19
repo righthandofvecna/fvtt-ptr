@@ -57,12 +57,17 @@
   },
   "_id": "DAR8qvKaxdNgwbYs",
   "effects": [],
-  "folder": null,
   "sort": 2600000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

@@ -2,7 +2,7 @@
   "name": "Love Ball",
   "system": {
     "origin": "",
-    "effect": "-30 Modifier if the user has an active Pokémon that is of the same evolutionary line as the target, and the opposite gender. Does not work with genderless Pokémon.",
+    "effect": "-30 Modifier if the user has an active Pokémon that is of the same evolutionary line as the target, and the opposite gender. Does not work with genderless Pokémon.\nCraftable with @UUID[Compendium.ptu.edges.Item.83SDkFFlZImPrJUe]{Apricorn Balls} and a @UUID[Compendium.ptu.items.Item.JPV293LYQNNy5EzX]{Pink Apricorn}.",
     "snippet": "",
     "rules": [
       {
@@ -37,7 +37,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Apricorn Balls"
     ],
     "frequency": {
       "type": "at-will",
@@ -65,7 +66,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "800",
     "consumable": "0",
     "modifier": null,

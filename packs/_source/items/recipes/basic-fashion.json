@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Basic Fashion",
+  "type": "recipe",
+  "_id": "wEly81dOn40kLUY9",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create one of the Basic Fashion Items below for which you have the chosen Fashionista Skill. These are Accessory Slot Items and may be used as Held Items by Pokémon.\n@UUID[Compendium.ptu.items.Item.7ONCRb4qPRR2sTs8]{Adorable Fashion} (Charm)\n@UUID[Compendium.ptu.items.Item.EpnzCs7Sm81VmWlU]{Elegant Fashion} (Intuition)\n@UUID[Compendium.ptu.items.Item.5rZw22K2uS3JrW85]{Rad Fashion} (Command)\n@UUID[Compendium.ptu.items.Item.UgPJIWTsB4lB925k]{Rough Fashion} (Intimidate)\n@UUID[Compendium.ptu.items.Item.5Xof8NaL8OB7hq0Z]{Slick Fashion} (Guile)",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "basic-fashion",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Fashionista"
+    ],
+    "category": "Equipment, Pokémon Items",
+    "cost": "500",
+    "craftingCheck": "",
+    "result": "Basic Fashion Item",
+    "ingredients": [],
+    "prerequisites": [
+      "Fashionista"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

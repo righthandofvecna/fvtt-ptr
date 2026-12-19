@@ -2,9 +2,22 @@
   "name": "Crystal Artificer",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effects: You may use any Crystal Artificer Recipe for which you qualify.\n@UUID[Compendium.ptu.references.Item.XowzwNxWBcgDpXQf]{Type Booster}\n@UUID[Compendium.ptu.references.Item.O59ah0hx6aIihlVf]{Type Brace}",
+    "effect": "Effects: You may use any Crystal Artificer Recipe for which you qualify.\nRecipes - @UUID[Compendium.ptu.items.Item.4sH5KULFBdwPiweC]{Type Booster}, @UUID[Compendium.ptu.items.Item.UsCOta8F0XkK41Ua]{Type Brace}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.4sH5KULFBdwPiweC"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.UsCOta8F0XkK41Ua"
+      }
+    ],
     "enabled": true,
     "slug": "crystal-artificer-cr",
     "contentSet": "class-rework",

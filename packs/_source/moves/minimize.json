@@ -2,12 +2,20 @@
   "name": "Minimize",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "The user gains 4 Evasion, and the user's size is lowered to Small for the remainder of the encounter. *Grants @UUID[Compendium.ptu.capabilities.Item.fMjX7EV6NN5Iu5a5]",
+    "effect": "The user gains +4 Evasion, and the user's size is lowered to Small for the remainder of the encounter. *Grants @UUID[Compendium.ptu.capabilities.Item.fMjX7EV6NN5Iu5a5].",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:shrinkable"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.fMjX7EV6NN5Iu5a5"
+      }
+    ],
     "enabled": true,
     "slug": "minimize",
     "contentSet": "",
@@ -83,7 +91,10 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

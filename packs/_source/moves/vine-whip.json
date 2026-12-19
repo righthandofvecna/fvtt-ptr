@@ -2,12 +2,20 @@
   "name": "Vine Whip",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/GrassIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "*Grants: Threaded",
+    "effect": "*Grants @UUID[Compendium.ptu.capabilities.Item.FgI0NCLyoQbTmVvh]{Threaded}.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:threaded"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.FgI0NCLyoQbTmVvh"
+      }
+    ],
     "enabled": true,
     "slug": "vine-whip",
     "contentSet": "",
@@ -67,8 +75,8 @@
     "leagueLegal": false,
     "type": "Grass",
     "category": "Physical",
-    "damageBase": 4,
-    "ac": 2,
+    "damageBase": "4",
+    "ac": "2",
     "range": "Range 4",
     "contestType": "Cool - Steady Performance",
     "stab": false,
@@ -83,7 +91,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

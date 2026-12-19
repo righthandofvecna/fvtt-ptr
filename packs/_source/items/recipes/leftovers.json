@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Leftovers",
+  "type": "recipe",
+  "_id": "un3Ru2x0Jxdex6LF",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create @UUID[Compendium.ptu.items.Item.gKLH9MtGnLh0OPR4]. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "leftovers",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Chef"
+    ],
+    "category": "Food",
+    "cost": "100",
+    "craftingCheck": "",
+    "result": "Leftovers",
+    "ingredients": [],
+    "prerequisites": [
+      "Complex Aftertaste"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Meal Planner",
+  "type": "recipe",
+  "_id": "DdxEk9sRcGwRfO2n",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may create the following items, based on your Intuition Rank \n» Novice: @UUID[Compendium.ptu.items.Item.yuk2tqgUYOzpOkDq]{Enriched Water} for @Poke[40]\n» Adept: @UUID[Compendium.ptu.items.Item.qiptJsMrVGl2CfdS]{Super Soda Pop} for @Poke[65]\n» Expert: @UUID[Compendium.ptu.items.Item.7gRWlNm5BdNh9DJm]{Sparkling Lemonade} for @Poke[125]\n» Master: @UUID[Compendium.ptu.items.Item.YswiehoUnTqeuvg2]{MooMoo Milk} for @Poke[250]",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "meal-planner",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Chef"
+    ],
+    "category": "Food",
+    "cost": "40, 65, 125, 250",
+    "craftingCheck": "",
+    "result": "Enriched Water, Super Soda Pop, Sparkling Lemonade, or MooMoo Milk",
+    "ingredients": [],
+    "prerequisites": [
+      "Chef"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

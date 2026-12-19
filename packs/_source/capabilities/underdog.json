@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "This capability denotes Pokémon who qualify for the Underdog Class’s effects. They are Pokémon species with a Base Stat total of 45 or less. Some exceptions apply.",
+    "effect": "This capability denotes Pokémon who qualify for the @CompSearch[PokeEdges keywords=Underdog]{Underdog} Poké Edges. They are Pokémon species with a Base Stat total of 45 or less. Some exceptions apply.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -57,12 +57,17 @@
   },
   "_id": "AIbbzjfDZix8YFkU",
   "effects": [],
-  "folder": null,
   "sort": 1900000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

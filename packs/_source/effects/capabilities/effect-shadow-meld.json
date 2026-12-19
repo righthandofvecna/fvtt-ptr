@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "Gengar receives a +4 Bonus to Stealth rolls and +1 to its Evasion",
+    "effect": "Gengar receives a +4 Bonus to Stealth rolls and +1 to its Evasion.",
     "snippet": "",
     "rules": [
       {
@@ -13,36 +13,36 @@
         "mode": "add",
         "value": 1,
         "path": "system.modifiers.evasion.physical.mod",
-        "predicate": [
-          "species:gengar"
-        ]
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "value": 1,
         "path": "system.modifiers.evasion.special.mod",
-        "predicate": [
-          "species:gengar"
-        ]
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "value": 1,
         "path": "system.modifiers.evasion.speed.mod",
-        "predicate": [
-          "species:gengar"
-        ]
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "ActiveEffectLike",
         "mode": "add",
         "value": 4,
         "path": "system.skills.stealth.modifier.mod",
-        "predicate": [
-          "species:gengar"
-        ]
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
       },
       {
         "key": "TokenImage",
@@ -93,7 +93,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

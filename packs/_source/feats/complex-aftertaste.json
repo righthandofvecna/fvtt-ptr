@@ -2,9 +2,16 @@
   "name": "Complex Aftertaste",
   "system": {
     "origin": "",
-    "effect": "Trigger: You or an ally trades in a Food Buff from an item with a Taste\nEffect: The target gains a Food Buff according to the Taste of the Snack granting the Buff. This Food Buff matches that of the corresponding basic @UUID[Compendium.ptu.references.Item.l2V3D7HeGsmlbN1G]{Tasty Snack} recipe.\nRecipe - @UUID[Compendium.ptu.references.Item.7ffELAYrTKJ9rwRH]",
+    "effect": "Trigger: You or an ally trades in a Food Buff from an item with a Taste\nEffect: The target gains a Food Buff according to the Taste of the Snack granting the Buff. This Food Buff matches that of the corresponding basic @UUID[Compendium.ptu.references.Item.l2V3D7HeGsmlbN1G]{Tasty Snack} recipe.\nRecipe - @UUID[Compendium.ptu.items.Item.un3Ru2x0Jxdex6LF]{Leftovers}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.un3Ru2x0Jxdex6LF"
+      }
+    ],
     "enabled": true,
     "slug": "complex-aftertaste",
     "contentSet": "",
@@ -88,6 +95,5 @@
     "exportSource": null
   },
   "sort": 37400000,
-  "_id": "YAVPfEAYqLUdRFns",
-  "folder": null
+  "_id": "YAVPfEAYqLUdRFns"
 }

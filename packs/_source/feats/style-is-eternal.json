@@ -2,9 +2,16 @@
   "name": "Style is Eternal",
   "system": {
     "origin": "",
-    "effect": "Trigger - Your Pokémon is @UUID[Compendium.ptu.moves.Item.h0slhD40dRasSRXj]{Disarmed} or would have their Held Item removed by another effect such as @UUID[Compendium.ptu.moves.Item.cu9K3c625G2F54lh]{Thief} or @UUID[Compendium.ptu.moves.Item.Ys1GdaKIZDiaptNB]{Covet}\nEffect: Your Pokémon instead retains their Held Item. Style is Eternal may only be used once per Scene per Pokémon.\nRecipe - @UUID[Compendium.ptu.references.Item.mNjw5QDbvlFnzTTi]{Focused Fashion}",
+    "effect": "Trigger: Your Pokémon is @UUID[Compendium.ptu.moves.Item.h0slhD40dRasSRXj]{Disarmed} or would have their Held Item removed by another effect such as @UUID[Compendium.ptu.moves.Item.cu9K3c625G2F54lh]{Thief} or @UUID[Compendium.ptu.moves.Item.Ys1GdaKIZDiaptNB]{Covet}\nEffect: Your Pokémon instead retains their Held Item. Style is Eternal may only be used once per Scene per Pokémon.\nRecipe - @UUID[Compendium.ptu.items.Item.l3tWyOYhgsqUA6Ki]{Focused Fashion}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.l3tWyOYhgsqUA6Ki"
+      }
+    ],
     "enabled": true,
     "slug": "style-is-eternal",
     "contentSet": "",
@@ -88,6 +95,5 @@
     "exportSource": null
   },
   "sort": 68200000,
-  "_id": "zHNeGl1EjjhwJLf3",
-  "folder": null
+  "_id": "zHNeGl1EjjhwJLf3"
 }
