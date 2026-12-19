@@ -1,0 +1,49 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Preserves",
+  "type": "recipe",
+  "_id": "ua7lUTwR2ZjpVvOb",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: The user creates x2 Units of Preserves from the Berry, Herb, or Mushroom. Preserves have the same effect as the consumable from which they were made. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "preserves",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Chef"
+    ],
+    "category": "Food",
+    "cost": "50",
+    "craftingCheck": "",
+    "result": "Preserves",
+    "ingredients": [
+      {
+        "name": "Any Berry, Herb, or Mushroom",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [
+      "Accentuated Taste"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

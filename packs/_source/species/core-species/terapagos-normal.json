@@ -5,18 +5,18 @@
   "img": "/systems/ptu/static/css/images/icons/species_icon.png",
   "system": {
     "schema": {
-      "version": 0.122,
+      "version": 0.121,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:35.958Z",
+        "datetime": "2026-10-03T04:49:20.503Z",
         "version": {
-          "schema": 0.122,
-          "foundry": "14.371",
-          "system": "4.4.3.61"
+          "schema": null,
+          "foundry": "14.367",
+          "system": "4.4.3.45"
         }
       }
     },
     "dexentry": "",
-    "number": 1204,
+    "number": 1024,
     "form": "",
     "stats": {
       "hp": 9,
@@ -59,14 +59,9 @@
     },
     "evolutions": [
       {
-        "level": 0,
+        "requirementsDescription": "",
         "uuid": "Compendium.ptu.species.Item.6N4UOMctgbee5k3j",
         "slug": "terapagos-normal",
-        "other": {
-          "restrictions": [
-            ""
-          ]
-        },
         "predicate": []
       }
     ],
@@ -484,13 +479,14 @@
     },
     "keywords": [],
     "contentSet": "",
-    "replacesSlug": ""
+    "replacesSlug": "",
+    "stackSlugs": false,
+    "enabled": false
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "flags": {},
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

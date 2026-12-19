@@ -2,9 +2,16 @@
   "name": "Robofighter",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: As long as this feature is Bound, you can command your Pokébot using a Standard Action rather than a Pokémon turn. Your Pokébots may still only act once a round.\n@UUID[Compendium.ptu.references.Item.f9heuvlESQeh7CZA]{Firmware Update}",
+    "effect": "Effect: As long as this feature is Bound, you can command your Pokébot using a Standard Action rather than a Pokémon turn. Your Pokébots may still only act once a round.\nRecipe - @UUID[Compendium.ptu.items.Item.9lr9HV43OxjvUE65]{Firmware Update}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.9lr9HV43OxjvUE65"
+      }
+    ],
     "enabled": true,
     "slug": "robofighter-cr",
     "contentSet": "class-rework",

@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Limb Augments",
+  "type": "recipe",
+  "_id": "ajwhQuhimn0kz1q0",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You build and install the Synthetic Muscle @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.URXOXN8f0ra76uoM]{Augmentation} for @Poke[1000] and the Embedded Weaponry Augmentation for @Poke[2000].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "limb-augments",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Upgrader"
+    ],
+    "category": "Equipment",
+    "cost": "1000, 2000",
+    "craftingCheck": "",
+    "result": "Synthetic Muscle or Embedded Weaponry Augmentation",
+    "ingredients": [],
+    "prerequisites": [
+      "Emergency Reactivation"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

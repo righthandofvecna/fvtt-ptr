@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "When Nincada evolves into Ninjask, a Shedinja is created that is treated as having evolved from the Nincada in every way, including (but not limited to) Nature, Moves, Abilities, and TP expenditures. If the Nincada had a loyalty higher than 1, it is not immediately hostile.",
+    "effect": "When Nincada evolves into Ninjask, a Shedinja is created that is treated as having evolved from the Nincada in every way, including (but not limited to) Nature, Moves, Abilities, and Tutor Slot expenditures. If the Nincada had a loyalty higher than 1, it is not immediately hostile.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -57,12 +57,17 @@
   },
   "_id": "Eg8QUXLtgRGKVlp3",
   "effects": [],
-  "folder": null,
   "sort": 2900000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "GM must make a new Shedinja",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

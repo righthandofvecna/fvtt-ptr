@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Cap Cannon",
+  "type": "recipe",
+  "_id": "CjpTXs3KKQepZnMB",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create a @UUID[Compendium.ptu.items.Item.er8OngHyAM0VUO4K]{Cap Cannon}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "cap-cannon",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Gadgeteer"
+    ],
+    "category": "Equipment",
+    "cost": "2000",
+    "craftingCheck": "",
+    "result": "Cap Cannon",
+    "ingredients": [],
+    "prerequisites": [
+      "Capsule Science"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

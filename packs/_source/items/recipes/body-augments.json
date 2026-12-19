@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Body Augments",
+  "type": "recipe",
+  "_id": "UsyPqTpNAlFa9eOm",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may build and install the Medical Nanobots @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.URXOXN8f0ra76uoM]{Augmentation} for @Poke[1000] and the Wired Reflexes Augmentation for @Poke[1500].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "body-augments",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Upgrader"
+    ],
+    "category": "Equipment",
+    "cost": "1000, 1500",
+    "craftingCheck": "",
+    "result": "Medical Nanobots or Wired Reflexes Augmentation",
+    "ingredients": [],
+    "prerequisites": [
+      "Efficient Installation"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

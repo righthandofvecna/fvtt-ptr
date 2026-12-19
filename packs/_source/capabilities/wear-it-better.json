@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "While wearing Body Equipment worth at least ₽1000, you gain +5 Damage Reduction. This does not stack with any Damage Reduction granted by any Body Equipment.",
+    "effect": "While wearing Body Equipment worth at least @Poke[1000], you gain +5 Damage Reduction. This does not stack with any Damage Reduction granted by any Body Equipment.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -76,7 +76,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 0,
   "ownership": {
     "default": 0

@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Practical Fashion",
+  "type": "recipe",
+  "_id": "I0Bwd3zXuRae5vng",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You can create @UUID[Compendium.ptu.items.Item.C6vdPKqbeDX56Zxu]{Go-Goggles}, @UUID[Compendium.ptu.items.Item.KCMw8tlwHQ2uqS0C]{Safety Goggles}, or @UUID[Compendium.ptu.items.Item.ncGFgpY3Z41OtK7D]{Winter Cloaks}. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "practical-fashion",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Fashionista"
+    ],
+    "category": "Equipment, Pokémon Items",
+    "cost": "750",
+    "craftingCheck": "",
+    "result": "Go-Goggles, Safety Goggles, Winter Cloak",
+    "ingredients": [],
+    "prerequisites": [
+      "Dashing Makeover"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon who have the Capability Mindlock cannot have their minds read by Telepathy, are immune to the Move Mind Reader, cannot have their emotions calmed with Gentle Vibe, and Telepathic Warning cannot trigger on their attacks. The Dream Reader Capability cannot read their dreams.",
+    "effect": "Pokémon who have the Mindlock Capability cannot have their minds read by @UUID[Compendium.ptu.capabilities.Item.Qy7Cft4o4FAbHQ8G]{Telepathy}, are immune to the Move @UUID[Compendium.ptu.moves.Item.IB7f6qhUE3A1k07u]{Mind Reader}, cannot have their emotions calmed with @UUID[Compendium.ptu.abilities.Item.g57zV6QaJdzHO2Le]{Gentle Vibe}, and @UUID[Compendium.ptu.feats.Item.PlhcjguHbVDFSd2I]{Telepathic Warning} cannot trigger on their attacks. The @UUID[Compendium.ptu.capabilities.Item.aNw6a7gd5tSHEsa2]{Dream Reader} Capability cannot read their dreams.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -29,7 +29,7 @@
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -71,6 +71,11 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
-  "folder": null
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  }
 }

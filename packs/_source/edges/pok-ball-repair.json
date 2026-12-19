@@ -71,7 +71,7 @@
     "ptu": {
       "prereqBackup": "Basic Balls or Apricorn Balls",
       "automationStatus": "needs-automation",
-      "devNote": "",
+      "devNote": "Can be deleted in favor of Compendium.ptu.edges.Item.0RcsE8QznKmcVYF9",
       "showInTokenPanel": false
     }
   },
@@ -86,6 +86,5 @@
     "exportSource": null
   },
   "sort": 0,
-  "_id": "cNM2TTUYgdCHDzqS",
-  "folder": null
+  "_id": "cNM2TTUYgdCHDzqS"
 }

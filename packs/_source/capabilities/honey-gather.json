@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Once a day, Pokémon with this Capability can find a Honey item as an Extended Action if they are allowed time in an environment with abundant plant life. Honey may be collected with a Collection Jar.",
+    "effect": "Once a day, Pokémon with this Capability can find a @UUID[Compendium.ptu.items.Item.Op2TZv6Qoz4Y65e2]{Honey} item as an Extended Action if they are allowed time in an environment with abundant plant life. Honey may be collected with a @UUID[Compendium.ptu.items.Item.w9JX62zPK8CoWL7O]{Collection Jar}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,10 +27,12 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Producer"
+    ],
     "frequency": {
-      "type": "at-will",
-      "max": 0,
+      "type": "daily",
+      "max": 1,
       "custom": "",
       "modifiers": {
         "priorityLimited": false,
@@ -46,7 +48,7 @@
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
@@ -57,12 +59,18 @@
   },
   "_id": "mTnhVNSiCK8f5nij",
   "effects": [],
-  "folder": null,
   "sort": 9000000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

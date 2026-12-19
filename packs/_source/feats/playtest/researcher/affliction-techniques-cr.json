@@ -2,9 +2,16 @@
   "name": "Affliction Techniques",
   "system": {
     "origin": "Class Rework",
-    "effect": "Trigger: You use an @UUID[Compendium.ptu.items.Item.HzoRdjFC7xbRj460]{Antidote}, @UUID[Compendium.ptu.items.Item.WgG0d3bNUMElJxk5]{Burn Heal}, @UUID[Compendium.ptu.items.Item.7he7IuXJJDfvWhyC]{Ice Heal}, or @UUID[Compendium.ptu.items.Item.qlgi2CMVsHbNLJqI]{Paralyze Heal}\nEffect: If the target successfully cures the target of its linked Status Affliction, the item has additional effects.\n- Antidote: The target gains +1 Special Defense Combat Stage\n- Burn Heal: The target gains +1 Defense Combat Stage.\n- Ice Heal: The target gains +1 Attack or Special Attack Combat Stage.\n- Paralyze Heal: The target gains +1 Speed Combat Stage.",
+    "effect": "Trigger: You use an @UUID[Compendium.ptu.items.Item.HzoRdjFC7xbRj460]{Antidote}, @UUID[Compendium.ptu.items.Item.WgG0d3bNUMElJxk5]{Burn Heal}, @UUID[Compendium.ptu.items.Item.7he7IuXJJDfvWhyC]{Ice Heal}, or @UUID[Compendium.ptu.items.Item.qlgi2CMVsHbNLJqI]{Paralyze Heal}\nEffect: If the target successfully cures the target of its linked Status Affliction, the item has additional effects.\n- Antidote: The target gains +1 Special Defense Combat Stage\n- Burn Heal: The target gains +1 Defense Combat Stage.\n- Ice Heal: The target gains +1 Attack or Special Attack Combat Stage.\n- Paralyze Heal: The target gains +1 Speed Combat Stage.\nRecipe - @UUID[Compendium.ptu.items.Item.tJtti3H76NMoiAwW]{Hyper Cures}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.tJtti3H76NMoiAwW"
+      }
+    ],
     "enabled": true,
     "slug": "affliction-techniques-cr",
     "contentSet": "class-rework",

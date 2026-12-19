@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "A Pokémon with the Glow Capability can emit light from a part of its body. Depending on the variety of wild Pokémon nearby, it might attract Pokémon or ward them away. If a Pokémon learns Flash, Eerie Impulse, Spotlight, or Tail Glow and does not have the Glow Capability, they gain Glow.",
+    "effect": "A Pokémon with the Glow Capability can emit light from a part of its body. Depending on the variety of wild Pokémon nearby, it might attract Pokémon or ward them away. If a Pokémon learns @UUID[Compendium.ptu.moves.Item.joekwsOGEcyJt9BB]{Flash}, @UUID[Compendium.ptu.moves.Item.rW6YqKNIilq1npZJ]{Eerie Impulse}, @UUID[Compendium.ptu.moves.Item.UgOwcDdiuKk9EL0w]{Spotlight}, or @UUID[Compendium.ptu.moves.Item.oKUrs7WHS6z8xTkf]{Tail Glow} and does not have the Glow Capability, they gain Glow.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "TokenLight",
+        "value": {
+          "bright": 2
+        }
+      }
+    ],
     "enabled": true,
     "slug": "glow",
     "contentSet": "",
@@ -71,6 +78,11 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
-  "folder": null
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  }
 }

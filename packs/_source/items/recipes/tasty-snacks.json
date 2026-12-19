@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Tasty Snacks",
+  "type": "recipe",
+  "_id": "FIUBxltMeQhApSJC",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create a @UUID[Compendium.ptu.items.Item.Itms60XgmQLCzqUp]{Salty Surprise}, @UUID[Compendium.ptu.items.Item.ncSvIw3Ric9nrLgJ]{Spicy Wrap}, @UUID[Compendium.ptu.items.Item.ue9sMJMtbms2A9Dm]{Sour Candy}, @UUID[Compendium.ptu.items.Item.fUuQr2oozbYECKeM]{Dry Wafer}, @UUID[Compendium.ptu.items.Item.I7fQC6KCl84HgTvy]{Bitter Treat}, or @UUID[Compendium.ptu.items.Item.63KzlkFNt1nrxRSz]{Sweet Confection}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "tasty-snacks",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Chef"
+    ],
+    "category": "Food",
+    "cost": "100",
+    "craftingCheck": "",
+    "result": "Salty Surprise, Spicy Wrap, Sour Candy, Dry Wafer, Bitter Treat, or Sweet Confection",
+    "ingredients": [],
+    "prerequisites": [
+      "Chef"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}
