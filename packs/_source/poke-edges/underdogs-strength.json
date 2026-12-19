@@ -97,7 +97,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Underdog"
+    ],
     "frequency": {
       "type": "static",
       "max": 0,
@@ -158,6 +160,5 @@
     "exportSource": null
   },
   "sort": 1400000,
-  "_id": "Mye0UTdJzbF2D4Nn",
-  "folder": null
+  "_id": "Mye0UTdJzbF2D4Nn"
 }
