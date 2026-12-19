@@ -16,12 +16,13 @@
         "uuid": "Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj",
         "range": "19",
         "value": "",
-        "affects": "target"
+        "affects": "target",
+        "linked": false
       }
     ],
     "enabled": true,
     "slug": "shadow-fire",
-    "contentSet": "",
+    "contentSet": "shadow-playtest",
     "replacesSlug": "",
     "schema": {
       "version": 0.122,
@@ -91,7 +92,9 @@
   "folder": "O2vsL1IY0u9DOERr",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
