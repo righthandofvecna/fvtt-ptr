@@ -2,7 +2,7 @@
   "name": "Rain Ball",
   "system": {
     "origin": "",
-    "effect": "-25 Modifier if the weather is rainy when used.",
+    "effect": "-25 Modifier if the weather is rainy when used.\nCraftable with @UUID[Compendium.ptu.feats.Item.hRrOZUUem3uGm8hq]{Poké Ball Mods}.",
     "snippet": "",
     "rules": [
       {
@@ -37,7 +37,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Poke Ball Mods"
     ],
     "frequency": {
       "type": "at-will",
@@ -65,7 +66,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "300",
     "consumable": "0",
     "modifier": null,

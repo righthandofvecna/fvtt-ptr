@@ -2,7 +2,7 @@
   "name": "Haunt Ball",
   "system": {
     "origin": "",
-    "effect": "-25 Modifier if the target is Dark or Ghost type.",
+    "effect": "-25 Modifier if the target is Dark or Ghost type.\nCraftable with @UUID[Compendium.ptu.feats.Item.hRrOZUUem3uGm8hq]{Poké Ball Mods}.",
     "snippet": "",
     "rules": [
       {
@@ -39,7 +39,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Poke Ball Mods"
     ],
     "frequency": {
       "type": "at-will",
@@ -67,7 +68,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "300",
     "consumable": "0",
     "modifier": null,
