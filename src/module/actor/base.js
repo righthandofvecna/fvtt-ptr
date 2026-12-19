@@ -1193,10 +1193,11 @@ class PTUActor extends Actor {
 
       // Step 5: Applicator Effectiveness
       if (effectiveness != 1) {
+        const displayEffectiveness = effectiveness > 2 ? Math.log2(effectiveness) : effectiveness == 2 ? 1.5 : effectiveness;
         applications.push({
           category: "effectiveness",
-          type: game.i18n.format("PTU.Modifiers.Effectiveness", { effectiveness }),
-          modifier: effectiveness
+          type: game.i18n.format("PTU.Modifiers.Effectiveness", { effectiveness: displayEffectiveness }),
+          modifier: displayEffectiveness
         })
       }
 
