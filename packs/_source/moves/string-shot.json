@@ -2,10 +2,9 @@
   "name": "String Shot",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/BugIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "Lower the Speed of all legal targets by 2 Combat Stages. If this lowers their Speed Combat Stage to -6, or if their Speed Combat Stage was already at -6, they are instead Stuck. *Grants Threaded",
+    "effect": "Lower the Speed of all legal targets by 2 Combat Stages. If this lowers their Speed Combat Stage to -6, or if their Speed Combat Stage was already at -6, they are instead Stuck. *Grants @UUID[Compendium.ptu.capabilities.Item.FgI0NCLyoQbTmVvh]{Threaded}.",
     "snippet": "",
     "rules": [
       {
@@ -15,7 +14,16 @@
         "uuid": "Compendium.ptu.effects.Item.eMPsvGnslThZfXly",
         "range": "",
         "value": "",
-        "affects": "target"
+        "affects": "target",
+        "linked": false
+      },
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:threaded"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.FgI0NCLyoQbTmVvh"
       }
     ],
     "enabled": true,
@@ -93,7 +101,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

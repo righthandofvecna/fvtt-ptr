@@ -4,9 +4,18 @@
   "img": "/systems/ptu/static/css/images/types2/GrassIC_Icon.png",
   "system": {
     "origin": "",
-    "effect": "*Grants: Threaded",
+    "effect": "*Grants @UUID[Compendium.ptu.capabilities.Item.FgI0NCLyoQbTmVvh]{Threaded}.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": {
+          "not": "capability:threaded"
+        },
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.FgI0NCLyoQbTmVvh"
+      }
+    ],
     "enabled": true,
     "slug": "power-whip",
     "contentSet": "",
@@ -67,8 +76,8 @@
     "leagueLegal": false,
     "type": "Grass",
     "category": "Physical",
-    "damageBase": 12,
-    "ac": 5,
+    "damageBase": "12",
+    "ac": "5",
     "range": "Range 8",
     "contestType": "Beauty - Steady Performance",
     "stab": false,
@@ -93,6 +102,12 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
-  "flags": {}
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": true
+    }
+  }
 }
