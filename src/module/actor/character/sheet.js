@@ -1,5 +1,5 @@
 import { ItemSummaryRenderer } from "../sheet/item-summary.js";
-import { InventoryConfigSheet } from "../sheet/inventory-config.js";
+import { InventoryConfigSheet, resolveItemColumns } from "../sheet/inventory-config.js";
 import { PTUPartySheet } from "../../apps/party/sheet.js";
 import { PTUXpPoolSheet } from "../../apps/xp-pool-sheet/sheet.js";
 import { Statistic } from "../../system/statistic/index.js";
@@ -54,13 +54,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
     data["ballStyle"] = this.ballStyle;
 
-    // Setup Item Columns
-    if (this.actor.getFlag("ptu", "itemColumns") === undefined) {
-      const columns = { one: ["Key", "Medical", "Misc"], two: ["Pokemon Items", "PokeBalls", "TMs", "Money"], available: ["Equipment", "Food"] };
-      this.actor.setFlag("ptu", "itemColumns", columns)
-      data.columns = columns;
-    }
-    else data.columns = this.actor.getFlag("ptu", "itemColumns");
+    data.columns = resolveItemColumns(this.actor);
 
     const IWR = this.actor.iwr;
     data.effectiveness = {

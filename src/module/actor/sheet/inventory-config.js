@@ -1,3 +1,69 @@
+const DEFAULT_COLUMNS = {
+  one: ["Key", "Medical", "Misc"],
+  two: ["Pokemon Items", "PokeBalls", "TMs", "Money"],
+};
+
+const DEFAULT_CATEGORIES = [
+  "Key",
+  "Medical",
+  "Food",
+  "Equipment",
+  "Pokemon Items",
+  "PokeBalls",
+  "TMs",
+  "Misc",
+  "Money",
+];
+
+function resolveItemColumns(actor) {
+  const saved = actor.getFlag("ptu", "itemColumns");
+  const counts = new Map();
+  for (const cat of DEFAULT_CATEGORIES) counts.set(cat, 0);
+
+  for (const item of [...(actor.itemTypes.item ?? []), ...(actor.itemTypes.pokeball ?? [])]) {
+    const defaultCat = item.type === "pokeball" ? "PokeBalls" : "Misc";
+    const cat = item.system.category || defaultCat;
+    counts.set(cat, (counts.get(cat) ?? 0) + 1);
+  }
+
+  const columns = { one: [], two: [] };
+  const placed = new Set();
+
+  const source = saved ?? DEFAULT_COLUMNS;
+  for (const key of ["one", "two"]) {
+    for (const cat of source[key] ?? []) {
+      if (placed.has(cat)) continue;
+      columns[key].push(cat);
+      placed.add(cat);
+    }
+  }
+
+  // Also include legacy `available` entries so previously hidden categories remain visible.
+  const unassigned = new Set([
+    ...(saved?.available ?? []),
+    ...counts.keys(),
+  ]);
+
+  let countOne = columns.one.reduce((sum, cat) => sum + (counts.get(cat) ?? 0), 0);
+  let countTwo = columns.two.reduce((sum, cat) => sum + (counts.get(cat) ?? 0), 0);
+
+  for (const cat of [...unassigned].sort((a, b) => a.localeCompare(b))) {
+    if (placed.has(cat)) continue;
+    const catCount = counts.get(cat) ?? 0;
+    const placeInOne = countOne < countTwo || (countOne === countTwo && columns.one.length <= columns.two.length);
+    if (placeInOne) {
+      columns.one.push(cat);
+      countOne += catCount;
+    } else {
+      columns.two.push(cat);
+      countTwo += catCount;
+    }
+    placed.add(cat);
+  }
+
+  return columns;
+}
+
 class InventoryConfigSheet extends FormApplication {
 
   /** @override */
@@ -6,8 +72,8 @@ class InventoryConfigSheet extends FormApplication {
       title: "Inventory Configuration",
       classes: ['ptu', 'sheet', 'actor', 'gen8', "inventory", "config"],
       template: 'systems/ptu/static/templates/config/inventory-config-sheet.hbs',
-      width: 600,
-      height: 250,
+      width: 500,
+      height: 300,
       resizable: true,
       dragDrop: [{dragSelector: ".item-list .item", dropSelector: ".swsh-box, .item-list .item"}]
     });
@@ -16,20 +82,7 @@ class InventoryConfigSheet extends FormApplication {
   /** @override */
   getData() {
     const data = super.getData();
-    // data.dtypes = ['String', 'Number', 'Boolean'];
-
-    // Setup Item Columns
-    data.columns = this.object.actor.getFlag("ptu", "itemColumns");
-    const categories = new Set([...data.columns.available, ...data.columns.one, ...data.columns.two]);
-    const extraCategories = new Set();
-
-    for(const item of [...this.object.actor.itemTypes.item, ...(this.object.actor.itemTypes.pokeball ?? [])]) {
-      const cat = item.system.category || "Misc";
-      if(categories.has(cat)) continue;
-      extraCategories.add(cat);
-    }
-    data.columns.available = [...data.columns.available, ...extraCategories];
-
+    data.columns = resolveItemColumns(this.object.actor);
     data.ballStyle = this.object.ballStyle;
 
     return data;
@@ -51,7 +104,6 @@ class InventoryConfigSheet extends FormApplication {
   activateListeners(html) {
     super.activateListeners(html);
 
-    html.find('.move-available').click((ev) => this._moveCategory(ev, "available"));
     html.find('.move-one').click((ev) => this._moveCategory(ev, "one"));
     html.find('.move-two').click((ev) => this._moveCategory(ev, "two"));
 
@@ -61,11 +113,13 @@ class InventoryConfigSheet extends FormApplication {
   }
 
   _moveCategory(event, destination) {
-    const column = event.currentTarget.parentElement.parentElement.dataset.column;
-    const category = event.currentTarget.parentElement.parentElement.dataset.category;
-    if(!destination || !column || !category) return;
+    if (destination !== "one" && destination !== "two") return;
+    const item = event.currentTarget.closest("li.item");
+    const column = item?.dataset.column;
+    const category = item?.dataset.category;
+    if ((column !== "one" && column !== "two") || !category || column === destination) return;
 
-    const columns = foundry.utils.duplicate(this.object.actor.getFlag("ptu", "itemColumns"));
+    const columns = resolveItemColumns(this.object.actor);
     columns[column] = columns[column].filter(c => c !== category);
     columns[destination].push(category);
     this.object.actor.setFlag("ptu", "itemColumns", columns).then(() => this.render(true, {source: this.id}));
@@ -87,33 +141,29 @@ class InventoryConfigSheet extends FormApplication {
   /** @override */
   _onDrop(event) {
     const data = JSON.parse(event.dataTransfer.getData('text/plain'));
-    if(data.type === "category" && !this._dropBlock) {
-      const column = event.currentTarget.dataset.column;
-      const category = event.currentTarget.dataset.category;
-      const columns = foundry.utils.duplicate(this.object.actor.getFlag("ptu", "itemColumns"));
+    if (data.type !== "category" || this._dropBlock) return;
 
-      // Remove from old column
-      columns[data.column] = columns[data.column].filter(c => c !== data.category);
+    const column = event.currentTarget.dataset.column;
+    const category = event.currentTarget.dataset.category;
+    if ((column !== "one" && column !== "two") || (data.column !== "one" && data.column !== "two")) return;
+    if (data.column === column && data.category === category) return;
 
-      // If it's dropped on another category, insert it before that category
-      if(category) 
-        columns[column].splice(columns[column].indexOf(category), 0, data.category);
-      // Otherwise, just push it to the end
-      else 
-        columns[column].push(data.category);
+    const columns = resolveItemColumns(this.object.actor);
+    columns[data.column] = columns[data.column].filter(c => c !== data.category);
 
-      this._dropBlock = true;
+    const targetIndex = category ? columns[column].indexOf(category) : -1;
+    if (targetIndex >= 0) columns[column].splice(targetIndex, 0, data.category);
+    else columns[column].push(data.category);
 
-      // Save changes
-      this.object.actor.setFlag("ptu", "itemColumns", columns).then(() => {
-        this.render(true, {source: this.id})
-        this._dropBlock = false;
-      });
-    }
+    this._dropBlock = true;
+    this.object.actor.setFlag("ptu", "itemColumns", columns).then(() => {
+      this.render(true, {source: this.id});
+      this._dropBlock = false;
+    });
   }
 
   /** @override */
   async _updateObject() { }
 }
 
-export { InventoryConfigSheet }
+export { InventoryConfigSheet, resolveItemColumns }

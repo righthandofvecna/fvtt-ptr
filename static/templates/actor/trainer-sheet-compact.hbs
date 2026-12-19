@@ -312,7 +312,7 @@
                                 {{else}}
                                     <div class="color-wrapper" data-category="{{category}}">
                                         {{> "systems/ptu/static/templates/partials/item-display-partial.hbs" title=(concat (concat
-                                        (localize "ITEM.TypeItemPlural") ": ") category) type="item" items=(lookup ../items_categorized category) settings="columns"}}
+                                        (localize "ITEM.TypeItemPlural") ": ") category) type="item" category=category items=(lookup ../items_categorized category) settings="columns"}}
                                     </div>
                                 {{/if}}
                             {{/each}}
@@ -344,7 +344,7 @@
                                 {{else}}
                                     <div class="color-wrapper" data-category="{{category}}">
                                         {{> "systems/ptu/static/templates/partials/item-display-partial.hbs" title=(concat (concat
-                                        (localize "ITEM.TypeItemPlural") ": ") category) type="item" items=(lookup ../items_categorized category) settings="columns"}}
+                                        (localize "ITEM.TypeItemPlural") ": ") category) type="item" category=category items=(lookup ../items_categorized category) settings="columns"}}
                                     </div>
                                 {{/if}}
                             {{/each}}
