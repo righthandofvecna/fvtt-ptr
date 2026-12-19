@@ -44,7 +44,7 @@
       "rapid": false,
       "shift": false,
       "free": false,
-      "extended": false
+      "extended": true
     },
     "ap": {
       "cost": 0,
@@ -86,6 +86,5 @@
     "exportSource": null
   },
   "sort": 0,
-  "_id": "0RcsE8QznKmcVYF9",
-  "folder": null
+  "_id": "0RcsE8QznKmcVYF9"
 }

@@ -865,6 +865,13 @@
       "Resist": "Apply Resist More",
       "Flat": "Apply Flat Damage"
     },
+    "DoubleStrike": {
+      "Tag": "Double Strike",
+      "Strike": "Strike {index} of {count}",
+      "DamageLabel": "Double Strike: {hits} Hit(s), {crits} Crit(s)",
+      "CritTag": "Crit adds non-doubled Damage Base",
+      "InvalidDoubledDamageBase": "Could not determine the doubled Damage Base for this Double Strike move."
+    },
     "ApplyButtons": {
       "Apply": "Apply Damage",
       "Full": "Full",
@@ -1644,6 +1651,64 @@
       "Homebrew": {
         "label": "Homebrew",
         "short": "[HB]"
+      }
+    },
+    "DocumentMigration": {
+      "Title": "Update Outdated Items",
+      "WorldItems": "World Items",
+      "SearchPlaceholder": "Filter by item, actor, or type...",
+      "IncludeNPCs": "Include NPCs",
+      "IncludeNPCsHint": "Also scan items owned by actors without a player owner.",
+      "IncludeWorldItems": "Include World Items",
+      "IncludeWorldItemsHint": "Also scan unowned items in the World Items sidebar.",
+      "ShowExcluded": "Show excluded",
+      "ShowExcludedHint": "Show items previously marked as excluded from migration.",
+      "OfTotalSelected": "of {total} selected",
+      "SelectAll": "Select All",
+      "SelectNone": "Select None",
+      "ResetDefaults": "Reset Defaults",
+      "OpenSheet": "Open item sheet",
+      "Diff": "Diff",
+      "UpdateSelected": "Update Selected",
+      "ExcludeHint": "Unchecked items are remembered as excluded for future runs.",
+      "EmptyAllExcluded": "All {count} outdated item(s) are currently excluded. Enable \"Show excluded\" above to review them.",
+      "EmptyNoMatches": "No items match your current filter.",
+      "Badge": {
+        "ContentSet": "Content Set",
+        "ContentSetHint": "Source redirected by an active content set.",
+        "Renamed": "Renamed",
+        "RenamedHint": "Item name differs from its compendium source; unchecked by default.",
+        "Modified": "Modified",
+        "ModifiedHint": "Item was modified more recently than its compendium source; unchecked by default.",
+        "NPC": "NPC",
+        "NPCHint": "Owned by an NPC actor; unchecked by default.",
+        "Excluded": "Excluded",
+        "ExcludedHint": "Previously excluded from migration. Check to re-include and update."
+      },
+      "Compare": {
+        "Title": "Compare Changes: {name} ({owner})",
+        "CurrentEffect": "Current Effect",
+        "UpdatedEffect": "Updated Effect",
+        "Empty": "None",
+        "ChangedFields": "Changed Fields",
+        "Field": "Field",
+        "Current": "Current",
+        "Updated": "Updated",
+        "RuleChanges": "Rule Changes",
+        "RuleAdded": "Added",
+        "RuleRemoved": "Removed",
+        "RuleModified": "Modified",
+        "RuleIndex": "Rule #{index}",
+        "RuleMoved": "Rule #{from} → #{to}",
+        "RuleUnknown": "Unknown"
+      },
+      "Notify": {
+        "GMOnly": "Only a GM can run document migration.",
+        "UpToDate": "All scanned items are up to date with their compendium sources.",
+        "Updated": "Updated {count} item(s).",
+        "Excluded": "Marked {count} item(s) as excluded from future migrations.",
+        "NoneSelected": "No items were updated.",
+        "Failed": "Failed to update {count} item(s). See console for details."
       }
     }
   },

@@ -1,0 +1,50 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Weather Modification",
+  "type": "recipe",
+  "_id": "cU0JnN0f5H54j2Z2",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You change the Dusk Ball into a @UUID[Compendium.ptu.items.Item.UzHgwPWUeA3NRKVH]{Sun Ball}, @UUID[Compendium.ptu.items.Item.QsrRnjkh1RRTfiRn]{Rain Ball}, @UUID[Compendium.ptu.items.Item.bzxiRfiHN2Nnnyol]{Hail Ball}, or @UUID[Compendium.ptu.items.Item.ZMvZKSvurYXBCaxU]{Sand Ball}. Instead of when in low light, the modified Poké Ball subtracts 20 from its Capture Rolls when thrown during the corresponding weather effect. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "weather-modification",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Jailbreaker"
+    ],
+    "category": "Pokéballs",
+    "cost": "300",
+    "craftingCheck": "",
+    "result": "Sun Ball, Rain Ball, Hail Ball, or Sand Ball",
+    "ingredients": [
+      {
+        "name": "Dusk Ball",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [
+      "Poké Ball Mods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

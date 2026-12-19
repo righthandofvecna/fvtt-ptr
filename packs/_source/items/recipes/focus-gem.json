@@ -1,0 +1,50 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Focus Gem",
+  "type": "recipe",
+  "_id": "skoYxrZiRAA4Q2Is",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create a @CompSearch[Items keywords=Artificer Focus]{Focus} that may crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or Off-Hand Item.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "focus-gem",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Artificer"
+    ],
+    "category": "Pokémon Item",
+    "cost": "0",
+    "craftingCheck": "",
+    "result": "Focus",
+    "ingredients": [
+      {
+        "name": "Shards of any Color",
+        "quantity": 6
+      }
+    ],
+    "prerequisites": [
+      "Crystal Resonance"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

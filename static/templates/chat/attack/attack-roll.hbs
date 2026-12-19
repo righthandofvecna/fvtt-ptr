@@ -1,4 +1,11 @@
 <div class="dice-shadow">
+    {{#if strike}}
+    <span class="flavor-text">
+        <div class="header-bar tags">
+            <span class="tag tag-transparent" data-slug="strike">{{localize "PTU.DoubleStrike.Strike" index=strike.index count=strike.count}}</span>
+        </div>
+    </span>
+    {{/if}}
     <div class="dice-roll attack-roll attack">
         <div class="dice-result">
             <div class="dice-formula">{{formula}}</div>
@@ -77,6 +84,7 @@
                 </div>
             {{/unless}}
         </div>
+        {{#unless (and strike (lt strike.index strike.count))}}
         <div class="flavor-text footer">
             {{#if item.system.effect}}
                 <div class="effect">
@@ -114,5 +122,6 @@
                 {{/each}}
             </div>
         </div>
+        {{/unless}}
     </div>
 </div>

@@ -2,37 +2,43 @@ import { isObject } from "../../../util/misc.js";
 import { RuleElementPTU } from "./base.js";
 
 export class TokenLightRuleElement extends RuleElementPTU {
-    constructor(data, item, options = {}) {
-        const { value } = data;
-        super(data, item, options);
-        
-        this.value = value;
-        this.validateData();
-    }
+  /** @override */
+  static defineSchema() {
+    const { fields } = foundry.data;
+    return {
+      ...super.defineSchema(),
+      value: new fields.ObjectField({ required: true, nullable: false, initial: () => ({}) }),
+    };
+  }
 
-    validateData(){
-        const light = this.value;
-        if (!isObject(light)) return;
+  #resolveLightData() {
+    if (!isObject(this.value)) return null;
+    const light = foundry.utils.deepClone(this.value);
 
-        for (const key of ["dim", "bright"]) {
-            if (light[key] !== undefined) {
-                const resolvedValue = this.resolveValue(light[key]);
-                if (typeof resolvedValue === "number") {
-                    light[key] = resolvedValue;
-                }
-            }
+    for (const key of ["dim", "bright"]) {
+      if (light[key] !== undefined) {
+        const resolvedValue = this.resolveValue(light[key]);
+        if (typeof resolvedValue === "number") {
+          light[key] = resolvedValue;
         }
-
-        try {
-            new foundry.data.LightData(light);
-        } catch (error) {
-            if (error instanceof Error) this.failValidation(error.message);
-        }
+      }
     }
 
-    /** @override */
-    afterPrepareData(){
-        if (!this.test()) return;
-        this.actor.synthetics.tokenOverrides.light = foundry.utils.deepClone(this.value);
+    try {
+      new foundry.data.LightData(light);
+    } catch (error) {
+      if (error instanceof Error) this.failValidation(error.message);
+      return null;
     }
+
+    return light;
+  }
+
+  /** @override */
+  afterPrepareData() {
+    if (!this.test()) return;
+    const light = this.#resolveLightData();
+    if (!light) return;
+    this.actor.synthetics.tokenOverrides.light = light;
+  }
 }

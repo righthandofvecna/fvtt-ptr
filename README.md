@@ -38,6 +38,10 @@ Please note that this branch is no longer receiving updates and is only compatib
 
 
 ## 🚨 Changes From Stable 🚨
+- [Added Double Strike keyword automation](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/990)
+- Fix usage consumption issues for certain Status moves
+- Compendium Search feature now also searches through the description field
+- Categories can no longer default (or set to be) hidden on Character sheets
 - **Lots of content fixes**
 
 ## 🐛 Still-Active Bugs 🐛

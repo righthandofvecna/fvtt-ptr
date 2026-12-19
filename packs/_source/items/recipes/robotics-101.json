@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Robotics 101",
+  "type": "recipe",
+  "_id": "O1lGnxoyB5zEd7tm",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You can create a Small Pokébot for @Poke[1000], a Medium Pokébot for @Poke[2000], or a Large Pokébot for @Poke[3000]. Pokébots you create begin at Level 5. You can create and install Basic Combat and Basic Utility Parts for Pokébots. \n@UUID[Compendium.ptu.references.Item.Ca12l8J5X2kFNBu9]{Pokébot and Upgrade Parts}\n@UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.3dMSO2VzZK7BMKaJ]{Pokébot Rulebook Page}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "robotics-101",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Engineer"
+    ],
+    "category": "Equipment",
+    "cost": "1000, 2000, or 3000",
+    "craftingCheck": "",
+    "result": "Small, Medium, or Large Pokébot",
+    "ingredients": [],
+    "prerequisites": [
+      "Engineer"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

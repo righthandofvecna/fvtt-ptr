@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Add +2 to all Accuracy Rolls made with Poké Balls, Hand Nets, Lassos, Weighted Nets, Glue Cannons, and Cap Cannons. Add +2 to Athletics Checks made when reeling in a Pokémon with a Fishing Rod, and add +4 to 1d20 rolls made to see if a Pokémon is attracted by Bait or a Fishing Lure.",
+    "effect": "Add +2 to all Accuracy Rolls made with Poké Balls, @UUID[Compendium.ptu.items.Item.GJ4dp8n9Mqy64tqz]{Hand Nets}, Lassos, Weighted Nets, Glue Cannons, and @UUID[Compendium.ptu.items.Item.er8OngHyAM0VUO4K]{Cap Cannons}. Add +2 to Athletics Checks made when reeling in a Pokémon with a Fishing Rod, and add +4 to 1d20 rolls made to see if a Pokémon is attracted by Bait or a Fishing Lure.",
     "snippet": "",
     "rules": [
       {
@@ -63,7 +63,7 @@
       "Capture Technique"
     ],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -108,7 +108,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 0,
   "ownership": {
     "default": 0

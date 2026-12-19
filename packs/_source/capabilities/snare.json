@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "You subtract -10 from Capture Rolls made against Pokémon drawn into an encounter by Bait, that are currently distracted by Bait, or are in a Hand Net, Lasso, Weighted Net, or Stuck because of a Glue Cannon.",
+    "effect": "You subtract -10 from Capture Rolls made against Pokémon drawn into an encounter by @UUID[Compendium.ptu.items.Item.hTnlXJmwPgdbDWXL]{Bait}, that are currently distracted by Bait, or are in a @UUID[Compendium.ptu.items.Item.GJ4dp8n9Mqy64tqz]{Hand Net}, Lasso, Weighted Net, or @UUID[Compendium.ptu.effects.Item.OzGm9ZwyLd8yEhCK]{Stuck} because of a Glue Cannon.",
     "snippet": "",
     "rules": [
       {
@@ -42,7 +42,7 @@
       "Capture Technique"
     ],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -87,7 +87,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 0,
   "ownership": {
     "default": 0

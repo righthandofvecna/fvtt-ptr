@@ -32,7 +32,7 @@ function migrateEvolution(evolution) {
     if (lower === "female" || lower === "male") {
       predicate.push(`self:gender:${lower}`);
     }
-    // Unknown restrictions are dropped — they should be re-entered manually as custom predicates.
+    // Unknown restrictions are dropped. They should be re-entered manually as custom predicates.
   }
 
   // evolutionItem → item:slug

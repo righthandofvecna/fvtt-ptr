@@ -2,9 +2,16 @@
   "name": "Chemical Warfare",
   "system": {
     "origin": "Class Rework",
-    "effect": "Trigger: You throw a @UUID[Compendium.ptu.items.Item.1e63A4th1XwoZ3Xf]{Pester Ball}\nEffect: The Pester Ball creates a Blast 2, affecting all targets in the area.\n\n@UUID[Compendium.ptu.references.Item.m4bcj46XVLE9vm02]{Pester Balls: Pain}",
+    "effect": "Trigger: You throw a @UUID[Compendium.ptu.items.Item.1e63A4th1XwoZ3Xf]{Pester Ball}\nEffect: The Pester Ball creates a Blast 2, affecting all targets in the area.\nRecipe - @UUID[Compendium.ptu.items.Item.JI3pBlMuyCMot6Eo]{Pester Balls: Pain}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.JI3pBlMuyCMot6Eo"
+      }
+    ],
     "enabled": true,
     "slug": "chemical-warfare-cr",
     "contentSet": "class-rework",

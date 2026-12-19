@@ -19,68 +19,98 @@ import { assertDefined, assertEqual } from "../helpers/assert.js";
 
 const CATEGORY = "rule-elements";
 
-// -----------------------------------------------------------------
 // Rule is registered and not ignored
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "InstantChange | rule element is registered and not ignored", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    try {
-        await addEffectWithRules(actor, [{
-            key: "InstantChange",
-            trigger: "onTurnStart",
-            mode: "add",
-            path: "system.modifiers.acBonus.mod",
-            value: 2,
-        }]);
+  let actor = await createTestPokemonNoSpecies();
+  await addEffectWithRules(actor, [{
+    key: "InstantChange",
+    trigger: "onTurnStart",
+    mode: "add",
+    path: "system.modifiers.acBonus.mod",
+    value: 2,
+  }]);
 
-        actor = game.actors.get(actor.id);
+  actor = game.actors.get(actor.id);
 
-        const rule = actor.rules.find(r => r.key === "InstantChange");
-        assertDefined(rule, "InstantChange rule element should be present on actor.rules");
-        if (rule.ignored) throw new Error("InstantChange rule element should not be ignored");
+  const rule = actor.rules.find(r => r.key === "InstantChange");
+  assertDefined(rule, "InstantChange rule element should be present on actor.rules");
+  if (rule.ignored) throw new Error("InstantChange rule element should not be ignored");
 
-        await deleteTestActor(actor);
-    } catch (err) {
-        throw err;
-    }
+  await deleteTestActor(actor);
 });
 
-// -----------------------------------------------------------------
 // onTurnStart fires correctly when called manually
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "InstantChange | onTurnStart updates actor when trigger fires", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    try {
-        await addEffectWithRules(actor, [{
-            key: "InstantChange",
-            trigger: "onTurnStart",
-            mode: "add",
-            path: "system.health.injuries",
-            value: 1,
-        }]);
+  let actor = await createTestPokemonNoSpecies();
+  await addEffectWithRules(actor, [{
+    key: "InstantChange",
+    trigger: "onTurnStart",
+    mode: "add",
+    path: "system.health.injuries",
+    value: 1,
+  }]);
 
-        actor = game.actors.get(actor.id);
-        const beforeInjuries = actor.system.health.injuries ?? 0;
+  actor = game.actors.get(actor.id);
+  const beforeInjuries = actor.system.health.injuries ?? 0;
 
-        // Simulate the turn-start hook by gathering updates from the rule element.
-        const updates = {};
-        for (const rule of actor.rules) {
-            if (rule.key === "InstantChange" && rule.trigger === "onTurnStart") {
-                await rule.onTurnStart?.(updates);
-            }
-        }
-
-        if (Object.keys(updates).length > 0) {
-            await actor.update(updates);
-            actor = game.actors.get(actor.id);
-        }
-
-        const afterInjuries = actor.system.health.injuries ?? 0;
-        assertEqual(afterInjuries, beforeInjuries + 1,
-            "InstantChange onTurnStart should have incremented injuries by 1");
-
-        await deleteTestActor(actor);
-    } catch (err) {
-        throw err;
+  // Simulate the turn-start hook by gathering updates from the rule element.
+  const updates = {};
+  for (const rule of actor.rules) {
+    if (rule.key === "InstantChange" && rule.trigger === "onTurnStart") {
+      await rule.onTurnStart?.(updates);
     }
+  }
+
+  if (Object.keys(updates).length > 0) {
+    await actor.update(updates);
+    actor = game.actors.get(actor.id);
+  }
+
+  const afterInjuries = actor.system.health.injuries ?? 0;
+  assertEqual(afterInjuries, beforeInjuries + 1,
+    "InstantChange onTurnStart should have incremented injuries by 1");
+
+  await deleteTestActor(actor);
+});
+
+// Multiple InstantChange rules targeting the same path stack cleanly
+TestRegistry.register(CATEGORY, "InstantChange | multiple rules on the same path stack on the same trigger", async () => {
+  let actor = await createTestPokemonNoSpecies();
+  await addEffectWithRules(actor, [
+    {
+      key: "InstantChange",
+      trigger: "onTurnStart",
+      mode: "add",
+      path: "system.health.injuries",
+      value: 1,
+    },
+    {
+      key: "InstantChange",
+      trigger: "onTurnStart",
+      mode: "add",
+      path: "system.health.injuries",
+      value: 2,
+    },
+  ]);
+
+  actor = game.actors.get(actor.id);
+  const beforeInjuries = actor.system.health.injuries ?? 0;
+
+  const updates = {};
+  for (const rule of actor.rules) {
+    if (rule.key === "InstantChange" && rule.trigger === "onTurnStart") {
+      await rule.onTurnStart?.(updates);
+    }
+  }
+
+  if (Object.keys(updates).length > 0) {
+    await actor.update(updates);
+    actor = game.actors.get(actor.id);
+  }
+
+  const afterInjuries = actor.system.health.injuries ?? 0;
+  assertEqual(afterInjuries, beforeInjuries + 3,
+    "Two InstantChange rules (+1 and +2) should stack to +3");
+
+  await deleteTestActor(actor);
 });

@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Up to three times per day as an Extended Action, the user may apply Mulch to a yielding plant.",
+    "effect": "Up to three times per day as an Extended Action, the user may apply @UUID[Compendium.ptu.items.Item.VDzuPt6CxfyzQey8]{Mulch} to a @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.DWV7A49hjPUSWAFx]{yielding plant}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -57,12 +57,17 @@
   },
   "_id": "AR3toDFVavTYzNgu",
   "effects": [],
-  "folder": null,
   "sort": 2000000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

@@ -57,12 +57,17 @@
   },
   "_id": "qFAC8MRGkTYwKXOn",
   "effects": [],
-  "folder": null,
   "sort": 9800000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "delete",
+      "devNote": "Delete in favor of Compendium.ptu.capabilities.Item.v9cqvYbgXApfw0gb",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

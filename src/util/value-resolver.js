@@ -14,43 +14,43 @@ import { isBracketedValue } from "../module/rules/rule-element/base.js";
  * @return the looked up value on the specific object
  */
 function resolveInjectedProperties(source, injectionData) {
-    // If the source is null, a number or a string without any injected properties, return it as-is
-    if (source === null || typeof source === "number" || (typeof source === "string" && !source.includes("{"))) {
-        return source;
-    }
-
-    // If the source is an array, resolve each element
-    if (Array.isArray(source)) {
-        return source.map((element) => resolveInjectedProperties(element, injectionData));
-    }
-
-    // If the source is an object, resolve each value
-    if (typeof source === "object") {
-        for (const [key, value] of Object.entries(source)) {
-            source[key] = resolveInjectedProperties(value);
-        }
-    }
-
-    // If the source is a string, parse it for injected properties
-    if (typeof source === "string") {
-        const regex = /{(actor|item|rule)\|(.*)}/g;
-        const {actor,item,rule} = injectionData;
-        function replaceFunc(_match, key, prop) {
-            const data = key === "rule" ? rule.data : key === "actor" ? actor : item;
-
-            const property = prop.replace(regex, replaceFunc);
-
-            const value = foundry.utils.getProperty(data, property);
-            if (value === undefined) {
-                console.error(`Failed to resolve injected property "${source}"`);
-            }
-            return String(value);
-        }
-
-        return source.replace(regex, replaceFunc);
-    }
-
+  // If the source is null, a number or a string without any injected properties, return it as-is
+  if (source === null || typeof source === "number" || (typeof source === "string" && !source.includes("{"))) {
     return source;
+  }
+
+  // If the source is an array, resolve each element
+  if (Array.isArray(source)) {
+    return source.map((element) => resolveInjectedProperties(element, injectionData));
+  }
+
+  // If the source is an object, resolve each value
+  if (typeof source === "object") {
+    for (const [key, value] of Object.entries(source)) {
+      source[key] = resolveInjectedProperties(value);
+    }
+  }
+
+  // If the source is a string, parse it for injected properties
+  if (typeof source === "string") {
+    const regex = /{(actor|item|rule)\|(.*)}/g;
+    const {actor,item,rule} = injectionData;
+    function replaceFunc(_match, key, prop) {
+      const data = key === "rule" ? rule.data : key === "actor" ? actor : item;
+
+      const property = prop.replace(regex, replaceFunc);
+
+      const value = foundry.utils.getProperty(data, property);
+      if (value === undefined) {
+        console.error(`Failed to resolve injected property "${source}"`);
+      }
+      return String(value);
+    }
+
+    return source.replace(regex, replaceFunc);
+  }
+
+  return source;
 }
 
 /**
@@ -73,68 +73,68 @@ function resolveInjectedProperties(source, injectionData) {
  * @return the evaluated value
  */
 function resolveValue(valueData, injectionData, defaultValue = 0, { evaluate = true } = {}) {
-    let value = valueData ?? defaultValue ?? null;
-    const { actor, item, rule } = injectionData;
+  let value = valueData ?? defaultValue ?? null;
+  const { actor, item, rule } = injectionData;
 
-    if (["number", "boolean"].includes(typeof value) || value === null) {
-        return value;
-    }
-    if (typeof value === "string") {
-        value = resolveInjectedProperties(value, injectionData);
-    }
+  if (["number", "boolean"].includes(typeof value) || value === null) {
+    return value;
+  }
+  if (typeof value === "string") {
+    value = resolveInjectedProperties(value, injectionData);
+  }
 
-    if (isBracketedValue(valueData)) {
-        const bracketNumber = (() => {
-            if (!valueData?.field) return 0;
-            const field = String(valueData.field);
-            const seperator = field.indexOf("|");
-            const source = field.substring(0, seperator);
+  if (isBracketedValue(valueData)) {
+    const bracketNumber = (() => {
+      if (!valueData?.field) return 0;
+      const field = String(valueData.field);
+      const seperator = field.indexOf("|");
+      const source = field.substring(0, seperator);
 
-            switch (source) {
-                case "actor": return Number(foundry.utils.getProperty(actor, field.substring(seperator + 1))) || 0;
-                case "item": return Number(foundry.utils.getProperty(item, field.substring(seperator + 1))) || 0;
-                case "rule": return Number(foundry.utils.getProperty(rule, field.substring(seperator + 1))) || 0;
-                default: return 0;
-            }
-        })();
+      switch (source) {
+        case "actor": return Number(foundry.utils.getProperty(actor, field.substring(seperator + 1))) || 0;
+        case "item": return Number(foundry.utils.getProperty(item, field.substring(seperator + 1))) || 0;
+        case "rule": return Number(foundry.utils.getProperty(rule, field.substring(seperator + 1))) || 0;
+        default: return 0;
+      }
+    })();
 
-        const brackets = valueData?.brackets ?? [];
-        // Set the fallthrough (the value set when no bracket matches) to be of the same type as the default value
-        const bracketFallthrough = (() => {
-            switch (typeof defaultValue) {
-                case "number":
-                case "boolean":
-                case "object":
-                    return defaultValue;
-                case "string":
-                    return Number.isNaN(Number(defaultValue)) ? defaultValue : Number(defaultValue);
-                default:
-                    return null;
-            }
-        });
+    const brackets = valueData?.brackets ?? [];
+    // Set the fallthrough (the value set when no bracket matches) to be of the same type as the default value
+    const bracketFallthrough = (() => {
+      switch (typeof defaultValue) {
+        case "number":
+        case "boolean":
+        case "object":
+          return defaultValue;
+        case "string":
+          return Number.isNaN(Number(defaultValue)) ? defaultValue : Number(defaultValue);
+        default:
+          return null;
+      }
+    });
 
-        value =
+    value =
             brackets.find((bracket) => {
-                const start = bracket.start ?? 0;
-                const end = bracket.end ?? Infinity;
-                return start <= bracketNumber && end >= bracketNumber;
+              const start = bracket.start ?? 0;
+              const end = bracket.end ?? Infinity;
+              return start <= bracketNumber && end >= bracketNumber;
             })?.value ?? bracketFallthrough();
+  }
+
+  const saferEval = (formula) => {
+    try {
+      return Roll.safeEval(formula);
+    } catch {
+      console.error(`Error thrown while attempting to evaluate formula, "${formula}"`);
+      return 0;
     }
+  };
 
-    const saferEval = (formula) => {
-        try {
-            return Roll.safeEval(formula);
-        } catch {
-            console.error(`Error thrown while attempting to evaluate formula, "${formula}"`);
-            return 0;
-        }
-    };
-
-    return value instanceof Object && defaultValue instanceof Object
-        ? foundry.utils.mergeObject(defaultValue, value, { inplace: false })
-        : typeof value === "string" && evaluate
-            ? saferEval(Roll.replaceFormulaData(value, { actor, item, rule }))
-            : value;
+  return value instanceof Object && defaultValue instanceof Object
+    ? foundry.utils.mergeObject(defaultValue, value, { inplace: false })
+    : typeof value === "string" && evaluate
+      ? saferEval(Roll.replaceFormulaData(value, { actor, item, rule }))
+      : value;
 }
 
 /**
@@ -149,25 +149,25 @@ function resolveValue(valueData, injectionData, defaultValue = 0, { evaluate = t
  * @returns {number|null} The evaluated number, or null if the formula cannot be evaluated.
  */
 function resolveDbFormula(formula, { target = null } = {}) {
-    if (typeof formula !== "string") return null;
+  if (typeof formula !== "string") return null;
 
-    const tokenRegex = /\{\{target\|([^|{}]+)\|([^|{}]+)\}\}/g;
+  const tokenRegex = /\{\{target\|([^|{}]+)\|([^|{}]+)\}\}/g;
 
-    const resolved = formula.replace(tokenRegex, (_match, path, fallback) => {
-        if (target) {
-            const value = foundry.utils.getProperty(target, path);
-            if (typeof value === "number" && !isNaN(value)) return String(value);
-        }
-        return fallback.trim();
-    });
-
-    try {
-        const result = Roll.safeEval(resolved);
-        return typeof result === "number" && !isNaN(result) ? result : null;
-    } catch {
-        console.error(`PTU | resolveDbFormula: failed to evaluate formula "${resolved}" (original: "${formula}")`);
-        return null;
+  const resolved = formula.replace(tokenRegex, (_match, path, fallback) => {
+    if (target) {
+      const value = foundry.utils.getProperty(target, path);
+      if (typeof value === "number" && !isNaN(value)) return String(value);
     }
+    return fallback.trim();
+  });
+
+  try {
+    const result = Roll.safeEval(resolved);
+    return typeof result === "number" && !isNaN(result) ? result : null;
+  } catch {
+    console.error(`PTU | resolveDbFormula: failed to evaluate formula "${resolved}" (original: "${formula}")`);
+    return null;
+  }
 }
 
 export { resolveInjectedProperties, resolveValue, resolveDbFormula };

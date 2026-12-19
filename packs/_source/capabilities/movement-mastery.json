@@ -16,36 +16,60 @@
         "prompt": "Choose one edge to learn.",
         "choices": [
           {
+            "value": "Compendium.ptu.edges.Item.sPvuHJVG5cMuoInm",
             "label": "Art of Stealth",
-            "value": "Compendium.ptu.edges.Item.sPvuHJVG5cMuoInm"
+            "predicate": {
+              "not": "edge:art-of-stealth"
+            }
           },
           {
+            "value": "Compendium.ptu.edges.Item.V6ktbuyfSNmKupfK",
             "label": "Athletic Initiative",
-            "value": "Compendium.ptu.edges.Item.V6ktbuyfSNmKupfK"
+            "predicate": {
+              "not": "edge:athletic-initiative"
+            }
           },
           {
+            "value": "Compendium.ptu.edges.Item.e5w4Szs2uY8PdgNa",
             "label": "Mounted Prowess",
-            "value": "Compendium.ptu.edges.Item.e5w4Szs2uY8PdgNa"
+            "predicate": {
+              "not": "edge:mounted-prowess"
+            }
           },
           {
+            "value": "Compendium.ptu.edges.Item.aczRot8F2nvBPjDG",
             "label": "Nimble Movement",
-            "value": "Compendium.ptu.edges.Item.aczRot8F2nvBPjDG"
+            "predicate": {
+              "not": "edge:nimble-movement"
+            }
           },
           {
+            "value": "Compendium.ptu.edges.Item.JSOBQlTlh8jXDq1Q",
             "label": "Slippery",
-            "value": "Compendium.ptu.edges.Item.JSOBQlTlh8jXDq1Q"
+            "predicate": {
+              "not": "edge:slippery"
+            }
           },
           {
+            "value": "Compendium.ptu.edges.Item.K3mNoXPvVEDTqYOl",
             "label": "Stamina",
-            "value": "Compendium.ptu.edges.Item.K3mNoXPvVEDTqYOl"
+            "predicate": {
+              "not": "edge:stamina"
+            }
           },
           {
+            "value": "Compendium.ptu.edges.Item.BEKoMxGkYLzJyMsG",
             "label": "Swimmer",
-            "value": "Compendium.ptu.edges.Item.BEKoMxGkYLzJyMsG"
+            "predicate": {
+              "not": "edge:swimmer"
+            }
           },
           {
+            "value": "Compendium.ptu.edges.Item.X52pGfIrPF7kr11m",
             "label": "Wallrunner",
-            "value": "Compendium.ptu.edges.Item.X52pGfIrPF7kr11m"
+            "predicate": {
+              "not": "edge:wallrunner"
+            }
           }
         ]
       },
@@ -124,7 +148,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 0,
   "ownership": {
     "default": 0

@@ -3,7 +3,7 @@
   "name": "Dragonium Z",
   "type": "item",
   "_id": "07kfLIHwK6KUkBV1",
-  "img": "https://assets.forge-vtt.com/6464e7dd7cb6da75187d728c/worlds/Pokemon%20The%20Chosen/Dream_Dragonium_Z_Sprite.png",
+  "img": "systems/ptu/static/images/item_icons/dragonium z.webp",
   "system": {
     "origin": "",
     "effect": "@Embed[Compendium.ptu.moves.Item.QFCfi7J86ldekgUT]",

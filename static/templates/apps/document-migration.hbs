@@ -1,0 +1,145 @@
+<div class="doc-migration-root">
+  <header class="doc-migration-toolbar">
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input
+        type="search"
+        name="search"
+        value="{{searchQuery}}"
+        placeholder="{{localize 'PTU.DocumentMigration.SearchPlaceholder'}}"
+        autocomplete="off"
+      />
+    </div>
+    <div class="filter-options">
+      <label class="filter-toggle" data-tooltip="{{localize 'PTU.DocumentMigration.IncludeNPCsHint'}}">
+        <input type="checkbox" name="includeNPCs" {{checked includeNPCs}} />
+        <span>{{localize "PTU.DocumentMigration.IncludeNPCs"}}</span>
+      </label>
+      <label class="filter-toggle" data-tooltip="{{localize 'PTU.DocumentMigration.IncludeWorldItemsHint'}}">
+        <input type="checkbox" name="includeWorldItems" {{checked includeWorldItems}} />
+        <span>{{localize "PTU.DocumentMigration.IncludeWorldItems"}}</span>
+      </label>
+      <label class="filter-toggle {{#unless excludedCount}}is-muted{{/unless}}" data-tooltip="{{localize 'PTU.DocumentMigration.ShowExcludedHint'}}">
+        <input type="checkbox" name="showExcluded" {{checked showExcluded}} />
+        <span>{{localize "PTU.DocumentMigration.ShowExcluded"}} ({{excludedCount}})</span>
+      </label>
+    </div>
+  </header>
+
+  <div class="doc-migration-subbar">
+    <div class="selection-summary">
+      <strong class="selected-count">{{selectedCount}}</strong>
+      <span>{{localize "PTU.DocumentMigration.OfTotalSelected" total=totalCount}}</span>
+    </div>
+    <div class="selection-actions">
+      <button type="button" class="link-btn" data-action="selectAll">{{localize "PTU.DocumentMigration.SelectAll"}}</button>
+      <span class="sep">&middot;</span>
+      <button type="button" class="link-btn" data-action="selectNone">{{localize "PTU.DocumentMigration.SelectNone"}}</button>
+      <span class="sep">&middot;</span>
+      <button type="button" class="link-btn" data-action="resetDefaults">{{localize "PTU.DocumentMigration.ResetDefaults"}}</button>
+    </div>
+  </div>
+
+  <div class="doc-migration-list">
+    {{#if entries.length}}
+      {{#each entries}}
+        <div
+          class="migration-row {{#if this.isExcluded}}is-excluded{{/if}}"
+          data-search="{{this.name}} {{this.ownerName}} {{this.trainerName}} {{this.typeLabel}} {{this.contentSetLabel}}"
+        >
+          <input
+            type="checkbox"
+            class="entry-checkbox"
+            data-index="{{this.index}}"
+            {{checked this.checked}}
+            aria-label="{{this.name}}"
+          />
+          <img class="entry-img" src="{{this.img}}" alt="{{this.name}}" />
+          <div class="entry-info">
+            <div class="entry-primary">
+              <a class="entry-name" data-action="openItem" data-index="{{this.index}}" data-tooltip="{{localize 'PTU.DocumentMigration.OpenSheet'}}">{{this.name}}</a>
+              <span class="entry-type">{{this.typeLabel}}</span>
+            </div>
+            <div class="entry-owner">
+              {{#if this.isWorldItem}}
+                <i class="fas fa-suitcase"></i>
+              {{else if this.isPokemon}}
+                <img
+                  class="owner-pokeball"
+                  src="{{this.pokeballImg}}"
+                  alt="{{this.pokeballName}}"
+                  {{#if this.pokeballName}}data-tooltip="{{this.pokeballName}}"{{/if}}
+                />
+              {{else}}
+                <i class="fas fa-user"></i>
+              {{/if}}
+              <span>{{this.ownerName}}{{#if this.trainerName}} <span class="entry-trainer">({{this.trainerName}})</span>{{/if}}</span>
+            </div>
+          </div>
+          <div class="entry-badges">
+            {{#if this.isRedirected}}
+              <span class="badge badge-content-set" data-tooltip="{{localize 'PTU.DocumentMigration.Badge.ContentSetHint'}}">
+                <i class="fas fa-layer-group"></i> {{this.contentSetLabel}}
+              </span>
+            {{/if}}
+            {{#if this.isRenamed}}
+              <span class="badge badge-warn" data-tooltip="{{localize 'PTU.DocumentMigration.Badge.RenamedHint'}}">
+                <i class="fas fa-pen"></i> {{localize "PTU.DocumentMigration.Badge.Renamed"}}
+              </span>
+            {{/if}}
+            {{#if this.isModified}}
+              <span class="badge badge-warn" data-tooltip="{{localize 'PTU.DocumentMigration.Badge.ModifiedHint'}}">
+                <i class="fas fa-clock"></i> {{localize "PTU.DocumentMigration.Badge.Modified"}}
+              </span>
+            {{/if}}
+            {{#if this.isNPC}}
+              <span class="badge badge-neutral" data-tooltip="{{localize 'PTU.DocumentMigration.Badge.NPCHint'}}">
+                {{localize "PTU.DocumentMigration.Badge.NPC"}}
+              </span>
+            {{/if}}
+            {{#if this.isExcluded}}
+              <span class="badge badge-excluded" data-tooltip="{{localize 'PTU.DocumentMigration.Badge.ExcludedHint'}}">
+                <i class="fas fa-ban"></i> {{localize "PTU.DocumentMigration.Badge.Excluded"}}
+              </span>
+            {{/if}}
+          </div>
+          <button
+            type="button"
+            class="diff-btn"
+            data-action="compareItem"
+            data-index="{{this.index}}"
+            data-tooltip="{{this.changeSummary}}"
+          >
+            <i class="fas fa-code-compare"></i>
+            <span>{{localize "PTU.DocumentMigration.Diff"}} ({{this.changeCount}})</span>
+          </button>
+        </div>
+      {{/each}}
+    {{else}}
+      <div class="doc-migration-empty">
+        <i class="fas fa-check-circle"></i>
+        {{#if (and excludedCount (not showExcluded))}}
+          <p>{{localize "PTU.DocumentMigration.EmptyAllExcluded" count=excludedCount}}</p>
+        {{else}}
+          <p>{{localize "PTU.DocumentMigration.EmptyNoMatches"}}</p>
+        {{/if}}
+      </div>
+    {{/if}}
+  </div>
+
+  <footer class="doc-migration-footer">
+    <span class="footer-hint">
+      <i class="fas fa-info-circle"></i>
+      {{localize "PTU.DocumentMigration.ExcludeHint"}}
+    </span>
+    <div class="footer-buttons">
+      <button type="button" data-action="cancel">
+        <i class="fas fa-times"></i> {{localize "Cancel"}}
+      </button>
+      <button type="button" class="primary" data-action="applyUpdates">
+        <i class="fas fa-sync-alt"></i>
+        <span>{{localize "PTU.DocumentMigration.UpdateSelected"}} (<span class="apply-count">{{selectedCount}}</span>)</span>
+      </button>
+    </div>
+  </footer>
+</div>

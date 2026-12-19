@@ -9,33 +9,33 @@
 const _cascadingLinkedGroups = new Set();
 
 export const LinkedEffects = {
-    listen() {
-        Hooks.on("deleteItem", (item) => {
-            // Only the GM performs cascades so every linked item is deleted
-            // exactly once even across multiple connected clients.
-            if (!game.user.isGM) return;
+  listen() {
+    Hooks.on("deleteItem", (item) => {
+      // Only the GM performs cascades so every linked item is deleted
+      // exactly once even across multiple connected clients.
+      if (!game.user.isGM) return;
 
-            const groupId = foundry.utils.getProperty(item, "flags.ptu.linkedGroup");
-            if (!groupId) return;
+      const groupId = foundry.utils.getProperty(item, "flags.ptu.linkedGroup");
+      if (!groupId) return;
 
-            // Guard against re-entrant cascades triggered by the deletions below.
-            if (_cascadingLinkedGroups.has(groupId)) return;
-            _cascadingLinkedGroups.add(groupId);
+      // Guard against re-entrant cascades triggered by the deletions below.
+      if (_cascadingLinkedGroups.has(groupId)) return;
+      _cascadingLinkedGroups.add(groupId);
 
-            (async () => {
-                try {
-                    for (const actor of game.actors) {
-                        const toDelete = actor.items
-                            .filter(i => foundry.utils.getProperty(i, "flags.ptu.linkedGroup") === groupId)
-                            .map(i => i.id);
-                        if (toDelete.length > 0) {
-                            await actor.deleteEmbeddedDocuments("Item", toDelete);
-                        }
-                    }
-                } finally {
-                    _cascadingLinkedGroups.delete(groupId);
-                }
-            })();
-        });
-    }
+      (async () => {
+        try {
+          for (const actor of game.actors) {
+            const toDelete = actor.items
+              .filter(i => foundry.utils.getProperty(i, "flags.ptu.linkedGroup") === groupId)
+              .map(i => i.id);
+            if (toDelete.length > 0) {
+              await actor.deleteEmbeddedDocuments("Item", toDelete);
+            }
+          }
+        } finally {
+          _cascadingLinkedGroups.delete(groupId);
+        }
+      })();
+    });
+  }
 };

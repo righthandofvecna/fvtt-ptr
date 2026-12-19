@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Firmware Update",
+  "type": "recipe",
+  "_id": "9lr9HV43OxjvUE65",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You can create and install Advanced Combat and Advanced Utility Parts for Pokébots.\n@UUID[Compendium.ptu.references.Item.Ca12l8J5X2kFNBu9]{Pokébot and Upgrade Parts}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "firmware-update",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Engineer"
+    ],
+    "category": "Equipment",
+    "cost": "0",
+    "craftingCheck": "",
+    "result": "",
+    "ingredients": [],
+    "prerequisites": [
+      "Robofighter"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

@@ -1,20 +1,22 @@
 import { RuleElementPTU } from "./base.js";
 
 export class TokenNameRuleElement extends RuleElementPTU {
-    constructor(data, item, options = {}) {
-        const { value } = data;
-        super(data, item, options);
+  /** @override */
+  static defineSchema() {
+    const { fields } = foundry.data;
+    return {
+      ...super.defineSchema(),
+      value: new fields.StringField({ required: true, nullable: false, blank: false, initial: undefined }),
+    };
+  }
 
-        this.value = value;
-    }
+  /** @override */
+  afterPrepareData() {
+    if (!this.test()) return;
 
-    /** @override */
-    afterPrepareData() {
-        const name = this.resolveInjectedProperties(this.value);
-        if (typeof name !== "string") return this.failValidation("Missing value field");
+    const name = this.resolveInjectedProperties(this.value);
+    if (typeof name !== "string") return this.failValidation("Missing value field");
 
-        if (!this.test()) return;
-
-        this.actor.synthetics.tokenOverrides.name = name;
-    }
+    this.actor.synthetics.tokenOverrides.name = name;
+  }
 }

@@ -2,7 +2,7 @@
   "name": "Level Ball",
   "system": {
     "origin": "",
-    "effect": "-25 Modifier if the target is under half the level your active Pokémon is.",
+    "effect": "-25 Modifier if the target is under half the level your active Pokémon is.\nCraftable with @UUID[Compendium.ptu.edges.Item.83SDkFFlZImPrJUe]{Apricorn Balls} and a @UUID[Compendium.ptu.items.Item.uqSBEZvhGjfFx8BI]{Red Apricorn}.",
     "snippet": "",
     "rules": [
       {
@@ -37,7 +37,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Apricorn Balls"
     ],
     "frequency": {
       "type": "at-will",
@@ -65,7 +66,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "800",
     "consumable": "0",
     "modifier": null,

@@ -36,10 +36,10 @@ export const ItemListerInlineEnricher = {
           // Tokenize param string, supporting key="quoted value with spaces"
           const tokenRe = /([A-Za-z0-9\-]+)(?:(=)(?:"([^"]*)"|([A-Za-z0-9\-]*)))?/g;
           for (const token of paramString.matchAll(tokenRe)) {
-              const [, name, eq, quotedVal, unquotedVal] = token;
-              const value = quotedVal !== undefined ? quotedVal : (unquotedVal ?? "");
-              if (!pValues[name]) pValues[name] = new Set();
-              pValues[name].add(value)
+            const [, name, eq, quotedVal, unquotedVal] = token;
+            const value = quotedVal !== undefined ? quotedVal : (unquotedVal ?? "");
+            if (!pValues[name]) pValues[name] = new Set();
+            pValues[name].add(value)
           }
 
           // find all matching items
@@ -64,12 +64,6 @@ export const ItemListerInlineEnricher = {
             $(item.linkHtml).appendTo(span);
           }
 
-
-          // for (const pName of Object.keys(pValues)) {
-          //     a.setAttribute(`compendium-filter-setting-${pName}`, Array.from(pValues[pName]).join(","))
-          // }
-          // a.innerHTML = `<i class="fas fa-th-list"></i>`
-          // a.insertAdjacentText("beforeend", displayText?.replace("{","")?.replace("}","") || `${tabName} Search`)
 
           return span;
         }

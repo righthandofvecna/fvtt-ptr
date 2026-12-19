@@ -3,10 +3,10 @@
   "name": "Tera Type: Normal",
   "type": "capability",
   "_id": "Wl4bKgvyqKZJi4hj",
-  "img": "https://assets.forge-vtt.com/6464e7dd7cb6da75187d728c/worlds/Pokemon%20The%20Chosen/Tera%20Types/tera_type_normal_symbol_by_jormxdos_dfigqte-375w.png",
+  "img": "systems/ptu/static/images/tera-types/tera-type-normal.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "When this Pokémon Terastalizes, its typing changes to Normal-type and gains STAB for that type. See @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.622Xcq3K1ZtkpNK9]{Terastal Phenomenon} for more details.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -24,14 +24,14 @@
         }
       }
     },
-    "referenceEffect": "",
+    "referenceEffect": "Compendium.ptu.effects.Item.CNa2FFFkRdzPsk8i",
     "source": {
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
     "keywords": [],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -62,7 +62,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

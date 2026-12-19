@@ -6,7 +6,7 @@
     "minimum": "13",
     "verified": "14.371"
   },
-  "version": "4.5.0.0",
+  "version": "4.5.0.1",
   "templateVersion": 2,
   "authors": [
     {
@@ -222,5 +222,5 @@
   "url": "https://github.com/righthandofvecna/fvtt-ptr",  
   "manifest": "https://github.com/righthandofvecna/fvtt-ptr/releases/latest/download/system.json",
   "changelog": "https://github.com/righthandofvecna/fvtt-ptr/raw/master/changelog.md",
-  "download": "https://github.com/righthandofvecna/fvtt-ptr/releases/download/4.5.0.0/system.zip"
+  "download": "https://github.com/righthandofvecna/fvtt-ptr/releases/download/4.5.0.1/system.zip"
 }

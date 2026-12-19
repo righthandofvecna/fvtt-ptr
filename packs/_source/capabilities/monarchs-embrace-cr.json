@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Swarmlord Embrace",
+    "effect": "@UUID[Compendium.ptu.feats.Item.1w99uO0j70Vf6jBz]{Swarmlord} Embrace\nGrants the @UUID[Compendium.ptu.abilities.Item.uTrAQLBaP2fRat2S]{Shield Dust} Ability and gives all Swarmlord Features the [+Special Attack] Stat Tag.",
     "snippet": "",
     "rules": [
       {
@@ -48,7 +48,7 @@
       "Swarmlord"
     ],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -78,11 +78,10 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": false,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },
-  "folder": null,
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",

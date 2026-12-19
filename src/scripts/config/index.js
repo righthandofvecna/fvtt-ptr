@@ -1,8 +1,6 @@
 import { automation } from './automation.js';
-import { PTUActor, PTUTrainerActor, PTUPokemonActor, PTUCharacterSheet, PTUPokemonSheet } from '../../module/actor/index.js';
-import { PTUItemProxy, PTUItem, PTUEffect, PTUEdge, PTUFeat, PTUMove, PTUPokeEdge, PTUSpecies, PTUSpeciesSheet, PTUItemItem, PTUCondition, PTUSpiritAction, PTURecipe, PTURecipeSheet } from '../../module/item/index.js';
-import { PTUItemSheet, PTUEffectSheet, PTUEdgeSheet, PTUFeatSheet, PTUMoveSheet, PTUPokeEdgeSheet } from '../../module/item/index.js';
-import { PTUSkills } from '../../module/actor/index.js';
+import { PTUActor, PTUTrainerActor, PTUPokemonActor, PTUCharacterSheet, PTUPokemonSheet, PTUSkills } from '../../module/actor/index.js';
+import { PTUItemProxy, PTUItem, PTUEffect, PTUEdge, PTUFeat, PTUMove, PTUPokeEdge, PTUSpecies, PTUSpeciesSheet, PTUItemItem, PTUCondition, PTUSpiritAction, PTURecipe, PTURecipeSheet, PTUItemSheet, PTUEffectSheet, PTUEdgeSheet, PTUFeatSheet, PTUMoveSheet, PTUPokeEdgeSheet } from '../../module/item/index.js';
 import { PTUCombat } from '../../module/combat/document.js';
 import { levelProgression, trainerProgressions, typeEffectiveness, natureData, dbData, helpText, defaultHeldItemChances } from './data/index.js';
 import { pokeballStyles, pokeballShapes } from './data/pokeball-themes.js';

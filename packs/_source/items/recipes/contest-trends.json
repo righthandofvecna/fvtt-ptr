@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Contest Trends",
+  "type": "recipe",
+  "_id": "qtlplLqzCIR8MuqN",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You can create @UUID[Compendium.ptu.items.Item.8j9tVHJ0bkcOz0kK]{Contest Accessories} for @Poke[750], @CompSearch[Items \"Contest Fashion\"]{Contest Fashion Items} for @Poke[500], and @UUID[Compendium.ptu.items.Item.U3Y74NVO3Z9lrfsy]{Fancy Clothes} for @Poke[2500].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "contest-trends",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Fashionista"
+    ],
+    "category": "Equipment, Pokémon Items",
+    "cost": "750, 500, 2500",
+    "craftingCheck": "",
+    "result": "Contest Accessories, Fashion Items, Fancy Clothes",
+    "ingredients": [],
+    "prerequisites": [
+      "Fashionista"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

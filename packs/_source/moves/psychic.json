@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/types2/PsychicIC_Icon.png",
   "system": {
     "origin": "",
-    "effect": "The target is Pushed 1 meter in any direction. Psychic lowers the target's Special Defense 1 Combat Stage on 17+.  Grants Telekinetic.",
+    "effect": "The target is Pushed 1 meter in any direction. Psychic lowers the target's Special Defense 1 Combat Stage on 17+. *Grants @UUID[Compendium.ptu.capabilities.Item.bYwetISXI1HZMl3M]{Telekinetic}.",
     "snippet": "",
     "rules": [
       {
@@ -14,11 +14,14 @@
         "uuid": "Compendium.ptu.effects.Item.OGQV7DMAZFEwB2Ma",
         "range": "17",
         "value": "",
-        "affects": "target"
+        "affects": "target",
+        "linked": false
       },
       {
         "key": "GrantItem",
-        "predicate": [],
+        "predicate": {
+          "not": "capability:telekinetic"
+        },
         "allowDuplicate": false,
         "uuid": "Compendium.ptu.capabilities.Item.bYwetISXI1HZMl3M"
       }
@@ -101,7 +104,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -113,6 +118,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }

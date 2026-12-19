@@ -4,9 +4,9 @@ const TooltipManager = foundry.helpers.interaction.TooltipManager.implementation
  * A class responsible for orchestrating tooltips in the system.
  */
 class TooltipsPTU {
-  /* -------------------------------------------- */
-  /*  Properties & Getters                        */
-  /* -------------------------------------------- */
+  /* ----------------------------------------------------------------------- */
+  /*  Properties & Getters                                                   */
+  /* ----------------------------------------------------------------------- */
 
   /**
    * The currently registered observer.
@@ -24,9 +24,9 @@ class TooltipsPTU {
 
   #tooltip = document.getElementById("tooltip");
 
-  /* -------------------------------------------- */
-  /*  Methods                                     */
-  /* -------------------------------------------- */
+  /* ----------------------------------------------------------------------- */
+  /*  Methods                                                                */
+  /* ----------------------------------------------------------------------- */
 
   /**
    * Initialize the mutation observer.
@@ -37,7 +37,7 @@ class TooltipsPTU {
     this.#observer.observe(this.tooltip, { attributeFilter: ["class"], attributeOldValue: true });
   }
 
-  /* -------------------------------------------- */
+  /* ----------------------------------------------------------------------- */
 
   /**
    * Handle a mutation event.
@@ -56,7 +56,7 @@ class TooltipsPTU {
     if ( isActive ) this._onTooltipActivate();
   }
 
-  /* -------------------------------------------- */
+  /* ----------------------------------------------------------------------- */
 
   /**
    * Handle tooltip activation.
@@ -91,7 +91,7 @@ class TooltipsPTU {
     }
   }
 
-  /* -------------------------------------------- */
+  /* ----------------------------------------------------------------------- */
 
   /**
    * Handle hovering over a content link and showing rich tooltips if possible.
@@ -115,7 +115,7 @@ class TooltipsPTU {
     requestAnimationFrame(() => this._positionItemTooltip(tooltipDirection));
   }
 
-  /* -------------------------------------------- */
+  /* ----------------------------------------------------------------------- */
 
   /**
    * Position a tooltip after rendering.
@@ -155,9 +155,9 @@ class TooltipsPTU {
     }
   }
 
-  /* -------------------------------------------- */
-  /*  Static Helpers                              */
-  /* -------------------------------------------- */
+  /* ----------------------------------------------------------------------- */
+  /*  Static Helpers                                                         */
+  /* ----------------------------------------------------------------------- */
 
   /**
    * Intercept middle-click listeners to prevent scrolling behavior inside a locked tooltip when attempting to lock

@@ -60,8 +60,8 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": false,
-      "automationStatus": "needs-automation",
-      "devNote": ""
+      "automationStatus": "requires-system-changes",
+      "devNote": "Until terrain modifers can be differentiated on a per-terrain-type basis"
     }
   },
   "_stats": {
@@ -74,7 +74,6 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "folder": null,
   "sort": 0,
   "ownership": {
     "default": 0

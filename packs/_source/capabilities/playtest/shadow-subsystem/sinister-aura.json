@@ -11,7 +11,7 @@
     "rules": [],
     "enabled": true,
     "slug": "sinister-aura",
-    "contentSet": "",
+    "contentSet": "shadow-playtest",
     "replacesSlug": "",
     "schema": {
       "version": 0.122,
@@ -62,7 +62,13 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

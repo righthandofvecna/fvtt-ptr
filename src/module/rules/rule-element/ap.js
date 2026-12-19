@@ -1,58 +1,70 @@
+import { ResolvableValueField } from "../../system/schema-data-fields.js";
 import { RuleElementPTU } from "./base.js";
 
 export class ActionPointsRuleElement extends RuleElementPTU {
-    constructor(data, item, options = {}) {
-        const { drainedValue, boundValue } = data;
-        super(data, item, options);
+  /** @override */
+  static defineSchema() {
+    return {
+      ...super.defineSchema(),
+      drainedValue: new ResolvableValueField({ required: false, nullable: false, initial: 0 }),
+      boundValue: new ResolvableValueField({ required: false, nullable: false, initial: 0 }),
+    };
+  }
 
-        this.drainedValue = this.resolveValue(drainedValue);
-        this.boundValue = this.resolveValue(boundValue);
-    }
+  #resolveValues() {
+    return {
+      drained: this.resolveValue(this.drainedValue, 0),
+      bound: this.resolveValue(this.boundValue, 0),
+    };
+  }
 
-    /** @override */
-    onCreate(actorUpdates) {
-        if(this.ignored) return;
+  /** @override */
+  onCreate(actorUpdates) {
+    if (!this.test()) return;
 
-        const rollOptions = Array.from(new Set(this.actor.getRollOptions()));
+    const { drained, bound } = this.#resolveValues();
+    if (typeof drained !== "number") return this.failValidation("drainedValue requires a numeric value field");
+    if (typeof bound !== "number") return this.failValidation("boundValue requires a numeric value field");
 
-        if(!this.predicate.test(rollOptions)) return;
-        if(typeof this.drainedValue !== "number") return this.failValidation("drainedValue requires a non-zero numeric value field");
-        if(typeof this.boundValue !== "number") return this.failValidation("boundValue requires a non-zero numeric value field");
+    const currentApBeforeRule = Number(this.actor.system.ap.value) || 0;
+    // this.onCreate() runs **AFTER** this.beforePrepareData(). Therefore, within the PTUTrainerActor.prepareDerivedData(), this Rules
+    // drained and bound values are already included. Therefore, the maxAp before this rule can only be calced by adding
+    // this rules values up to it again.
+    const maxApBeforeRule = (Number(this.actor.system.ap.max) || 0) + drained + bound;
+    const currentApAfterRule = Math.clamp(currentApBeforeRule - drained - bound, 0, maxApBeforeRule - drained - bound);
+    foundry.utils.mergeObject(actorUpdates, {
+      "system.ap.value": currentApAfterRule
+    });
+  }
 
-        const currentApBeforeRule = Number(this.actor.system.ap.value) || 0;
-        // this.onCreate() runs **AFTER** this.beforePrepareData(). Therefore, within the PTUTrainerActor.prepareDerivedData(), this Rules
-        // drained and bound values are already included. Therefore, the maxAp before this rule can only be calced by adding
-        // this rules values up to it again.
-        const maxApBeforeRule = (Number(this.actor.system.ap.max) || 0) + this.drainedValue + this.boundValue;
-        const currentApAfterRule = Math.clamp(currentApBeforeRule - this.drainedValue - this.boundValue, 0, maxApBeforeRule - this.drainedValue - this.boundValue);
-        foundry.utils.mergeObject(actorUpdates, {
-            "system.ap.value": currentApAfterRule
-        });
-    }
+  /** @override */
+  beforePrepareData() {
+    if (this.ignored) return;
+    const { drained, bound } = this.#resolveValues();
+    this.actor.synthetics.apAdjustments.bound.push({ value: bound, sourceUuid: this.item.uuid });
+    this.actor.synthetics.apAdjustments.drained.push({ value: drained, sourceUuid: this.item.uuid });
+  }
 
-    beforePrepareData() {
-        if(this.ignored) return;
-        this.actor.synthetics.apAdjustments.bound.push({"value": this.boundValue, "sourceUuid": this.item.uuid})
-        this.actor.synthetics.apAdjustments.drained.push({"value": this.drainedValue, "sourceUuid": this.item.uuid})
-    }
+  /** @override */
+  onDayEnd(actorUpdates, itemUpdates, ruleUpdates) {
+    if (this.ignored) return;
 
-    onDayEnd(actorUpdates, itemUpdates, ruleUpdates) {
-        if(this.ignored) return;
+    // remove drained value
+    ruleUpdates.drainedValue = 0;
+  }
 
-        // remove drained value
-        ruleUpdates.drainedValue = 0;
-    }
+  /** @override */
+  onDelete(actorUpdates) {
+    if (this.ignored) return;
+    const { drained, bound } = this.#resolveValues();
+    const currentApBeforeDeletion = Number(this.actor.system.ap.value) || 0;
+    const maxApBeforeDeletion = Number(this.actor.system.ap.max) || 0;
 
-    /** @override */
-    onDelete(actorUpdates) {
-        const currentApBeforeDeletion = Number(this.actor.system.ap.value) || 0;
-        const maxApBeforeDeletion = Number(this.actor.system.ap.max) || 0;
+    // Regain previously Bound AP
+    const currentApAfterDeletion = Math.clamp(currentApBeforeDeletion + bound, 0, maxApBeforeDeletion + drained + bound);
 
-        // Regain previously Bound AP
-        const currentApAfterDeletion = Math.clamp(currentApBeforeDeletion + this.boundValue, 0, maxApBeforeDeletion + this.drainedValue + this.boundValue);
-
-        foundry.utils.mergeObject(actorUpdates, {
-            "system.ap.value": currentApAfterDeletion
-        });
-    }
+    foundry.utils.mergeObject(actorUpdates, {
+      "system.ap.value": currentApAfterDeletion
+    });
+  }
 }

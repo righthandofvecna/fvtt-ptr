@@ -12,29 +12,23 @@ import { assertDefined, assertGreaterThan } from "../helpers/assert.js";
 
 const CATEGORY = "rule-elements";
 
-// -----------------------------------------------------------------
 // Registers construct in synthetics.reminders
-// -----------------------------------------------------------------
 TestRegistry.register(CATEGORY, "Reminder | registers construct in actor.synthetics.reminders", async () => {
-    let actor = await createTestPokemonNoSpecies();
-    try {
-        await addEffectWithRules(actor, [{
-            key: "Reminder",
-            selectors: ["test-reminder-selector"],
-            affects: "origin",
-            message: "Test reminder message.",
-        }]);
+  let actor = await createTestPokemonNoSpecies();
+  await addEffectWithRules(actor, [{
+    key: "Reminder",
+    selectors: ["test-reminder-selector"],
+    affects: "origin",
+    message: "Test reminder message.",
+  }]);
 
-        actor = game.actors.get(actor.id);
+  actor = game.actors.get(actor.id);
 
-        const reminders = actor.synthetics.reminders;
-        assertDefined(reminders, "actor.synthetics.reminders should be defined after Reminder");
-        const bucket = reminders?.["test-reminder-selector"];
-        assertDefined(bucket, "reminders should have a key for the selector");
-        assertGreaterThan(Object.keys(bucket).length, 0, "Bucket should have at least one reminder entry");
+  const reminders = actor.synthetics.reminders;
+  assertDefined(reminders, "actor.synthetics.reminders should be defined after Reminder");
+  const bucket = reminders?.["test-reminder-selector"];
+  assertDefined(bucket, "reminders should have a key for the selector");
+  assertGreaterThan(Object.keys(bucket).length, 0, "Bucket should have at least one reminder entry");
 
-        await deleteTestActor(actor);
-    } catch (err) {
-        throw err;
-    }
+  await deleteTestActor(actor);
 });

@@ -1,3 +1,5 @@
+import { migrateDocuments } from "./document-migration.js";
+
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
 
 export class GMControlPanel extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -19,6 +21,7 @@ export class GMControlPanel extends HandlebarsApplicationMixin(ApplicationV2) {
       healAllActors: GMControlPanel.#healAllActors,
       rest: GMControlPanel.#rest,
       sessionEnd: GMControlPanel.#sessionEnd,
+      migrateDocuments: GMControlPanel.#migrateDocuments,
     },
   };
 
@@ -134,69 +137,69 @@ export class GMControlPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     `;
 
     const getPokeCenterWarnings = (hours) => {
-        const actors = [...game.actors.values()].filter(a => a.hasPlayerOwner);
-        const warnings = actors
-            .map(actor => {
-                const injuries = Math.max(actor.system.health.injuries ?? 0, 0);
-                const injuryRequiredHours = injuries < 5 ? (2 + injuries) / 2 : 1 + injuries;
-                const ppRequiredHours = Math.ceil((actor.system.pp?.max - actor.system.pp?.value) / 4) * 2;
-                const requiredHours = Math.max(injuryRequiredHours, ppRequiredHours);
-                return { actor, requiredHours };
-            })
-            .filter(({ requiredHours }) => requiredHours > hours);
+      const actors = [...game.actors.values()].filter(a => a.hasPlayerOwner);
+      const warnings = actors
+        .map(actor => {
+          const injuries = Math.max(actor.system.health.injuries ?? 0, 0);
+          const injuryRequiredHours = injuries < 5 ? (2 + injuries) / 2 : 1 + injuries;
+          const ppRequiredHours = Math.ceil((actor.system.pp?.max - actor.system.pp?.value) / 4) * 2;
+          const requiredHours = Math.max(injuryRequiredHours, ppRequiredHours);
+          return { actor, requiredHours };
+        })
+        .filter(({ requiredHours }) => requiredHours > hours);
 
-        if (warnings.length === 0) return "";
+      if (warnings.length === 0) return "";
 
-        const warningList = warnings.map(({ actor, requiredHours }) => {
-            const hours = Math.floor(requiredHours);
-            const minutes = (requiredHours % 1) * 60;
-            const timeString = `${hours > 0 ? `${hours}h` : ""}${minutes > 0 ? `${minutes}m` : ""}`.trim() || "0m";
-            return `<li>${actor.trainer?.name ?? "No Trainer"}'s ${actor.name} (requires ${timeString})</li>`;
-        }).join("");
+      const warningList = warnings.map(({ actor, requiredHours }) => {
+        const hours = Math.floor(requiredHours);
+        const minutes = (requiredHours % 1) * 60;
+        const timeString = `${hours > 0 ? `${hours}h` : ""}${minutes > 0 ? `${minutes}m` : ""}`.trim() || "0m";
+        return `<li>${actor.trainer?.name ?? "No Trainer"}'s ${actor.name} (requires ${timeString})</li>`;
+      }).join("");
 
-        return `<p>The following actors won't receive full Pokémon Center benefits:</p><ul>${warningList}</ul>`;
+      return `<p>The following actors won't receive full Pokémon Center benefits:</p><ul>${warningList}</ul>`;
     };
 
     const result = await DialogV2.prompt({
-        window: { title: "Rest" },
-        content: dialogHTML,
-        ok: {
-            label: "Rest",
-            callback: (event, button) => {
-                const form = button.closest("form");
-                const formData = new FormData(form);
-                return {
-                    hours: Number(formData.get("hours")),
-                    pokemonCenter: formData.get("pokemonCenter") === "on",
-                }
-            }
-        },
-        cancel: { label: "Cancel" },
-        render: (event, app) => {
-            let html = app.element;
-          console.log("Rest dialog rendered", html);
-            const hoursInput = html.querySelector('input[name="hours"]');
-            const pokemonCenterInput = html.querySelector('input[name="pokemonCenter"]');
-            const timeLabel = html.querySelector('.time-label');
-            const warningDiv = html.querySelector('.poke-center-warning');
-
-            const updateDialog = () => {
-                const halfHours = Number(hoursInput.value) * 2;
-                const hours = Math.floor(halfHours / 2);
-                const minutes = (halfHours % 2) * 30;
-                timeLabel.textContent = `${hours > 0 ? `${hours} hour${hours > 1 ? "s" : ""}` : ""}${minutes > 0 ? ` ${minutes} minutes` : ""}`.trim() || "0 minutes";
-
-                if (pokemonCenterInput.checked) {
-                    warningDiv.innerHTML = getPokeCenterWarnings(halfHours / 2);
-                } else {
-                    warningDiv.innerHTML = "";
-                }
-            };
-
-            hoursInput.addEventListener("input", updateDialog);
-            pokemonCenterInput.addEventListener("change", updateDialog);
-            updateDialog();
+      window: { title: "Rest" },
+      content: dialogHTML,
+      ok: {
+        label: "Rest",
+        callback: (event, button) => {
+          const form = button.closest("form");
+          const formData = new FormData(form);
+          return {
+            hours: Number(formData.get("hours")),
+            pokemonCenter: formData.get("pokemonCenter") === "on",
+          }
         }
+      },
+      cancel: { label: "Cancel" },
+      render: (event, app) => {
+        let html = app.element;
+        console.log("Rest dialog rendered", html);
+        const hoursInput = html.querySelector('input[name="hours"]');
+        const pokemonCenterInput = html.querySelector('input[name="pokemonCenter"]');
+        const timeLabel = html.querySelector('.time-label');
+        const warningDiv = html.querySelector('.poke-center-warning');
+
+        const updateDialog = () => {
+          const halfHours = Number(hoursInput.value) * 2;
+          const hours = Math.floor(halfHours / 2);
+          const minutes = (halfHours % 2) * 30;
+          timeLabel.textContent = `${hours > 0 ? `${hours} hour${hours > 1 ? "s" : ""}` : ""}${minutes > 0 ? ` ${minutes} minutes` : ""}`.trim() || "0 minutes";
+
+          if (pokemonCenterInput.checked) {
+            warningDiv.innerHTML = getPokeCenterWarnings(halfHours / 2);
+          } else {
+            warningDiv.innerHTML = "";
+          }
+        };
+
+        hoursInput.addEventListener("input", updateDialog);
+        pokemonCenterInput.addEventListener("change", updateDialog);
+        updateDialog();
+      }
     });
 
     if (!result) return;
@@ -209,5 +212,9 @@ export class GMControlPanel extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #sessionEnd() {
     Hooks.callAll("ptu.sessionEnd");
+  }
+
+  static async #migrateDocuments() {
+    await migrateDocuments();
   }
 }

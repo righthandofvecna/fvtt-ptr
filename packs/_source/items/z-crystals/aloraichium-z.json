@@ -3,7 +3,7 @@
   "name": "Aloraichium Z",
   "type": "item",
   "_id": "0G80WuMQRWBDM7PZ",
-  "img": "https://assets.forge-vtt.com/6464e7dd7cb6da75187d728c/worlds/Pokemon%20The%20Chosen/Dream_Aloraichium_Z_Sprite.png",
+  "img": "systems/ptu/static/images/item_icons/Dream_Aloraichium_Z_Sprite.png",
   "system": {
     "origin": "",
     "effect": "@Embed[Compendium.ptu.moves.Item.k2JKIlehFnlz2KvA]",

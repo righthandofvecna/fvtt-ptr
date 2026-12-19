@@ -5,6 +5,7 @@
 @import "firefox.less";
 @import "colors.less";
 @import "test-suite.less";
+@import "document-migration.less";
 
 
 * {
@@ -1720,6 +1721,15 @@ a.content-link {
 			.fa-times-circle {
 				color: #c62828;
 			}
+			&.double-strike {
+				.hit, .crit {
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					justify-content: center;
+					gap: 2px;
+				}
+			}
 		}
 		.applicators {
 			flex: 0 0 45%;
@@ -2352,6 +2362,165 @@ a.content-link {
         font-size: 0.8em;
         color: var(--color-text-light-7, #888);
         margin-top: 4px;
+    }
+}
+
+// Class summary enricher
+.class-summary-enricher {
+    margin: 8px 0;
+
+    .class-summary-header {
+        margin-bottom: 10px;
+    }
+
+    .class-summary-title {
+        margin: 0 0 4px;
+        padding-bottom: 2px;
+        font-size: 1.5em;
+        font-weight: 700;
+        border-bottom: 2px solid var(--color-border-light-2, rgba(128, 128, 128, 0.45));
+    }
+
+    .automation-text {
+        font-size: 0.8em;
+        opacity: 0.75;
+        margin: 0;
+    }
+
+    .auto-pct { font-weight: bold; color: inherit; }
+    .auto-good { color: var(--color-level-expert, #2e7d32); }
+    .auto-needs { color: var(--color-level-novice, #c62828); }
+
+    // Individual PTU-style feature entry
+    .class-feature-entry {
+        margin: 12px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.25));
+
+        &:first-of-type {
+            margin-top: 6px;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        &.class-feat-entry {
+            margin-top: 8px;
+            padding: 2px 0 2px 10px;
+            border-top: none;
+            border-left: 3px solid var(--color-border-light-2, rgba(128, 128, 128, 0.45));
+        }
+
+        .feature-head-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+
+        .feature-name {
+            margin: 0;
+            padding: 0;
+            border: none;
+            flex: 1;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        h3.feature-name { font-size: 1.15em; }
+        h4.feature-name { font-size: 1.08em; }
+
+        a.feature-name-link {
+            background: none;
+            border: none;
+            padding: 0;
+            color: inherit;
+            font-weight: inherit;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+                text-shadow: none;
+            }
+        }
+
+        .auto-badge {
+            font-size: 0.75em;
+            opacity: 0.65;
+            flex-shrink: 0;
+        }
+
+        // Tight metadata stack: [Tags], Prerequisites, Frequency – Action
+        .feature-meta {
+            margin: 0 0 6px;
+            line-height: 1.35;
+
+            p {
+                margin: 0;
+            }
+        }
+
+        .feature-tags {
+            font-size: 0.92em;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .feature-prereqs {
+            font-size: 0.95em;
+        }
+
+        .feature-frequency {
+            font-size: 0.95em;
+            font-weight: 700;
+        }
+
+        .feature-desc {
+            font-size: 0.95em;
+            line-height: 1.45;
+
+            p {
+                margin: 0 0 0.4em;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
+            ul.feature-bullets {
+                margin: 0.25em 0 0.4em;
+                padding-left: 1.35em;
+                list-style: none;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                li {
+                    position: relative;
+                    margin: 0.2em 0;
+
+                    &::before {
+                        content: "»";
+                        position: absolute;
+                        left: -1em;
+                        font-weight: 700;
+                        opacity: 0.7;
+                    }
+                }
+            }
+        }
+    }
+
+    .class-features-section {
+        margin-top: 16px;
+    }
+
+    .class-features-section-title {
+        font-size: 1.15em;
+        font-weight: 700;
+        margin: 0 0 8px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid var(--color-border-light-2, rgba(128, 128, 128, 0.4));
     }
 }
 

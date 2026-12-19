@@ -44,9 +44,9 @@ export const AutoRecovery = {
       const autoRecovery = game.settings.get("ptu", "automation.autoRecovery")
       if (autoRecovery === "none") return;
       const confirmed = autoRecovery === "auto" || await foundry.applications.api.DialogV2.confirm({
-          window: { title: "End Scene?" },
-          content: "<p>End the scene for all actors, triggering end-of-scene recovery?</p>",
-          rejectClose: false,
+        window: { title: "End Scene?" },
+        content: "<p>End the scene for all actors, triggering end-of-scene recovery?</p>",
+        rejectClose: false,
       });
       if (!confirmed) return;
       await game.ptu.lifecycle.onSceneEnd();
@@ -57,9 +57,9 @@ export const AutoRecovery = {
       const autoRecovery = game.settings.get("ptu", "automation.autoRecovery")
       if (autoRecovery === "none") return;
       const confirmed = autoRecovery === "auto" || await foundry.applications.api.DialogV2.confirm({
-          window: { title: "End Day?" },
-          content: "<p>Switch to a new day for all actors, triggering end-of-day recovery?</p>",
-          rejectClose: false,
+        window: { title: "End Day?" },
+        content: "<p>Switch to a new day for all actors, triggering end-of-day recovery?</p>",
+        rejectClose: false,
       });
       if (!confirmed) return;
       await game.ptu.lifecycle.onDayEnd();

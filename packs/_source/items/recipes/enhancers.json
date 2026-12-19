@@ -1,0 +1,45 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Enhancers",
+  "type": "recipe",
+  "_id": "ZYa0AhKfQ4R7PfxC",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You can create any @CompSearch[Items keywords=X-Item]{X-Item}, @UUID[Compendium.ptu.items.Item.GRNFFXDGwgfFxqeh]{Dire Hit}, or @UUID[Compendium.ptu.items.Item.eAgBzYWiZUMOqWwb]{Guard Spec}.",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "enhancers",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Researcher",
+      "Chemist"
+    ],
+    "category": "Pokémon Item",
+    "cost": "100",
+    "craftingCheck": "",
+    "result": "X-Item, Dire HIt, or Guard Spec",
+    "ingredients": [],
+    "prerequisites": [
+      "Chemist"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

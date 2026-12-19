@@ -57,12 +57,17 @@
   },
   "_id": "PF8l9ZktxlX86Gz0",
   "effects": [],
-  "folder": null,
   "sort": 4600000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "Similar to Hazard Immunity, no automation needed until hazardous environs become automated -WW",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

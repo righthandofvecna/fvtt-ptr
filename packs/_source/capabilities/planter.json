@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon with the Planter Capability can act as a Portable Grower, holding one plant at a time. Pokémon with this Capability may be limited in what they can grow. In these cases, they will have parentheses on their Planter Capability denoting what they can grow. For example, Planter (Berries) would allow the Pokémon to grow Berry plants only.",
+    "effect": "Pokémon with the Planter Capability can act as a @UUID[Compendium.ptu.items.Item.Ha575GtmNZhUrjT5]{Portable Grower}, holding one plant at a time. Pokémon with this Capability may be limited in what they can grow. In these cases, they will have parentheses on their Planter Capability denoting what they can grow. For example, Planter (Berries) would allow the Pokémon to grow Berry plants only.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,9 +27,11 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Producer"
+    ],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -57,12 +59,17 @@
   },
   "_id": "YqHfwitF4fSQwn1s",
   "effects": [],
-  "folder": null,
   "sort": 6600000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

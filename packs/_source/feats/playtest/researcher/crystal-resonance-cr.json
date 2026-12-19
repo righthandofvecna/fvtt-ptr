@@ -2,9 +2,22 @@
   "name": "Crystal Resonance",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: You roll an additional 3d6 when determining how many Shards you find when Dowsing. Additionally, while you have a Shard in your Main Hand and/or Off-Hand, you gain one of the following benefits, depending on the color of the Shard(s):\n- Red: You gain a +5 damage bonus with Special Attacks.\n- Orange: You gain a +5 damage bonus with Physical Attacks.\n- Yellow: You gain 5 DR against Physical Attacks.\n- Green: Your Initiative is increased by +5.\n- Blue: You gain 5 DR against Special Attacks.\n- Violet: You gain +2 Evasion against Status-Class Attacks.",
+    "effect": "Effect: You roll an additional 3d6 when determining how many Shards you find when Dowsing. Additionally, while you have a Shard in your Main Hand and/or Off-Hand, you gain one of the following benefits, depending on the color of the Shard(s):\n- Red: You gain a +5 damage bonus with Special Attacks.\n- Orange: You gain a +5 damage bonus with Physical Attacks.\n- Yellow: You gain 5 DR against Physical Attacks.\n- Green: Your Initiative is increased by +5.\n- Blue: You gain 5 DR against Special Attacks.\n- Violet: You gain +2 Evasion against Status-Class Attacks.\nRecipes - @UUID[Compendium.ptu.items.Item.skoYxrZiRAA4Q2Is]{Focus Gem}, @UUID[Compendium.ptu.items.Item.XjlMtb8swpPku2yk]{Chakra Crystal}",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.skoYxrZiRAA4Q2Is"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.items.Item.XjlMtb8swpPku2yk"
+      }
+    ],
     "enabled": true,
     "slug": "crystal-resonance-cr",
     "contentSet": "class-rework",

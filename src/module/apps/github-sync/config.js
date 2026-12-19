@@ -21,7 +21,7 @@
  *   `{ move: "ptu.moves", ability: "ptu.abilities" }`.
  *   Only document types present here can be committed.
  *
- * OPTIONAL — integration hooks
+ * OPTIONAL: integration hooks
  * @property {string} [identitySettingKey]
  *   Client-scoped setting key used to cache the user's identity token.
  *   Defaults to "github-identity". Registered automatically by
@@ -37,7 +37,7 @@
  *   Value sent as the `X-Powered-By` HTTP header. Defaults to
  *   `"FoundryVTT {systemId}"`.
  *
- * OPTIONAL — system-specific callbacks
+ * OPTIONAL: system-specific callbacks
  * @property {(item: object, packItem: object) => boolean} [blockedItems]
  *   Return `true` to prevent a specific item from being committed. Use this
  *   for system-specific exclusion rules (e.g. PTR2e's Core Afflictions).
@@ -95,25 +95,25 @@ function slugify(name) {
  * @returns {Required<GithubSyncConfig>}
  */
 function createGithubSyncConfig(options) {
-    if (!options.systemId) throw new Error("GithubSync: systemId is required");
-    if (!options.apiUrl) throw new Error("GithubSync: apiUrl is required");
-    if (!options.documentTypes) throw new Error("GithubSync: documentTypes is required");
+  if (!options.systemId) throw new Error("GithubSync: systemId is required");
+  if (!options.apiUrl) throw new Error("GithubSync: apiUrl is required");
+  if (!options.documentTypes) throw new Error("GithubSync: documentTypes is required");
 
-    return {
-        identitySettingKey: "github-identity",
-        devModeSettingKey: null, // null = register own "github-dev-mode"
-        templatePath: `systems/${options.systemId}/static/templates/apps/github-sync.hbs`,
-        poweredByHeader: `FoundryVTT ${options.systemId}`,
-        blockedItems: () => false,
-        diffCleanup: (diff) => diff,
-        mergeCleanup: (data) => data,
-        validateDocument: () => ({ valid: true, errors: [], warnings: [] }),
-        getReferencedDocuments: () => [],
-        transform: (data) => data,
-        slugify,
-        getItemSlug: (item) => item.system?.slug ?? null,
-        ...options,
-    };
+  return {
+    identitySettingKey: "github-identity",
+    devModeSettingKey: null, // null = register own "github-dev-mode"
+    templatePath: `systems/${options.systemId}/static/templates/apps/github-sync.hbs`,
+    poweredByHeader: `FoundryVTT ${options.systemId}`,
+    blockedItems: () => false,
+    diffCleanup: (diff) => diff,
+    mergeCleanup: (data) => data,
+    validateDocument: () => ({ valid: true, errors: [], warnings: [] }),
+    getReferencedDocuments: () => [],
+    transform: (data) => data,
+    slugify,
+    getItemSlug: (item) => item.system?.slug ?? null,
+    ...options,
+  };
 }
 
 export { createGithubSyncConfig };

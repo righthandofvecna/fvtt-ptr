@@ -1,0 +1,44 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Incense Maker",
+  "type": "recipe",
+  "_id": "ZI1dHaEMa1QBGl5Q",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "You can create @UUID[Compendium.ptu.items.Item.QTGHP70R6HB5w6YL]{Lax Incense} for @Poke[1000], @UUID[Compendium.ptu.items.Item.ckQ8TcdPzRlOZq2O]{Luck Incense} for @Poke[900], and @UUID[Compendium.ptu.items.Item.YUMXPQyow8nKJcrE]{Full Incense} for @Poke[450]. ",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "incense-maker",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Fashionista"
+    ],
+    "category": "Pokémon Item",
+    "cost": "1000, 900, 450",
+    "craftingCheck": "",
+    "result": "Lax Incense, Luck Incense, or Full Incense",
+    "ingredients": [],
+    "prerequisites": [
+      "Parfumier"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

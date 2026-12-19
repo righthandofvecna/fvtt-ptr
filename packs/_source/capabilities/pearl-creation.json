@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "When a Pokémon with this Capability Evolves, it loses this Capability and creates a Pink Pearl Held Item.",
+    "effect": "When a Pokémon with this Capability Evolves, it loses this Capability and creates a @UUID[Compendium.ptu.items.Item.Vi8Xv56BQkGvoo9o]{Pink Pearl} Held Item.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,9 +27,11 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Producer"
+    ],
     "frequency": {
-      "type": "at-will",
+      "type": "static",
       "max": 0,
       "custom": "",
       "modifiers": {
@@ -57,12 +59,17 @@
   },
   "_id": "iSA0Ve00VFKmlrSD",
   "effects": [],
-  "folder": null,
   "sort": 8800000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

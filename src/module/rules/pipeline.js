@@ -1,4 +1,4 @@
-import { extractApplyEffects, extractReminders, extractWeatherBoundEffects } from "./helpers.js";
+import { dispatchReminders, extractApplyEffects, extractWeatherBoundEffects } from "./helpers.js";
 import { sendPendingWeatherMessage, computeWeatherMode } from "../message/weather-apply.js";
 
 /**
@@ -10,22 +10,22 @@ import { sendPendingWeatherMessage, computeWeatherMode } from "../message/weathe
  * @returns {string[]}
  */
 function buildOutcomeOptions(outcome) {
-    const opts = [];
-    switch (outcome) {
-        case "crit-hit":
-            opts.push("attack:outcome:crit-hit");
-            // fall through
-        case "hit":
-            opts.push("attack:outcome:hit");
-            break;
-        case "crit-miss":
-            opts.push("attack:outcome:crit-miss");
-            // fall through
-        case "miss":
-            opts.push("attack:outcome:miss");
-            break;
-    }
-    return opts;
+  const opts = [];
+  switch (outcome) {
+    case "crit-hit":
+      opts.push("attack:outcome:crit-hit");
+      // fall through
+    case "hit":
+      opts.push("attack:outcome:hit");
+      break;
+    case "crit-miss":
+      opts.push("attack:outcome:crit-miss");
+      // fall through
+    case "miss":
+      opts.push("attack:outcome:miss");
+      break;
+  }
+  return opts;
 }
 
 /**
@@ -37,20 +37,20 @@ function buildOutcomeOptions(outcome) {
  * @returns {string[]}
  */
 function buildItemDomains(item, suffix) {
-    if (!item) return [];
-    const domains = [];
-    if (item.id) domains.push(`${item.id}-${suffix}`);
-    if (item.slug) domains.push(`${item.slug}-${suffix}`);
-    if (item.type === "move") {
-        if (item.system.category) {
-            domains.push(`${item.system.category.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
-        }
-        if (item.system.type) {
-            domains.push(`${item.system.type.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
-        }
-        domains.push(`${item.system.frequency?.type ?? "at-will"}-${suffix}`);
+  if (!item) return [];
+  const domains = [];
+  if (item.id) domains.push(`${item.id}-${suffix}`);
+  if (item.slug) domains.push(`${item.slug}-${suffix}`);
+  if (item.type === "move") {
+    if (item.system.category) {
+      domains.push(`${item.system.category.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
     }
-    return domains;
+    if (item.system.type) {
+      domains.push(`${item.system.type.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
+    }
+    domains.push(`${item.system.frequency?.type ?? "at-will"}-${suffix}`);
+  }
+  return domains;
 }
 
 /**
@@ -61,11 +61,11 @@ function buildItemDomains(item, suffix) {
  * @param {string}   groupId
  */
 function stampLinkedGroup(effects, groupId) {
-    for (const e of effects) {
-        if (foundry.utils.getProperty(e, "flags.ptu.linked")) {
-            foundry.utils.setProperty(e, "flags.ptu.linkedGroup", groupId);
-        }
+  for (const e of effects) {
+    if (foundry.utils.getProperty(e, "flags.ptu.linked")) {
+      foundry.utils.setProperty(e, "flags.ptu.linkedGroup", groupId);
     }
+  }
 }
 
 /**
@@ -76,17 +76,17 @@ function stampLinkedGroup(effects, groupId) {
  * @param {object[]} effects  Array of item data objects.
  */
 async function createEffectsAndNotify(actor, effects) {
-    const newItems = await actor.createEmbeddedDocuments("Item", effects);
-    if (newItems.length > 0) {
-        await ChatMessage.create({
-            content: await foundry.applications.handlebars.renderTemplate(
-                "systems/ptu/static/templates/chat/damage/effects-applied.hbs",
-                { target: actor, effects: newItems }
-            ),
-            speaker: ChatMessage.getSpeaker({ actor }),
-            whisper: ChatMessage.getWhisperRecipients("GM"),
-        });
-    }
+  const newItems = await actor.createEmbeddedDocuments("Item", effects);
+  if (newItems.length > 0) {
+    await ChatMessage.create({
+      content: await foundry.applications.handlebars.renderTemplate(
+        "systems/ptu/static/templates/chat/damage/effects-applied.hbs",
+        { target: actor, effects: newItems }
+      ),
+      speaker: ChatMessage.getSpeaker({ actor }),
+      whisper: ChatMessage.getWhisperRecipients("GM"),
+    });
+  }
 }
 
 /**
@@ -94,7 +94,7 @@ async function createEffectsAndNotify(actor, effects) {
  *
  * This is the single authoritative place for post-attack effect logic. Adding a new
  * cross-cutting concern (new roll options, new synthetic types) only requires editing
- * this function — both the status-move path (attack.js) and the damaging-move path
+ * this function. Both the status-move path (attack.js) and the damaging-move path
  * (damage.js) call it.
  *
  * What this function does per call:
@@ -119,144 +119,116 @@ async function createEffectsAndNotify(actor, effects) {
  * @param {string}   [params.linkedGroupId]    Shared ID for linked-effect grouping; auto-generated if omitted.
  */
 async function applyPostAttackEffects({
-    origin,
-    item,
-    targets,
-    targetDomains,
-    originDomains,
-    messageOptions,
-    roll,
-    linkedGroupId,
+  origin,
+  item,
+  targets,
+  targetDomains,
+  originDomains,
+  messageOptions,
+  roll,
+  linkedGroupId,
 }) {
-    linkedGroupId ??= foundry.utils.randomID();
-    const optionsAddedByTargets = {};
+  linkedGroupId ??= foundry.utils.randomID();
+  const optionsAddedByTargets = {};
 
 
 
-    // ── Per-target effects ──────────────────────────────────────────────────
-    for (const { actor, createOn, outcome } of targets) {
-        if (!actor) continue;
+  // Per-target effects
+  for (const { actor, createOn, outcome } of targets) {
+    if (!actor) continue;
 
 
-        const outcomeOptions = buildOutcomeOptions(outcome);
-        for (const o of outcomeOptions) optionsAddedByTargets[o] = true;
-        const targetOptions = [...messageOptions, ...outcomeOptions];
+    const outcomeOptions = buildOutcomeOptions(outcome);
+    for (const o of outcomeOptions) optionsAddedByTargets[o] = true;
+    const targetOptions = [...messageOptions, ...outcomeOptions];
 
-        // ApplyEffect (target side)
-        const effects = await extractApplyEffects({
-                affects: "target",
-                origin,
-                target: actor,
-                item,
-                domains: targetDomains,
-                options: targetOptions,
-                roll,
-            });
-        // Stamp the origin actor UUID so rule elements on the effect can reference who applied it
-        for (const e of effects) {
-            foundry.utils.setProperty(e, "flags.ptu.originActorUUID", origin.uuid);
-        }
-        stampLinkedGroup(effects, linkedGroupId);
-        if (effects.length > 0) await createEffectsAndNotify(createOn ?? actor, effects);
-
-        // Reminder (target side)
-        try {
-            const reminders = (await extractReminders({
-                affects: "target",
-                origin,
-                target: actor,
-                item,
-                domains: targetDomains,
-                options: targetOptions,
-                roll,
-            })).filter(Boolean);
-            const seenIds = new Set();
-            const seenTemplates = new Set();
-            for (const { template, content, speaker, whisper, flags } of reminders) {
-                const reminderId = flags?.ptu?.reminder?.id;
-                if (reminderId && seenIds.has(reminderId)) continue;
-                if (template && seenTemplates.has(template)) continue;
-                if (reminderId) seenIds.add(reminderId);
-                if (template) seenTemplates.add(template);
-                await ChatMessage.create({ content, speaker, whisper, flags });
-            }
-        } catch (err) {
-            console.error("PTU | Failed to create target reminder messages:", err);
-        }
+    // ApplyEffect (target side)
+    const effects = await extractApplyEffects({
+      affects: "target",
+      origin,
+      target: actor,
+      item,
+      domains: targetDomains,
+      options: targetOptions,
+      roll,
+    });
+    // Stamp the origin actor UUID so rule elements on the effect can reference who applied it
+    for (const e of effects) {
+      foundry.utils.setProperty(e, "flags.ptu.originActorUUID", origin.uuid);
     }
+    stampLinkedGroup(effects, linkedGroupId);
+    if (effects.length > 0) await createEffectsAndNotify(createOn ?? actor, effects);
 
-    // ── Origin-side effects ─────────────────────────────────────────────────
-    // Merge all outcome options seen across targets so the origin can react to any of them.
-    const originOptions = [...messageOptions, ...Object.keys(optionsAddedByTargets)];
+    // Reminder (target side)
+    await dispatchReminders({
+      affects: "target",
+      origin,
+      target: actor,
+      item,
+      domains: targetDomains,
+      options: targetOptions,
+      roll,
+    });
+  }
 
-    const originEffects = await extractApplyEffects({
-            affects: "origin",
-            origin,
-            target: origin,
-            item,
-            domains: originDomains,
-            options: originOptions,
-            roll,
-        });
-    stampLinkedGroup(originEffects, linkedGroupId);
-    if (originEffects.length > 0) await createEffectsAndNotify(origin, originEffects);
+  // Origin-side effects
+  // Merge all outcome options seen across targets so the origin can react to any of them.
+  const originOptions = [...messageOptions, ...Object.keys(optionsAddedByTargets)];
 
-    // Reminder (origin side)
-    try {
-        const reminders = (await extractReminders({
-            affects: "origin",
-            origin,
-            target: targets[0]?.actor ?? origin,
-            item,
-            domains: originDomains,
-            options: originOptions,
-            roll,
-        })).filter(Boolean);
-        const seenIds = new Set();
-        const seenTemplates = new Set();
-        for (const { template, content, speaker, whisper, flags } of reminders) {
-            const reminderId = flags?.ptu?.reminder?.id;
-            if (reminderId && seenIds.has(reminderId)) continue;
-            if (template && seenTemplates.has(template)) continue;
-            if (reminderId) seenIds.add(reminderId);
-            if (template) seenTemplates.add(template);
-            await ChatMessage.create({ content, speaker, whisper, flags });
+  const originEffects = await extractApplyEffects({
+    affects: "origin",
+    origin,
+    target: origin,
+    item,
+    domains: originDomains,
+    options: originOptions,
+    roll,
+  });
+  stampLinkedGroup(originEffects, linkedGroupId);
+  if (originEffects.length > 0) await createEffectsAndNotify(origin, originEffects);
+
+  // Reminder (origin side)
+  await dispatchReminders({
+    affects: "origin",
+    origin,
+    target: targets[0]?.actor ?? origin,
+    item,
+    domains: originDomains,
+    options: originOptions,
+    roll,
+  });
+
+  // Weather-bound effects (allies, enemies, and all)
+  try {
+    const weatherEffects = await extractWeatherBoundEffects({
+      origin,
+      item,
+      domains: originDomains,
+      options: originOptions,
+      roll,
+    });
+    if (weatherEffects.length > 0) {
+      if (game.user.isGM) {
+        // Apply directly without an intermediate chat card.
+        // onChange on the settings fires updateGameState → applyWeatherEffectsToActors.
+        const { Weather } = await import("../apps/weather.js");
+        for (const { effectData, affects } of weatherEffects) {
+          const mode = computeWeatherMode(affects, origin.system.alliance);
+          await Weather.addEffect(effectData, { mode, originActorUUID: origin.uuid });
         }
-    } catch (err) {
-        console.error("PTU | Failed to create origin reminder messages:", err);
+      } else {
+        await sendPendingWeatherMessage({ origin, pendingEffects: weatherEffects });
+      }
     }
-
-    // ── Weather-bound effects (allies / enemies / all) ───────────────────────
-    try {
-        const weatherEffects = await extractWeatherBoundEffects({
-            origin,
-            item,
-            domains: originDomains,
-            options: originOptions,
-            roll,
-        });
-        if (weatherEffects.length > 0) {
-            if (game.user.isGM) {
-                // Apply directly without an intermediate chat card.
-                // onChange on the settings fires updateGameState → applyWeatherEffectsToActors.
-                const { Weather } = await import("../apps/weather.js");
-                for (const { effectData, affects } of weatherEffects) {
-                    const mode = computeWeatherMode(affects, origin.system.alliance);
-                    await Weather.addEffect(effectData, { mode, originActorUUID: origin.uuid });
-                }
-            } else {
-                await sendPendingWeatherMessage({ origin, pendingEffects: weatherEffects });
-            }
-        }
-    } catch (err) {
-        console.error("PTU | Failed to extract/send weather-bound effects:", err);
-    }
+  } catch (err) {
+    console.error("PTU | Failed to extract/send weather-bound effects:", err);
+  }
 }
 
 export {
-    buildOutcomeOptions,
-    buildItemDomains,
-    stampLinkedGroup,
-    createEffectsAndNotify,
-    applyPostAttackEffects,
+  buildOutcomeOptions,
+  buildItemDomains,
+  stampLinkedGroup,
+  createEffectsAndNotify,
+  applyPostAttackEffects,
 };

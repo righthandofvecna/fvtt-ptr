@@ -27,6 +27,7 @@ import { MacroLinkContext } from "./macro-link-context.js";
 import { LinkedEffects } from "./linked-effects.js";
 import { ConditionalContentEnricher } from "./conditional-enricher.js";
 import { TrainerProgressionEnricher } from "./trainer-progression-enricher.js";
+import { ClassSummaryEnricher } from "./class-summary-enricher.js";
 import { Tooltips } from "./tooltips.js";
 import { MathEnricher } from "./math-enricher.js";
 import { AutoRecovery } from "./auto-recovery.js";
@@ -34,44 +35,45 @@ import { EffectTrackerHooks } from "./effect-tracker-hooks.js";
 import { SessionTrackerHooks } from "./session-tracker-hooks.js";
 
 export const PtuHooks = {
-    listen() {
-        const listeners = [
-            // Add your listeners here
-            DefineCustomElements,
-            Init,
-            ActorButtons,
-            RenderTokenHUD,
-            DropCanvasData,
-            ItemPilesHooks,
-            Ready,
-            DeleteToken,
-            AutocompleteInlinePropertiesSetup,
-            GetSceneControlButtons,
-            CompendiumBrowserInlineEnricher,
-            ItemListerInlineEnricher,
-            TagifySheets,
-            PokeDollarEnricher,
-            RenderChatMessage,
-            TrainerPokemonSync,
-            AdvancementPending,
-            HomebrewConfigSettings,
-            GMControlPanelHook,
-            QuickInsertCompat,
-            ChatContextMenu,
-            Keywords,
-            LowHpReminder,
-            WeatherHooks,
-            MassApplyEffectHooks,
-            MacroLinkContext,
-            LinkedEffects,
-            ConditionalContentEnricher,
-            TrainerProgressionEnricher,
-            Tooltips,
-            MathEnricher,
-            AutoRecovery,
-            EffectTrackerHooks,
-            SessionTrackerHooks,
-        ]
-        for(const listener of listeners) listener.listen();
-    }
+  listen() {
+    const listeners = [
+      // Add your listeners here
+      DefineCustomElements,
+      Init,
+      ActorButtons,
+      RenderTokenHUD,
+      DropCanvasData,
+      ItemPilesHooks,
+      Ready,
+      DeleteToken,
+      AutocompleteInlinePropertiesSetup,
+      GetSceneControlButtons,
+      CompendiumBrowserInlineEnricher,
+      ItemListerInlineEnricher,
+      TagifySheets,
+      PokeDollarEnricher,
+      RenderChatMessage,
+      TrainerPokemonSync,
+      AdvancementPending,
+      HomebrewConfigSettings,
+      GMControlPanelHook,
+      QuickInsertCompat,
+      ChatContextMenu,
+      Keywords,
+      LowHpReminder,
+      WeatherHooks,
+      MassApplyEffectHooks,
+      MacroLinkContext,
+      LinkedEffects,
+      ConditionalContentEnricher,
+      TrainerProgressionEnricher,
+      ClassSummaryEnricher,
+      Tooltips,
+      MathEnricher,
+      AutoRecovery,
+      EffectTrackerHooks,
+      SessionTrackerHooks,
+    ]
+    for(const listener of listeners) listener.listen();
+  }
 }

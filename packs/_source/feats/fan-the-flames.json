@@ -74,15 +74,19 @@
   },
   "flags": {
     "ptu": {
-      "prereqBackup": "Brightest Flame, Type-Linked Skill at Master"
+      "prereqBackup": "Brightest Flame, Type-Linked Skill at Master",
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.4.3.62",
     "coreVersion": "14.371",
     "createdTime": 1683368078927,
-    "modifiedTime": 1797210808243,
+    "modifiedTime": 1797311636528,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

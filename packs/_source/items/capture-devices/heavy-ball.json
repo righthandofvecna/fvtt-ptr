@@ -2,7 +2,7 @@
   "name": "Heavy Ball",
   "system": {
     "origin": "",
-    "effect": "-5 Modifier for each Weight Class the target is above 1.",
+    "effect": "-5 Modifier for each Weight Class the target is above 1.\nCraftable with @UUID[Compendium.ptu.edges.Item.83SDkFFlZImPrJUe]{Apricorn Balls} and a @UUID[Compendium.ptu.items.Item.AOpwLlhEyyupgxoQ]{Black Apricorn}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -26,7 +26,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Poke Ball"
+      "Poke Ball",
+      "Apricorn Balls"
     ],
     "frequency": {
       "type": "at-will",
@@ -54,7 +55,7 @@
     },
     "leagueLegal": false,
     "quantity": "1",
-    "category": "",
+    "category": "PokeBalls",
     "cost": "800",
     "consumable": "0",
     "modifier": null,
