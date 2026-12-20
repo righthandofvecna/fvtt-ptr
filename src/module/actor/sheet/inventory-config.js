@@ -1,6 +1,6 @@
 const DEFAULT_COLUMNS = {
   one: ["Key", "Medical", "Misc"],
-  two: ["Pokemon Items", "PokeBalls", "TMs", "Money"],
+  two: ["Money", "Pokemon Items", "PokeBalls", "TMs"],
 };
 
 const DEFAULT_CATEGORIES = [
