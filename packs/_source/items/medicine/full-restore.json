@@ -2,7 +2,7 @@
   "name": "Full Restore",
   "system": {
     "origin": "",
-    "effect": "Heals a Pokémon for 80 Hit Points and cures any @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.OrrT285900adyGby]{Status Afflictions}.",
+    "effect": "Fully heals a Pokémon's Hit Points and cures any @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.OrrT285900adyGby]{Status Afflictions}.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -79,10 +79,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1683368863216,
-    "modifiedTime": 1797210810122,
+    "modifiedTime": 1797786297890,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
