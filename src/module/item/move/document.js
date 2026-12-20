@@ -58,6 +58,10 @@ class PTUMove extends PTUItem {
     return true;
   }
 
+  get isTenStrike() {
+    return (!!this.rollOptions.item["move:range:ten-strike"]) || (!!this.rollOptions.item["move:ten-strike"]);
+  }
+
   get isFiveStrike() {
     return (!!this.rollOptions.item["move:range:five-strike"]) || (!!this.rollOptions.item["move:five-strike"]);
   }

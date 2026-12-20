@@ -84,6 +84,7 @@ class DamageRoll extends foundry.dice.Roll {
       crit: this.options.crit ?? options.crit ?? false,
       persistenceFormula: this.options.persistenceFormula ?? options.persistenceFormula ?? null,
       fiveStrike: this.options.fiveStrikeAmount ?? options.fiveStrikeAmount ?? null,
+      tenStrike: this.options.tenStrikeAmount ?? options.tenStrikeAmount ?? null,
       doubleStrike: (() => {
         const doubleStrike = this.options.doubleStrike ?? options.doubleStrike ?? null;
         if (!doubleStrike) return null;

@@ -33,16 +33,20 @@ class PTUDamageCheck extends PTUDiceCheck {
     return this._isRangedAttack ??= this.selectors.includes("ranged-damage");
   }
 
+  get isTenStrike() {
+    return this.item?.isTenStrike ?? false;
+  }
+
   get isFiveStrike() {
-    return this.item?.isFiveStrike ?? false;
+    return (this.item?.isFiveStrike ?? false) && !this.isTenStrike;
   }
 
   get isTripleStrike() {
-    return (this.item?.isTripleStrike ?? false) && !this.isFiveStrike;
+    return (this.item?.isTripleStrike ?? false) && !this.isTenStrike && !this.isFiveStrike;
   }
 
   get isDoubleStrike() {
-    return (this.item?.isDoubleStrike ?? false) && !this.isFiveStrike && !this.isTripleStrike;
+    return (this.item?.isDoubleStrike ?? false) && !this.isTenStrike && !this.isFiveStrike && !this.isTripleStrike;
   }
 
   get isMultiStrike() {
@@ -255,7 +259,7 @@ class PTUDamageCheck extends PTUDiceCheck {
   async execute(context = { isReroll: false, title, type: "damage" }, callback) {
     const { isReroll, title, type } = context;
     const dice = await (async () => {
-      if (this.isFiveStrike) {
+      if (this.isTenStrike || this.isFiveStrike) {
         const baseDamageBase = this.item.damageBase?.isFormula
           ? (this._resolvedDbValue ?? 0)
           : this.item.damageBase.preStab;
@@ -264,6 +268,23 @@ class PTUDamageCheck extends PTUDiceCheck {
         const otherModifiers = this.damageBaseModifiers.filter(m => m.slug != "damage-base");
 
         const newBaseDb = await (async () => {
+          if (this.isTenStrike) {
+            const tenStrikeRoll = await new Roll("1d20").evaluate();
+            const total = tenStrikeRoll.total;
+            const hits = (()=>{
+              if (total <= 3) return total;
+              if (total <= 5) return 4;
+              if (total <= 8) return 5;
+              if (total <= 11) return 6;
+              if (total <= 14) return 7;
+              if (total <= 17) return 8;
+              if (total <= 19) return 9;
+              return 10;
+            })()
+            this.tenStrikeResult = hits;
+            return baseDamageBase * hits;
+          }
+
           const fiveStrikeRoll = await new Roll("1d8").evaluate();
           switch (fiveStrikeRoll.total) {
             case 1: {
@@ -385,6 +406,7 @@ class PTUDamageCheck extends PTUDiceCheck {
       outcomes: this.outcomes ?? {}
     }
     if (attack) options.attack = attack;
+    if (this.tenStrikeResult) options.tenStrikeAmount = this.tenStrikeResult;
     if (this.fiveStrikeResult) options.fiveStrikeAmount = this.fiveStrikeResult;
 
     const totalModifiersPart = this.statistic.totalModifier?.signedString() ?? "";
@@ -578,7 +600,9 @@ class PTUDamageCheck extends PTUDiceCheck {
       }
     }
 
-    const extraTags = this.fiveStrikeResult > 0 ? [`Five Strike x${this.fiveStrikeResult}`] : [];
+    const extraTags = [];
+    if (this.tenStrikeResult > 0) extraTags.push(`Ten Strike x${this.tenStrikeResult}`);
+    else if (this.fiveStrikeResult > 0) extraTags.push(`Five Strike x${this.fiveStrikeResult}`);
     if (this.isTripleStrike) extraTags.push("PTU.TripleStrike.Tag");
     else if (this.isDoubleStrike) extraTags.push("PTU.DoubleStrike.Tag");
     extraTags.push(...Object.entries(diceModifierParts).flatMap(([slug, mod]) => `${Handlebars.helpers.formatSlug(slug)} +${mod}`))
