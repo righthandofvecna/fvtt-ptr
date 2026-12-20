@@ -28,7 +28,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Innate"
     ],
     "frequency": {
       "type": "static",
@@ -62,14 +63,15 @@
   },
   "_id": "9zjck4oaiJmWAYV8",
   "effects": [],
-  "folder": null,
   "sort": 10000000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
