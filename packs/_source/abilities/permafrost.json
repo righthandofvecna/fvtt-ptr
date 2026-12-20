@@ -28,7 +28,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Weather"
+      "Weather",
+      "Defensive"
     ],
     "frequency": {
       "type": "static",
@@ -62,12 +63,17 @@
   },
   "_id": "Nl8X270WdWIxIMfj",
   "effects": [],
-  "folder": null,
   "sort": 21500000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

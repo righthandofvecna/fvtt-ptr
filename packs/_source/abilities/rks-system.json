@@ -28,7 +28,9 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Innate",
+      "Defensive"
     ],
     "frequency": {
       "type": "scene",
@@ -62,12 +64,18 @@
   },
   "_id": "mL5EiBArLa9Axac1",
   "effects": [],
-  "folder": null,
   "sort": 41700000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
