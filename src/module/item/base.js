@@ -167,10 +167,36 @@ class PTUItem extends Item {
     const thisCopy = foundry.utils.flattenObject(foundry.utils.deepClone(this.toObject()));
     const otherCopy = foundry.utils.flattenObject(foundry.utils.deepClone(otherItem.toObject()));
     // remove fields not in consideration
-    if (thisCopy["_id"] !== undefined) delete thisCopy["_id"];
-    if (otherCopy["_id"] !== undefined) delete otherCopy["_id"];
-    if (thisCopy["system.quantity"] !== undefined) delete thisCopy["system.quantity"];
-    if (otherCopy["system.quantity"] !== undefined) delete otherCopy["system.quantity"];
+    const ignoredKeys = [
+      "_id",
+      "sort",
+      "folder",
+      "ownership",
+      "_stats",
+      "system.quantity",
+      "system.category",
+      "flags.core.sourceId",
+      "flags.ptu.automationStatus",
+      "flags.ptu.devNote",
+      "flags.ptu.showInTokenPanel"
+    ];
+    const ignoreObjects = [
+      "_stats.",
+      "ownership.",
+      "system.schema.",
+      "system.source."
+    ]
+    for (const copy of [thisCopy, otherCopy]) {
+      for (const key of ignoredKeys) {
+        delete copy[key];
+      }
+      for (const key of Object.keys(copy)) {
+        if (ignoreObjects.some(prefix => key.startsWith(prefix))) {
+          delete copy[key];
+        }
+      }
+    }
+    console.log("comparing", { thisCopy, otherCopy })
     return foundry.utils.equals(thisCopy, otherCopy);
   }
 
