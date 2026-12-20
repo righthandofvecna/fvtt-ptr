@@ -6,7 +6,7 @@
             <span class="tag tag-transparent" data-slug="double-strike">{{doubleStrike.label}}</span>
             {{/if}}
             {{#if crit.hit}}
-            <span class="tag tag-transparent" data-slug="crit-double-mod">{{#if doubleStrike}}{{localize "PTU.DoubleStrike.CritTag"}}{{else}}Crit Doubles Base Modifier{{/if}}</span>
+            <span class="tag tag-transparent" data-slug="crit-double-mod">{{#if doubleStrike}}{{doubleStrike.critTag}}{{else}}Crit Doubles Base Modifier{{/if}}</span>
             {{/if}}
         </div>
     </span>

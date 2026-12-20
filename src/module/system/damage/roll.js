@@ -87,9 +87,12 @@ class DamageRoll extends foundry.dice.Roll {
       doubleStrike: (() => {
         const doubleStrike = this.options.doubleStrike ?? options.doubleStrike ?? null;
         if (!doubleStrike) return null;
+        const labelKey = doubleStrike.triple ? "PTU.TripleStrike.DamageLabel" : "PTU.DoubleStrike.DamageLabel";
+        const critTagKey = doubleStrike.triple ? "PTU.TripleStrike.CritTag" : "PTU.DoubleStrike.CritTag";
         return {
           ...doubleStrike,
-          label: game.i18n.format("PTU.DoubleStrike.DamageLabel", { hits: doubleStrike.hits, crits: doubleStrike.crits })
+          label: game.i18n.format(labelKey, { hits: doubleStrike.hits, crits: doubleStrike.crits }),
+          critTag: game.i18n.localize(critTagKey)
         };
       })(),
     }

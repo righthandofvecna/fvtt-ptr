@@ -66,6 +66,10 @@ class PTUMove extends PTUItem {
     return (!!this.rollOptions.item["move:range:double-strike"]) || (!!this.rollOptions.item["move:double-strike"]);
   }
 
+  get isTripleStrike() {
+    return (!!this.rollOptions.item["move:range:triple-strike"]) || (!!this.rollOptions.item["move:triple-strike"]);
+  }
+
   /**
      * Numeric DB value suitable for UI display; formula resolved with no target (using fallback defaults), STAB applied.
      * Returns null if undamaging or formula is unresolvable.

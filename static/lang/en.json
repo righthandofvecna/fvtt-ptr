@@ -872,6 +872,12 @@
       "CritTag": "Crit adds non-doubled Damage Base",
       "InvalidDoubledDamageBase": "Could not determine the doubled Damage Base for this Double Strike move."
     },
+    "TripleStrike": {
+      "Tag": "Triple Strike",
+      "DamageLabel": "Triple Strike: {hits} Hit(s), {crits} Crit(s)",
+      "CritTag": "Crit adds base Damage Base",
+      "InvalidTripledDamageBase": "Could not determine the multiplied Damage Base for this Triple Strike move."
+    },
     "ApplyButtons": {
       "Apply": "Apply Damage",
       "Full": "Full",

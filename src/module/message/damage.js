@@ -1,7 +1,12 @@
 import { extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
 import { applyPostAttackEffects, buildItemDomains } from "../rules/pipeline.js";
 import { DamageRoll } from "../system/damage/roll.js";
-import { combineStrikeOutcomes, doubleStrikeRollIndex, summarizeStrikes } from "../system/damage/double-strike.js";
+import {
+  combineStrikeOutcomes,
+  doubleStrikeRollIndex,
+  tripleStrikeRollIndex,
+  summarizeStrikes,
+} from "../system/damage/double-strike.js";
 import { ChatMessagePTU } from "./base.js";
 
 class DamageMessagePTU extends ChatMessagePTU {
@@ -12,10 +17,10 @@ class DamageMessagePTU extends ChatMessagePTU {
 
   async renderDamageHTML($html) {
     const outcomes = this.outcomes;
-    if (this.isDoubleStrike) this._renderDoubleStrikeRolls($html);
+    if (this.isMultiStrike) this._renderDoubleStrikeRolls($html);
     if (!outcomes) return await this._renderNoneTargetDamage($html);
 
-    if (!this.isDoubleStrike && Object.values(this.outcomes).some(o => o == "crit-hit")) {
+    if (!this.isMultiStrike && Object.values(this.outcomes).some(o => o == "crit-hit")) {
       const $el = $html.find(".dice-shadow.crit");
       if ($el.hasClass("hidden")) $el.removeClass("hidden");
     }
@@ -27,8 +32,16 @@ class DamageMessagePTU extends ChatMessagePTU {
     return !!this.flags?.ptu?.context?.doubleStrike;
   }
 
+  get isTripleStrike() {
+    return !!this.flags?.ptu?.context?.tripleStrike;
+  }
+
+  get isMultiStrike() {
+    return this.isDoubleStrike || this.isTripleStrike;
+  }
+
   /**
-     * Only show the Double Strike damage rolls that are relevant to the current (per-strike) target outcomes.
+     * Only show the Double/Triple Strike damage rolls that are relevant to the current (per-strike) target outcomes.
      */
   _renderDoubleStrikeRolls($html) {
     if (!this.outcomes) return $html;
@@ -38,7 +51,9 @@ class DamageMessagePTU extends ChatMessagePTU {
     const used = new Set();
     for (const target of targets) {
       const summary = summarizeStrikes(target.strikes, target.outcome);
-      if (summary.hits > 0) used.add(doubleStrikeRollIndex(summary));
+      if (summary.hits > 0) {
+        used.add(this.isTripleStrike ? tripleStrikeRollIndex(summary) : doubleStrikeRollIndex(summary));
+      }
     }
     if (used.size === 0) used.add(0);
 
@@ -263,9 +278,11 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
   for (const token of targets) {
     if (!token.actor) continue;
 
-    const rollIndex = message.flags.ptu.context?.doubleStrike
-      ? doubleStrikeRollIndex(summarizeStrikes(token.strikes, token.outcome))
-      : token.outcome == "crit-hit" ? 1 : 0;
+    const rollIndex = message.flags.ptu.context?.tripleStrike
+      ? tripleStrikeRollIndex(summarizeStrikes(token.strikes, token.outcome))
+      : message.flags.ptu.context?.doubleStrike
+        ? doubleStrikeRollIndex(summarizeStrikes(token.strikes, token.outcome))
+        : token.outcome == "crit-hit" ? 1 : 0;
 
     const roll = message.rolls.at(rollIndex);
     if (!(roll instanceof DamageRoll)) return ui.notifications.error(game.i18n.localize("PTU.Notifications.InvalidRoll"));
