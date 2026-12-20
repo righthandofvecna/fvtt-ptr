@@ -36,7 +36,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Defensive"
     ],
     "frequency": {
       "type": "static",
@@ -68,7 +69,6 @@
     "tutorSlotCost": 0
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "automationStatus": "completed",

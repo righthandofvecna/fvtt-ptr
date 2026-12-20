@@ -27,7 +27,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -60,7 +62,6 @@
   },
   "_id": "smpIrYidoCFRDCL2",
   "effects": [],
-  "folder": null,
   "sort": 48300000,
   "ownership": {
     "default": 0
