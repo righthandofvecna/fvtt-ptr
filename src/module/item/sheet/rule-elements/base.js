@@ -35,7 +35,7 @@ class RuleElementForm {
 
   updateItem(updates) {
     const rules = this.item.toObject().system.rules;
-    rules[this.index] = foundry.utils.mergeObject(this.rule, updates, { performDeletions: true });
+    rules[this.index] = foundry.utils.mergeObject(this.rule, updates, { applyOperators: true });
     this.item.update({ [`system.rules`]: rules });
   }
 

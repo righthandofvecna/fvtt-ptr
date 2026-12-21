@@ -6048,6 +6048,161 @@ a.content-link {
 		background: #bde7c0a6;
 		border-radius: 10px;
 	}
+	.party-breakdown {
+		.breakdown-body {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			padding: 8px;
+			border-radius: 10px;
+			background: #aed3a2a6;
+		}
+		.breakdown-clear {
+			flex-direction: row;
+			align-items: center;
+			gap: 6px;
+			font-size: 12px;
+			color: #215726;
+		}
+		.breakdown-row {
+			display: flex;
+			align-items: flex-start;
+			gap: 8px;
+		}
+		.breakdown-label {
+			flex: 0 0 112px;
+			font-size: 11px;
+			font-weight: 700;
+			color: #2c4a2d;
+			padding-top: 3px;
+			line-height: 1.2;
+		}
+		.breakdown-chips {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px;
+			flex: 1;
+		}
+		.type-pill {
+			--pill-color: var(--type-color-normal);
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			padding: 2px 7px 2px 3px;
+			border-radius: 999px;
+			font-size: 11px;
+			font-weight: 600;
+			line-height: 1.2;
+			color: #fff;
+			text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+			background: var(--pill-color);
+			border: 1px solid color-mix(in srgb, var(--pill-color) 70%, black);
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+			img {
+				width: 16px;
+				height: 16px;
+				border: none;
+				object-fit: contain;
+				border-radius: 50%;
+			}
+			.pill-count {
+				font-size: 9px;
+				padding: 1px 4px;
+				border-radius: 999px;
+				background: rgba(0, 0, 0, 0.35);
+				font-weight: 700;
+			}
+			&.all-weak {
+				outline: 2px solid #c92a2a;
+				outline-offset: 0;
+			}
+			&.type-bug { --pill-color: var(--type-color-bug); }
+			&.type-dark { --pill-color: var(--type-color-dark); }
+			&.type-dragon { --pill-color: var(--type-color-dragon); }
+			&.type-electric { --pill-color: var(--type-color-electric); color: #1f1f1f; text-shadow: none; }
+			&.type-fairy { --pill-color: var(--type-color-fairy); color: #1f1f1f; text-shadow: none; }
+			&.type-fighting { --pill-color: var(--type-color-fighting); }
+			&.type-fire { --pill-color: var(--type-color-fire); }
+			&.type-flying { --pill-color: var(--type-color-flying); }
+			&.type-ghost { --pill-color: var(--type-color-ghost); }
+			&.type-grass { --pill-color: var(--type-color-grass); }
+			&.type-ground { --pill-color: var(--type-color-ground); }
+			&.type-ice { --pill-color: var(--type-color-ice); color: #1f1f1f; text-shadow: none; }
+			&.type-normal { --pill-color: var(--type-color-normal); }
+			&.type-nuclear { --pill-color: var(--type-color-nuclear); color: #143114; text-shadow: none; }
+			&.type-poison { --pill-color: var(--type-color-poison); }
+			&.type-psychic { --pill-color: var(--type-color-psychic); }
+			&.type-rock { --pill-color: var(--type-color-rock); color: #1f1f1f; text-shadow: none; }
+			&.type-shadow { --pill-color: var(--type-color-shadow); }
+			&.type-steel { --pill-color: var(--type-color-steel); }
+			&.type-water { --pill-color: var(--type-color-water); }
+		}
+		.breakdown-pill.skew {
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+			padding: 2px 8px 2px 4px;
+			border-radius: 999px;
+			font-size: 11px;
+			font-weight: 600;
+			color: #fff;
+			text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+			border: 1px solid rgba(0, 0, 0, 0.25);
+			img {
+				width: 16px;
+				height: 16px;
+				border: none;
+				object-fit: contain;
+			}
+			&.physical {
+				background: linear-gradient(135deg, #d95d39, #a6341b);
+			}
+			&.special {
+				background: linear-gradient(135deg, #4b6cb7, #2b4170);
+			}
+		}
+		.breakdown-callout {
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+			padding: 2px 6px 2px 3px;
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.55);
+			border: 1px solid rgba(44, 74, 45, 0.22);
+			font-size: 11px;
+			cursor: pointer;
+			&:hover {
+				background: rgba(255, 255, 255, 0.78);
+			}
+			.callout-mon {
+				width: 22px;
+				height: 22px;
+				border: none;
+				object-fit: scale-down;
+			}
+			.callout-name {
+				font-weight: 600;
+				color: #1f3320;
+			}
+			.callout-missing {
+				display: inline-flex;
+				align-items: center;
+				gap: 3px;
+				font-size: 10px;
+				font-weight: 600;
+				padding: 1px 5px;
+				border-radius: 999px;
+				background: #7c3aed;
+				color: #fff;
+				img {
+					width: 12px;
+					height: 12px;
+					border: none;
+					object-fit: contain;
+				}
+			}
+		}
+	}
 }
 .sheet.dex {
 	.window-content {
