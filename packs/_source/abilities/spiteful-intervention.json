@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Spite. \nThis Pokemon may use Spite in response to an attack hitting an ally, in addition to an attack hitting themselves.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.7sMVSFGaJax6lWuM]{Spite}\nEffect: This Pokemon may use Spite in response to an attack hitting an ally, in addition to an attack hitting themselves.",
     "snippet": "",
     "rules": [
       {
@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -67,14 +69,15 @@
   },
   "_id": "PwuToX9yuTRWxzJw",
   "effects": [],
-  "folder": null,
   "sort": 23200000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
