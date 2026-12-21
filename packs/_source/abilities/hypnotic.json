@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Hypnosis. \nWhen used by the user, Hypnosis cannot miss.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.3abHb5scrH2j6qMF]{Hypnosis}\nEffect: When used by the user, Hypnosis cannot miss.",
     "snippet": "",
     "rules": [
       {
@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -67,14 +69,15 @@
   },
   "_id": "p8Fw4crpH16CAZ5v",
   "effects": [],
-  "folder": null,
   "sort": 45200000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

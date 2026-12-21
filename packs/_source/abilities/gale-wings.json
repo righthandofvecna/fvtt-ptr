@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Quick Attack. The user may use Quick Attack as a Flying-Type Move.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.oVue0OGsxZn0kQGX]{Quick Attack}\nEffect: The user may use Quick Attack as a Flying-Type Move.",
     "snippet": "",
     "rules": [
       {
@@ -35,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "static",
@@ -68,10 +69,11 @@
     "automation": []
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     },
     "LocknKey": {
       "IDKeysFlag": "",

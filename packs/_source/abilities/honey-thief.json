@@ -4,16 +4,14 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Bug Bite. If the user uses Bug Bite to steal the effects of a Food Buff, they gain a Tick of Temporary Hit Points.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.NOJaY2kH3aQcaexD]{Bug Bite}\nEffect: If the user uses Bug Bite to steal the effects of a Food Buff, they gain a Tick of Temporary Hit Points.",
     "snippet": "",
     "rules": [
       {
         "key": "GrantItem",
-        "predicate": {
-          "not": "move:bug-bite"
-        },
         "allowDuplicate": false,
-        "uuid": "Compendium.ptu.moves.Item.NOJaY2kH3aQcaexD"
+        "uuid": "Compendium.ptu.moves.Item.NOJaY2kH3aQcaexD",
+        "predicate": []
       }
     ],
     "enabled": true,
@@ -37,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "static",
@@ -71,7 +70,6 @@
   },
   "_id": "JRgNOtKsxy5nhNJf",
   "effects": [],
-  "folder": null,
   "sort": 18300000,
   "ownership": {
     "default": 0

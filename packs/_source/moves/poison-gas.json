@@ -2,7 +2,6 @@
   "name": "Poison Gas",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/PoisonIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "Poison Gas Poisons all legal targets.",
@@ -15,7 +14,8 @@
         "selectors": "{item|id}-apply-effects",
         "uuid": "Compendium.ptu.effects.Item.299X6pActAV8ITz7",
         "range": "",
-        "value": ""
+        "value": "",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -90,7 +90,9 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "used": null
+      "used": null,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
