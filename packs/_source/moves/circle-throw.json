@@ -1,7 +1,7 @@
 {
   "name": "Circle Throw",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FightingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fighting_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The target is Pushed 6 meters minus their Weight Class. The target is also Tripped on 15+.",

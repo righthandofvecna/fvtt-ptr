@@ -3,7 +3,7 @@
   "name": "Offensive Charm",
   "type": "move",
   "_id": "fYCIYwP3rgO9UDcX",
-  "img": "systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Raise the Target's Attack or Special Attack by 1 stage.",

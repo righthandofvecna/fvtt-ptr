@@ -1,7 +1,7 @@
 {
   "name": "Dragon Dance",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/DragonIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/dragon_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Raise the user's Attack and Speed by 1 Combat Stage.",

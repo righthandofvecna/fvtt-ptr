@@ -3,7 +3,7 @@
   "name": "G-Max Wildfire",
   "type": "move",
   "_id": "ix0PLvXFW4kkaQAw",
-  "img": "systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets are put into a Vortex.\nRequirement: Charizard is Gigantamaxed and has a Fire Type Move.",

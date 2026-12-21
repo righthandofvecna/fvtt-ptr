@@ -3,7 +3,7 @@
   "name": "Max Strike",
   "type": "move",
   "_id": "93Zra7DLGvRlWAcH",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "Targets hit by the move have their Speed lowered 1 CS and are Pushed 3 Meters.\nRequirement: User is Dynamaxed and has a Normal Type Move.",

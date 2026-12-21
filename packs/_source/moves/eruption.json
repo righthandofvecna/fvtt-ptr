@@ -1,7 +1,7 @@
 {
   "name": "Eruption",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "",
     "effect": "For each 10% of HP the user is missing, Eruption's Damage Base is reduced by 1. Eruption creates a 1 meter burst, but also affects an area 10 meters tall straight up.",

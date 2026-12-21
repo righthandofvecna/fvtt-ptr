@@ -1,7 +1,7 @@
 {
   "name": "Meditate",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/PsychicIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/psychic_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Raise the user's Attack 1 Combat Stage.",

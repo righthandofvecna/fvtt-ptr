@@ -1,7 +1,7 @@
 {
   "name": "Shadow Crush",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Shadow Crush lowers the target’s Defense 1 Combat Stage on 16+.",

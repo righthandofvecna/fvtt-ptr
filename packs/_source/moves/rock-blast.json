@@ -1,7 +1,7 @@
 {
   "name": "Rock Blast",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/RockIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/rock_bkg.svg",
   "folder": null,
   "system": {
     "origin": "",

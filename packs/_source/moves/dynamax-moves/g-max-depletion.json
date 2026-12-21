@@ -3,7 +3,7 @@
   "name": "G-Max Depletion",
   "type": "move",
   "_id": "SFmZhpOIMDavCi6D",
-  "img": "systems/ptu/static/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets have the last Move they used Disabled.\nRequirement: Duraladon is Gigantamaxed and has a Steel Type Move.",

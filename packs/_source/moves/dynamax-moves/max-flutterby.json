@@ -3,7 +3,7 @@
   "name": "Max Flutterby",
   "type": "move",
   "_id": "jr7FHDZDVD4H4N5c",
-  "img": "systems/ptu/static/css/images/types2/BugIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/bug_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "Targets hit by the move have their Special Attack lowered 1 CS.\nRequirement: User is Dynamaxed and has a Bug Type Move",

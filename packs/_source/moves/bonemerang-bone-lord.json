@@ -1,7 +1,7 @@
 {
   "name": "Bonemerang (Bone Lord)",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/GroundIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/ground_bkg.svg",
   "folder": null,
   "system": {
     "origin": "",

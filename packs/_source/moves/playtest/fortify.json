@@ -2,7 +2,7 @@
   "folder": "fbTx2sE6CN3JvW6S",
   "name": "Fortify",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "system": {
     "origin": "Homebrew",
     "effect": "The user gains +2 Defense and +2 Special Defense Combat Stages. All allies in the Burst gain +1 Defense and +1 Special Defense Combat Stage.\n\n@UUID[Compendium.ptu.effects.Item.duriZg23equSn4vh]",

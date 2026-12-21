@@ -3,7 +3,7 @@
   "name": "G-Max Volt Crash",
   "type": "move",
   "_id": "Vx1ITZlcgoJD2IUM",
-  "img": "systems/ptu/static/css/images/types2/ElectricIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/electric_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets are Paralyzed.\nRequirement: Pikachu is Gigantamaxed and has an Electric Type Move.",

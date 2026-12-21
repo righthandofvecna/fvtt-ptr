@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#4d5052" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#919aa2" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <path d="M27 31 C27 18 37 9 51 9 C65 9 74 18 74 31 C74 42 67 48 60 52 C55 55 55 58 55 64 L42 64 C42 53 46 47 53 42 C58 39 60 35 60 31 C60 25 56 21 50 21 C44 21 40 25 40 31 Z" /><rect x="41" y="73" width="15" height="15" rx="2" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">UNTYPED</text>
+</svg>

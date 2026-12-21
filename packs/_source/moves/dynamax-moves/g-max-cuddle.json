@@ -3,7 +3,7 @@
   "name": "G-Max Cuddle",
   "type": "move",
   "_id": "RDteTTNujio7TElh",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets are Infatuated and become Tripped.\nRequirement: Eevee is Gigantamaxed and has a Normal Type Move.",

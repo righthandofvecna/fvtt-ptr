@@ -1,7 +1,7 @@
 {
   "name": "Mud-Slap",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/GroundIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/ground_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The target's Accuracy is lowered by 1.",

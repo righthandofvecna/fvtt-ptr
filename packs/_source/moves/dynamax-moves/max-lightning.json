@@ -3,7 +3,7 @@
   "name": "Max Lightning",
   "type": "move",
   "_id": "lIwYU1hqCPrX5zoL",
-  "img": "systems/ptu/static/css/images/types2/ElectricIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/electric_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "The Field becomes Electrified for 5 full rounds.\nRequirement: User is Dynamaxed and has an Electric Type Move",

@@ -3,7 +3,7 @@
   "name": "G-Max Malodor",
   "type": "move",
   "_id": "0yM7ifPQjjRaRdp8",
-  "img": "systems/ptu/static/css/images/types2/PoisonIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/poison_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets are Badly Poisoned.\nRequirement: Garbodor is Gigantamaxed and has a Poison Type Move.",

@@ -1,7 +1,7 @@
 {
   "name": "Miracle Eye",
   "type": "move",
-  "img": "/systems/ptu/css/images/types2/PsychicIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/psychic_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Miracle Eye may be activated as a Rapid Action on the user's turn. For the rest of the turn, the user's Psychic-Type Moves can hit and affect Dark-Type targets (effectiveness modifiers from additional Types still apply), and the user can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effect from those.",

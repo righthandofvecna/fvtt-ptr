@@ -1,7 +1,7 @@
 {
   "name": "Trick Room",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/PsychicIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/psychic_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Starting at the beginning of the next round, for 5 rounds, the area is considered Rewinding. While Rewinding, Initiative is reversed, and participants instead go from lowest Initiative to highest.",

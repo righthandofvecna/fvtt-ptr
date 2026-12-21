@@ -1,7 +1,7 @@
 {
   "name": "Dragon Energy",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/DragonIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/dragon_bkg.svg",
   "system": {
     "origin": "",
     "effect": "For each 10% of HP the user is missing, Dragon Energy's Damage Base is reduced by 1.",

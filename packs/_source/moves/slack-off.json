@@ -1,7 +1,7 @@
 {
   "name": "Slack Off",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The user regains HP equal to half of its full HP.",

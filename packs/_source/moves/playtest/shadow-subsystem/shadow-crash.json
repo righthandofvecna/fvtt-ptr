@@ -1,7 +1,7 @@
 {
   "name": "Shadow Crash",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Shadow Crash may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, Shadow Crash gains the Smite keyword.",

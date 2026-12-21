@@ -3,7 +3,7 @@
   "name": "G-Max Replenish",
   "type": "move",
   "_id": "bPTaPFC6ptkQPeJ1",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Food buffs that have been traded in by all Trainers and Pokémon on the Field since the start of combat are restored. The user gains 2 Ticks of Temporary Hit Points, which is added to any the user currently has.\nRequirement: Snorlax is Gigantamaxed and has a Status Move.",

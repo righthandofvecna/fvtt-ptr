@@ -1,7 +1,7 @@
 {
   "name": "Condition: Hyper Mode",
   "type": "condition",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "Shadow Subsytem",
     "effect": "While in Hyper Mode, a Shadow Pokémon:\n• Loses the effects of any [Orders] or [Stratagem] it has, and cannot receive more while in Hyper Mode.\n• Cannot benefit from the effects of applied, non-Held items (such as from a Trainer or an allied Pokemon).\n• Deals Super-Effective damage to Trainers with its Shadow-type Moves.\n• Receives +2 Critical Range and Effect Range to its Damaging Shadow-type Moves.\n• Gains “Priority” for its Status Shadow-type Moves.",

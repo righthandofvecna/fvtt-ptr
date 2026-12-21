@@ -1,7 +1,7 @@
 {
   "name": "Shock Wave",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/ElectricIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/electric_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Shock Wave cannot miss.",

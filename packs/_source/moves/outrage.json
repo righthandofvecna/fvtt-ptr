@@ -1,7 +1,7 @@
 {
   "name": "Outrage",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/DragonIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/dragon_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Outrage makes the user becomes Enraged and Confused after damage is dealt.",

@@ -1,7 +1,7 @@
 {
   "name": "Behemoth Bash",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "folder": null,
   "system": {
     "origin": "",

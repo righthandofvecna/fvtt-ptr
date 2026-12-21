@@ -1,7 +1,7 @@
 {
   "name": "Rock Smash",
   "type": "move",
-  "img": "/systems/ptu/css/images/types2/FightingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fighting_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Rock Smash lowers the target's Defense 1 Combat Stage on 17+.",

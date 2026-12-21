@@ -1,7 +1,7 @@
 {
   "name": "Shadow Rush",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Shadow Rush is a Critical Hit on 18+.",

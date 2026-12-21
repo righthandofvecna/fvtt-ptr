@@ -2,7 +2,7 @@
   "folder": "Q0mf1Ijbk809XxYT",
   "name": "Malignant Chain",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/PoisonIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/poison_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Malignant Chain Badly Poisons the target on an Even-Numbered Roll.",

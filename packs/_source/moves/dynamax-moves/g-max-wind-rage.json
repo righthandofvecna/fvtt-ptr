@@ -3,7 +3,7 @@
   "name": "G-Max Wind Rage",
   "type": "move",
   "_id": "2HGj8woIybpHY9KS",
-  "img": "systems/ptu/static/css/images/types2/FlyingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/flying_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "The Weather becomes Clear, and all Blessings, Coats, and Hazards are destroyed. Clear Weather is the default weather, conferring no innate bonuses or penalties of any sort.\nRequirement: Corviknight is Gigantamaxed and has a Flying Type Move.",

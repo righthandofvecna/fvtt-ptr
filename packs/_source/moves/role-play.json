@@ -1,7 +1,7 @@
 {
   "name": "Role Play",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/PsychicIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/psychic_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The user gains one of the target's Abilities, chosen at random, for the remainder of the encounter. This effect ends if the user Faints or is switched out. Role Play cannot miss.",

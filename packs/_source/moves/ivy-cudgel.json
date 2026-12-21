@@ -2,7 +2,7 @@
   "folder": null,
   "name": "Ivy Cudgel",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/GrassIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/grass_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Ivy Cudgel Critical Strikes on 18+. It's type also matches Ogerpons Secondary Typing (if it has one), otherwise it is Grass. If anything other than Ogerpon uses this move, it is always Grass Type.",

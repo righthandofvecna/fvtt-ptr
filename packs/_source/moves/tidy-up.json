@@ -2,7 +2,7 @@
   "name": "Tidy Up",
   "type": "move",
   "_id": "hPlehhtT03ujB31p",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Raise the users Attack and Speed 1 CS.\n\nremove all Coats, Hazards and Blessings from the field.",

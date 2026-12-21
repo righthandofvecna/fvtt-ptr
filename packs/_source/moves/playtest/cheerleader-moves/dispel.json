@@ -3,7 +3,7 @@
   "name": "Dispel",
   "type": "move",
   "_id": "tN8mJsaydjHVwmg7",
-  "img": "systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The targets CS are reset to the Default Stages and all Volatile and Persistent Status conditions are removed.",

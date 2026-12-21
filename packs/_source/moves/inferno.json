@@ -1,7 +1,7 @@
 {
   "name": "Inferno",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Inferno Burns the target. Inferno ignores the target's Evasion if there are no other combatants or Rough or Blocking Terrain within 2 meters of the target.",

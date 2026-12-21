@@ -3,7 +3,7 @@
   "name": "G-Max Drum Solo",
   "type": "move",
   "_id": "yBiXctDzQ9ow8XoT",
-  "img": "systems/ptu/static/css/images/types2/GrassIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/grass_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "This Move ignores any Abilities that would cause it to fail or miss, such as Dodge or Wonder Guard; those Abilities cannot be activated in response to this Move.\nRequirement: Rillaboom is Gigantamaxed and has a Grass Type Move.",

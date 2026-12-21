@@ -3,7 +3,7 @@
   "name": "G-Max Foam Burst",
   "type": "move",
   "_id": "RbIABSiokmIkoD4u",
-  "img": "systems/ptu/static/css/images/types2/WaterIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/water_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "Targets hit by this Move have their Speed lowered 2 CS.\nRequirement: Kingler is Gigantamaxed and has a Water Type Move.",

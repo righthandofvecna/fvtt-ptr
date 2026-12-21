@@ -3,7 +3,7 @@
   "name": "G-Max Meltdown",
   "type": "move",
   "_id": "ovU9oEmssG7T9Hrr",
-  "img": "systems/ptu/static/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets become Suppressed.\nRequirement: Melmetal is Gigantamaxed and has a Steel Type Move.",

@@ -2,7 +2,7 @@
   "folder": "iUPvO9hLCBIk2Lgv",
   "name": "Song of Might",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Class Rework",
     "effect": "Trigger: Song\nEffect: All Allies in the Area of Effect gain a +5 Bonus to Damage Rolls until the end of your next turn.",

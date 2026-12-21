@@ -1,7 +1,7 @@
 {
   "name": "Charge",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/ElectricIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/electric_bkg.svg",
   "system": {
     "origin": "",
     "effect": "If the user performs an Electric Move on their next turn that deals damage, add its Damage Dice Roll an extra time to the damage. Raise the user’s Special Defense 1 Combat Stage.",

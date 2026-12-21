@@ -3,7 +3,7 @@
   "name": "G-Max Resonance",
   "type": "move",
   "_id": "nU18EwUPSjDox8uj",
-  "img": "systems/ptu/static/css/images/types2/IceIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/ice_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "As a Free Action, the user uses Aurora Veil as if it was on its movelist, ignoring usage restrictions and Frequency.\nRequirement: Lapras is Gigantamaxed and has an Ice Type Move.",

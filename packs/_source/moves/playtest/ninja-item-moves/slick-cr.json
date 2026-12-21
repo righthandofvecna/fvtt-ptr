@@ -2,7 +2,7 @@
   "folder": "LYUraCjoNX1k9wjl",
   "name": "Slick",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Class Rework",
     "effect": "Effect: Set 6 square meters of Slick within your range, all 6 meters must be adjacent with at least one other space of Slick. Slick causes terrain to count as Slow Terrain, and a grounded foe that runs into a Slick hazard must succeed at a DC 12 Athletics or Acrobatics Check, or else it is Tripped. If a creature inside a square occupied by a Grease hazard, or the square itself, is affected by a damaging Fire-Type attack, then the hazard is destroyed and any creatures occupying the square take a Tick of Hit Points of Typeless or Fire-Type damage, whichever would be more effective, and is Burned if they can be.",

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#454d52" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#5a8ea2" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <path fill-rule="evenodd" d="M29 13 L71 13 L93 50 L71 87 L29 87 L7 50 Z M50 31 A19 19 0 1 0 50 69 A19 19 0 1 0 50 31 Z" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">STEEL</text>
+</svg>

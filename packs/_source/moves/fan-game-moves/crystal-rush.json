@@ -2,7 +2,7 @@
   "folder": "CKiVqPT3ASdUeaM0",
   "name": "Crystal Rush",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Prior to using this move, the user changes into the Crystal Type for the remainder of the Scene. Crystal Type moves always deal neutral damage. All non-Sonic attacks on Crystal Type Pokémon deal neutral damage. Sonic attacks instead deal super- effective damage.",

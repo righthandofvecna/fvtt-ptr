@@ -2,7 +2,7 @@
   "folder": "tpnj35nZR172ENQ2",
   "name": "Arcane Enforcement",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Class Rework",
     "effect": "Effect: The user gains +1 Defense and Special Defense Combat Stages. The user also gains +2 Evasion.\nLimitation: None",

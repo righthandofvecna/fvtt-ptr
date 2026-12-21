@@ -3,7 +3,7 @@
   "name": "Beguile",
   "type": "move",
   "_id": "LdT7bwzKhtuBpR4Z",
-  "img": "systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The target must Shift, as a free action, towards an ally chosen by the user, attempting to end in an adjacent space. They must use their highest usable movement capability, and take the most direct path possible. If the target cannot reach you due to terrain or other factors, it shifts as much as it is able, ending in a space as close to you as possible.",

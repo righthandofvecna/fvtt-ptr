@@ -1,7 +1,7 @@
 {
   "name": "Aerial Ace",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FlyingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/flying_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Aerial Ace cannot miss.",

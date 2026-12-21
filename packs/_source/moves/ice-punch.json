@@ -1,7 +1,7 @@
 {
   "name": "Ice Punch",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/IceIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/ice_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Ice Punch Freezes the target on 19+.",

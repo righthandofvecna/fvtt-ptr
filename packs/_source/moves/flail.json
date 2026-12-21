@@ -1,7 +1,7 @@
 {
   "name": "Flail",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "For each Injury the user has, Flail's Damage Base is increased by 1.",

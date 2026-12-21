@@ -1,7 +1,7 @@
 {
   "name": "Odor Sleuth",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Odor Sleuth may be activated as a Rapid Action on the user's turn. For the rest of the turn, the user's Normal-Type and Fighting-Type Moves can hit and affect Ghost-Type targets (effectiveness modifiers from additional Types still apply), and the user can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effect from those. *Grants @UUID[Compendium.ptu.capabilities.Item.W1Zt8pLS50kjTL1d]{Tracker}.",

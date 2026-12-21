@@ -1,7 +1,7 @@
 {
   "name": "Psyshock",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/PsychicIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/psychic_bkg.svg",
   "system": {
     "origin": "",
     "effect": "When calculating damage, the target subtracts their Defense from Psyshock's damage instead of their Special Defense. Psyshock is still otherwise Special (Special Evasion is used to avoid it, Mirror Coat can reflect it, etc.)",

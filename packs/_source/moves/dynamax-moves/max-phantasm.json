@@ -3,7 +3,7 @@
   "name": "Max Phantasm",
   "type": "move",
   "_id": "QtvLr7C9RiIVz5o7",
-  "img": "systems/ptu/static/css/images/types2/GhostIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/ghost_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "Targets hit by the move have their Defense lowered 1 CS.\nRequirement: User is Dynamaxed and has a Ghost Type Move",

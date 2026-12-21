@@ -2,7 +2,7 @@
   "folder": "laXYP0SFSLCeWOcn",
   "name": "Entropic Wasting",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Class Rework",
     "effect": "Effect: Entropic Wasting's damage cannot bring a target lower than 1 HP. Merciful Smite cannot miss.\nLimitation: None",

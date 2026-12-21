@@ -2,7 +2,7 @@
   "folder": "3AhTAywjx4AYtRjv",
   "name": "Maneuver: Disengage",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/UntypedIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/untyped_bkg.svg",
   "system": {
     "origin": "",
     "effect": "You may Shift 1 Meter. Shifting this way does not provoke an Attack of Opportunity.",

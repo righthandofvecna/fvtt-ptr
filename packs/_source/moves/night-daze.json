@@ -1,7 +1,7 @@
 {
   "name": "Night Daze",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/DarkIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/dark_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Night Daze lowers the target's Accuracy by 1 on 13+.",

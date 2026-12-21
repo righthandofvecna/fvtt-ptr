@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#424952" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#5269ad" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <path fill-rule="evenodd" d="M50 12 C26 12 11 29 11 50 C11 72 27 89 53 89 C69 89 80 87 89 81 C80 79 76 76 76 71 C84 66 89 59 89 50 C89 29 74 12 50 12 Z M27 42 C32 45 38 46 43 44 C41 53 31 55 26 49 C25 47 25 44 27 42 Z M73 42 C75 44 75 47 74 49 C69 55 59 53 57 44 C62 46 68 45 73 42 Z" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">GHOST</text>
+</svg>

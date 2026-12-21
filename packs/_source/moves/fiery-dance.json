@@ -1,7 +1,7 @@
 {
   "name": "Fiery Dance",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "",
     "effect": "If Fiery Dance successfully hits a foe, it raises the user's Special Attack by 1 Combat Stage on Even-Numbered Rolls.",

@@ -1,7 +1,7 @@
 {
   "name": "Flash",
   "type": "move",
-  "img": "/systems/ptu/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Lower the Accuracy of all legal targets by 1. *Grants @UUID[Compendium.ptu.capabilities.Item.v4OOr4KlIO0DKw5r]{Glow}.",

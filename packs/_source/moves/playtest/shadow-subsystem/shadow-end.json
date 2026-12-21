@@ -1,7 +1,7 @@
 {
   "name": "Shadow End",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "",
     "effect": "If Shadow End hits, the user deals damage and then loses 1/2 of their current Hit Points. This Hit Point loss cannot be prevented or reduced in any way.",

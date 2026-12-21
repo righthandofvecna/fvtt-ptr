@@ -2,7 +2,7 @@
   "name": "Alluring Voice",
   "type": "move",
   "_id": "S4CWQaiWU57ANZoW",
-  "img": "/systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "If the target has raised their Combat Stages this round, Alluring Voice Confuses them on a successful hit.",

@@ -3,7 +3,7 @@
   "name": "Defensive Charm",
   "type": "move",
   "_id": "6CxHDY1wKBeVb26e",
-  "img": "systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Raise the Target's Defense or Special Defense by 1 stage, whichever has lower CS. If it's tied, raise both.",

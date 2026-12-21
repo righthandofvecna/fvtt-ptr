@@ -2,7 +2,7 @@
   "folder": "laXYP0SFSLCeWOcn",
   "name": "Stagnancy Curse",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Class Rework",
     "effect": "Effect: Stagnancy Curse Slows the target for one full round on 17+.\nLimitation: Melee Weapons Only",

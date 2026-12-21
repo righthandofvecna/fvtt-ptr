@@ -2,7 +2,7 @@
   "folder": null,
   "name": "Matcha Gotcha",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/GrassIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/grass_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Burns on 18+. The user heals half the damage dealt (rounded up)",

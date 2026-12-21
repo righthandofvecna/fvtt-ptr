@@ -1,7 +1,7 @@
 {
   "name": "Condition: Hyper Mode - Hardened Heart",
   "type": "condition",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "Shadow Subsytem",
     "effect": "While this feature is bound, the target gains +5 Bonus to initiative, cannot end Hyper Mode with a successful save, and receives +2 Damage Reduction for each Injury it has.\n@Embed[Compendium.ptu.effects.Item.NegVrXO5uxnkiyIZ]",

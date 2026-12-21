@@ -3,7 +3,7 @@
   "name": "G-Max Sandblast",
   "type": "move",
   "_id": "E3Jdwz4WSSCKKkFB",
-  "img": "systems/ptu/static/css/images/types2/GroundIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/ground_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets are put into a Vortex.\nRequirement: Sandaconda is Gigantamaxed and has a Ground Type Move.",

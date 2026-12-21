@@ -1,7 +1,7 @@
 {
   "name": "Shadow Shed",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "",
     "effect": "All Blessings, Coats, and Hazards are removed, and the Combat Stages of all Pokémon and Trainers are set to their default (usually 0).",

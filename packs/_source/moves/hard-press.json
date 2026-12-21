@@ -2,7 +2,7 @@
   "name": "Hard Press",
   "type": "move",
   "_id": "XyWAPw7UhTuIHOXS",
-  "img": "/systems/ptu/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "system": {
     "origin": "",
     "effect": "For every 10% the target is below their full Hit Points, Hard Press's Damage Base is reduced by 1.",

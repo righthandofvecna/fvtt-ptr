@@ -1,7 +1,7 @@
 {
   "name": "Aurora Beam",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/IceIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/ice_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Aurora Beam lowers the target's Attack 1 Combat Stage on 18+. *Grants: Freezer",

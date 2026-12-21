@@ -2,7 +2,7 @@
   "folder": "laXYP0SFSLCeWOcn",
   "name": "Magick Blaster",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Class Rework",
     "effect": "Effect: Magick Blaster Flinches the target on 19+.\nLimitation: Ranged Weapons Only",

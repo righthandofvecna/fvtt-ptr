@@ -2,7 +2,7 @@
   "folder": "CKiVqPT3ASdUeaM0",
   "name": "Thunderstorm",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/ElectricIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/electric_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The weather becomes a Thunderstorm for 5 rounds. While in a Thunderstorm, all non-Electric or Ground Type Pokémon lose a Tick of Hit Points at the beginning of their turn. Thunder never misses in a Thunderstorm.",

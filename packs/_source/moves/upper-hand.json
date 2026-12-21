@@ -2,7 +2,7 @@
   "name": "Upper Hand",
   "type": "move",
   "_id": "nyZMP5zDCALU2mmP",
-  "img": "/systems/ptu/static/css/images/types2/FightingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fighting_bkg.svg",
   "system": {
     "origin": "",
     "effect": "If an adjacent foe uses a Move with the Priority Keyword, Upper Hand may be used as an interrupt Move against the triggering foe.\n\nUpper Hand Flinches the target.",

@@ -1,7 +1,7 @@
 {
   "name": "Chilling Water",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/WaterIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/water_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Lower the Attack of all legal targets by 1 Combat Stage.",

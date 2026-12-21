@@ -1,7 +1,7 @@
 {
   "name": "Struggle Bug",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/BugIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/bug_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Lower the Special Attack of all legal targets by 1 Combat Stage.",

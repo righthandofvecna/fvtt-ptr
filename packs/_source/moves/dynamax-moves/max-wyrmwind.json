@@ -3,7 +3,7 @@
   "name": "Max Wyrmwind",
   "type": "move",
   "_id": "1SJZml5MCrjmus1h",
-  "img": "systems/ptu/static/css/images/types2/DragonIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/dragon_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "Targets hit by the move have their Attack lowered 1 CS.\nRequirement: User is Dynamaxed and has a Dragon Type Move",

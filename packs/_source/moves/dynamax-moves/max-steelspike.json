@@ -3,7 +3,7 @@
   "name": "Max Steelspike",
   "type": "move",
   "_id": "rZUDHS6ffbvoI6CR",
-  "img": "systems/ptu/static/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All allies within a Burst 5 have their Defense raised 1 CS.\nRequirement: User is Dynamaxed and has a Steel Type Move",

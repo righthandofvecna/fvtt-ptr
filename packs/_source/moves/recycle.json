@@ -1,7 +1,7 @@
 {
   "name": "Recycle",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The effect of a consumable item used earlier in the encounter is used again as if it had not been destroyed. The item is still gone.",

@@ -3,7 +3,7 @@
   "name": "G-Max Centiferno",
   "type": "move",
   "_id": "xMOOlL7KzX5TSnTP",
-  "img": "systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets are put into a Vortex.\nRequirement: Centiskorch is Gigantamaxed and has a Fire Type Move.",

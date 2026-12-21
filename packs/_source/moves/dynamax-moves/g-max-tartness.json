@@ -3,7 +3,7 @@
   "name": "G-Max Tartness",
   "type": "move",
   "_id": "5U5f7Ub6vnUdCfM0",
-  "img": "systems/ptu/static/css/images/types2/GrassIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/grass_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "Targets hit by the move have their Evasion lowered 1 CS.\nRequirement: Flapple is Gigantamaxed and has a Grass Type Move.",

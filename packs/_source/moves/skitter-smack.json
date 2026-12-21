@@ -1,7 +1,7 @@
 {
   "name": "Skitter Smack",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/BugIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/bug_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The user Shifts up to its Overland Capability, ignoring Attacks of Opportunity, before attacking with Skitter Smack. On a hit, the target's Special Attack is lowered 1 Combat Stage.",

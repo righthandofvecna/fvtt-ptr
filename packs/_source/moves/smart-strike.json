@@ -1,7 +1,7 @@
 {
   "name": "Smart Strike",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Smart Strike cannot miss.",

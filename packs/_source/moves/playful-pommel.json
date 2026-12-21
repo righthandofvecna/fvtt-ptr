@@ -1,7 +1,7 @@
 {
   "name": "Playful Pommel",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Lower the user’s Special Attack and Special Defense by 1 CS after damage.",

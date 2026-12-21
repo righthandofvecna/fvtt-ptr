@@ -1,7 +1,7 @@
 {
   "name": "Signal Beam",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/BugIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/bug_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Signal Beam Confuses the target on 19+.",

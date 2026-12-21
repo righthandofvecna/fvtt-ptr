@@ -1,7 +1,7 @@
 {
   "name": "Amber Wave",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/RockIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/rock_bkg.svg",
   "system": {
     "origin": "",
     "effect": "All legal targets become Stuck and have their Speed CS lowered by 1.",

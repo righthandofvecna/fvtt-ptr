@@ -1,7 +1,7 @@
 {
   "name": "Dream Eater",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/PsychicIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/psychic_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Dream Eater can only target Sleeping Pokémon or Trainers. Dream Eater does not wake up sleeping targets.",

@@ -1,7 +1,7 @@
 {
   "name": "Sweet Kiss",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The target is Confused. On miss, the target suffers a -2 penalty to Accuracy Rolls for one full round.",

@@ -3,7 +3,7 @@
   "name": "G-Max Rapid Flow",
   "type": "move",
   "_id": "0xFs5tc0oREcNvmJ",
-  "img": "systems/ptu/static/css/images/types2/WaterIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/water_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "This Move cannot be avoided by Moves with the Shield Keyword, the Dodge Ability, or similar effects, and Intercepts may not be attempted in response.\nRequirement: Urshifu (Rapid Strike Forme) is Gigantamaxed and has a Water Type Move.",

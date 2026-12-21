@@ -1,7 +1,7 @@
 {
   "name": "Snowscape",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/IceIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/ice_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Snowscape turns the field into a Flurry of snow. This counts as Hail for all Hail abilities while not dealing damage every turn.",

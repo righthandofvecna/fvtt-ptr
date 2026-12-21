@@ -2,7 +2,7 @@
   "folder": "3AhTAywjx4AYtRjv",
   "name": "Maneuver: Disarm",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/UntypedIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/untyped_bkg.svg",
   "system": {
     "origin": "",
     "effect": "You and the target each make opposed Combat or Stealth Checks. If you win, the target's Held Item (Main Hand or Off-Hand for humans) fall to the ground.",

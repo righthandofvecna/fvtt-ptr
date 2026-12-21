@@ -3,7 +3,7 @@
   "name": "G-Max Chi-Strike",
   "type": "move",
   "_id": "mZiBrLEtR00cLTdz",
-  "img": "systems/ptu/static/css/images/types2/FightingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fighting_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "This Move is a Critical Hit on 15+. Targets hit by the Move are Pushed 4 Meters.\nRequirement: Machamp is Gigantamaxed and has a Fighting Type Move",

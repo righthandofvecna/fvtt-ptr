@@ -3,7 +3,7 @@
   "name": "Blood Moon",
   "type": "move",
   "_id": "3qEqW2jYsPsa1THx",
-  "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "",

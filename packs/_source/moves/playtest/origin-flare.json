@@ -2,7 +2,7 @@
   "folder": "fbTx2sE6CN3JvW6S",
   "name": "Origin Flare",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "system": {
     "origin": "Homebrew",
     "effect": "Origin Flare Burns the target on 15+. If the user used the Move Fortify on their last turn, they gain three Ticks of Temporary Hit Points.",

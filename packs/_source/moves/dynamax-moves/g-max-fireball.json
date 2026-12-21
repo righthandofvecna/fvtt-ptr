@@ -3,7 +3,7 @@
   "name": "G-Max Fireball",
   "type": "move",
   "_id": "IbKyDUryL5UWLcnw",
-  "img": "systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "This Move ignores any Abilities that would cause it to fail or miss, such as Dodge or Wonder Guard; those Abilities cannot be activated in response to this Move.\nRequirement: Cinderace is Gigantamaxed and has a Fire Type Move.",

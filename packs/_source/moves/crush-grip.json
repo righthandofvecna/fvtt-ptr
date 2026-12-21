@@ -1,7 +1,7 @@
 {
   "name": "Crush Grip",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "For every 10% the target is below their full Hit Points, Crush Grip's Damage Base is reduced by 1.",

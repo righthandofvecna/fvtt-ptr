@@ -2,7 +2,7 @@
   "folder": "3AhTAywjx4AYtRjv",
   "name": "Maneuver: Sprint",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/UntypedIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/untyped_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Increase your Movement Speeds by 50% for the rest of your turn.",

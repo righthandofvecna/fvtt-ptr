@@ -1,7 +1,7 @@
 {
   "name": "Dragon Rush",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/DragonIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/dragon_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The target is Pushed 3 Meters. Dragon Rush Flinches the target on 17+.",

@@ -3,7 +3,7 @@
   "name": "Speed Charm",
   "type": "move",
   "_id": "cnaybNPcq7GJeIv4",
-  "img": "systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Raise the Target's Speed by 1 stage.",

@@ -1,7 +1,7 @@
 {
   "name": "Acrobatics",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FlyingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/flying_bkg.svg",
   "system": {
     "origin": "",
     "effect": "If the user is not holding an item, Acrobatics instead has a Damage Base of 11 (3d10+10/27)",

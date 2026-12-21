@@ -3,7 +3,7 @@
   "name": "G-Max Gold Rush",
   "type": "move",
   "_id": "wwUrPk5W3ZGe7fYX",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets are Confused. This Move scatters coins as per Pay Day, but the value is equal to 6d8 times the user’s level.\nRequirement: Meowth is Gigantamaxed and has a Normal Type Move.",

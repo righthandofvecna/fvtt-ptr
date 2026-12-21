@@ -3,7 +3,7 @@
   "name": "Arcane Empowerment",
   "type": "move",
   "_id": "jJtmV7xAHo1xz9b3",
-  "img": "systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "Class Rework",
     "effect": "Effect: The user gains +1 Special Attack, and increase the user's Accuracy by +1.\nLimitation: None\n",

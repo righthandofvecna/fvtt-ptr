@@ -3,7 +3,7 @@
   "name": "Empathy Pulse",
   "type": "move",
   "_id": "xEwozu4vSNVgqbUm",
-  "img": "systems/ptu/static/css/images/types2/FightingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fighting_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Empathy Pulse lowers the target’s Special Attack 1 Combat Stage on 18+, and is a Critical Hit on 19+.\nBonus: Empathy Pulse is treated as being super effective against the Shadow Type.",

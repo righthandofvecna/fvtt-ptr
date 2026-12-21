@@ -19,3 +19,4 @@ export { Migration119XpPoolFlatten } from './119-xpPool-flatten.js';
 export { Migration120PokeballType } from './120-pokeball-type.js';
 export { Migration121EvolutionPredicate } from './121-evolution-predicate.js';
 export { Migration122APCostType } from './122-ap-cost-type.js';
+export { Migration123TypeSvgIcons } from './123-type-svg-icons.js';

@@ -3,7 +3,7 @@
   "name": "G-Max Vine Lash",
   "type": "move",
   "_id": "gU1Qn1NIwnV04RGs",
-  "img": "systems/ptu/static/css/images/types2/GrassIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/grass_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All Targets are put into a Vortex.\nRequirement: Venusaur is Gigantamaxed and has a Grass Type Move.",

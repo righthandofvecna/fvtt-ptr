@@ -1,7 +1,7 @@
 {
   "name": "Inspire",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Select a stat from Attack, Defense, Special Attack, Special Defense, Speed, or Accuracy. Raise the chosen stat of the target by 2 stages. The user may not target themselves with Inspire.",

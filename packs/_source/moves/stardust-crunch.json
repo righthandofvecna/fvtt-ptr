@@ -1,7 +1,7 @@
 {
   "name": "Stardust Crunch",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/FairyIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fairy_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Stardust Crunch lowers the targets Evasion by 1 on 19+.",

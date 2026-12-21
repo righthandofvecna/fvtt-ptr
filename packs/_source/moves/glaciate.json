@@ -1,7 +1,7 @@
 {
   "name": "Glaciate",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/IceIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/ice_bkg.svg",
   "system": {
     "origin": "",
     "effect": "All Legal Targets have their Speed lowered 1 Combat Stage. On an Even-Numbered Roll, all Legal Targets on the ground are Slowed.",

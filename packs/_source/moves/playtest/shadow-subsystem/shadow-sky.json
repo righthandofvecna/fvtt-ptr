@@ -1,7 +1,7 @@
 {
   "name": "Shadow Sky",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The weather changes to Enshrouded for 5 rounds. While the field is Enshrouded, Shadow Moves deal an additional 5 damage. At the end of each turn, non Shadow-type Pokemon take a Tick of HP damage.",

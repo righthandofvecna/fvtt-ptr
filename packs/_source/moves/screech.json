@@ -1,7 +1,7 @@
 {
   "name": "Screech",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Lower the Defense of all legal targets by 2 Combat Stages.",

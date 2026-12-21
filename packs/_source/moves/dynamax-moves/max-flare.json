@@ -3,7 +3,7 @@
   "name": "Max Flare",
   "type": "move",
   "_id": "KpVwW9htBLemeOUW",
-  "img": "systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "The Weather changes to be Sunny for 5 full rounds.\nRequirement: User is Dynamaxed and has a Fire Type Move.",

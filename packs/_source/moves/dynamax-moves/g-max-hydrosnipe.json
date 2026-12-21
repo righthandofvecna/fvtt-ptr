@@ -3,7 +3,7 @@
   "name": "G-Max Hydrosnipe",
   "type": "move",
   "_id": "J0itKLIHQ7eQS3Sq",
-  "img": "systems/ptu/static/css/images/types2/WaterIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/water_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "This Move ignores any Abilities that would cause it to fail or miss, such as Dodge or Wonder Guard; those Abilities cannot be activated in response to this Move.\nRequirement: Inteleon is Gigantamaxed and has a Water Type Move.",

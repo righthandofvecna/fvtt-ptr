@@ -1,7 +1,7 @@
 {
   "name": "Shadow Down",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "",
     "effect": "All Legal Targets have their Defense lowered 2 Combat Stages.",

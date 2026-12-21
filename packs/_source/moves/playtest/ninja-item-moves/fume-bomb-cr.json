@@ -3,7 +3,7 @@
   "name": "Fume Bomb",
   "type": "move",
   "_id": "qWhz5Z5CCjZ1I4ma",
-  "img": "systems/ptu/static/css/images/types2/PoisonIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/poison_bkg.svg",
   "system": {
     "origin": "Class Rework",
     "effect": "Effect: Fume Bomb creates Fume hazards in each square of the Blast; the Fumes persist until the end of the encounter, or until Defog or Whirlwind are used. Creatures within a square occupied by a Fume Hazard are Poisoned and Vulnerable until their next turn. Poison-Type creatures and creatures otherwise immune to Poison are unaffected by Fume hazards.",

@@ -1,7 +1,7 @@
 {
   "name": "Metal Claw",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Raise the user's Attack by 1 Combat Stage on 18+.",

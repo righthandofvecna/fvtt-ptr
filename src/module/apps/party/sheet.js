@@ -120,7 +120,7 @@ class PTUPartySheet extends FormApplication {
     const toTypeBadge = (type, extra = {}) => ({
       name: type,
       slug: type.toLowerCase(),
-      icon: typeChart[type].images.icon,
+      icon: typeChart[type].images.icon.replace("_bkg.svg", "_icon.svg"),
       ...extra
     });
 
@@ -174,14 +174,14 @@ class PTUPartySheet extends FormApplication {
     if (members.every(m => m.atk > m.spatk && m.hasPhysical)) {
       attackSkew = {
         label: "All Physical Attackers",
-        icon: "/systems/ptu/static/css/images/types2/PhysicalIC_Icon.png",
+        icon: "/systems/ptu/static/images/svg/types/physical_bkg.svg",
         kind: "physical",
         detail: "Every party member has higher Attack than Sp. Atk and knows a Physical move."
       };
     } else if (members.every(m => m.spatk > m.atk && m.hasSpecial)) {
       attackSkew = {
         label: "All Special Attackers",
-        icon: "/systems/ptu/static/css/images/types2/SpecialIC_Icon.png",
+        icon: "/systems/ptu/static/images/svg/types/special_bkg.svg",
         kind: "special",
         detail: "Every party member has higher Sp. Atk than Attack and knows a Special move."
       };
@@ -191,14 +191,14 @@ class PTUPartySheet extends FormApplication {
     if (members.every(m => m.def > m.spdef)) {
       defenseSkew = {
         label: "All Physical Defenders",
-        icon: "/systems/ptu/static/css/images/types2/PhysicalIC_Icon.png",
+        icon: "/systems/ptu/static/images/svg/types/physical_bkg.svg",
         kind: "physical",
         detail: "Every party member has higher Defense than Sp. Def."
       };
     } else if (members.every(m => m.spdef > m.def)) {
       defenseSkew = {
         label: "All Special Defenders",
-        icon: "/systems/ptu/static/css/images/types2/SpecialIC_Icon.png",
+        icon: "/systems/ptu/static/images/svg/types/special_bkg.svg",
         kind: "special",
         detail: "Every party member has higher Sp. Def than Defense."
       };
@@ -212,7 +212,7 @@ class PTUPartySheet extends FormApplication {
           name: mon.name,
           img: mon.img,
           missingCategory: "Physical",
-          missingIcon: "/systems/ptu/static/css/images/types2/PhysicalIC_Icon.png",
+          missingIcon: "/systems/ptu/static/images/svg/types/physical_bkg.svg",
           detail: `Atk ${atk} > Sp. Atk ${spatk}, no Physical moves`
         });
       } else if (spatk > atk && !hasSpecial) {
@@ -221,7 +221,7 @@ class PTUPartySheet extends FormApplication {
           name: mon.name,
           img: mon.img,
           missingCategory: "Special",
-          missingIcon: "/systems/ptu/static/css/images/types2/SpecialIC_Icon.png",
+          missingIcon: "/systems/ptu/static/images/svg/types/special_bkg.svg",
           detail: `Sp. Atk ${spatk} > Atk ${atk}, no Special moves`
         });
       }

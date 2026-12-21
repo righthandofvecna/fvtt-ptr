@@ -1,7 +1,7 @@
 {
   "name": "Flare Blitz",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Flare Blitz Burns the target on 19+.",

@@ -1,7 +1,7 @@
 {
   "name": "Crushing Flames",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "",
     "effect": "The user is suppressed. On a roll of 16+, the target is Confused.",

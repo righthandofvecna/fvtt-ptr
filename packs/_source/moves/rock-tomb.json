@@ -1,7 +1,7 @@
 {
   "name": "Rock Tomb",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/RockIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/rock_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Rock Tomb lowers the target's Speed by 1 Combat Stage. *Grants Materializer",

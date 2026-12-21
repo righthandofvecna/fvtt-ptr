@@ -1,7 +1,7 @@
 {
   "name": "Shadow Mist",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/ShadowIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/shadow_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Targets hit by Shadow Mist targets gain a -2 Penalty to Evasion (Total Evasion may not be lowered to a negative value), and are Vulnerable for one full round.",

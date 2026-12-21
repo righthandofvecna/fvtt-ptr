@@ -1,7 +1,7 @@
 {
   "name": "Gust",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FlyingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/flying_bkg.svg",
   "system": {
     "origin": "",
     "effect": "If the target is airborne as a result of Bounce, Fly, or Sky Drop, Gust can hit them, ignoring Range and has a Damage Base of 8 instead. *Grants: Guster",

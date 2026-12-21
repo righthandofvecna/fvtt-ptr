@@ -3,7 +3,7 @@
   "name": "Max Airstream",
   "type": "move",
   "_id": "BIdwO5yAVOtUTCaD",
-  "img": "systems/ptu/static/css/images/types2/FlyingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/flying_bkg.svg",
   "system": {
     "origin": "Regional Phenomena",
     "effect": "All allies within a Burst 5 have their Speed raised 1 CS.\nRequirement: User is Dynamaxed and has a Flying Type Move",

@@ -1,8 +1,8 @@
 const typeEffectiveness = {
   "Normal":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/NormalIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/NormalIC.png"
+      "icon":"systems/ptu/static/images/svg/types/normal_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/normal_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -29,8 +29,8 @@ const typeEffectiveness = {
   },
   "Fighting":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/FightingIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/FightingIC.png"
+      "icon":"systems/ptu/static/images/svg/types/fighting_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/fighting_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -57,8 +57,8 @@ const typeEffectiveness = {
   },
   "Flying":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/FlyingIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/FlyingIC.png"
+      "icon":"systems/ptu/static/images/svg/types/flying_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/flying_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -85,8 +85,8 @@ const typeEffectiveness = {
   },
   "Poison":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/PoisonIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/PoisonIC.png"
+      "icon":"systems/ptu/static/images/svg/types/poison_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/poison_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -113,8 +113,8 @@ const typeEffectiveness = {
   },
   "Ground":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/GroundIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/GroundIC.png"
+      "icon":"systems/ptu/static/images/svg/types/ground_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/ground_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -141,8 +141,8 @@ const typeEffectiveness = {
   },
   "Rock":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/RockIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/RockIC.png"
+      "icon":"systems/ptu/static/images/svg/types/rock_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/rock_bar.svg"
     },
     "effectiveness":{
       "Normal":0.5,
@@ -169,8 +169,8 @@ const typeEffectiveness = {
   },
   "Bug":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/BugIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/BugIC.png"
+      "icon":"systems/ptu/static/images/svg/types/bug_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/bug_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -197,8 +197,8 @@ const typeEffectiveness = {
   },
   "Ghost":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/GhostIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/GhostIC.png"
+      "icon":"systems/ptu/static/images/svg/types/ghost_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/ghost_bar.svg"
     },
     "effectiveness":{
       "Normal":0,
@@ -225,8 +225,8 @@ const typeEffectiveness = {
   },
   "Steel":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/SteelIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/SteelIC.png"
+      "icon":"systems/ptu/static/images/svg/types/steel_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/steel_bar.svg"
     },
     "effectiveness":{
       "Normal":0.5,
@@ -253,8 +253,8 @@ const typeEffectiveness = {
   },
   "Fire":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/FireIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/FireIC.png"
+      "icon":"systems/ptu/static/images/svg/types/fire_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/fire_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -281,8 +281,8 @@ const typeEffectiveness = {
   },
   "Water":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/WaterIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/WaterIC.png"
+      "icon":"systems/ptu/static/images/svg/types/water_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/water_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -309,8 +309,8 @@ const typeEffectiveness = {
   },
   "Grass":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/GrassIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/GrassIC.png"
+      "icon":"systems/ptu/static/images/svg/types/grass_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/grass_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -337,8 +337,8 @@ const typeEffectiveness = {
   },
   "Electric":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/ElectricIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/ElectricIC.png"
+      "icon":"systems/ptu/static/images/svg/types/electric_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/electric_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -365,8 +365,8 @@ const typeEffectiveness = {
   },
   "Psychic":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/PsychicIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/PsychicIC.png"
+      "icon":"systems/ptu/static/images/svg/types/psychic_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/psychic_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -393,8 +393,8 @@ const typeEffectiveness = {
   },
   "Ice":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/IceIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/IceIC.png"
+      "icon":"systems/ptu/static/images/svg/types/ice_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/ice_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -421,8 +421,8 @@ const typeEffectiveness = {
   },
   "Dragon":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/DragonIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/DragonIC.png"
+      "icon":"systems/ptu/static/images/svg/types/dragon_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/dragon_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -449,8 +449,8 @@ const typeEffectiveness = {
   },
   "Dark":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/DarkIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/DarkIC.png"
+      "icon":"systems/ptu/static/images/svg/types/dark_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/dark_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -477,8 +477,8 @@ const typeEffectiveness = {
   },
   "Fairy":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/FairyIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/FairyIC.png"
+      "icon":"systems/ptu/static/images/svg/types/fairy_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/fairy_bar.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -505,8 +505,8 @@ const typeEffectiveness = {
   },
   "Nuclear":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/NuclearIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/NuclearIC.png"
+      "icon":"systems/ptu/static/images/svg/types/nuclear_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/nuclear_bar.svg"
     },
     "effectiveness":{
       "Normal":2,
@@ -533,8 +533,8 @@ const typeEffectiveness = {
   },
   "Shadow":{
     "images":{
-      "bar":"systems/ptu/static/css/images/types2/ShadowIC.png",
-      "icon":"systems/ptu/static/css/images/types2/ShadowIC_Icon.png"
+      "bar":"/systems/ptu/static/images/svg/types/shadow_bar.svg",
+      "icon":"systems/ptu/static/images/svg/types/shadow_bkg.svg"
     },
     "effectiveness":{
       "Normal":1,
@@ -561,8 +561,8 @@ const typeEffectiveness = {
   },
   "Untyped":{
     "images":{
-      "icon":"systems/ptu/static/css/images/types2/UntypedIC_Icon.png",
-      "bar":"/systems/ptu/static/css/images/types2/UntypedIC.png"
+      "icon":"systems/ptu/static/images/svg/types/untyped_bkg.svg",
+      "bar":"/systems/ptu/static/images/svg/types/untyped_bar.svg"
     },
     "effectiveness":{
       "Normal":1,

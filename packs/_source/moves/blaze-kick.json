@@ -1,7 +1,7 @@
 {
   "name": "Blaze Kick",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/FireIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fire_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Blaze Kick Burns the target on 19+ and is a Critical Hit on 18+.",

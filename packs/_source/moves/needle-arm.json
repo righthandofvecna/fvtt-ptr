@@ -1,7 +1,7 @@
 {
   "name": "Needle Arm",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/GrassIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/grass_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Needle Arm Flinches the target on 15+.",
