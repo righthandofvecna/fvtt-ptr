@@ -9,15 +9,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:heracross",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/214s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/214s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:heracross",
@@ -26,7 +26,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/214_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/214_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

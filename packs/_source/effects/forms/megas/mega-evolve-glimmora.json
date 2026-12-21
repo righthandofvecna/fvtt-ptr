@@ -9,15 +9,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:glimmora",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/970s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/970s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:glimmora",
@@ -26,7 +26,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/970_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/970_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

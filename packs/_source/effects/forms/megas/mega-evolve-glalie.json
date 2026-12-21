@@ -9,15 +9,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:glalie",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/362s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/362s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:glalie",
@@ -26,7 +26,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/362_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/362_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

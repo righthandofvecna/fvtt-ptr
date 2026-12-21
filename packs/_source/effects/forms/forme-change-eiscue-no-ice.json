@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:eiscue-ice",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/875s_NoIce.webp"
+        "img": "/systems/ptu/static/images/sprites/875s_NoIce.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:eiscue-ice",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/875_NoIce.webp"
+        "img": "/systems/ptu/static/images/sprites/875_NoIce.webp"
       }
     ],
     "enabled": true,

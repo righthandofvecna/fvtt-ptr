@@ -8,22 +8,22 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:burmy",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/412s.webp"
+        "img": "/systems/ptu/static/images/sprites/412s.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:burmy",
           {
             "not": "self:pokemon:shiny"
           }
         ],
-        "value": "/systems/ptu/static/images/sprites/412.webp"
+        "img": "/systems/ptu/static/images/sprites/412.webp"
       },
       {
         "key": "TypeOverwrite",

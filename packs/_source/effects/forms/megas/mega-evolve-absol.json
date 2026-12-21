@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:absol",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/359s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/359s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:absol",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/359_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/359_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

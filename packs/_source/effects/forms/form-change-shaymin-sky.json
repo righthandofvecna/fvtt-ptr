@@ -8,18 +8,18 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/492_Sky.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/492_Sky.webp",
         "predicate": {
           "not": "self:pokemon:shiny"
         }
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/492s_Sky.webp"
+        "img": "/systems/ptu/static/images/sprites/492s_Sky.webp"
       },
       {
         "key": "TemporarySpecies",

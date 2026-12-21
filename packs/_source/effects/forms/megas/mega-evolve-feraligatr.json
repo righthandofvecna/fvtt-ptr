@@ -9,15 +9,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:feraligatr",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/160s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/160s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:feraligatr",
@@ -26,7 +26,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/160_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/160_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

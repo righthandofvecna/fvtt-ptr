@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:clefable",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/036s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/036s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:clefable",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/036_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/036_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

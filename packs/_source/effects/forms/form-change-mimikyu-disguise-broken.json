@@ -43,18 +43,18 @@
         "priority": null
       },
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/778_2.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/778_2.webp",
         "predicate": {
           "not": "self:pokemon:shiny"
         }
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/778s_2.webp"
+        "img": "/systems/ptu/static/images/sprites/778s_2.webp"
       }
     ],
     "enabled": true,

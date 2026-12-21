@@ -33,7 +33,7 @@
         "phase": "applyAEs"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "scale": 0.6
       }
     ],

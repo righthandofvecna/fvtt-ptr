@@ -8,11 +8,11 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:nidoking"
         ],
-        "value": "/systems/ptu/static/images/sprites/034_mega.webp"
+        "img": "/systems/ptu/static/images/sprites/034_mega.webp"
       },
       {
         "key": "TemporarySpecies",

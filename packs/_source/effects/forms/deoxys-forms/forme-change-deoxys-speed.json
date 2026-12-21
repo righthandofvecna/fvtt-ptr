@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:deoxys-normal",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/386s_SPD.webp"
+        "img": "/systems/ptu/static/images/sprites/386s_SPD.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:deoxys-normal",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/386_SPD.webp"
+        "img": "/systems/ptu/static/images/sprites/386_SPD.webp"
       },
       {
         "key": "TemporarySpecies",
@@ -43,11 +43,11 @@
         "uuid": "Compendium.ptu.abilities.Item.xVTWtc7EvwwNyRqt"
       },
       {
-        "key": "TokenName",
+        "key": "TokenAlteration",
         "predicate": [
           "species:deoxys-normal"
         ],
-        "value": "Deoxys-Speed"
+        "name": "Deoxys-Speed"
       }
     ],
     "enabled": true,

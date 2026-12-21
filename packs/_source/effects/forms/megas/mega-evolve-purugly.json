@@ -9,12 +9,12 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:purugly",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/432_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/432_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",
@@ -32,7 +32,7 @@
         "uuid": "Compendium.ptu.abilities.Item.HpY8Pqd2aDkgkXqH"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:purugly",
@@ -41,7 +41,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/432_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/432_MEGA.webp"
       }
     ],
     "enabled": true,

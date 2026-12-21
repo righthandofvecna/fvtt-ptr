@@ -9,15 +9,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:castform",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/351s_Sunny.webp"
+        "img": "/systems/ptu/static/images/sprites/351s_Sunny.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:castform",
@@ -26,7 +26,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/351_Sunny.webp"
+        "img": "/systems/ptu/static/images/sprites/351_Sunny.webp"
       },
       {
         "key": "TypeOverwrite",

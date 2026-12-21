@@ -8,8 +8,8 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/720_Unbound.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/720_Unbound.webp",
         "predicate": {
           "and": [
             "species:hoopa-confined",
@@ -20,12 +20,12 @@
         }
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:hoopa-confined",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/720s_Unbound.webp"
+        "img": "/systems/ptu/static/images/sprites/720s_Unbound.webp"
       },
       {
         "key": "TemporarySpecies",

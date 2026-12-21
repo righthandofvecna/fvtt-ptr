@@ -17,15 +17,15 @@
         "value": 5
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:morpeko",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/877s_Hangry.webp"
+        "img": "/systems/ptu/static/images/sprites/877s_Hangry.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:morpeko",
@@ -34,7 +34,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/877_Hangry.webp"
+        "img": "/systems/ptu/static/images/sprites/877_Hangry.webp"
       }
     ],
     "enabled": true,

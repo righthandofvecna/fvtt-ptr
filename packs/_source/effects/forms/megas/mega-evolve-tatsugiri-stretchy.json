@@ -8,8 +8,8 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/978s_STRETCHY_MEGA.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/978s_STRETCHY_MEGA.webp",
         "predicate": [
           {
             "value": "species:tatsugiri"
@@ -20,8 +20,8 @@
         ]
       },
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/978_STRETCHY_MEGA.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/978_STRETCHY_MEGA.webp",
         "predicate": [
           {
             "value": "species:tatsugiri"

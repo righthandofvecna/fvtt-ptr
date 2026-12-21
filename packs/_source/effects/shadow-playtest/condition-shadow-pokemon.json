@@ -30,12 +30,9 @@
         "overwrite": false
       },
       {
-        "key": "TokenImage",
-        "tint": "#9f9f9f"
-      },
-      {
-        "key": "TokenLight",
-        "value": {
+        "key": "TokenAlteration",
+        "tint": "#9f9f9f",
+        "light": {
           "alpha": 1,
           "angle": 360,
           "bright": 0,

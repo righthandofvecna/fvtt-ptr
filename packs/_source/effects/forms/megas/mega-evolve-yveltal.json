@@ -9,11 +9,11 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:yveltal"
         ],
-        "value": "/systems/ptu/static/images/sprites/717_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/717_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

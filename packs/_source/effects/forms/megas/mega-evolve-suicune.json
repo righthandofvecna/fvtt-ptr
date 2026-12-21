@@ -9,11 +9,11 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:suicune"
         ],
-        "value": "/systems/ptu/static/images/sprites/245_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/245_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

@@ -9,15 +9,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:pidgeot",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/018s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/018s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:pidgeot",
@@ -26,7 +26,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/018_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/018_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

@@ -17,8 +17,8 @@
         "label": "Paragon Mode"
       },
       {
-        "key": "TokenLight",
-        "value": {
+        "key": "TokenAlteration",
+        "light": {
           "alpha": 0.5,
           "angle": 360,
           "bright": 1,

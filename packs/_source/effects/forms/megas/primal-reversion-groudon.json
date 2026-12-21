@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:groudon",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/383s_PRIMAL.webp"
+        "img": "/systems/ptu/static/images/sprites/383s_PRIMAL.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:groudon",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/383_PRIMAL.webp"
+        "img": "/systems/ptu/static/images/sprites/383_PRIMAL.webp"
       },
       {
         "key": "TemporarySpecies",

@@ -9,15 +9,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:garchomp",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/445s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/445s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:garchomp",
@@ -26,7 +26,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/445_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/445_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

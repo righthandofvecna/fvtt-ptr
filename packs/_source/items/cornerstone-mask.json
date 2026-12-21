@@ -22,8 +22,8 @@
         "value": 1
       },
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/1017_cornerstone.webp"
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/1017_cornerstone.webp"
       }
     ],
     "enabled": true,

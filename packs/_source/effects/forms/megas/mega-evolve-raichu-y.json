@@ -9,15 +9,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:raichu",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/026s_MEGA_Y.webp"
+        "img": "/systems/ptu/static/images/sprites/026s_MEGA_Y.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:raichu",
@@ -26,7 +26,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/026_MEGA_Y.webp"
+        "img": "/systems/ptu/static/images/sprites/026_MEGA_Y.webp"
       },
       {
         "key": "TemporarySpecies",

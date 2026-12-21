@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:starmie",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/121s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/121s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:starmie",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/121_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/121_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

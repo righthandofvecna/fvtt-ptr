@@ -14,9 +14,7 @@ import { RollOptionForm } from "./roll-option-form.js"
 import { ReminderForm } from "./reminder-form.js"
 import { TempHPForm } from "./temp-hp-form.js"
 import { TempSpeciesForm } from "./temp-species-form.js"
-import { TokenImageForm } from "./token-image-form.js"
-import { TokenLightForm } from "./token-light-form.js"
-import { TokenNameForm } from "./token-name-form.js"
+import { TokenAlterationForm } from "./token-alteration-form.js"
 import { TypeOverwriteForm } from "./type-overwrite-form.js"
 
 const RULE_ELEMENT_FORMS = {
@@ -33,9 +31,7 @@ const RULE_ELEMENT_FORMS = {
   Reminder: ReminderForm,
   TempHP: TempHPForm,
   TemporarySpecies: TempSpeciesForm,
-  TokenImage: TokenImageForm,
-  TokenLight: TokenLightForm,
-  TokenName: TokenNameForm,
+  TokenAlteration: TokenAlterationForm,
   TypeOverwrite: TypeOverwriteForm,
   ActionPoint: ActionPointForm,
   MassApplyEffect: MassApplyEffectForm,

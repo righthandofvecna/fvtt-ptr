@@ -9,8 +9,8 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/485s_MEGA.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/485s_MEGA.webp",
         "predicate": [
           {
             "value": "species:heatran"
@@ -21,8 +21,8 @@
         ]
       },
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/485_MEGA.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/485_MEGA.webp",
         "predicate": [
           {
             "value": "species:heatran"

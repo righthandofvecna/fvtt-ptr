@@ -176,9 +176,7 @@
     "RollOption": "Roll Option",
     "ChoiceSet": "Choice Set",
     "FlatModifier": "Flat Modifier",
-    "TokenImage": "Token Image",
-    "TokenName": "Token Name",
-    "TokenLight": "Token Light",
+    "TokenAlteration": "Token Alteration",
     "TemporarySpecies": "Temporary Species",
     "TypeOverwrite": "Type Overwrite",
     "TempHP": "Temporary HP",
@@ -520,14 +518,8 @@
       "FlatModifier": {
         "Label": "Flat Modifier"
       },
-      "TokenImage": {
-        "Label": "Token Image"
-      },
-      "TokenName": {
-        "Label": "Token Name"
-      },
-      "TokenLight": {
-        "Label": "Token Light"
+      "TokenAlteration": {
+        "Label": "Token Alteration"
       },
       "TemporarySpecies": {
         "Label": "Temporary Species"

@@ -8,8 +8,8 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenLight",
-        "value": {
+        "key": "TokenAlteration",
+        "light": {
           "bright": 2
         }
       }

@@ -8,8 +8,8 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
-        "value": "systems/ptu/static/images/sprites/Ghost.png",
+        "key": "TokenAlteration",
+        "img": "systems/ptu/static/images/sprites/Ghost.png",
         "scale": 1.2
       },
       {

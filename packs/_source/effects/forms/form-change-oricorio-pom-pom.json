@@ -8,18 +8,18 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/741_PomPom.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/741_PomPom.webp",
         "predicate": {
           "not": "self:pokemon:shiny"
         }
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/741s_PomPom.webp"
+        "img": "/systems/ptu/static/images/sprites/741s_PomPom.webp"
       },
       {
         "key": "TypeOverwrite",

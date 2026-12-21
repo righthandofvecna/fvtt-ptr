@@ -9,18 +9,18 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/479_Mow.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/479_Mow.webp",
         "predicate": {
           "not": "self:pokemon:shiny"
         }
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/479s_Mow.webp"
+        "img": "/systems/ptu/static/images/sprites/479s_Mow.webp"
       },
       {
         "key": "TemporarySpecies",

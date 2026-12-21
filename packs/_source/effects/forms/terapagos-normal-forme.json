@@ -9,14 +9,14 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/1025s_1.webp"
+        "img": "/systems/ptu/static/images/sprites/1025s_1.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             {
@@ -24,7 +24,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/1025_1.webp"
+        "img": "/systems/ptu/static/images/sprites/1025_1.webp"
       },
       {
         "key": "TemporarySpecies",

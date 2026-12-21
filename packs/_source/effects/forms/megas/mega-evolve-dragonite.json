@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:dragonite",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/149s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/149s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:dragonite",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/149_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/149_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:sceptile",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/254s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/254s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:sceptile",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/254_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/254_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",
@@ -47,11 +47,11 @@
         }
       },
       {
-        "key": "TokenName",
+        "key": "TokenAlteration",
         "predicate": [
           "species:sceptile"
         ],
-        "value": "Mega Sceptile"
+        "name": "Mega Sceptile"
       }
     ],
     "enabled": true,

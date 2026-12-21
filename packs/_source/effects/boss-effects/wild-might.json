@@ -54,8 +54,8 @@
         "value": -20
       },
       {
-        "key": "TokenLight",
-        "value": {
+        "key": "TokenAlteration",
+        "light": {
           "animation": {
             "type": "ghost",
             "speed": 4,

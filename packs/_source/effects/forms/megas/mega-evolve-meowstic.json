@@ -9,15 +9,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:meowstic-male",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/678s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/678s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:meowstic-male",
@@ -26,7 +26,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/678_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/678_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",
@@ -44,15 +44,15 @@
         "uuid": "Compendium.ptu.abilities.Item.OUq8IyTrVPZQHgiW"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:meowstic-female",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/678s_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/678s_MEGA.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:meowstic-female",
@@ -61,7 +61,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/678_MEGA.webp"
+        "img": "/systems/ptu/static/images/sprites/678_MEGA.webp"
       },
       {
         "key": "TemporarySpecies",

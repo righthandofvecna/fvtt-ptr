@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:mewtwo",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/150s_MEGA_Y.webp"
+        "img": "/systems/ptu/static/images/sprites/150s_MEGA_Y.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:mewtwo",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/150_MEGA_Y.webp"
+        "img": "/systems/ptu/static/images/sprites/150_MEGA_Y.webp"
       },
       {
         "key": "TemporarySpecies",

@@ -8,11 +8,11 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:minior-core"
         ],
-        "value": "/systems/ptu/static/images/sprites/774_Meteor.webp"
+        "img": "/systems/ptu/static/images/sprites/774_Meteor.webp"
       },
       {
         "key": "TemporarySpecies",

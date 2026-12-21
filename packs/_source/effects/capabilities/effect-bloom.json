@@ -9,8 +9,8 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
-        "value": "systems/ptu/static/images/sprites/421_Sunny.webp",
+        "key": "TokenAlteration",
+        "img": "systems/ptu/static/images/sprites/421_Sunny.webp",
         "predicate": [
           "species:cherrim",
           {
@@ -19,8 +19,8 @@
         ]
       },
       {
-        "key": "TokenImage",
-        "value": "systems/ptu/static/images/sprites/421s_Sunny.webp",
+        "key": "TokenAlteration",
+        "img": "systems/ptu/static/images/sprites/421s_Sunny.webp",
         "predicate": [
           "species:cherrim",
           {
