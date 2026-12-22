@@ -20,6 +20,26 @@
             </div>
         <hr />
         {{/if}}
+        {{#if damageBaseModifiers.length}}
+            <div class="dialog-row header">
+                <span class="type fb-45">{{localize "ITEM.DamageBase"}}</span>
+                <span class="mod fb-25">{{totalDamageBase}}{{#if damageBaseFormula}} ({{damageBaseFormula}}){{/if}}</span>
+                <span class="exclude fb-20"></span>
+            </div>
+            <div class="d-flex flex-column">
+                {{#each damageBaseModifiers as |modifier idx|}}
+                    <div class="dialog-row{{#unless modifier.enabled}} disabled{{#if modifier.hideIfDisabled}} hidden{{/if}}{{/unless}}">
+                        <span class="mod fb-45">{{modifier.label}}</span>
+                        <span class="value fb-25">{{numberFormat modifier.modifier decimals=0 sign=true}}</span>
+                        <label class="exclude toggle fb-20">
+                            <input type="checkbox" id="{{@root.appId}}-db-modifier-{{idx}}" data-db-modifier-index="{{idx}}" {{checked (not modifier.ignored)}} class="modifier-checkbox" />
+                            <label for="{{@root.appId}}-db-modifier-{{idx}}"></label>
+                        </label>
+                    </div>
+                {{/each}}
+            </div>
+            <hr />
+        {{/if}}
         <div class="dialog-row header">
             <span class="type fb-45">{{localize "PTU.Roll.Type"}}</span>
             <span class="mod fb-25">{{localize "PTU.Roll.Modifier"}}</span>
