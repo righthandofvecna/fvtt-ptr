@@ -12,13 +12,17 @@ import { applyPostAttackEffects, buildItemDomains } from "../rules/pipeline.js";
  * @param {PTUItem} params.item   The item being used.
  * @param {PTUActor} params.actor The actor using the item.
  */
-async function sendUsageMessage({ item, actor }) {
+async function sendUsageMessage({ item, actor, activity = null }) {
   const tags = [];
-  if (item.system.frequency?.type) {
-    tags.push({ slug: "frequency", label: game.i18n.localize("PTU.Tags.Frequency"), value: item.system.frequency.type });
+  const freqType = activity?.frequency?.type && activity.frequency.type !== "at-will"
+    ? activity.frequency.type
+    : item.system.frequency?.type;
+  if (freqType) {
+    tags.push({ slug: "frequency", label: game.i18n.localize("PTU.Tags.Frequency"), value: freqType });
   }
-  if (item.system.range) {
-    tags.push({ slug: "range", label: game.i18n.localize("PTU.Tags.Range"), value: item.system.range });
+  const range = activity?.effectiveRange ?? item.system.range;
+  if (range) {
+    tags.push({ slug: "range", label: game.i18n.localize("PTU.Tags.Range"), value: range });
   }
 
   // Build flavor header (item name + type/category images for moves).
@@ -28,16 +32,19 @@ async function sendUsageMessage({ item, actor }) {
     const typeAndCategoryHeader = document.createElement("div");
     typeAndCategoryHeader.classList.add("header-bar", "type-category");
 
+    const resolvedCategory = activity?.effectiveCategory ?? item.system.category;
+    const resolvedType = activity?.effectiveType ?? item.system.type;
+
     const categoryDiv = document.createElement("div");
     categoryDiv.classList.add("type-img");
     const categoryImg = document.createElement("img");
-    categoryImg.src = `/systems/ptu/static/images/svg/types/${item.system.category.toLowerCase()}_bar.svg`;
+    categoryImg.src = `/systems/ptu/static/images/svg/types/${resolvedCategory.toLowerCase()}_bar.svg`;
     categoryDiv.append(categoryImg);
 
     const typeDiv = document.createElement("div");
     typeDiv.classList.add("type-img");
     const typeImg = document.createElement("img");
-    typeImg.src = CONFIG.PTU.data.typeEffectiveness[item.system.type]?.images?.bar ?? "";
+    typeImg.src = CONFIG.PTU.data.typeEffectiveness[resolvedType]?.images?.bar ?? "";
     typeDiv.append(typeImg);
 
     typeAndCategoryHeader.append(categoryDiv, typeDiv);
@@ -46,27 +53,28 @@ async function sendUsageMessage({ item, actor }) {
 
   const headerDiv = document.createElement("div");
   headerDiv.classList.add("header-bar");
-  if (item.img) {
+  const imgSrc = activity?.displayImg ?? item.img;
+  if (imgSrc) {
     const img = document.createElement("img");
     img.classList.add("item-img", "item-icon");
-    img.src = item.img;
+    img.src = imgSrc;
     headerDiv.append(img);
   }
   const h3 = document.createElement("h3");
   h3.classList.add("action");
-  h3.textContent = item.name;
+  h3.textContent = activity?.name ? `${item.name}: ${activity.name}` : item.name;
   headerDiv.append(h3);
   flavorParts.unshift(headerDiv.outerHTML);
 
   const content = await foundry.applications.handlebars.renderTemplate(
     "systems/ptu/static/templates/chat/usage.hbs",
-    { item, tags }
+    { item, activity, tags }
   );
 
   const speaker = ChatMessage.getSpeaker({ actor });
 
   // Collect domains and roll options so the Roll Inspector can display context for this message.
-  const itemDomains = buildItemDomains(item, "apply-effects");
+  const itemDomains = buildItemDomains(item, "apply-effects", activity);
   const usageDomains = ["apply-effects", ...itemDomains];
   const currentTargets = game.user.targets.size > 0 ? [...game.user.targets] : [];
   const targetOptions = currentTargets.flatMap(token => token.actor?.getSelfRollOptions("target") ?? []);
@@ -74,6 +82,7 @@ async function sendUsageMessage({ item, actor }) {
     ...actor.getRollOptions([...usageDomains, "all"]),
     ...actor.getSelfRollOptions("origin"),
     ...(item?.getRollOptions?.("item") ?? []),
+    ...(activity?.getRollOptions?.() ?? []),
     ...targetOptions,
     `target:number:${currentTargets.length}`,
   ])).sort();
@@ -88,10 +97,14 @@ async function sendUsageMessage({ item, actor }) {
           type: "usage",
           domains: usageDomains,
           options: rollOptions,
+          activityId: activity?.id ?? null,
+          activitySlug: activity?.activitySlug ?? null,
         },
         origin: {
           item: item.uuid,
           actor: actor.uuid,
+          activityId: activity?.id ?? null,
+          activitySlug: activity?.activitySlug ?? null,
         },
       },
     },
@@ -111,6 +124,8 @@ async function applyEffectsFromUsage({ message }) {
 
   const originActor = originUUID ? await fromUuid(originUUID) : null;
   const item        = itemUUID   ? await fromUuid(itemUUID)   : null;
+  const activityId  = message.flags?.ptu?.origin?.activityId ?? message.flags?.ptu?.context?.activityId;
+  const activity    = activityId ? item?.system?.activities?.get(activityId) ?? null : null;
 
   if (!originActor) return;
 
@@ -118,7 +133,7 @@ async function applyEffectsFromUsage({ message }) {
 
   // Prefer the domains stored at send-time; they are correct even for phantom items
   // (non-materialized spirit actions) whose UUIDs cannot be resolved via fromUuid().
-  const domains = message.flags?.ptu?.context?.domains ?? ["apply-effects", ...buildItemDomains(item, "apply-effects")];
+  const domains = message.flags?.ptu?.context?.domains ?? ["apply-effects", ...buildItemDomains(item, "apply-effects", activity)];
 
   // Targets: prefer user targets, fall back to controlled tokens.
   // Usage messages have no attack roll, so there is no hit/miss outcome.
@@ -133,6 +148,7 @@ async function applyEffectsFromUsage({ message }) {
   await applyPostAttackEffects({
     origin: originActor,
     item,
+    activity,
     targets,
     targetDomains: domains,
     originDomains: domains,

@@ -1,0 +1,11 @@
+<fieldset>
+  <legend>Dex Entry</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.DexEntryOwned"}}</label>
+    <input type="checkbox" {{checked item.system.owned}} disabled />
+  </div>
+  <div class="form-group stacked">
+    <label>Entry</label>
+    <textarea name="system.entry" rows="6" {{#unless editing}}disabled{{/unless}}>{{item.system.entry}}</textarea>
+  </div>
+</fieldset>

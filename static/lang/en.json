@@ -114,7 +114,9 @@
     },
     "ResetEOT": "Reset EOT Tracking",
     "ContentSet": "Content Set",
-    "ReplacesSlug": "Replaces Slug"
+    "ReplacesSlug": "Replaces Slug",
+    "Trigger": "Trigger",
+    "ActiveAction": "Active Action"
   },
 
   "SPECIES.Height": "Height",
@@ -820,6 +822,7 @@
       "Apply": "Apply Damage",
       "CaptureRoll": "Capture Roll",
       "CaptureCheck": "Capture Check",
+      "CaptureDC": "Capture DC",
       "CriticalCapture": "Critical Capture",
       "CaptureNoTarget": "You need to target a Pokémon to capture",
       "CaptureWrongTarget": "You need to target a Pokémon to capture",
@@ -1553,6 +1556,74 @@
     "KeywordJournalPageSheet": "Keyword Page Sheet",
     "KeywordRuleElementDialog": {
       "Title": "Edit Rule Element"
+    },
+    "SheetModeEdit": "Edit Mode",
+    "SheetModePlay": "Play Mode",
+    "RuleElementDialog": {
+      "Title": "Edit Rule Element",
+      "ActivitySelectors": "Activity Selectors"
+    },
+    "Activity": {
+      "AddButton": "Add Activity",
+      "AddTitle": "Add Activity",
+      "Type": "Activity Type",
+      "Empty": "No activities configured.",
+      "PickImage": "Click to change activity image",
+      "Slug": "Slug",
+      "ChatFlavor": "Chat Flavor",
+      "Description": "Description",
+      "Visibility": "Visibility Predicate",
+      "VisibilityHint": "Optional JSON predicate array controlling when this activity is shown.",
+      "OverrideItem": "Override Item",
+      "Inherit": "Inherit",
+      "InheritHint": "Leave blank to inherit values from the parent item.",
+      "OnCooldown": "On Cooldown",
+      "AttackSettings": "Attack Settings",
+      "DamageSettings": "Damage Settings",
+      "CaptureSettings": "Capture Settings",
+      "ContestSettings": "Contest Settings",
+      "UtilityHint": "Utility activities have no additional effect parameters.",
+      "Base": {
+        "Label": "Activity"
+      },
+      "Attack": {
+        "Label": "Attack"
+      },
+      "StatusAttack": {
+        "Label": "Status Attack"
+      },
+      "Utility": {
+        "Label": "Utility"
+      },
+      "Capture": {
+        "Label": "Capture"
+      },
+      "Contest": {
+        "Label": "Contest"
+      },
+      "Choice": {
+        "Title": "Choose Activity"
+      },
+      "Tab": {
+        "Activities": "Activities",
+        "Identity": "Identity",
+        "Activation": "Activation",
+        "Effect": "Effect"
+      },
+      "Consumption": {
+        "Label": "Consumption",
+        "Empty": "No consumption targets configured.",
+        "ThisItem": "This Item",
+        "ActivityUses": "Activity Uses",
+        "ItemUses": "Item Uses",
+        "ItemQuantity": "Item Quantity",
+        "AP": "Action Points",
+        "Spirit": "Spirit",
+        "Attribute": "Attribute"
+      },
+      "Warning": {
+        "NotAvailable": "This activity is not currently available."
+      }
     },
     "Frequency": {
       "AtWill": {

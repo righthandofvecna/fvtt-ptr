@@ -1,0 +1,29 @@
+<form class="ptu-rule-dialog-form" autocomplete="off">
+  {{#if activityHints.length}}
+    <details class="ptu-activity-selector-hints">
+      <summary>{{localize "PTU.RuleElementDialog.ActivitySelectors"}}</summary>
+      <div class="hints-body">
+        {{#each activityHints}}
+          <div class="hint-row">
+            <strong>{{name}}</strong>
+            <div class="hint-chips">
+              {{#each selectors}}
+                <button type="button" class="selector-chip" data-action="copySelector" data-selector="{{this}}" title="Click to copy">
+                  <code>{{this}}</code>
+                </button>
+              {{/each}}
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    </details>
+  {{/if}}
+  <div class="rule-body" data-key="{{rule.key}}" data-idx="{{index}}">
+    {{{ruleTemplate}}}
+  </div>
+  <footer class="form-footer flexrow">
+    <button type="button" data-action="saveRule" class="bright">
+      <i class="fas fa-save"></i> {{localize "Save Changes"}}
+    </button>
+  </footer>
+</form>

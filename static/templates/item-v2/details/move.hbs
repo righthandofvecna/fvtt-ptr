@@ -1,0 +1,62 @@
+<fieldset>
+  <legend>Move Properties</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Type"}}</label>
+    <div class="ptu-select-preview">
+      <select name="system.type" {{#unless editing}}disabled{{/unless}}>
+        {{#each types}}
+          <option value="{{this}}" {{#if (eq ../item.system.type this)}}selected{{/if}}>{{this}}</option>
+        {{/each}}
+      </select>
+      {{#if moveVisuals.typeBarImg}}
+        <img class="ptu-move-bar-preview" src="{{moveVisuals.typeBarImg}}" alt="{{moveVisuals.typeLabel}}" title="{{moveVisuals.typeLabel}}" />
+      {{/if}}
+    </div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Category"}}</label>
+    <div class="ptu-select-preview">
+      <select name="system.category" {{#unless editing}}disabled{{/unless}}>
+        {{selectOptions config.moves.categories selected=item.system.category localize=true}}
+      </select>
+      {{#if moveVisuals.categoryBarImg}}
+        <img class="ptu-move-bar-preview" src="{{moveVisuals.categoryBarImg}}" alt="{{moveVisuals.categoryLabel}}" title="{{moveVisuals.categoryLabel}}" />
+      {{/if}}
+    </div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Range"}}</label>
+    <input type="text" name="system.range" value="{{item.system.range}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.AC"}}</label>
+    <input type="text" name="system.ac" value="{{item.system.ac}}" placeholder="--" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.DamageBase"}}</label>
+    <input type="text" name="system.damageBase" value="{{item.system.damageBase}}" placeholder="--" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.DamageBonus"}}</label>
+    <input type="number" name="system.damageBonus" value="{{item.system.damageBonus}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.ContestType"}}</label>
+    <input type="text" name="system.contestType" value="{{item.system.contestType}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.TutorSlotCost"}}</label>
+    <input type="number" name="system.tutorSlotCost" value="{{item.system.tutorSlotCost}}" min="0" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  {{#if item.isOwned}}
+    <div class="form-group">
+      <label>{{localize "ITEM.LearnedFrom"}}</label>
+      <select name="flags.ptu.learnedFrom" {{#unless editing}}disabled{{/unless}}>
+        {{selectOptions config.moves.learnedFrom selected=item.learnedFrom localize=true}}
+      </select>
+    </div>
+  {{/if}}
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_frequency.hbs hasAP=false}}
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=true showReferenceEffect=true showSnippet=true showTokenPanel=true}}

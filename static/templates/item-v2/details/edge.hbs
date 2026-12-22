@@ -1,0 +1,18 @@
+<fieldset>
+  <legend>Edge Details</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Prerequisites"}}</label>
+    {{#if editing}}
+      <input type="text" class="ptu-tagify system-prerequisites" name="system.prerequisites" value="{{json item.system.prerequisites}}" data-dtype="JSON" />
+    {{else}}
+      <span>{{prerequisitesValue}}</span>
+    {{/if}}
+  </div>
+  <div class="ptu-checkbox-row">
+    <label><input type="checkbox" name="system.free" {{checked item.system.free}} {{#unless editing}}disabled{{/unless}} /> {{localize "ITEM.FreeEdge"}}</label>
+    <label><input type="checkbox" name="system.repeatable" {{checked item.system.repeatable}} {{#unless editing}}disabled{{/unless}} /> {{localize "ITEM.Repeatable"}}</label>
+  </div>
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_frequency.hbs hasAP=true}}
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=true showReferenceEffect=true showSnippet=true showTokenPanel=true}}

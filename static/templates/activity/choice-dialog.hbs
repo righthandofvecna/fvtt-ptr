@@ -1,0 +1,36 @@
+<div class="ptu-activity-choice-list">
+  {{#each activities}}
+    <button
+      type="button"
+      class="ptu-activity-choice-btn{{#if onCooldown}} is-cooldown{{/if}}"
+      data-action="choose"
+      data-activity-id="{{id}}"
+      {{#if onCooldown}}disabled{{/if}}
+    >
+      <img class="activity-img" src="{{img}}" alt="{{name}}" />
+      <div class="activity-info">
+        <div class="activity-title">
+          <strong>{{name}}</strong>
+          <span class="activity-type"><i class="{{icon}}"></i> {{typeLabel}}</span>
+        </div>
+        <div class="activity-meta">
+          {{#each actionCostIcons}}
+            <img class="icon-svg" src="{{src}}" title="{{label}}" alt="{{label}}" />
+          {{/each}}
+          {{#if freqLabel}}
+            <span class="activity-freq">{{freqLabel}}{{#if maxUses}} ({{remaining}}/{{maxUses}}){{/if}}</span>
+          {{/if}}
+          {{#if eot}}
+            <span class="activity-badge eot">EOT</span>
+          {{/if}}
+          {{#if onCooldown}}
+            <span class="activity-badge cooldown">{{localize "PTU.Activity.OnCooldown"}}</span>
+          {{/if}}
+        </div>
+        {{#if flavor}}
+          <div class="activity-flavor">{{flavor}}</div>
+        {{/if}}
+      </div>
+    </button>
+  {{/each}}
+</div>

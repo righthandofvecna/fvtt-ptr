@@ -4,7 +4,7 @@ import { PTUMove } from "../../item/index.js";
 import { DamageRoll } from "../damage/roll.js";
 import { PTUDiceCheck, eventToRollParams } from "./check.js";
 import { extractModifiers } from "../../rules/helpers.js";
-import { buildOutcomeOptions } from "../../rules/pipeline.js";
+import { buildItemDomains, buildOutcomeOptions } from "../../rules/pipeline.js";
 import { CheckDialog } from "./dialogs/dialog.js";
 import { resolveDbFormula } from "../../../util/value-resolver.js";
 import {
@@ -112,9 +112,10 @@ class PTUDamageCheck extends PTUDiceCheck {
     }
 
     // Resolve formula DB now that we have target context
-    if (this.item.damageBase?.isFormula) {
+    const db = this.activity?.damageBase ?? this.item.damageBase;
+    if (db?.isFormula) {
       const targetActor = this.contexts[0]?.actor ?? null;
-      this._resolvedDbValue = resolveDbFormula(this.item.damageBase.formula, { target: targetActor });
+      this._resolvedDbValue = resolveDbFormula(db.formula, { target: targetActor });
     }
   }
 
@@ -123,8 +124,9 @@ class PTUDamageCheck extends PTUDiceCheck {
      * @returns {PTUDamageCheck}
      */
   prepareModifiers() {
-    const isFormulaDb = this.item.damageBase?.isFormula;
-    const baseDb = isFormulaDb ? (this._resolvedDbValue ?? 0) : this.item.damageBase.preStab;
+    const db = this.activity?.damageBase ?? this.item.damageBase;
+    const isFormulaDb = db?.isFormula;
+    const baseDb = isFormulaDb ? (this._resolvedDbValue ?? 0) : db.preStab;
     const damageBaseModifiers = [
       new PTUModifier({
         slug: "damage-base",
@@ -132,12 +134,12 @@ class PTUDamageCheck extends PTUDiceCheck {
         modifier: baseDb,
       })
     ]
-    if (this.item.damageBase.isStab) {
+    if (db.isStab) {
       damageBaseModifiers.push(
         new PTUModifier({
           slug: "stab",
           label: "STAB",
-          modifier: isFormulaDb ? 2 : (this.item.damageBase.postStab - this.item.damageBase.preStab),
+          modifier: isFormulaDb ? 2 : (db.postStab - db.preStab),
         })
       )
     }
@@ -145,7 +147,8 @@ class PTUDamageCheck extends PTUDiceCheck {
     const modifiers = []
     const diceModifiers = []
 
-    const damageBonus = isNaN(Number(this.item.system.damageBonus)) ? 0 : Number(this.item.system.damageBonus);
+    const rawDamageBonus = this.activity?.effectiveDamageBonus ?? this.item.system.damageBonus;
+    const damageBonus = isNaN(Number(rawDamageBonus)) ? 0 : Number(rawDamageBonus);
     if (damageBonus != 0) {
       modifiers.push(new PTUModifier({
         slug: "damage-bonus",
@@ -196,27 +199,19 @@ class PTUDamageCheck extends PTUDiceCheck {
     }
 
     modifiers.push(
-      ...extractModifiers(this.actor.synthetics, this.selectors, { injectables: { move: this.item, item: this.item, actor: this.actor }, test: this.targetOptions })
+      ...extractModifiers(this.actor.synthetics, this.selectors, { injectables: { move: this.item, item: this.item, actor: this.actor, activity: this.activity }, test: this.targetOptions })
     )
     damageBaseModifiers.push(
       ...extractModifiers(this.actor.synthetics, [
         "damage-base",
-        `${this.item.id}-damage-base`,
-        `${this.item.slug}-damage-base`,
-        `${sluggify(this.item.system.category)}-damage-base`,
-        `${sluggify(this.item.system.type)}-damage-base`,
-        `${sluggify(this.item.system.frequency?.type ?? "at-will")}-damage-base`
-      ], { injectables: { move: this.item, item: this.item, actor: this.actor }, test: this.targetOptions })
+        ...buildItemDomains(this.item, "damage-base", this.activity),
+      ], { injectables: { move: this.item, item: this.item, actor: this.actor, activity: this.activity }, test: this.targetOptions })
     )
     diceModifiers.push(
       ...extractModifiers(this.actor.synthetics, [
         "damage-dice",
-        `${this.item.id}-damage-dice`,
-        `${this.item.slug}-damage-dice`,
-        `${sluggify(this.item.system.category)}-damage-dice`,
-        `${sluggify(this.item.system.type)}-damage-dice`,
-        `${sluggify(this.item.system.frequency?.type ?? "at-will")}-damage-dice`
-      ], { injectables: { move: this.item, item: this.item, actor: this.actor }, test: this.targetOptions })
+        ...buildItemDomains(this.item, "damage-dice", this.activity),
+      ], { injectables: { move: this.item, item: this.item, actor: this.actor, activity: this.activity }, test: this.targetOptions })
     )
 
     this.modifiers = modifiers;
@@ -260,9 +255,10 @@ class PTUDamageCheck extends PTUDiceCheck {
     const { isReroll, title, type } = context;
     const dice = await (async () => {
       if (this.isTenStrike || this.isFiveStrike) {
-        const baseDamageBase = this.item.damageBase?.isFormula
+        const db = this.activity?.damageBase ?? this.item.damageBase;
+        const baseDamageBase = db?.isFormula
           ? (this._resolvedDbValue ?? 0)
-          : this.item.damageBase.preStab;
+          : db.preStab;
         if (baseDamageBase == 0) return null;
 
         const otherModifiers = this.damageBaseModifiers.filter(m => m.slug != "damage-base");
@@ -375,6 +371,8 @@ class PTUDamageCheck extends PTUDiceCheck {
         actor: this.actor.uuid,
         id: this.item.realId ?? this.item._id,
         name: this.item.name,
+        activityId: this.activity?.id ?? null,
+        activitySlug: this.activity?.activitySlug ?? null,
         targets: (() => {
           const targets = this.contexts;
           if (!targets) return null;
@@ -392,7 +390,9 @@ class PTUDamageCheck extends PTUDiceCheck {
         actor: this.actor.uuid,
         item: this.item?.uuid,
         uuid: this.item?.uuid,
-        type: 'move'
+        type: this.item?.type ?? "move",
+        activityId: this.activity?.id ?? null,
+        activitySlug: this.activity?.activitySlug ?? null,
       },
       rollerId: game.userId,
       isReroll,
@@ -489,9 +489,10 @@ class PTUDamageCheck extends PTUDiceCheck {
       critRoll.options.doubleStrike = variant(1);
       critRoll.options.crit.show = used.has(1);
 
-      const baseDamageBase = this.item.damageBase?.isFormula
+      const db = this.activity?.damageBase ?? this.item.damageBase;
+      const baseDamageBase = db?.isFormula
         ? (this._resolvedDbValue ?? 0)
-        : this.item.damageBase.preStab;
+        : db.preStab;
       const otherDbModifiers = this.damageBaseModifiers.filter(m => m.slug != "damage-base");
       const maxDb = Math.max(...Object.keys(CONFIG.PTU.data.dbData).map(Number).filter(n => !isNaN(n)));
       const singleDiceParts = /(\d+)d(\d+)/.exec(diceString);
@@ -591,6 +592,8 @@ class PTUDamageCheck extends PTUDiceCheck {
             [this.isTripleStrike ? "tripleStrike" : "doubleStrike"]: extraRolls.length > 0,
             strikeOutcomes: this.strikeOutcomes ?? {}
           } : {}),
+          activityId: this.activity?.id ?? null,
+          activitySlug: this.activity?.activitySlug ?? null,
           accuracyRollResult: this.accuracyRollResult
         },
         modifierName: this.statistic.slug,
@@ -630,7 +633,7 @@ class PTUDamageCheck extends PTUDiceCheck {
      * @returns {Promise<DamageRoll>}
      */
   async executeDamage(callback = null, attackStatistic = null) {
-    const db = this.item?.damageBase;
+    const db = this.activity?.damageBase ?? this.item?.damageBase;
     if (!db || (!db.isFormula && (!Number.isNumeric(db.preStab) || db.preStab < 1))) return;
 
     await this.prepareContexts(attackStatistic);

@@ -1,0 +1,8 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="details">
+  <div class="ptu-form-grid">
+    {{#if devMode}}
+      {{> systems/ptu/static/templates/partials/dev-automation.hbs}}
+    {{/if}}
+    {{> (lookup . "detailsTemplate")}}
+  </div>
+</section>

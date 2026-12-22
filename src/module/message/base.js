@@ -71,20 +71,28 @@ class ChatMessagePTU extends ChatMessage {
     const attack = this.attack;
     if (attack) return attack;
 
-    const context = this.context;
-    if (context?.item) {
-      return fromUuidSync(context.item) ?? null;
+    const itemUuid = this.context?.item ?? this.flags?.ptu?.origin?.item;
+    if (itemUuid) {
+      return fromUuidSync(itemUuid) ?? null;
     }
 
     return null;
   }
 
+  get activity() {
+    const activityId = this.flags?.ptu?.attack?.activityId
+      ?? this.flags?.ptu?.origin?.activityId
+      ?? this.flags?.ptu?.context?.activityId;
+    if (!activityId) return null;
+    return this.item?.system?.activities?.get(activityId) ?? null;
+  }
+
   get attack() {
     const actor = this.actor;
-    if (!actor?.system.attacks) return null;
+    const attackId = this.flags.ptu.attack?.id;
+    if (!actor || !attackId) return null;
 
-    const attack = actor.system.attacks.get(this.flags.ptu.attack.id);
-    return attack ?? null;
+    return actor.system.attacks?.get(attackId) ?? actor.items?.get(attackId) ?? null;
   }
 
   get token() {
@@ -149,7 +157,10 @@ class ChatMessagePTU extends ChatMessage {
       const item = await fromUuid(this.flags.ptu.origin.uuid);
       if (!item) return;
 
-      await item?.applyCapture(this.flags.ptu.context);
+      const activityId = this.flags.ptu.context?.activityId ?? this.flags.ptu.origin?.activityId;
+      const activity = activityId ? item.system?.activities?.get(activityId) : null;
+      if (activity?.applyCapture) await activity.applyCapture(this.flags.ptu.context);
+      else await item?.applyCapture?.(this.flags.ptu.context);
     });
     $html.find(".button[data-action='mute-reminder']").on("click", async event => {
       event.preventDefault();

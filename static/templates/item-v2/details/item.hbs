@@ -1,0 +1,28 @@
+<fieldset>
+  <legend>Item Details</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Quantity"}}</label>
+    <input type="number" name="system.quantity" value="{{item.system.quantity}}" min="0" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Cost"}}</label>
+    <input type="number" name="system.cost" value="{{item.system.cost}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Category"}}</label>
+    <input type="text" name="system.category" value="{{item.system.category}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  {{#if isPokeball}}
+    <div class="form-group">
+      <label>{{localize "ITEM.Modifier"}}</label>
+      <input type="number" name="system.modifier" value="{{item.system.modifier}}" {{#unless editing}}disabled{{/unless}} />
+    </div>
+  {{/if}}
+  <div class="form-group">
+    <label>{{localize "ITEM.Container"}}</label>
+    <input type="checkbox" name="system.container" {{checked item.system.container}} {{#unless editing}}disabled{{/unless}} />
+  </div>
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_frequency.hbs hasAP=false}}
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=true showReferenceEffect=true showSnippet=true showTokenPanel=true}}

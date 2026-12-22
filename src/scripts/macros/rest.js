@@ -12,11 +12,27 @@ export async function applyRest(hours, pokemonCenter, actors=undefined) {
     const actorUpdate = { _id: actor.id };
     let healedAtCenter = false;
 
+    const queueItemReset = (item, types) => {
+      const update = {};
+      if (types.includes(item.system.frequency?.type)) {
+        update["flags.ptu.used"] = 0;
+      }
+      if (item.system.activities) {
+        for (const activity of item.system.activities) {
+          if (types.includes(activity.frequency?.type)) {
+            update[`flags.ptu.activities.${activity.id}.used`] = 0;
+          }
+        }
+      }
+      if (Object.keys(update).length === 0) return;
+      const existing = itemUpdates.find(u => u.actorId === actor.id && u.data._id === item.id);
+      if (existing) Object.assign(existing.data, update);
+      else itemUpdates.push({ actorId: actor.id, data: { _id: item.id, ...update } });
+    };
+
     // Scene Uses Reset (Always)
     for (const item of actor.items.values()) {
-      if (item.system.frequency?.type === "scene") {
-        itemUpdates.push({ _id: item.id, "flags.ptu.used": 0 });
-      }
+      queueItemReset(item, ["scene"]);
     }
 
     const injuries = Math.max(actor.system.health.injuries ?? 0, 0);
@@ -35,9 +51,7 @@ export async function applyRest(hours, pokemonCenter, actors=undefined) {
         }
 
         for (const item of actor.items.values()) {
-          if (item.system.frequency?.type === "daily") {
-            itemUpdates.push({ _id: item.id, "flags.ptu.used": 0 });
-          }
+          queueItemReset(item, ["daily"]);
         }
       }
     }
@@ -72,14 +86,7 @@ export async function applyRest(hours, pokemonCenter, actors=undefined) {
 
       // Daily Uses
       for (const item of actor.items.values()) {
-        if (["daily", "scene"].includes(item.system.frequency?.type)) {
-          const existingUpdate = itemUpdates.find(u => u._id === item.id);
-          if (existingUpdate) {
-            existingUpdate["flags.ptu.used"] = 0;
-          } else {
-            itemUpdates.push({ _id: item.id, "flags.ptu.used": 0 });
-          }
-        }
+        queueItemReset(item, ["daily", "scene"]);
       }
     }
 
@@ -94,14 +101,10 @@ export async function applyRest(hours, pokemonCenter, actors=undefined) {
     if (actor) await actor.deleteEmbeddedDocuments("Item", [...new Set(itemIds)]);
   }
   if (itemUpdates.length > 0) {
-    const updatesByActor = itemUpdates.reduce((acc, update) => {
-      const item = game.items.get(update._id);
-      if (item && item.actor) {
-        if (!acc[item.actor.id]) acc[item.actor.id] = [];
-        acc[item.actor.id].push(update);
-      }
-      return acc;
-    }, {});
+    const updatesByActor = {};
+    for (const { actorId, data } of itemUpdates) {
+      (updatesByActor[actorId] ??= []).push(data);
+    }
 
     for (const actorId in updatesByActor) {
       const actor = game.actors.get(actorId);

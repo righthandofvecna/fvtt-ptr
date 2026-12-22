@@ -1,0 +1,60 @@
+<fieldset>
+  <legend>{{localize "ITEM.Frequency"}}</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Frequency"}}</label>
+    <select name="system.frequency.type" {{#unless editing}}disabled{{/unless}}>
+      {{selectOptions config.frequencies selected=item.system.frequency.type localize=true}}
+    </select>
+  </div>
+  {{#if freqConst.limited}}
+    <div class="form-group">
+      <label>Max Uses</label>
+      <input type="number" name="system.frequency.max" value="{{item.system.frequency.max}}" min="1" {{#unless editing}}disabled{{/unless}} />
+    </div>
+    <div class="form-group">
+      <label>Used</label>
+      <input type="number" name="flags.ptu.used" value="{{item.flags.ptu.used}}" min="0" placeholder="0" {{#unless editing}}disabled{{/unless}} />
+    </div>
+  {{/if}}
+  {{#if (is item.system.frequency.type "custom")}}
+    <div class="form-group">
+      <label>Custom</label>
+      <input type="text" name="system.frequency.custom" value="{{item.system.frequency.custom}}" {{#unless editing}}disabled{{/unless}} />
+    </div>
+  {{/if}}
+  {{#if ppVariant}}
+    <div class="form-group">
+      <label>PP Cost</label>
+      <input type="number" name="system.frequency.ppCost" value="{{item.system.frequency.ppCost}}" placeholder="{{effectivePpCost}}" min="0" {{#unless editing}}disabled{{/unless}} />
+    </div>
+  {{/if}}
+  <div class="ptu-checkbox-row">
+    <label><input type="checkbox" name="system.actionCost.standard" {{checked item.system.actionCost.standard}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Standard.label"}}</label>
+    <label><input type="checkbox" name="system.actionCost.rapid" {{checked item.system.actionCost.rapid}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Rapid.label"}}</label>
+    <label><input type="checkbox" name="system.actionCost.shift" {{checked item.system.actionCost.shift}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Shift.label"}}</label>
+    <label><input type="checkbox" name="system.actionCost.free" {{checked item.system.actionCost.free}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Free.label"}}</label>
+    <label><input type="checkbox" name="system.actionCost.extended" {{checked item.system.actionCost.extended}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Extended.label"}}</label>
+  </div>
+  <div class="ptu-checkbox-row">
+    <label><input type="checkbox" name="system.frequency.modifiers.priorityLimited" {{checked item.system.frequency.modifiers.priorityLimited}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.FrequencyModifier.PriorityLimited"}}</label>
+    <label><input type="checkbox" name="system.frequency.modifiers.priorityAdvanced" {{checked item.system.frequency.modifiers.priorityAdvanced}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.FrequencyModifier.PriorityAdvanced"}}</label>
+    <label><input type="checkbox" name="system.frequency.modifiers.priority" {{checked item.system.frequency.modifiers.priority}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.FrequencyModifier.Priority"}}</label>
+    <label><input type="checkbox" name="system.frequency.modifiers.reaction" {{checked item.system.frequency.modifiers.reaction}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.FrequencyModifier.Reaction"}}</label>
+    <label><input type="checkbox" name="system.frequency.modifiers.interrupt" {{checked item.system.frequency.modifiers.interrupt}} {{#unless editing}}disabled{{/unless}} /> {{localize "PTU.FrequencyModifier.Interrupt"}}</label>
+  </div>
+  {{#if hasAP}}
+    <div class="form-group">
+      <label>{{localize "ITEM.AP"}}</label>
+      <div class="flexrow" style="gap: 0.25rem;">
+        <input type="number" name="system.ap.cost" value="{{item.system.ap.cost}}" min="0" {{#unless editing}}disabled{{/unless}} />
+        {{#if item.system.ap.cost}}
+          <select name="system.ap.type" {{#unless editing}}disabled{{/unless}}>
+            <option value="use" {{#if (is item.system.ap.type "use")}}selected{{/if}}>{{localize "ITEM.APType.Use"}}</option>
+            <option value="bind" {{#if (is item.system.ap.type "bind")}}selected{{/if}}>{{localize "ITEM.APType.Bind"}}</option>
+            <option value="drain" {{#if (is item.system.ap.type "drain")}}selected{{/if}}>{{localize "ITEM.APType.Drain"}}</option>
+          </select>
+        {{/if}}
+      </div>
+    </div>
+  {{/if}}
+</fieldset>

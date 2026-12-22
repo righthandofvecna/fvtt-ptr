@@ -1,0 +1,55 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="rules">
+  <div class="ptu-form-grid">
+    <fieldset>
+      <legend>Metadata</legend>
+      <div class="form-group">
+        <label>UUID</label>
+        <div class="flexrow" style="gap: 0.25rem;">
+          <input type="text" value="{{item.uuid}}" disabled />
+          <button type="button" class="icon-btn" data-action="copyClipboard" data-clipboard="{{item.uuid}}" title="Copy"><i class="fas fa-clipboard"></i></button>
+        </div>
+      </div>
+      {{#if item.sourceId}}
+        <div class="form-group">
+          <label>Source ID</label>
+          <div class="flexrow" style="gap: 0.25rem;">
+            <input type="text" value="{{item.sourceId}}" disabled />
+            <button type="button" class="icon-btn" data-action="copyClipboard" data-clipboard="{{item.sourceId}}" title="Copy"><i class="fas fa-clipboard"></i></button>
+          </div>
+        </div>
+      {{/if}}
+      <div class="form-group">
+        <label>Source</label>
+        <input type="text" name="system.source.value" value="{{item.system.source.value}}" {{#unless editing}}disabled{{/unless}} />
+      </div>
+      <div class="form-group">
+        <label>{{localize "ITEM.ContentSet"}}</label>
+        <select name="system.contentSet" {{#unless editing}}disabled{{/unless}}>
+          <option value="" {{#unless item.system.contentSet}}selected{{/unless}}>{{localize "PTU.ContentSet.None.label"}}</option>
+          {{#each contentSets as |set key|}}
+            <option value="{{key}}" {{#if (eq @root.item.system.contentSet key)}}selected{{/if}}>{{localize set.label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ITEM.ReplacesSlug"}}</label>
+        <input type="text" name="system.replacesSlug" value="{{item.system.replacesSlug}}" {{#unless editing}}disabled{{/unless}} />
+      </div>
+      <div class="form-group">
+        <label>Slug</label>
+        <div class="flexrow" style="gap: 0.25rem;">
+          <input type="text" name="system.slug" value="{{item.system.slug}}" {{#unless editing}}disabled{{/unless}} />
+          {{#if editing}}
+            <button type="button" class="icon-btn" data-action="regenerateSlug" title="(Re)generate Slug"><i class="fas fa-sync-alt"></i></button>
+          {{/if}}
+        </div>
+      </div>
+      <div class="ptu-checkbox-row">
+        <label><input type="checkbox" name="system.stackSlugs" {{checked item.system.stackSlugs}} {{#unless editing}}disabled{{/unless}} /> {{localize "ITEM.StackSlugs"}}</label>
+        <label><input type="checkbox" name="system.enabled" {{checked item.system.enabled}} {{#unless editing}}disabled{{/unless}} /> Enabled</label>
+      </div>
+    </fieldset>
+
+    {{> systems/ptu/static/templates/partials/rules/rules-list.hbs rules=rules editable=editing}}
+  </div>
+</section>

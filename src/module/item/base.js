@@ -2,7 +2,8 @@ import { RuleElements } from "../rules/index.js";
 import { processGrantDeletions } from "../rules/rule-element/grant-item/helper.js";
 import { dispatchReminders, dispatchRuleHook, dispatchRuleHookAsync } from "../rules/helpers.js";
 import { sluggify } from "../../util/misc.js"
-import { sendUsageMessage } from "../message/usage.js";
+import { ActivityChoiceDialog } from "../activity/choice-dialog.js";
+import { initializeActivitiesForSource } from "../activity/migration-helper.js";
 
 const IGNORED_CONTENT_KEYS = new Set([
   "_id", "sort", "folder", "ownership", "type", "effects",
@@ -84,17 +85,37 @@ class PTUItem extends Item {
     return this.flags.ptu?.rollOptions;
   }
 
+  static migrateData(source) {
+    initializeActivitiesForSource(source);
+    return super.migrateData(source);
+  }
+
+  get hasActivities() {
+    return Boolean(this.system?.activities);
+  }
+
+  get visibleActivities() {
+    if (!this.system?.activities) return [];
+    return this.system.activities.visible;
+  }
+
   get rollable() {
-    return false;
+    return this.visibleActivities.some(a => ["attack", "statusAttack", "capture"].includes(a.type));
   }
 
   get onCooldown() {
-    if (!this.system.frequency?.type) return false;
-    const freq = CONFIG.PTU.data.frequencies[this.system.frequency.type];
-    if (!freq) return false;
-    if (freq.eot && (this.flags.ptu.eot ?? 0) > 0) return true;
-    if (!game.settings.get("ptu", "variant.usePP") && freq.limited && (this.flags.ptu.used ?? 0) >= (this.system.frequency.max ?? 1)) return true;
-    if (game.settings.get("ptu", "variant.usePP") && this.effectivePpCost > (this.actor?.system?.pp?.value ?? 0)) return true;
+    const usePP = game.settings.get("ptu", "variant.usePP");
+    const freq = this.system.frequency?.type ? CONFIG.PTU.data.frequencies[this.system.frequency.type] : null;
+    if (freq) {
+      if (freq.eot && (this.flags.ptu?.eot ?? 0) > 0) return true;
+      if (!usePP && freq.limited && (this.flags.ptu?.used ?? 0) >= Math.max(1, this.system.frequency.max ?? 1)) return true;
+      if (usePP && this.effectivePpCost > (this.actor?.system?.pp?.value ?? 0)) return true;
+    }
+
+    if (this.hasActivities) {
+      const visible = this.visibleActivities;
+      if (visible.length > 0 && visible.every(a => a.onCooldown)) return true;
+    }
     return false;
   }
 
@@ -117,6 +138,7 @@ class PTUItem extends Item {
   get usable() {
     if (!this.actor) return false;
     if (["effect", "condition", "species", "recipe"].includes(this.type)) return false;
+    if (this.hasActivities) return this.visibleActivities.length > 0;
     return this.system.frequency?.type !== "static";
   }
 
@@ -620,9 +642,31 @@ class PTUItem extends Item {
      * the AP Effect alongside any apply-effects when they fire.
      */
   _prepareAPSynthetics() {
-    const ap = this.system.ap;
-    if (!ap?.cost || !["bind", "drain"].includes(ap?.type)) return;
     if (!this.actor?.synthetics?.applyEffects) return;
+
+    const apEntries = [];
+    const seen = new Set();
+    const addEntry = (cost, type) => {
+      if (!cost || !["bind", "drain"].includes(type)) return;
+      const key = `${type}:${cost}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      apEntries.push({ cost, type });
+    };
+
+    if (this.system.ap?.cost) {
+      addEntry(Number(this.system.ap.cost), this.system.ap.type);
+    }
+    if (this.system.activities) {
+      for (const activity of this.system.activities) {
+        for (const target of activity.consumption?.targets ?? []) {
+          if (target.type === "ap") {
+            addEntry(target.resolveCost(activity.getRollData()), target.target || "use");
+          }
+        }
+      }
+    }
+    if (apEntries.length === 0) return;
 
     const { ApplyEffect } = RuleElements.builtin;
     const selectors = [];
@@ -636,33 +680,33 @@ class PTUItem extends Item {
       selectors.push(...resolvedSelectors);
       if (rule.linked) anyLinked = true;
     }
-    if (selectors.length === 0) return; // no apply-effects REs; handled in use()
+    if (selectors.length === 0) return;
 
     const item = this;
-    const cost = ap.cost;
-    const type = ap.type;
-    const linked = anyLinked && type === "bind";
-
-    const construct = async () => {
-      const effectData = {
-        name: `${type === "bind" ? "Bind" : "Drain"} ${cost} AP: ${item.name}`,
-        type: "effect",
-        img: 'systems/ptu/static/css/images/icons/effect_debuff_icon.png',
-        system: {
-          rules: [{
-            key: "ActionPoint",
-            drainedValue: type === "drain" ? cost : 0,
-            boundValue: type === "bind" ? cost : 0,
-          }],
-        },
+    const uniqueSelectors = [...new Set(selectors)];
+    for (const { cost, type } of apEntries) {
+      const linked = anyLinked && type === "bind";
+      const construct = async () => {
+        const effectData = {
+          name: `${type === "bind" ? "Bind" : "Drain"} ${cost} AP: ${item.name}`,
+          type: "effect",
+          img: "systems/ptu/static/css/images/icons/effect_debuff_icon.png",
+          system: {
+            rules: [{
+              key: "ActionPoint",
+              drainedValue: type === "drain" ? cost : 0,
+              boundValue: type === "bind" ? cost : 0,
+            }],
+          },
+        };
+        if (linked) foundry.utils.setProperty(effectData, "flags.ptu.linked", true);
+        return effectData;
       };
-      if (linked) foundry.utils.setProperty(effectData, "flags.ptu.linked", true);
-      return effectData;
-    };
 
-    for (const selector of [...new Set(selectors)]) {
-      const synthetics = (this.actor.synthetics.applyEffects[selector] ??= { target: [], origin: [] });
-      synthetics.origin.push(construct);
+      for (const selector of uniqueSelectors) {
+        const synthetics = (this.actor.synthetics.applyEffects[selector] ??= { target: [], origin: [] });
+        synthetics.origin.push(construct);
+      }
     }
   }
 
@@ -695,7 +739,7 @@ class PTUItem extends Item {
     ui.notifications.info(`PTU | Item ${this.name} updated from compendium`);
   }
 
-  isUsageProhibited({ notify = true } = {}) {
+  isUsageProhibited({ notify = true, skipAP = false } = {}) {
     if (!this.actor) return false;
     if (this.actor.isUsageProhibited({ notify })) return true;
     const rollOptions = new Set(Object.keys(this.actor?.flags?.ptu?.rollOptions?.all ?? {}));
@@ -704,15 +748,16 @@ class PTUItem extends Item {
       return true;
     }
 
-    // AP sufficiency check
-    const ap = this.system.ap;
-    if (ap?.cost > 0) {
-      const actorAP = this.actor.system.ap;
-      if (actorAP !== undefined && actorAP !== null) {
-        const available = Number(actorAP.value) || 0;
-        if (ap.cost > available) {
-          if (notify) ui.notifications.warn(game.i18n.format("PTU.Action.InsufficientAP", { cost: ap.cost, available }));
-          return true;
+    if (!skipAP) {
+      const ap = this.system.ap;
+      if (ap?.cost > 0) {
+        const actorAP = this.actor.system.ap;
+        if (actorAP !== undefined && actorAP !== null) {
+          const available = Number(actorAP.value) || 0;
+          if (ap.cost > available) {
+            if (notify) ui.notifications.warn(game.i18n.format("PTU.Action.InsufficientAP", { cost: ap.cost, available }));
+            return true;
+          }
         }
       }
     }
@@ -722,10 +767,37 @@ class PTUItem extends Item {
 
   async use(options = {}) {
     if (!this.actor) return;
+
+    if (options.activityId) {
+      const activity = this.system.activities?.get(options.activityId);
+      if (!activity) return;
+      return await activity.use(options);
+    }
+
+    if (this.hasActivities) {
+      const visible = this.visibleActivities;
+      if (visible.length === 0) {
+        if (this.system.frequency?.type === "static" && (this.system.activities?.size ?? 0) === 0) {
+          return undefined;
+        }
+        if ((this.system.activities?.size ?? 0) > 0) {
+          if (options.notify !== false) {
+            ui.notifications.warn("PTU.Activity.Warning.NotAvailable", { localize: true });
+          }
+          return undefined;
+        }
+        return await this.sendToChat();
+      }
+      if (visible.length === 1) {
+        return await visible[0].use(options);
+      }
+      const chosen = await ActivityChoiceDialog.create(this);
+      if (!chosen) return undefined;
+      return await chosen.use(options);
+    }
+
     if (this.isUsageProhibited()) return;
-    await this.consume();
-    await this._applyAPEffectIfNeeded();
-    return await sendUsageMessage({ item: this, actor: this.actor });
+    return await this.sendToChat();
   }
 
   /**
@@ -855,8 +927,17 @@ class PTUItem extends Item {
   async onTurnEnd() {
     const updates = {};
     const freq = CONFIG.PTU.data.frequencies[this.system.frequency?.type];
-    if ((freq?.eot ?? 0) > 0 && this.flags.ptu.eot > 0) {
+    if ((freq?.eot ?? 0) > 0 && this.flags.ptu?.eot > 0) {
       updates["flags.ptu.eot"] = this.flags.ptu.eot - 1;
+    }
+    if (this.system.activities) {
+      for (const activity of this.system.activities) {
+        const aFreq = CONFIG.PTU.data.frequencies[activity.frequency?.type];
+        const eot = activity.runtimeFlags?.eot ?? 0;
+        if ((aFreq?.eot ?? 0) > 0 && eot > 0) {
+          updates[`flags.ptu.activities.${activity.id}.eot`] = eot - 1;
+        }
+      }
     }
     if (Object.keys(updates).length > 0) await this.update(updates);
   }
@@ -870,14 +951,23 @@ class PTUItem extends Item {
   async onSceneEnd({ doUpdates = true, actorUpdates = {} } = {}) {
     const update = {};
 
-    // do end-of-scene frequency updates
     if (["eot", "scene"].includes(this.system.frequency?.type)) {
       const max = this.system.frequency?.max ?? 0;
-      if (max && this.flags.ptu.used > 0) {
+      if (max && this.flags.ptu?.used > 0) {
         update["flags.ptu.used"] = 0;
       }
-      if (this.flags.ptu.eot) {
+      if (this.flags.ptu?.eot) {
         update["flags.ptu.-=eot"] = null;
+      }
+    }
+
+    if (this.system.activities) {
+      for (const activity of this.system.activities) {
+        if (!["eot", "scene"].includes(activity.frequency?.type)) continue;
+        const max = activity.frequency?.max ?? 0;
+        const flags = activity.runtimeFlags;
+        if (max && flags.used > 0) update[`flags.ptu.activities.${activity.id}.used`] = 0;
+        if (flags.eot) update[`flags.ptu.activities.${activity.id}.-=eot`] = null;
       }
     }
 
@@ -922,14 +1012,23 @@ class PTUItem extends Item {
   async onDayEnd({ doUpdates = true, actorUpdates = {} } = {}) {
     const update = {};
 
-    // do end-of-day frequency updates
     if (["eot", "scene", "daily"].includes(this.system.frequency?.type)) {
       const max = this.system.frequency?.max ?? 0;
-      if (max && this.flags.ptu.used > 0) {
+      if (max && this.flags.ptu?.used > 0) {
         update["flags.ptu.used"] = 0;
       }
-      if (this.flags.ptu.eot) {
+      if (this.flags.ptu?.eot) {
         update["flags.ptu.-=eot"] = null;
+      }
+    }
+
+    if (this.system.activities) {
+      for (const activity of this.system.activities) {
+        if (!["eot", "scene", "daily"].includes(activity.frequency?.type)) continue;
+        const max = activity.frequency?.max ?? 0;
+        const flags = activity.runtimeFlags;
+        if (max && flags.used > 0) update[`flags.ptu.activities.${activity.id}.used`] = 0;
+        if (flags.eot) update[`flags.ptu.activities.${activity.id}.-=eot`] = null;
       }
     }
 

@@ -1,0 +1,178 @@
+// main: main.less
+
+.ptu-rules-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .ptu-rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .ptu-rule-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.28));
+    background: rgba(0, 0, 0, 0.04);
+
+    &.unrecognized {
+      border-color: rgba(217, 130, 43, 0.55);
+      background: rgba(217, 130, 43, 0.1);
+    }
+  }
+
+  .ptu-rule-card-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .ptu-rule-type {
+    font-weight: 600;
+    font-size: 0.84rem;
+  }
+
+  .ptu-rule-sublabel {
+    font-size: 0.76rem;
+    opacity: 0.78;
+    overflow-wrap: anywhere;
+  }
+
+  .ptu-rule-controls {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+
+    a {
+      cursor: pointer;
+      opacity: 0.78;
+
+      &:hover {
+        opacity: 1;
+        color: #ff6a77;
+      }
+    }
+  }
+
+  .ptu-create-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    select {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    button {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      width: auto;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+    }
+  }
+}
+
+.ptu-rule-dialog {
+  .ptu-rule-dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .ptu-activity-selector-hints {
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.28));
+    background: rgba(0, 0, 0, 0.04);
+
+    summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .hints-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .hint-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  .rule-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-footer {
+    margin-top: 0.25rem;
+  }
+}
+
+.hint-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.selector-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: auto;
+  min-height: unset;
+  padding: 0.12rem 0.4rem;
+  border-radius: 3px;
+  border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.3));
+  background: rgba(0, 0, 0, 0.06);
+  font-family: var(--font-monospace, monospace);
+  font-size: 0.73rem;
+  line-height: 1.3;
+  cursor: pointer;
+
+  &:hover:not(.static) {
+    border-color: #ff6a77;
+    background: rgba(255, 106, 119, 0.12);
+  }
+
+  code {
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: inherit;
+  }
+
+  &.static {
+    cursor: default;
+  }
+}
+
+.theme-dark .ptu-item-sheet-v2:not(.theme-light),
+.ptu-item-sheet-v2.theme-dark {
+  .ptu-rule-card {
+    background: var(--ptu-surface);
+    border-color: var(--ptu-surface-border);
+  }
+}

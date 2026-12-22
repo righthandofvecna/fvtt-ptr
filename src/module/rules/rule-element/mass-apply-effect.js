@@ -112,13 +112,25 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
     await targetActor.createEmbeddedDocuments("Item", [data], { massApplyEffect: true, keepId: true });
   }
 
+  static #applyPromise = null;
+
   /**
      * Re-evaluates all MassApplyEffect rule elements across all actors and synchronises
      * the applied effect items on each target actor. Only runs on the GM client.
      */
-  static async applyToActors() {
-    if (!game.user.isGM) return;
+  static applyToActors() {
+    if (!game.user.isGM) return Promise.resolve();
+    const next = (this.#applyPromise ?? Promise.resolve()).then(
+      () => this.#runApplyToActors(),
+      () => this.#runApplyToActors()
+    );
+    this.#applyPromise = next.finally(() => {
+      if (this.#applyPromise === next) this.#applyPromise = null;
+    });
+    return next;
+  }
 
+  static async #runApplyToActors() {
     const activeScene = game.scenes?.active;
 
     // Collect all active MassApplyEffect rule elements, deduplicated by sourceKey

@@ -51,4 +51,10 @@ function tagify(input, {whitelist, maxTags, enforceWhitelist = true} = {}) {
   return tagify;
 }
 
-export { tagify }
+function normalizeEmptyTagify(form) {
+  for (const input of form.querySelectorAll("tags ~ input")) {
+    if (input.value === "") input.value = "[]";
+  }
+}
+
+export { tagify, normalizeEmptyTagify }

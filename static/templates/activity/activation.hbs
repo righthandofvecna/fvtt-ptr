@@ -1,0 +1,110 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="sheet" data-tab="activation">
+  <div class="ptu-form-grid">
+    <fieldset>
+      <legend>{{localize "ITEM.Frequency"}}</legend>
+      <div class="form-group">
+        <label>{{localize "ITEM.Frequency"}}</label>
+        <select name="frequency.type" {{#unless editable}}disabled{{/unless}}>
+          {{selectOptions config.frequencies selected=source.frequency.type localize=true}}
+        </select>
+      </div>
+      {{#if freqConst.limited}}
+        <div class="form-group">
+          <label>Max Uses</label>
+          <input type="number" name="frequency.max" value="{{source.frequency.max}}" min="1" {{#unless editable}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>Used</label>
+          <input type="number" value="{{runtime.used}}" min="0" disabled />
+        </div>
+      {{/if}}
+      {{#if (is source.frequency.type "custom")}}
+        <div class="form-group">
+          <label>Custom</label>
+          <input type="text" name="frequency.custom" value="{{source.frequency.custom}}" {{#unless editable}}disabled{{/unless}} />
+        </div>
+      {{/if}}
+      {{#if ppVariant}}
+        <div class="form-group">
+          <label>PP Cost</label>
+          <input type="number" name="frequency.ppCost" value="{{source.frequency.ppCost}}" placeholder="{{effectivePpCost}}" min="0" {{#unless editable}}disabled{{/unless}} />
+        </div>
+      {{/if}}
+      {{#if eotCooldown}}
+        <div class="form-group">
+          <label>EOT</label>
+          <button type="button" data-action="resetActivityEOT"><i class="fas fa-undo"></i> {{localize "ITEM.ResetEOT"}}</button>
+        </div>
+      {{/if}}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "ITEM.ActionCost"}}</legend>
+      <div class="form-group">
+        <label>{{localize "PTU.Activity.OverrideItem"}}</label>
+        <input type="checkbox" name="actionCost.override" {{checked source.actionCost.override}} {{#unless editable}}disabled{{/unless}} />
+      </div>
+      <div class="ptu-checkbox-row">
+        <label><input type="checkbox" name="actionCost.standard" {{checked source.actionCost.standard}} {{#unless (and editable source.actionCost.override)}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Standard.label"}}</label>
+        <label><input type="checkbox" name="actionCost.rapid" {{checked source.actionCost.rapid}} {{#unless (and editable source.actionCost.override)}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Rapid.label"}}</label>
+        <label><input type="checkbox" name="actionCost.shift" {{checked source.actionCost.shift}} {{#unless (and editable source.actionCost.override)}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Shift.label"}}</label>
+        <label><input type="checkbox" name="actionCost.free" {{checked source.actionCost.free}} {{#unless (and editable source.actionCost.override)}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Free.label"}}</label>
+        <label><input type="checkbox" name="actionCost.extended" {{checked source.actionCost.extended}} {{#unless (and editable source.actionCost.override)}}disabled{{/unless}} /> {{localize "PTU.ActionCost.Extended.label"}}</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "ITEM.Range"}}</legend>
+      <div class="form-group">
+        <label>{{localize "PTU.Activity.OverrideItem"}}</label>
+        <input type="checkbox" name="range.override" {{checked source.range.override}} {{#unless editable}}disabled{{/unless}} />
+      </div>
+      <div class="form-group">
+        <label>{{localize "ITEM.Range"}}</label>
+        <input type="text" name="range.value" value="{{source.range.value}}" placeholder="{{item.system.range}}" {{#unless (and editable source.range.override)}}disabled{{/unless}} />
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>
+        {{localize "PTU.Activity.Consumption.Label"}}
+        {{#if editable}}
+          <button type="button" class="inline-add-btn" data-action="addConsumptionTarget" title="Add Consumption Target">
+            <i class="fas fa-plus"></i>
+          </button>
+        {{/if}}
+      </legend>
+      {{#if consumptionTargets.length}}
+        <div class="ptu-consumption-list">
+          {{#each consumptionTargets}}
+            <div class="ptu-consumption-row">
+              <select name="consumption.targets.{{index}}.type" {{#unless @root.editable}}disabled{{/unless}}>
+                {{selectOptions @root.consumptionTypes selected=type localize=true}}
+              </select>
+              {{#if (eq targetType "item")}}
+                <select name="consumption.targets.{{index}}.target" {{#unless @root.editable}}disabled{{/unless}}>
+                  <option value="">{{localize "PTU.Activity.Consumption.ThisItem"}}</option>
+                  {{selectOptions @root.ownedItems selected=target valueAttr="value" labelAttr="label"}}
+                </select>
+              {{else if (eq targetType "apType")}}
+                <select name="consumption.targets.{{index}}.target" {{#unless @root.editable}}disabled{{/unless}}>
+                  {{selectOptions @root.apTypes selected=target localize=true}}
+                </select>
+              {{else if (eq targetType "text")}}
+                <input type="text" name="consumption.targets.{{index}}.target" value="{{target}}" placeholder="health.value" {{#unless @root.editable}}disabled{{/unless}} />
+              {{else}}
+                <span class="consumption-target-spacer"></span>
+              {{/if}}
+              <input type="text" name="consumption.targets.{{index}}.value" value="{{value}}" placeholder="1" class="cost-input" {{#unless @root.editable}}disabled{{/unless}} />
+              {{#if @root.editable}}
+                <button type="button" class="icon-btn" data-action="deleteConsumptionTarget" data-index="{{index}}" title="Remove"><i class="fas fa-trash"></i></button>
+              {{/if}}
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+        <p class="hint">{{localize "PTU.Activity.Consumption.Empty"}}</p>
+      {{/if}}
+    </fieldset>
+  </div>
+</section>

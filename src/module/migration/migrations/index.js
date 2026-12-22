@@ -21,3 +21,4 @@ export { Migration121EvolutionPredicate } from './121-evolution-predicate.js';
 export { Migration122APCostType } from './122-ap-cost-type.js';
 export { Migration123TypeSvgIcons } from './123-type-svg-icons.js';
 export { Migration124TokenAlteration } from './124-token-alteration.js';
+export { Migration125Activities } from './125-activities.js';

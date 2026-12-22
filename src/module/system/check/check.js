@@ -8,7 +8,7 @@ import { PTUToken } from "../../canvas/token/index.js";
 import { PTUTokenDocument } from "../../canvas/token/document.js";
 import { CheckModifier } from "../../actor/modifiers.js";
 import { dispatchRuleHookAsync, extractModifiers, extractReminders } from "../../rules/helpers.js";
-import { buildOutcomeOptions } from "../../rules/pipeline.js";
+import { buildItemDomains, buildOutcomeOptions } from "../../rules/pipeline.js";
 import { sluggify } from "../../../util/misc.js";
 import { combineStrikeOutcomes, isHitOutcome } from "../damage/double-strike.js";
 
@@ -37,6 +37,7 @@ class PTUDiceCheck {
     this._source = {
       actor: source.actor,
       item: source.item,
+      activity: source.activity ?? null,
       token: source.token ?? canvas.tokens.controlled.find(t => t.actor === source.actor) ?? source.actor.getActiveTokens().shift() ?? null,
       options: source.options instanceof Set ? source.options : new Set(source.options),
     }
@@ -69,6 +70,9 @@ class PTUDiceCheck {
   get item() {
     return this._source.item;
   }
+  get activity() {
+    return this._source.activity;
+  }
   get options() {
     return this._source.options;
   }
@@ -98,7 +102,7 @@ class PTUDiceCheck {
         statistic
       });
       this._contexts.set(context.actor.uuid, context);
-      const effectivenessOptions = this.item?.getRollOptionsWithTarget?.(context.actor, this.selectors) ?? [];
+      const effectivenessOptions = this.item?.getRollOptionsWithTarget?.(context.actor, this.selectors, this.activity) ?? [];
       this.targetOptions = new Set([...this.targetOptions, ...context.targetOptions, ...effectivenessOptions]);
     }
 
@@ -120,7 +124,7 @@ class PTUDiceCheck {
     const modifiers = []
 
     modifiers.push(
-      ...extractModifiers(this.actor.synthetics, this.selectors, {injectables: {move: this.item, item: this.item, actor: this.actor}, test: this.targetOptions})
+      ...extractModifiers(this.actor.synthetics, this.selectors, {injectables: {move: this.item, item: this.item, actor: this.actor, activity: this.activity}, test: this.targetOptions})
     )
 
     this.modifiers = modifiers;
@@ -197,7 +201,9 @@ class PTUDiceCheck {
         actor: this.actor.uuid,
         item: this.item?.uuid,
         uuid: this.item?.uuid,
-        type: this.item?.type
+        type: this.item?.type,
+        activityId: this.activity?.id ?? null,
+        activitySlug: this.activity?.activitySlug ?? null,
       },
       rollerId: game.userId,
       isReroll,
@@ -328,6 +334,8 @@ class PTUDiceCheck {
           skipDialog,
           isReroll,
           rollResult: result,
+          activityId: this.activity?.id ?? null,
+          activitySlug: this.activity?.activitySlug ?? null,
           ...(strikeCount > 1 ? { rollResults: strikeRolls.map(s => s.result), strikeCount } : {})
         },
         modifierName: this.statistic.slug,
@@ -407,24 +415,9 @@ class PTUDiceCheck {
 
       // Build damage-received domain variants so reminders fire after the damage roll
       // is visible but before HP is subtracted (i.e. on damage-roll messages only).
-      const damageReceivedDomains = (() => {
-        if (msgCtx.type !== "damage-roll") return [];
-        const item = this.item;
-        if (!item) return [];
-        const d = [
-          "damage-received",
-          `${item.id}-damage-received`,
-          `${item.slug}-damage-received`,
-        ];
-        if (item.type === "move") {
-          d.push(
-            `${item.system.category?.toLocaleLowerCase?.(game.i18n.lang)}-damage-received`,
-            `${item.system.type?.toLocaleLowerCase?.(game.i18n.lang)}-damage-received`,
-            `${sluggify(item.system.frequency)}-damage-received`,
-          );
-        }
-        return d;
-      })();
+      const damageReceivedDomains = msgCtx.type === "damage-roll" && this.item
+        ? ["damage-received", ...buildItemDomains(this.item, "damage-received", this.activity)]
+        : [];
       const targetReminderDomains = [...messageDomains, ...damageReceivedDomains];
 
       // For each target, ask synthetics for reminders
@@ -694,7 +687,9 @@ class PTUCheck {
         actor: context.actor.uuid,
         item: context.item?.uuid,
         uuid: context.item?.uuid,
-        type: context.item?.type
+        type: context.item?.type,
+        activityId: context.activityId ?? null,
+        activitySlug: context.activitySlug ?? null,
       },
       rollerId: game.userId,
       isReroll,
@@ -858,7 +853,12 @@ class PTUCheck {
       : false;
 
     const message = await (() => {
-      const origin = item && { uuid: item.uuid, type: item.type };
+      const origin = item && {
+        uuid: item.uuid,
+        type: item.type,
+        activityId: context.activityId ?? null,
+        activitySlug: context.activitySlug ?? null,
+      };
       const coreFlags = {
         canPopout: true
       }

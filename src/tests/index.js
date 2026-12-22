@@ -40,6 +40,9 @@ import "./prerequisites/prereq-checker.test.js";
 
 import "./token-panel.test.js";
 import "./item-use.test.js";
+import "./activities/data.test.js";
+import "./activities/execution.test.js";
+import "./activities/sheets.test.js";
 
 /** Singleton app instance reused across opens. */
 let _app = null;

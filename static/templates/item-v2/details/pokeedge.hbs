@@ -1,0 +1,22 @@
+<fieldset>
+  <legend>Poké Edge Details</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Prerequisites"}}</label>
+    {{#if editing}}
+      <input type="text" class="ptu-tagify system-prerequisites" name="system.prerequisites" value="{{json item.system.prerequisites}}" data-dtype="JSON" />
+    {{else}}
+      <span>{{prerequisitesValue}}</span>
+    {{/if}}
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Cost"}}</label>
+    <input type="number" name="system.cost" value="{{item.system.cost}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.TutorSlotCost"}}</label>
+    <input type="number" name="system.tutorSlotCost" value="{{item.system.tutorSlotCost}}" min="0" {{#unless editing}}disabled{{/unless}} />
+  </div>
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_frequency.hbs hasAP=false}}
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=true showReferenceEffect=true showSnippet=true showTokenPanel=true}}

@@ -1,0 +1,42 @@
+<fieldset>
+  <legend>Duration</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Duration.Value"}}</label>
+    <input type="number" name="system.duration.value" value="{{item.system.duration.value}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Duration.Unit.Label"}}</label>
+    <select name="system.duration.unit" {{#unless editing}}disabled{{/unless}}>
+      {{selectOptions config.effects.durationUnitOptions selected=item.system.duration.unit localize=true}}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Duration.Expiry.Label"}}</label>
+    <select name="system.duration.expiry" {{#unless (and editing (is item.system.duration.unit "rounds"))}}disabled{{/unless}}>
+      <option value=""></option>
+      {{selectOptions config.effects.expiryOptions selected=item.system.duration.expiry localize=true}}
+    </select>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Persistent Damage / Recovery</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Persistent.Formula"}}</label>
+    <input type="text" name="system.persistent.formula" value="{{item.system.persistent.formula}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Persistent.Type"}}</label>
+    <input type="text" name="system.persistent.type" value="{{item.system.persistent.type}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Persistent.DC"}}</label>
+    <input type="number" name="system.persistent.dc" value="{{item.system.persistent.dc}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="ptu-checkbox-row">
+    <label><input type="checkbox" name="system.persistent.decrease" {{checked item.system.persistent.decrease}} {{#unless editing}}disabled{{/unless}} /> {{localize "ITEM.Persistent.Decrease"}}</label>
+    <label><input type="checkbox" name="system.persistent.saveEnds" {{checked (ne item.system.persistent.saveEnds false)}} {{#unless editing}}disabled{{/unless}} /> {{localize "ITEM.Persistent.SaveEnds"}}</label>
+  </div>
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=true showReferenceEffect=false showSnippet=true showTokenPanel=false}}

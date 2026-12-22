@@ -1,0 +1,47 @@
+<fieldset>
+  <legend>Recipe Details</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Category"}}</label>
+    <input type="text" name="system.category" value="{{item.system.category}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Cost"}}</label>
+    <input type="number" name="system.cost" value="{{item.system.cost}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>Crafting Check</label>
+    <input type="text" name="system.craftingCheck" value="{{item.system.craftingCheck}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>Result</label>
+    <input type="text" name="system.result" value="{{item.system.result}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>
+    Ingredients
+    {{#if editing}}
+      <button type="button" class="inline-add-btn" data-action="addIngredient" title="Add Ingredient">
+        <i class="fas fa-plus"></i>
+      </button>
+    {{/if}}
+  </legend>
+  {{#if item.system.ingredients.length}}
+    <div class="ptu-consumption-list">
+      {{#each item.system.ingredients}}
+        <div class="ptu-consumption-row">
+          <input type="text" name="system.ingredients.{{@index}}.name" value="{{name}}" placeholder="Ingredient" {{#unless @root.editing}}disabled{{/unless}} />
+          <input type="number" name="system.ingredients.{{@index}}.quantity" value="{{quantity}}" min="1" class="cost-input" {{#unless @root.editing}}disabled{{/unless}} />
+          {{#if @root.editing}}
+            <button type="button" class="icon-btn" data-action="removeIngredient" data-index="{{@index}}" title="Remove"><i class="fas fa-trash"></i></button>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <p class="hint">No ingredients.</p>
+  {{/if}}
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=false showReferenceEffect=false showSnippet=true showTokenPanel=false}}

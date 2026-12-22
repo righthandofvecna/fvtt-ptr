@@ -1,0 +1,305 @@
+// main: main.less
+
+.ptu-item-sheet-v2 {
+  .ptu-activities-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .ptu-activities-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .ptu-activity-card {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.28));
+    background: rgba(0, 0, 0, 0.04);
+
+    &.is-cooldown {
+      opacity: 0.65;
+    }
+
+    &.is-hidden {
+      border-style: dashed;
+      opacity: 0.72;
+    }
+
+    .activity-img {
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.3));
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .activity-info {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .activity-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .activity-type {
+      font-size: 0.74rem;
+      opacity: 0.75;
+    }
+
+    .activity-slug {
+      font-size: 0.72rem;
+      padding: 0.05rem 0.3rem;
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.06);
+      opacity: 0.7;
+    }
+
+    .activity-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      opacity: 0.8;
+    }
+
+    .activity-controls {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+
+      a {
+        cursor: pointer;
+        opacity: 0.78;
+
+        &:hover {
+          opacity: 1;
+          color: #ff6a77;
+        }
+      }
+    }
+  }
+
+  .ptu-activities-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      width: auto;
+      padding: 0.3rem 0.75rem;
+      cursor: pointer;
+    }
+  }
+}
+
+.ptu-activity-sheet {
+  .attached-input {
+    .ptu-attached-input-content();
+    align-items: stretch;
+
+    .attachment {
+      height: auto;
+    }
+  }
+
+  .ptu-activity-img-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .activity-sheet-img {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.35));
+    background: rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+
+    &:hover {
+      border-color: #ff6a77;
+    }
+  }
+}
+
+.ptu-consumption-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ptu-consumption-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  select,
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .cost-input {
+    flex: 0 0 68px;
+    text-align: center;
+  }
+
+  .consumption-target-spacer {
+    flex: 1 1 auto;
+  }
+}
+
+.activity-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.38rem;
+  border-radius: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+
+  &.eot {
+    background: rgba(45, 136, 180, 0.2);
+    color: #236c90;
+    border: 1px solid rgba(45, 136, 180, 0.4);
+  }
+
+  &.cooldown {
+    background: rgba(180, 60, 60, 0.18);
+    color: #a62b2b;
+    border: 1px solid rgba(180, 60, 60, 0.35);
+  }
+}
+
+.ptu-activity-choice {
+  .ptu-activity-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .ptu-activity-choice-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    border-radius: 5px;
+    border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.3));
+    background: rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 106, 119, 0.12);
+      border-color: rgba(255, 106, 119, 0.55);
+    }
+
+    &.is-cooldown,
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .activity-img {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.3));
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .activity-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .activity-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .activity-type {
+    font-size: 0.74rem;
+    opacity: 0.75;
+  }
+
+  .activity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    opacity: 0.85;
+
+    img.icon-svg {
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      border: none;
+    }
+  }
+
+  .activity-flavor {
+    font-size: 0.78rem;
+    font-style: italic;
+    opacity: 0.78;
+  }
+}
+
+.theme-dark .ptu-item-sheet-v2:not(.theme-light),
+.ptu-item-sheet-v2.theme-dark {
+  .ptu-activity-card {
+    background: var(--ptu-surface);
+    border-color: var(--ptu-surface-border);
+  }
+
+  .activity-slug {
+    background: var(--ptu-surface-muted);
+  }
+}
+
+.theme-dark {
+  .activity-badge {
+    &.eot {
+      color: #6bc4f0;
+    }
+
+    &.cooldown {
+      color: #ef8686;
+    }
+  }
+}

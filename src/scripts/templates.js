@@ -8,9 +8,42 @@ export function registerTemplates() {
 
     // Item Sheet Partials
     "systems/ptu/static/templates/partials/rules/rule-partial.hbs",
+    "systems/ptu/static/templates/partials/rules/rules-list.hbs",
     "systems/ptu/static/templates/partials/species-item-partial.hbs",
     "systems/ptu/static/templates/partials/item-frequency-partial.hbs",
     "systems/ptu/static/templates/partials/dev-automation.hbs",
+
+    // Rule Element Dialog
+    "systems/ptu/static/templates/apps/rule-element-dialog.hbs",
+
+    // Activity Templates
+    "systems/ptu/static/templates/activity/choice-dialog.hbs",
+    "systems/ptu/static/templates/activity/identity.hbs",
+    "systems/ptu/static/templates/activity/activation.hbs",
+    "systems/ptu/static/templates/activity/effect.hbs",
+
+    // Item Sheet V2 Templates
+    "systems/ptu/static/templates/item-v2/header.hbs",
+    "systems/ptu/static/templates/item-v2/overview.hbs",
+    "systems/ptu/static/templates/item-v2/details.hbs",
+    "systems/ptu/static/templates/item-v2/activities.hbs",
+    "systems/ptu/static/templates/item-v2/rules.hbs",
+    "systems/ptu/static/templates/item-v2/details/_frequency.hbs",
+    "systems/ptu/static/templates/item-v2/details/_common.hbs",
+    "systems/ptu/static/templates/item-v2/details/move.hbs",
+    "systems/ptu/static/templates/item-v2/details/feat.hbs",
+    "systems/ptu/static/templates/item-v2/details/edge.hbs",
+    "systems/ptu/static/templates/item-v2/details/pokeedge.hbs",
+    "systems/ptu/static/templates/item-v2/details/ability.hbs",
+    "systems/ptu/static/templates/item-v2/details/capability.hbs",
+    "systems/ptu/static/templates/item-v2/details/contestmove.hbs",
+    "systems/ptu/static/templates/item-v2/details/spiritaction.hbs",
+    "systems/ptu/static/templates/item-v2/details/item.hbs",
+    "systems/ptu/static/templates/item-v2/details/effect.hbs",
+    "systems/ptu/static/templates/item-v2/details/condition.hbs",
+    "systems/ptu/static/templates/item-v2/details/recipe.hbs",
+    "systems/ptu/static/templates/item-v2/details/reference.hbs",
+    "systems/ptu/static/templates/item-v2/details/dexentry.hbs",
 
     // Token Panel partials
     "systems/ptu/static/templates/partials/token-panel/tab-strip-tabs-partial.hbs",

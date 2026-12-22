@@ -10,12 +10,6 @@ class PTUFeat extends PTUItem {
   }
 
   /** @override */
-  get rollable() {
-    const freqType = this.system?.frequency?.type;
-    return !!freqType && freqType !== "static";
-  }
-
-  /** @override */
   async _preCreate(data, options, user) {
     await super._preCreate(data, options, user);
 

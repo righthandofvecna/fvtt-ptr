@@ -36,21 +36,29 @@ function buildOutcomeOptions(outcome) {
  * @param {string}       suffix  e.g. "apply-effects", "damage-received", "damage-dealt"
  * @returns {string[]}
  */
-function buildItemDomains(item, suffix) {
+function buildItemDomains(item, suffix, activity = null) {
   if (!item) return [];
   const domains = [];
   if (item.id) domains.push(`${item.id}-${suffix}`);
   if (item.slug) domains.push(`${item.slug}-${suffix}`);
-  if (item.type === "move") {
-    if (item.system.category) {
-      domains.push(`${item.system.category.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
-    }
-    if (item.system.type) {
-      domains.push(`${item.system.type.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
-    }
-    domains.push(`${item.system.frequency?.type ?? "at-will"}-${suffix}`);
+
+  const actSlug = activity?.activitySlug;
+  if (actSlug) {
+    if (item.id) domains.push(`${item.id}-${actSlug}-${suffix}`);
+    if (item.slug) domains.push(`${item.slug}-${actSlug}-${suffix}`);
   }
-  return domains;
+
+  const category = activity?.effectiveCategory ?? (item.type === "move" ? item.system.category : null);
+  const type = activity?.effectiveType ?? (item.type === "move" ? item.system.type : null);
+  if (category) domains.push(`${category.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
+  if (type) domains.push(`${type.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
+  if (item.type === "move" || activity) {
+    const itemFreq = item.system.frequency?.type ?? "at-will";
+    domains.push(`${itemFreq}-${suffix}`);
+    const actFreq = activity?.frequency?.type;
+    if (actFreq && actFreq !== itemFreq) domains.push(`${actFreq}-${suffix}`);
+  }
+  return Array.from(new Set(domains));
 }
 
 /**
@@ -121,6 +129,7 @@ async function createEffectsAndNotify(actor, effects) {
 async function applyPostAttackEffects({
   origin,
   item,
+  activity = null,
   targets,
   targetDomains,
   originDomains,
@@ -148,6 +157,7 @@ async function applyPostAttackEffects({
       origin,
       target: actor,
       item,
+      activity,
       domains: targetDomains,
       options: targetOptions,
       roll,
@@ -165,6 +175,7 @@ async function applyPostAttackEffects({
       origin,
       target: actor,
       item,
+      activity,
       domains: targetDomains,
       options: targetOptions,
       roll,
@@ -180,6 +191,7 @@ async function applyPostAttackEffects({
     origin,
     target: origin,
     item,
+    activity,
     domains: originDomains,
     options: originOptions,
     roll,
@@ -193,6 +205,7 @@ async function applyPostAttackEffects({
     origin,
     target: targets[0]?.actor ?? origin,
     item,
+    activity,
     domains: originDomains,
     options: originOptions,
     roll,

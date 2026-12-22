@@ -10,8 +10,11 @@ class AttackMessagePTU extends ChatMessagePTU {
   }
 
   async _renderButton($html) {
-    if(!this.attack) return $html;
-    return this.attack.isDamaging ? await this._renderDamageButton($html) : await this._renderUseButton($html);
+    if (!this.attack) return $html;
+    const isDamaging = this.activity
+      ? (this.activity.type === "attack" && this.activity.isDamaging)
+      : this.attack.isDamaging;
+    return isDamaging ? await this._renderDamageButton($html) : await this._renderUseButton($html);
   }
 
   async _renderDamageButton($html) {
@@ -90,7 +93,8 @@ class AttackMessagePTU extends ChatMessagePTU {
       }
     }
 
-    return await this.attack?.damage(params)
+    if (this.activity?.rollDamage) return await this.activity.rollDamage(params);
+    return await this.attack?.damage(params);
   }
 }
 
@@ -113,18 +117,23 @@ async function applyEffectsFromAttack({ message, targets }) {
   const rollResult = message.flags.ptu.context?.rollResult ?? 0;
 
   const originAttackOptions = message.flags.ptu.attack ?? {};
-  const originItem = (await fromUuid(originAttackOptions.actor))?.items.get(originAttackOptions.id) ?? null;
+  const originActor = await fromUuid(originAttackOptions.actor);
+  const originItem = originActor?.items.get(originAttackOptions.id) ?? originActor?.system?.attacks?.get(originAttackOptions.id) ?? null;
+  const activity = originAttackOptions.activityId
+    ? originItem?.system?.activities?.get(originAttackOptions.activityId) ?? message.activity
+    : message.activity;
 
-  const itemDomains = buildItemDomains(originItem, "apply-effects");
+  const itemDomains = buildItemDomains(originItem, "apply-effects", activity);
   const domains = ["apply-effects", ...itemDomains];
 
   await applyPostAttackEffects({
     origin: message.actor,
     item: message.item,
+    activity,
     targets: targets.filter(t => t.actor),
     targetDomains: domains,
     originDomains: domains,
-    messageOptions,
+    messageOptions: activity ? Array.from(new Set([...messageOptions, ...activity.getRollOptions()])) : messageOptions,
     roll: rollResult,
   });
 
