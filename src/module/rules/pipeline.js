@@ -1,4 +1,4 @@
-import { dispatchReminders, extractApplyEffects, extractWeatherBoundEffects } from "./helpers.js";
+import { dispatchReminders, extractApplyEffects, extractEphemeralEffects, extractWeatherBoundEffects } from "./helpers.js";
 import { sendPendingWeatherMessage, computeWeatherMode } from "../message/weather-apply.js";
 
 /**
@@ -168,7 +168,38 @@ async function applyPostAttackEffects({
       foundry.utils.setProperty(e, "flags.ptu.originActorUUID", origin.uuid);
     }
     stampLinkedGroup(effects, linkedGroupId);
-    if (effects.length > 0) await createEffectsAndNotify(createOn ?? actor, effects);
+    if (effects.length > 0) {
+      let targetActor = createOn ?? actor;
+      if (!createOn) {
+        const ephemeralEffects = [
+          ...await extractEphemeralEffects({
+            affects: "target",
+            origin,
+            target: actor,
+            item,
+            activity,
+            domains: targetDomains,
+            options: targetOptions,
+          }),
+          ...await extractEphemeralEffects({
+            affects: "origin",
+            origin,
+            target: actor,
+            item,
+            activity,
+            domains: targetDomains,
+            options: targetOptions,
+          }),
+        ];
+        if (ephemeralEffects.length > 0) {
+          const originRollOptions = targetOptions
+            .filter(o => o.startsWith("self:"))
+            .map(o => o.replace(/^self/, "origin"));
+          targetActor = actor.getContextualClone(originRollOptions, ephemeralEffects);
+        }
+      }
+      await createEffectsAndNotify(targetActor, effects);
+    }
 
     // Reminder (target side)
     await dispatchReminders({

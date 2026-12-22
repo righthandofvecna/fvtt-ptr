@@ -8,8 +8,9 @@
 import { TestRegistry } from "../registry.js";
 import { createTestPokemonNoSpecies, deleteTestActor } from "../helpers/actors.js";
 import { addEffectWithRules } from "../helpers/items.js";
-import { assertDefined, assertGreaterThan } from "../helpers/assert.js";
+import { assertDefined, assertEqual, assertGreaterThan } from "../helpers/assert.js";
 import { findItemInCompendium } from "../../util/misc.js";
+import { applyPostAttackEffects } from "../../module/rules/pipeline.js";
 
 const CATEGORY = "rule-elements";
 
@@ -54,4 +55,61 @@ TestRegistry.register(CATEGORY, "EphemeralEffect | registers construct in origin
   assertGreaterThan(bucket.origin.length, 0, "Origin bucket should have at least one deferred construct");
 
   await deleteTestActor(actor);
+});
+
+TestRegistry.register(CATEGORY, "EphemeralEffect | apply-effects-received blocks applied effect conditionally", async () => {
+  let origin = await createTestPokemonNoSpecies();
+  let target = await createTestPokemonNoSpecies();
+
+  try {
+    const burned = await findItemInCompendium({ type: "effect", name: "Burned" });
+    if (!burned) throw new Error("Could not find 'Burned' in the effects compendium.");
+
+    await addEffectWithRules(origin, [{
+      key: "ApplyEffect",
+      uuid: burned.uuid,
+      affects: "target",
+      selectors: ["apply-effects"],
+    }]);
+
+    const immunityEffect = await addEffectWithRules(origin, [{
+      key: "RollOption",
+      domain: "all",
+      option: "self:immune:effect:burned",
+    }], { name: "Temp Burn Immunity" });
+
+    await addEffectWithRules(target, [{
+      key: "EphemeralEffect",
+      uuid: immunityEffect.uuid,
+      affects: "origin",
+      selectors: ["apply-effects-received"],
+      predicate: ["move:type:fire"],
+    }]);
+
+    origin = game.actors.get(origin.id);
+    target = game.actors.get(target.id);
+
+    await applyPostAttackEffects({
+      origin,
+      targets: [{ actor: target, outcome: "hit" }],
+      targetDomains: ["apply-effects"],
+      originDomains: ["apply-effects"],
+      messageOptions: ["move:type:fire"],
+    });
+
+    target = game.actors.get(target.id);
+    assertEqual(
+      target.items.some(i => i.name === "Burned"),
+      false,
+      "Burned should be blocked when apply-effects-received ephemeral immunity matches"
+    );
+    assertEqual(
+      target.items.some(i => i.name.includes("Temp Burn Immunity")),
+      false,
+      "Ephemeral immunity effect should not persist on target"
+    );
+  } finally {
+    await deleteTestActor(origin);
+    await deleteTestActor(target);
+  }
 });

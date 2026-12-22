@@ -6,7 +6,15 @@
     "origin": "",
     "effect": "The user’s Combat Stages may not be lowered by the effect of foes’ Features, Abilities, or Moves. Status Affictions may still alter their Combat Stages. Defensive.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "EphemeralEffect",
+        "affects": "origin",
+        "selectors": "apply-effects-received",
+        "uuid": "Compendium.ptu.effects.Item.W7yA8Oeu7OD8NWCw",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "clear-body",
     "contentSet": "",
@@ -66,13 +74,19 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1797973874070,
-    "modifiedTime": 1797973874070,
+    "modifiedTime": 1797980263306,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

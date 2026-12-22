@@ -6,7 +6,22 @@
     "origin": "",
     "effect": "While at full Hit Points, the user resists all damage one step further.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "remove",
+        "path": "system.modifiers.resistanceSteps.mod",
+        "phase": "afterDerived",
+        "value": 1,
+        "priority": "",
+        "predicate": {
+          "gte": [
+            "{actor|system.health.value}",
+            "{actor|system.health.max}"
+          ]
+        }
+      }
+    ],
     "enabled": true,
     "slug": "shadow-shield",
     "contentSet": "",
@@ -68,13 +83,19 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1797973871296,
-    "modifiedTime": 1797973871296,
+    "modifiedTime": 1797976605992,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

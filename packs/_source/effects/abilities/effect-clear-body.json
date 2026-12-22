@@ -1,41 +1,32 @@
 {
-  "name": "Effect: Growl",
+  "folder": "HTNFGIxy9zsCONjI",
+  "name": "Effect: Clear Body",
   "type": "effect",
+  "_id": "W7yA8Oeu7OD8NWCw",
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "<p>The user's Combat Stages may not be lowered by the effect of foes' Features, Abilities, or Moves.</p>",
     "snippet": "",
     "rules": [
       {
-        "key": "ActiveEffectLike",
-        "predicate": [],
-        "mode": "add",
-        "path": "system.stats.atk.stage.mod",
-        "phase": "applyAEs",
-        "value": -1
+        "key": "RollOption",
+        "option": "self:immune:keyword:negative-stage-change"
       }
     ],
     "enabled": true,
-    "slug": "effect-growl",
+    "slug": "",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.125,
-      "lastMigration": {
-        "datetime": "2026-12-22T21:11:15.665Z",
-        "version": {
-          "schema": 0.122,
-          "foundry": "14.371",
-          "system": "4.5.0.1"
-        }
-      }
+      "version": null,
+      "lastMigration": null
     },
     "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
-    "stackSlugs": true,
+    "stackSlugs": false,
     "keywords": [],
     "level": {
       "value": 1
@@ -57,25 +48,25 @@
     "context": null
   },
   "effects": [],
-  "folder": "cCM0awlDiATvW03q",
+  "sort": 0,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
     }
   },
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
-    "createdTime": 1797973875837,
-    "modifiedTime": 1797973875837,
+    "createdTime": 1797979103609,
+    "modifiedTime": 1797979194048,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "_id": "ZsE1gWTvXKjicyYi",
-  "sort": 600000
+  }
 }
