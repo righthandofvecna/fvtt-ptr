@@ -145,6 +145,7 @@ async function applyPostAttackEffects({
   // Per-target effects
   for (const { actor, createOn, outcome } of targets) {
     if (!actor) continue;
+    if (actor.getImmuneKeyword(item)) continue;
 
 
     const outcomeOptions = buildOutcomeOptions(outcome);

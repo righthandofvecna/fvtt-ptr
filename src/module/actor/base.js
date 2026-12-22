@@ -1,3 +1,4 @@
+import { sluggify } from "../../util/misc.js";
 import { PTUCombatant } from "../combat/combatant.js";
 import { PTUCondition } from "../item/index.js";
 import { ChatMessagePTU } from "../message/base.js";
@@ -778,6 +779,14 @@ class PTUActor extends Actor {
     return this.getRollOptions(domains).filter(o => o.startsWith(prefix));
   }
 
+  getImmuneKeyword(item) {
+    const keywords = item?.system?.keywords;
+    if (!keywords?.length) return null;
+    const rollOptions = this.rollOptions?.all;
+    if (!rollOptions) return null;
+    return keywords.find(kw => rollOptions[`self:immune:keyword:${sluggify(kw)}`]) ?? null;
+  }
+
   /** Disable Active Effects as they are replaced by RuleElements
      * @override */
   applyActiveEffects() {
@@ -814,6 +823,30 @@ class PTUActor extends Actor {
     if (embeddedName === "ActiveEffect") {
       console.warn("PTU | Active Effects are disabled.");
       return false;
+    }
+
+    if (embeddedName === "Item") {
+      const rollOptions = this.rollOptions?.all ?? {};
+      data = data.filter(itemData => {
+        if (itemData.type !== "effect" && itemData.type !== "condition") return true;
+        const rawSlug = itemData.system?.slug || sluggify(itemData.name ?? "");
+        const rollOptionSlug = rawSlug.replace(/^(?:[a-z]+-)?(?:effect)-/, "");
+        const blockedByEffect = Boolean(
+          rawSlug && (
+            rollOptions[`self:immune:effect:${rawSlug}`] ||
+            rollOptions[`self:immune:effect:${rollOptionSlug}`]
+          )
+        );
+        const blockedByKeyword = Boolean(this.getImmuneKeyword(itemData));
+        if (blockedByEffect || blockedByKeyword) {
+          if (!context.massApplyEffect) {
+            ui.notifications.info(`${this.name} is immune to ${itemData.name}.`);
+          }
+          return false;
+        }
+        return true;
+      });
+      if (data.length === 0) return [];
     }
 
     return super.createEmbeddedDocuments(embeddedName, data, context);
@@ -936,17 +969,33 @@ class PTUActor extends Actor {
       })
     }
 
-    const { finalDamage, additionalApplications } = typeof damage === "number"
-      ? skipIWR || flatDamage
-        ? { finalDamage: currentDamage, additionalApplications: [] }
-        : { finalDamage: Math.max((currentDamage - damageAbsorbedByDefense - damageAbsorbedByReduction), 1), additionalApplications: [] }
-      : skipIWR || flatDamage
-        ? { finalDamage: currentDamage, additionalApplications: [] }
-        : this.applyIWR({ actor: this, damage: { ...damage, reduced: currentDamage - damageAbsorbedByDefense - damageAbsorbedByReduction }, item, activity, effectiveness, rollOptions });
+    const immuneKeyword = !skipIWR ? this.getImmuneKeyword(item) : null;
+    const { finalDamage, additionalApplications } = immuneKeyword
+      ? { finalDamage: 0, additionalApplications: [{ category: "immunity", type: `${this.name} is immune to ${immuneKeyword} moves`, adjustment: -1 * currentDamage }] }
+      : typeof damage === "number"
+        ? skipIWR || flatDamage
+          ? { finalDamage: currentDamage, additionalApplications: [] }
+          : { finalDamage: Math.max((currentDamage - damageAbsorbedByDefense - damageAbsorbedByReduction), 1), additionalApplications: [] }
+        : skipIWR || flatDamage
+          ? { finalDamage: currentDamage, additionalApplications: [] }
+          : this.applyIWR({ actor: this, damage: { ...damage, reduced: currentDamage - damageAbsorbedByDefense - damageAbsorbedByReduction }, item, activity, effectiveness, rollOptions });
 
     applications.push(...additionalApplications);
 
-    const hpUpdate = this.calculateHealthDelta(finalDamage <= 0 ? finalDamage : Math.max(1, finalDamage));
+    let cappedDamage = finalDamage <= 0 ? finalDamage : Math.max(1, finalDamage);
+    if (cappedDamage > 0 && this.rollOptions.all["ability:sturdy"]) {
+      const sturdyCap = Math.ceil(health.total / 2);
+      if (cappedDamage > sturdyCap) {
+        applications.push({
+          category: "damage-reduction",
+          type: game.i18n.localize("PTU.Modifiers.Sturdy"),
+          adjustment: -1 * (cappedDamage - sturdyCap),
+        });
+        cappedDamage = sturdyCap;
+      }
+    }
+
+    const hpUpdate = this.calculateHealthDelta(cappedDamage);
     const hpDamage = hpUpdate.totalApplied;
 
     const preUpdateSource = this.toObject();
@@ -1133,6 +1182,15 @@ class PTUActor extends Actor {
         ].flat(),
         ...rollOptions
       ])
+
+      const immuneKeyword = actor.getImmuneKeyword(item);
+      if (immuneKeyword) {
+        return [{
+          category: "immunity",
+          type: `${actor.name} is immune to ${immuneKeyword} moves`,
+          adjustment: -1 * reduced,
+        }];
+      }
 
       // Step 1: Immunities
       const immunity = immunities.find(i => i.test(formalDescription))

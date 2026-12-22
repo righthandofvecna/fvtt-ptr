@@ -921,6 +921,7 @@
       "Defense": "Defense",
       "SpecialDefense": "Special Defense",
       "DamageReduction": "Damage Reduction",
+      "Sturdy": "Sturdy",
       "Effectiveness": "Applicator Effectiveness",
       "Combined": "Effectiveness Total",
       "ItemOverwrite": {

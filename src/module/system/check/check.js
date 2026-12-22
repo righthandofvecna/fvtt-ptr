@@ -258,6 +258,7 @@ class PTUDiceCheck {
 
         const strikes = strikeRolls.map(({ roll: strikeRoll, result: strikeResult, total }) => {
           const degree = (() => {
+            if (type === "attack" && context.actor?.getImmuneKeyword(this.item)) return "miss";
             if (strikeResult === 1 && !isInfinity) return "crit-miss"
             if (dcTarget.critRange.includes(strikeResult)) return "crit-hit";
             if (isInfinity || total >= dcTarget.value) return "hit";
@@ -758,6 +759,9 @@ class PTUCheck {
           return [false, "miss"];
         }
 
+        if (isAttack && context.item && target.options && (context.item.system?.keywords ?? []).some(kw => target.options.has(`target:immune:keyword:${sluggify(kw)}`))) {
+          return [false, "miss"];
+        }
         if (result === 1 && !isInfinity) return [false, "crit-miss"];
         if (result >= 20 - critModifier) {
           // If target is immune to crit; return hit

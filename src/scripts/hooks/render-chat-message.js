@@ -133,50 +133,47 @@ export const RenderChatMessage = {
         $html.find(".buttons .button[data-action='revert-damage']").remove();
       }
 
-      // Handle IWR tooltips
-      if (message.flags.ptu?.appliedDamage) {
-        const iwrInfo = $html.find(".iwr")[0];
-        if (iwrInfo) {
-          const iwrApplications = (() => {
-            try {
-              const parsed = JSON.parse(iwrInfo?.dataset.applications ?? "null");
-              return Array.isArray(parsed) &&
-                                parsed.every(
-                                  (a) =>
-                                    a instanceof Object &&
-                                        "category" in a &&
-                                        typeof a.category === "string" &&
-                                        "type" in a &&
-                                        typeof a.type === "string" &&
+      const iwrInfo = $html.find(".iwr")[0];
+      if (iwrInfo) {
+        const iwrApplications = (() => {
+          try {
+            const parsed = JSON.parse(iwrInfo?.dataset.applications ?? "null");
+            return Array.isArray(parsed) &&
+                              parsed.every(
+                                (a) =>
+                                  a instanceof Object &&
+                                      "category" in a &&
+                                      typeof a.category === "string" &&
+                                      "type" in a &&
+                                      typeof a.type === "string" &&
+                                      (
                                         (
-                                          (
-                                            "adjustment" in a &&
-                                                typeof a.adjustment === "number"
-                                          )
-                                            ||
-                                            (
-                                              "modifier" in a &&
-                                                typeof a.modifier === "number"
-                                            )
+                                          "adjustment" in a &&
+                                              typeof a.adjustment === "number"
                                         )
-                                )
-                ? parsed
-                : null;
-            } catch {
-              return null;
-            }
-          })();
-
-          if (iwrApplications) {
-            $(iwrInfo).tooltipster({
-              theme: "crb-hover",
-              maxWidth: 400,
-              content: await foundry.applications.handlebars.renderTemplate("systems/ptu/static/templates/chat/iwr-breakdown.hbs", {
-                applications: iwrApplications,
-              }),
-              contentAsHTML: true,
-            });
+                                          ||
+                                          (
+                                            "modifier" in a &&
+                                              typeof a.modifier === "number"
+                                          )
+                                      )
+                              )
+              ? parsed
+              : null;
+          } catch {
+            return null;
           }
+        })();
+
+        if (iwrApplications) {
+          $(iwrInfo).tooltipster({
+            theme: "crb-hover",
+            maxWidth: 400,
+            content: await foundry.applications.handlebars.renderTemplate("systems/ptu/static/templates/chat/iwr-breakdown.hbs", {
+              applications: iwrApplications,
+            }),
+            contentAsHTML: true,
+          });
         }
       }
 
