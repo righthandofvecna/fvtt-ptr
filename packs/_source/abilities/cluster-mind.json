@@ -6,7 +6,16 @@
     "origin": "",
     "effect": "The user's Move Pool limit is increased by +2. Innate.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.movePool.mod",
+        "phase": "applyAEs",
+        "value": 2
+      }
+    ],
     "enabled": true,
     "slug": "cluster-mind",
     "contentSet": "",
@@ -67,7 +76,7 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }

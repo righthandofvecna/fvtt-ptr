@@ -149,7 +149,7 @@ class LevelUpData {
       uuid: move.uuid,
       slug: move.slug,
     }));
-    const knownMoves = this.pokemon.moves.filter(m => !m.isGranted).map(move => ({
+    const knownMoves = this.pokemon.moves.filter(m => !m.grantedBy).map(move => ({
       uuid: move.uuid,
       slug: move.slug,
     }));
@@ -157,6 +157,7 @@ class LevelUpData {
     this.moves = {
       known: knownMoves,
       available: availableMoves.filter(m => !knownMoves.some(km => km.slug === m.slug)),
+      limit: this.pokemon.system.movePool?.max ?? 6,
     }
   }
 
