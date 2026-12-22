@@ -38,13 +38,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:32.185Z",
+        "datetime": "2026-12-22T21:11:18.777Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -82,15 +82,17 @@
       "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
+    "quantity": 1,
     "category": "Pokemon Items",
-    "cost": "4000",
-    "consumable": "0",
+    "cost": 4000,
+    "consumable": 0,
     "subtype": "",
     "container": false,
     "automation": [],
     "name": "Stat Booster (Evasion)",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {},
+    "modifier": 0
   },
   "type": "item",
   "img": "/systems/ptu/static/css/images/icons/item_icon.png",
@@ -111,9 +113,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1710773392624,
-    "modifiedTime": 1797210812301,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973878993,
+    "modifiedTime": 1797973878993,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

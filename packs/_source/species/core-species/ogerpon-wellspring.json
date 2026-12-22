@@ -4,13 +4,13 @@
   "img": "/systems/ptu/static/css/images/icons/dex_icon.png",
   "system": {
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:52.528Z",
+        "datetime": "2026-12-22T21:11:39.094Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -685,9 +685,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1706125910412,
-    "modifiedTime": 1797210832880,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973899598,
+    "modifiedTime": 1797973899598,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

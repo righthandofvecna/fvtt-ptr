@@ -281,13 +281,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.067Z",
+        "datetime": "2026-12-22T21:11:15.003Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -334,8 +334,9 @@
     "notes": "",
     "free": false,
     "repeatable": false,
-    "class": "Athlete ",
-    "name": "Athletic Moves [CR]Rank 1 [CR]"
+    "class": "Athlete",
+    "name": "Athletic Moves [CR]Rank 1 [CR]",
+    "activities": {}
   },
   "effects": [],
   "flags": {
@@ -348,9 +349,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210783655,
-    "modifiedTime": 1797210810344,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973875383,
+    "modifiedTime": 1797973875383,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

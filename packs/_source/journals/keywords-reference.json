@@ -7,7 +7,9 @@
       "name": "Aura",
       "type": "keyword",
       "_id": "kwAura0000000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -30,11 +32,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782601789814,
-        "modifiedTime": 1782601805606,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869940,
+        "modifiedTime": 1797973869940,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -43,7 +45,9 @@
       "name": "Berry",
       "type": "keyword",
       "_id": "kwBerry000000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -66,11 +70,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782601845095,
-        "modifiedTime": 1782601876557,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869940,
+        "modifiedTime": 1797973869940,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -79,7 +83,9 @@
       "name": "Blessing",
       "type": "keyword",
       "_id": "kwBlessing000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -102,11 +108,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782601885366,
-        "modifiedTime": 1782601930115,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869940,
+        "modifiedTime": 1797973869940,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -138,11 +144,11 @@
       },
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.53",
-        "createdTime": 1792275400724,
-        "modifiedTime": 1792275452614,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869940,
+        "modifiedTime": 1797973869940,
         "lastModifiedBy": "ptubuilder000000",
         "duplicateSource": null,
         "exportSource": null
@@ -153,7 +159,9 @@
       "name": "Coat",
       "type": "keyword",
       "_id": "kwCoat0000000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -176,11 +184,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782601961228,
-        "modifiedTime": 1782601968325,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869940,
+        "modifiedTime": 1797973869940,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -189,7 +197,9 @@
       "name": "Dash",
       "type": "keyword",
       "_id": "kwDash0000000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -212,11 +222,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782601978935,
-        "modifiedTime": 1782601984316,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -225,7 +235,9 @@
       "name": "Double Strike",
       "type": "keyword",
       "_id": "kwDoubleStrike00",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -248,11 +260,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602000915,
-        "modifiedTime": 1782602029022,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -294,11 +306,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602000915,
-        "modifiedTime": 1782602029022,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -307,7 +319,9 @@
       "name": "Environ",
       "type": "keyword",
       "_id": "kwEnviron0000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -330,11 +344,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602043380,
-        "modifiedTime": 1782602059875,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -343,7 +357,9 @@
       "name": "Execute",
       "type": "keyword",
       "_id": "kwExecute0000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -366,11 +382,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602071734,
-        "modifiedTime": 1782602083960,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -379,7 +395,9 @@
       "name": "Exhaust",
       "type": "keyword",
       "_id": "kwExhaust0000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -402,11 +420,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602101278,
-        "modifiedTime": 1782602107089,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -415,7 +433,9 @@
       "name": "Fling",
       "type": "keyword",
       "_id": "kwFling000000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -438,11 +458,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602116102,
-        "modifiedTime": 1782602145070,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -451,7 +471,9 @@
       "name": "Friendly",
       "type": "keyword",
       "_id": "kwFriendly000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -474,11 +496,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602296109,
-        "modifiedTime": 1782602300326,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -487,7 +509,9 @@
       "name": "Five Strike",
       "type": "keyword",
       "_id": "kwFiveStrike0000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -510,11 +534,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602311922,
-        "modifiedTime": 1782602328908,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -523,7 +547,9 @@
       "name": "Groundsource",
       "type": "keyword",
       "_id": "kwGroundSource00",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -546,11 +572,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602340725,
-        "modifiedTime": 1782602345486,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -559,7 +585,9 @@
       "name": "Hazard",
       "type": "keyword",
       "_id": "kwHazard00000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -582,11 +610,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602356581,
-        "modifiedTime": 1782602498594,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -595,7 +623,9 @@
       "name": "Illusion",
       "type": "keyword",
       "_id": "kwIllusion000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -618,11 +648,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602534871,
-        "modifiedTime": 1782602544331,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -631,7 +661,9 @@
       "name": "Interrupt",
       "type": "keyword",
       "_id": "kwInterrupt00000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -654,11 +686,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602559630,
-        "modifiedTime": 1782602569958,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -667,7 +699,9 @@
       "name": "Jaw",
       "type": "keyword",
       "_id": "kwJaw00000000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -690,11 +724,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602559630,
-        "modifiedTime": 1782602569958,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -739,11 +773,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.53",
-        "createdTime": 1782602578705,
-        "modifiedTime": 1792275914781,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -752,7 +786,9 @@
       "name": "Pledge",
       "type": "keyword",
       "_id": "kwPledge00000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -775,11 +811,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602594062,
-        "modifiedTime": 1782602607279,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -788,7 +824,9 @@
       "name": "Powder",
       "type": "keyword",
       "_id": "kwPowder00000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -811,11 +849,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602637979,
-        "modifiedTime": 1782602643157,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -824,7 +862,9 @@
       "name": "Priority",
       "type": "keyword",
       "_id": "kwPriority000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -847,11 +887,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602658737,
-        "modifiedTime": 1782602724961,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -860,7 +900,9 @@
       "name": "Push",
       "type": "keyword",
       "_id": "kwPush0000000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -883,11 +925,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602736688,
-        "modifiedTime": 1782602741469,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -896,7 +938,9 @@
       "name": "Reaction",
       "type": "keyword",
       "_id": "kwReaction000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -919,11 +963,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602752870,
-        "modifiedTime": 1782602757263,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869941,
+        "modifiedTime": 1797973869941,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -932,7 +976,9 @@
       "name": "Recoil",
       "type": "keyword",
       "_id": "kwRecoil00000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -955,11 +1001,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602764817,
-        "modifiedTime": 1782603409340,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1001,11 +1047,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602764817,
-        "modifiedTime": 1792275343770,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1047,11 +1093,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602764817,
-        "modifiedTime": 1792275354360,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1093,11 +1139,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782602764817,
-        "modifiedTime": 1792275361321,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1105,8 +1151,10 @@
       "sort": 2400000,
       "name": "Set-Up",
       "type": "keyword",
-      "_id": "kwSetUp00000000",
-      "system": {},
+      "_id": "zTRxFr97IMSaBBBt",
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -1142,7 +1190,9 @@
       "name": "Shield",
       "type": "keyword",
       "_id": "kwShield00000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -1165,11 +1215,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782603436382,
-        "modifiedTime": 1782603441494,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1178,7 +1228,9 @@
       "name": "Smite",
       "type": "keyword",
       "_id": "kwSmite000000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -1201,11 +1253,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782603450490,
-        "modifiedTime": 1782603454535,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1214,7 +1266,9 @@
       "name": "Social",
       "type": "keyword",
       "_id": "kwSocial00000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -1237,11 +1291,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782603462439,
-        "modifiedTime": 1782603467103,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1250,7 +1304,9 @@
       "name": "Sonic",
       "type": "keyword",
       "_id": "kwSonic000000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -1273,11 +1329,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782603475945,
-        "modifiedTime": 1782603480782,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1286,7 +1342,9 @@
       "name": "Spirit Surge",
       "type": "keyword",
       "_id": "kwSpiritSurge000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -1309,11 +1367,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782603494874,
-        "modifiedTime": 1782603498904,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1322,7 +1380,9 @@
       "name": "Trigger",
       "type": "keyword",
       "_id": "kwTrigger0000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -1345,11 +1405,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782603504060,
-        "modifiedTime": 1782603508525,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1358,7 +1418,9 @@
       "name": "Vortex",
       "type": "keyword",
       "_id": "kwVortex00000000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -1381,11 +1443,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782605105162,
-        "modifiedTime": 1782605117050,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1421,9 +1483,9 @@
         "exportSource": null,
         "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782605126752,
-        "modifiedTime": 1797219570325,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1432,7 +1494,9 @@
       "name": "Weight Class",
       "type": "keyword",
       "_id": "kwWeightClass000",
-      "system": {},
+      "system": {
+        "rules": []
+      },
       "title": {
         "show": true,
         "level": 1
@@ -1455,11 +1519,11 @@
       "_stats": {
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.35",
-        "createdTime": 1782605194499,
-        "modifiedTime": 1782606066454,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1500,14 +1564,52 @@
       },
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "ptu",
-        "systemVersion": "4.4.3.39",
-        "createdTime": 1789287802718,
-        "modifiedTime": 1789287853517,
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869942,
+        "modifiedTime": 1797973869942,
         "lastModifiedBy": "ptubuilder000000",
         "duplicateSource": null,
         "exportSource": null
+      }
+    },
+    {
+      "sort": 2400000,
+      "name": "Set-Up",
+      "type": "keyword",
+      "_id": "YGakV7WGVES2L8QT",
+      "system": {
+        "rules": []
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>These are two-turn Moves which require the user to prepare in some way. On the first turn, the Set-Up Effect is used; then on the following turn the Resolution Effect occurs.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "category": null,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973869940,
+        "modifiedTime": 1797973869940,
+        "lastModifiedBy": "ptubuilder000000"
       }
     }
   ],
@@ -1521,11 +1623,11 @@
   "_stats": {
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.35",
-    "createdTime": 1782601760302,
-    "modifiedTime": 1782601760302,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973869940,
+    "modifiedTime": 1797973869940,
     "lastModifiedBy": "ptubuilder000000"
   }
 }

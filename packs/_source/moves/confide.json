@@ -24,13 +24,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.343Z",
+        "datetime": "2026-12-22T21:11:12.387Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -88,7 +88,62 @@
     "damageBonus": 0,
     "isStruggle": false,
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "statusAttack",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "attack": {
+          "type": "",
+          "category": "",
+          "ac": ""
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "effects": [],
   "flags": {
@@ -100,10 +155,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692963260348,
-    "modifiedTime": 1797210807874,
+    "createdTime": 1797973872615,
+    "modifiedTime": 1797973872615,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

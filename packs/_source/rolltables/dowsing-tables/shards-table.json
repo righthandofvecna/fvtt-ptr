@@ -15,20 +15,19 @@
       "_id": "M2OahcMU0xqTgiXa",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870459,
+        "modifiedTime": 1797973870459,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Red Shard",
       "documentUuid": "Compendium.ptu.items.Item.mIdhpWktLBSqBT1H",
-      "description": "",
-      "_key": "!tables.results!ddYBtN5sIfEAku9l.M2OahcMU0xqTgiXa"
+      "description": ""
     },
     {
       "type": "document",
@@ -42,20 +41,19 @@
       "_id": "vAZfHQLNatvVy1fm",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870459,
+        "modifiedTime": 1797973870459,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Orange Shard",
       "documentUuid": "Compendium.ptu.items.Item.mvL2ySkR2aNfCsz0",
-      "description": "",
-      "_key": "!tables.results!ddYBtN5sIfEAku9l.vAZfHQLNatvVy1fm"
+      "description": ""
     },
     {
       "type": "document",
@@ -69,20 +67,19 @@
       "_id": "zR8XV9qFPWq17Wvw",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870459,
+        "modifiedTime": 1797973870459,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Yellow Shard",
       "documentUuid": "Compendium.ptu.items.Item.EMsXttzmVktkjdUn",
-      "description": "",
-      "_key": "!tables.results!ddYBtN5sIfEAku9l.zR8XV9qFPWq17Wvw"
+      "description": ""
     },
     {
       "type": "document",
@@ -96,20 +93,19 @@
       "_id": "hewAqk2BdrMvc4bL",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870459,
+        "modifiedTime": 1797973870459,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Green Shard",
       "documentUuid": "Compendium.ptu.items.Item.ASttzswAilKpkQ2q",
-      "description": "",
-      "_key": "!tables.results!ddYBtN5sIfEAku9l.hewAqk2BdrMvc4bL"
+      "description": ""
     },
     {
       "type": "document",
@@ -123,20 +119,19 @@
       "_id": "x14lR7FKbjwV6Jay",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870459,
+        "modifiedTime": 1797973870459,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Blue Shard",
       "documentUuid": "Compendium.ptu.items.Item.w6eiB1WS68v4Tp9y",
-      "description": "",
-      "_key": "!tables.results!ddYBtN5sIfEAku9l.x14lR7FKbjwV6Jay"
+      "description": ""
     },
     {
       "type": "document",
@@ -150,20 +145,19 @@
       "_id": "kM3mQp92bnODMJkk",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870459,
+        "modifiedTime": 1797973870459,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Violet Shard",
       "documentUuid": "Compendium.ptu.items.Item.BQtWlxuEgye0Xi1X",
-      "description": "",
-      "_key": "!tables.results!ddYBtN5sIfEAku9l.kM3mQp92bnODMJkk"
+      "description": ""
     }
   ],
   "replacement": true,
@@ -175,10 +169,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
-    "createdTime": 1703190898962,
-    "modifiedTime": 1710778630465,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1797973870458,
+    "modifiedTime": 1797973870458,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

@@ -2,7 +2,7 @@
   "name": "Stat Mastery (Attack)",
   "system": {
     "origin": "",
-    "effect": "Stat Mastery’s Effect depends on your Chosen Stat:\n\nAttack Effect: When your Pokémon successfully uses a Push, Disarm, or Dirty Trick Combat Maneuver, the target of the Maneuver loses a Tick of Hit Points.\n",
+    "effect": "Stat Mastery’s Effect depends on your Chosen Stat:\n\nAttack Effect: When your Pokémon successfully uses a Push, Disarm, or Dirty Trick Combat Maneuver, the target of the Maneuver loses a Tick of Hit Points.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -10,13 +10,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:31.995Z",
+        "datetime": "2026-12-22T21:11:17.701Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -64,7 +64,8 @@
     "tags": "[Branch]",
     "name": "Stat Mastery",
     "useCount": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -78,9 +79,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1708348212239,
-    "modifiedTime": 1797210812235,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973878037,
+    "modifiedTime": 1797973878037,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

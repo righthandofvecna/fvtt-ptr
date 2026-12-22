@@ -96,13 +96,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:31.323Z",
+        "datetime": "2026-12-22T21:11:17.610Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -143,15 +143,59 @@
       "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
+    "quantity": 1,
     "category": "Pokemon Items",
-    "cost": "1800",
-    "consumable": "0",
+    "cost": 1800,
+    "consumable": 0,
     "subtype": "",
     "container": false,
     "automation": [],
     "name": "Type Booster",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    },
+    "modifier": 0
   },
   "type": "item",
   "img": "/systems/ptu/static/css/images/icons/item_icon.png",
@@ -165,10 +209,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1683368786291,
-    "modifiedTime": 1797210811453,
+    "createdTime": 1797973877746,
+    "modifiedTime": 1797973877746,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

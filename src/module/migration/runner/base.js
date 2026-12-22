@@ -11,7 +11,7 @@ class MigrationRunnerBase {
   /** @type {MigrationBase[]} */
   migrations = []
 
-  static LATEST_SCHEMA_VERSION = 0.124;
+  static LATEST_SCHEMA_VERSION = 0.125;
   static MINIMUM_SAFE_VERSION = 0.103;
   static RECOMMENDED_SAFE_VERSION = 0.124;
 

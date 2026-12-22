@@ -2,7 +2,7 @@
   "name": "Prepped in Body and Mind",
   "system": {
     "origin": "[F&S Playtest]",
-    "effect": "Your Pokémon with Spirit gain the following bonuses based on your Focus Rank.\n»» Adept: When your Pokémon starts the day with 2 Spirit or more, that Pokémon gains double the base benefits of the Enduring Soul Class for that day. (not the +HP)\n»» Expert: Your Pokémon who went under training today, with Spirit, gain 1 Temporary Spirit at the beginning of each Scene that disappears at the end of the Scene if not used. \n»» Master: Each time your Pokémon gain a Status Effect, Injury, take a Critical Hit, or Double-Super Effective Attack each scene. It gains 1 Spirit. ",
+    "effect": "Your Pokémon with Spirit gain the following bonuses based on your Focus Rank.\n»» Adept: When your Pokémon starts the day with 2 Spirit or more, that Pokémon gains double the base benefits of the Enduring Soul Class for that day. (not the +HP)\n»» Expert: Your Pokémon who went under training today, with Spirit, gain 1 Temporary Spirit at the beginning of each Scene that disappears at the end of the Scene if not used. \n»» Master: Each time your Pokémon gain a Status Effect, Injury, take a Critical Hit, or Double-Super Effective Attack each scene. It gains 1 Spirit.",
     "snippet": "",
     "rules": [
       {
@@ -20,13 +20,13 @@
     "contentSet": "friendship-spirit",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.129Z",
+        "datetime": "2026-12-22T21:11:13.974Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -73,7 +73,8 @@
     "class": "Enduring Soul",
     "name": "Shrug Off",
     "useCount": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -88,10 +89,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1683368078992,
-    "modifiedTime": 1797210809414,
+    "createdTime": 1797973874289,
+    "modifiedTime": 1797973874289,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

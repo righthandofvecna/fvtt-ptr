@@ -14,10 +14,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.0.6",
-    "coreVersion": "13.351",
-    "createdTime": 1683463830735,
-    "modifiedTime": 1702607836306,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1797973868972,
+    "modifiedTime": 1797973868972,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
@@ -27,9 +27,5 @@
   "ownership": {
     "default": 0
   },
-  "system": {
-    "slug": "heall-all-no-injuries",
-    "contentSet": "",
-    "replacesSlug": ""
-  }
+  "approver": null
 }

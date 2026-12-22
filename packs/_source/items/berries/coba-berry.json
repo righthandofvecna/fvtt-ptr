@@ -10,13 +10,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.278Z",
+        "datetime": "2026-12-22T21:11:15.726Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -58,15 +58,59 @@
       "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
+    "quantity": 1,
     "category": "Food",
-    "cost": "500",
-    "consumable": "0",
+    "cost": 500,
+    "consumable": 0,
     "subtype": "",
     "container": false,
     "automation": [],
     "name": "Coba Berry",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    },
+    "modifier": 0
   },
   "type": "item",
   "img": "systems/ptu/static/images/item_icons/coba berry.webp",
@@ -83,10 +127,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1683368796195,
-    "modifiedTime": 1797210810462,
+    "createdTime": 1797973875887,
+    "modifiedTime": 1797973875887,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

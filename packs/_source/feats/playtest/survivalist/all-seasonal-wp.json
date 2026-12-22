@@ -2,7 +2,7 @@
   "name": "All-Seasonal",
   "system": {
     "origin": "Class Rework",
-    "effect": "Trigger: A Weather Condition is created.\n\nEffect:  You are considered to be the beneficial Type(s) for the triggering Weather, benefitting from it and not suffering any deterimental effect from it. This effect ends when the weather ends. At Master Survival, you may Drain additional AP to extend this effect to other creatures, costing 1 AP per additional creature. ",
+    "effect": "Trigger: A Weather Condition is created.\n\nEffect:  You are considered to be the beneficial Type(s) for the triggering Weather, benefitting from it and not suffering any deterimental effect from it. This effect ends when the weather ends. At Master Survival, you may Drain additional AP to extend this effect to other creatures, costing 1 AP per additional creature.",
     "snippet": "",
     "rules": [
       {
@@ -20,13 +20,13 @@
     "contentSet": "weather-playtest",
     "replacesSlug": "all-seasonal",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:35.214Z",
+        "datetime": "2026-12-22T21:11:22.370Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -74,7 +74,50 @@
     "free": false,
     "repeatable": false,
     "class": "Survivalist",
-    "name": "Trapper [CR]"
+    "name": "Trapper [CR]",
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -93,9 +136,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1707854224474,
-    "modifiedTime": 1797210815365,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973882656,
+    "modifiedTime": 1797973882656,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Prerequisites: @UUID[Compendium.ptu.abilities.Item.GfjB1TuUfCwWHWaw]{Limber}, @UUID[Compendium.ptu.feats.Item.6p7ZH0x8uvrvptWZ]{Martial Achievement}\n2 AP – Free Action, Interrupt \nTrigger: An adjacent foe initiates a @UUID[Compendium.ptu.moves.Item.h0slhD40dRasSRXj]{Disarm}, @UUID[Compendium.ptu.moves.Item.gBjnwPNmaFiIeqIs]{Grapple}, @UUID[Compendium.ptu.moves.Item.79nCOdXheYY2AXTB]{Push}, or @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Trip} Maneuver against you, and either misses or fails the Opposed Check.\nEffect: You may attempt the same Combat Maneuver against the triggering foe as a Free Action. ",
+    "effect": "Prerequisites: @UUID[Compendium.ptu.abilities.Item.GfjB1TuUfCwWHWaw]{Limber}, @UUID[Compendium.ptu.feats.Item.6p7ZH0x8uvrvptWZ]{Martial Achievement}\n2 AP – Free Action, Interrupt \nTrigger: An adjacent foe initiates a @UUID[Compendium.ptu.moves.Item.h0slhD40dRasSRXj]{Disarm}, @UUID[Compendium.ptu.moves.Item.gBjnwPNmaFiIeqIs]{Grapple}, @UUID[Compendium.ptu.moves.Item.79nCOdXheYY2AXTB]{Push}, or @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Trip} Maneuver against you, and either misses or fails the Opposed Check.\nEffect: You may attempt the same Combat Maneuver against the triggering foe as a Free Action.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -13,13 +13,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.822Z",
+        "datetime": "2026-12-22T21:11:12.874Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -56,7 +56,56 @@
       "bind": false,
       "type": "use"
     },
-    "leagueLegal": false
+    "leagueLegal": false,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "effects": [],
   "flags": {
@@ -70,9 +119,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210781672,
-    "modifiedTime": 1797210807923,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973872953,
+    "modifiedTime": 1797973872953,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

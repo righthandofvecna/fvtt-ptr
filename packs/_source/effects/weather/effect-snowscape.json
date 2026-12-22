@@ -19,8 +19,15 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-22T21:11:16.063Z",
+        "version": {
+          "schema": null,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
@@ -62,9 +69,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797219631661,
-    "modifiedTime": 1797219831453,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973876210,
+    "modifiedTime": 1797973876210,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

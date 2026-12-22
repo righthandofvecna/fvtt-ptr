@@ -10,13 +10,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:35.524Z",
+        "datetime": "2026-12-22T21:11:22.891Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -69,7 +69,8 @@
     "tags": "[Class][Branch]",
     "name": "Stat Ace",
     "useCount": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -83,9 +84,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1708348212239,
-    "modifiedTime": 1797210815627,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973883080,
+    "modifiedTime": 1797973883080,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

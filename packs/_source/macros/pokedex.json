@@ -14,17 +14,13 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.0.0.release-candidate.1",
-    "coreVersion": "13.350",
-    "createdTime": 1693216937639,
-    "modifiedTime": 1699269015548,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1797973868972,
+    "modifiedTime": 1797973868972,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "system": {
-    "slug": "pokedex",
-    "contentSet": "",
-    "replacesSlug": ""
-  }
+  "approver": null
 }

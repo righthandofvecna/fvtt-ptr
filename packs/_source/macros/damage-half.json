@@ -9,10 +9,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.3.v12-beta.1",
-    "coreVersion": "13.351",
-    "createdTime": 1703152297268,
-    "modifiedTime": 1731618705306,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1797973868973,
+    "modifiedTime": 1797973868973,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
@@ -22,9 +22,5 @@
   "ownership": {
     "default": 0
   },
-  "system": {
-    "slug": "damage-half",
-    "contentSet": "",
-    "replacesSlug": ""
-  }
+  "approver": null
 }

@@ -12,19 +12,15 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.0.0.release-candidate.1",
-    "coreVersion": "13.350",
-    "createdTime": 1694777638990,
-    "modifiedTime": 1699269015548,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1797973868972,
+    "modifiedTime": 1797973868972,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "_id": "HAtYcPnHQzB8JzY8",
   "sort": 200000,
-  "system": {
-    "slug": "update-tokens-to-default-sprite",
-    "contentSet": "",
-    "replacesSlug": ""
-  }
+  "approver": null
 }

@@ -68,7 +68,7 @@ class MigrationRunner extends MigrationRunnerBase {
       this.progress?.advance(game.i18n.format("PTU.Migrations.Progress.Progress", {phase: this.progress?.phase, phases: this.progress?.phases}));
       if (updateGroup.length === 50) {
         try {
-          await DocumentClass.updateDocuments(updateGroup, { noHook: true, pack })
+          await DocumentClass.updateDocuments(updateGroup, { noHook: true, pack, diff: false })
         } catch (error) {
           console.warn(error);
         } finally {
@@ -83,7 +83,7 @@ class MigrationRunner extends MigrationRunnerBase {
     }
     if (updateGroup.length > 0) {
       try {
-        await DocumentClass.updateDocuments(updateGroup, { noHook: true, pack })
+        await DocumentClass.updateDocuments(updateGroup, { noHook: true, pack, diff: false })
       } catch (error) {
         console.warn(error);
       }

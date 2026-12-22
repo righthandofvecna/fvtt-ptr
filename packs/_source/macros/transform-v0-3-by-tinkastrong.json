@@ -12,10 +12,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.0.0.release-candidate.1",
-    "coreVersion": "13.350",
-    "createdTime": 1698183413921,
-    "modifiedTime": 1699269040817,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1797973868973,
+    "modifiedTime": 1797973868973,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {
@@ -28,9 +28,5 @@
   },
   "_id": "sYZbyUkyC8f4nCek",
   "sort": 100000,
-  "system": {
-    "slug": "transform-v0-3-by-tinkastrong",
-    "contentSet": "",
-    "replacesSlug": ""
-  }
+  "approver": null
 }

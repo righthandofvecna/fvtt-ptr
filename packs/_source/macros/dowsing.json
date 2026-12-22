@@ -9,10 +9,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.3.v12-beta.1",
-    "coreVersion": "14.367",
-    "createdTime": 1697497913426,
-    "modifiedTime": 1790983540240,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1797973868973,
+    "modifiedTime": 1797973868973,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
@@ -21,5 +21,6 @@
   "sort": 0,
   "ownership": {
     "default": 0
-  }
+  },
+  "approver": null
 }

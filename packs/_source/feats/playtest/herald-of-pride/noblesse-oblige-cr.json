@@ -29,13 +29,13 @@
     "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:33.831Z",
+        "datetime": "2026-12-22T21:11:20.499Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -82,7 +82,8 @@
     "free": false,
     "repeatable": false,
     "class": "Herald of Pride",
-    "name": "Noblesse Oblige [CR]"
+    "name": "Noblesse Oblige [CR]",
+    "activities": {}
   },
   "folder": "lZqjsR5bQoFGXnFK",
   "effects": [],
@@ -96,9 +97,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210786375,
-    "modifiedTime": 1797210813995,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1797973880769,
+    "modifiedTime": 1797973880769,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

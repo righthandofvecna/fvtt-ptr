@@ -25,8 +25,15 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-22T21:11:18.777Z",
+        "version": {
+          "schema": null,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
@@ -58,15 +65,60 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
+    "quantity": 1,
     "category": "Medical",
-    "cost": "1000",
+    "cost": 1000,
     "consumable": 0,
     "subtype": "",
-    "container": false
+    "container": false,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    },
+    "modifier": 0
   },
   "effects": [],
   "sort": 0,
@@ -84,8 +136,8 @@
     "coreVersion": "14.371",
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
-    "createdTime": 1797786073165,
-    "modifiedTime": 1797786566325,
+    "createdTime": 1797973878992,
+    "modifiedTime": 1797973878992,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -17,20 +17,19 @@
       "_id": "rDuGA5WzctsvA3ZB",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870460,
+        "modifiedTime": 1797973870460,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "X Attack",
       "documentUuid": "Compendium.ptu.items.Item.SJE1aCqXMglgmTNW",
-      "description": "",
-      "_key": "!tables.results!lxTuzJBSGZRyBsAA.rDuGA5WzctsvA3ZB"
+      "description": ""
     },
     {
       "type": "document",
@@ -44,20 +43,19 @@
       "_id": "tbY7hHZdCWI3Hcum",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870460,
+        "modifiedTime": 1797973870460,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "X Defend",
       "documentUuid": "Compendium.ptu.items.Item.kG8qoD4ueWURGPOt",
-      "description": "",
-      "_key": "!tables.results!lxTuzJBSGZRyBsAA.tbY7hHZdCWI3Hcum"
+      "description": ""
     },
     {
       "type": "document",
@@ -71,20 +69,19 @@
       "_id": "TthMs7fbYkn7l8ET",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870460,
+        "modifiedTime": 1797973870460,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "X Special",
       "documentUuid": "Compendium.ptu.items.Item.HPEjXiFe6Av2AItM",
-      "description": "",
-      "_key": "!tables.results!lxTuzJBSGZRyBsAA.TthMs7fbYkn7l8ET"
+      "description": ""
     },
     {
       "type": "document",
@@ -98,20 +95,19 @@
       "_id": "42bkuFSGe4T1RyBd",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870460,
+        "modifiedTime": 1797973870460,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "X Sp. Def.",
       "documentUuid": "Compendium.ptu.items.Item.HFDBaQaQAGJn6KjT",
-      "description": "",
-      "_key": "!tables.results!lxTuzJBSGZRyBsAA.42bkuFSGe4T1RyBd"
+      "description": ""
     },
     {
       "type": "document",
@@ -125,20 +121,19 @@
       "_id": "Imb2oEVm2OCkbMxC",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870461,
+        "modifiedTime": 1797973870461,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "X Speed",
       "documentUuid": "Compendium.ptu.items.Item.wBC8ufbk1MnjXquq",
-      "description": "",
-      "_key": "!tables.results!lxTuzJBSGZRyBsAA.Imb2oEVm2OCkbMxC"
+      "description": ""
     },
     {
       "type": "document",
@@ -152,20 +147,19 @@
       "_id": "ecvXUUdQNB5vGoPO",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870461,
+        "modifiedTime": 1797973870461,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Dire Hit",
       "documentUuid": "Compendium.ptu.items.Item.GRNFFXDGwgfFxqeh",
-      "description": "",
-      "_key": "!tables.results!lxTuzJBSGZRyBsAA.ecvXUUdQNB5vGoPO"
+      "description": ""
     },
     {
       "type": "document",
@@ -179,20 +173,19 @@
       "_id": "30VJm0U1U3J6PdAx",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870461,
+        "modifiedTime": 1797973870461,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "X Accuracy",
       "documentUuid": "Compendium.ptu.items.Item.NwiLizlZ4VbqhoCf",
-      "description": "",
-      "_key": "!tables.results!lxTuzJBSGZRyBsAA.30VJm0U1U3J6PdAx"
+      "description": ""
     },
     {
       "type": "document",
@@ -206,20 +199,19 @@
       "_id": "WOuEtWXfK6PgmxZo",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1797973870461,
+        "modifiedTime": 1797973870461,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Guard Spec",
       "documentUuid": "Compendium.ptu.items.Item.eAgBzYWiZUMOqWwb",
-      "description": "",
-      "_key": "!tables.results!lxTuzJBSGZRyBsAA.WOuEtWXfK6PgmxZo"
+      "description": ""
     }
   ],
   "replacement": true,
@@ -231,10 +223,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
-    "createdTime": 1697733008874,
-    "modifiedTime": 1710778630487,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1797973870460,
+    "modifiedTime": 1797973870460,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
