@@ -26,6 +26,20 @@
       {{/each}}
     </div>
   {{/if}}
+  {{#if devMode}}
+    <div class="ptu-dev-summary">
+      <div class="ptu-dev-summary-row">
+        <span class="ptu-dev-summary-label">{{localize "PTU.DevAutomation.Status.Label"}}</span>
+        <span class="ptu-dev-summary-value">{{automationStatusLabel}}</span>
+      </div>
+      {{#if devNote}}
+        <div class="ptu-dev-summary-row">
+          <span class="ptu-dev-summary-label">{{localize "PTU.DevAutomation.Note.Label"}}</span>
+          <span class="ptu-dev-summary-note">{{devNote}}</span>
+        </div>
+      {{/if}}
+    </div>
+  {{/if}}
   <div class="ptu-item-effect">
     {{#if itemEffect}}
       {{{itemEffect}}}

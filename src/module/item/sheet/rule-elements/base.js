@@ -17,6 +17,7 @@ class RuleElementForm {
     this.index = options.index;
     this.rule = options.rule;
     this.object = options.object;
+    this.onUpdate = options.onUpdate ?? null;
   }
 
   async getData() {
@@ -34,6 +35,10 @@ class RuleElementForm {
   }
 
   updateItem(updates) {
+    if (this.onUpdate) {
+      this.onUpdate(updates);
+      return;
+    }
     const rules = this.item.toObject().system.rules;
     rules[this.index] = foundry.utils.mergeObject(this.rule, updates, { applyOperators: true });
     this.item.update({ [`system.rules`]: rules });

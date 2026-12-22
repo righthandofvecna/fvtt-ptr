@@ -66,6 +66,7 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
     this.index = index;
     this._updateHookName = document.documentName === "Item" ? "updateItem" : "updateJournalEntryPage";
     this._isSaving = false;
+    this._pendingRule = null;
   }
 
   get title() {
@@ -76,16 +77,30 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
 
   async _prepareContext(_options) {
     const rules = this.document.toObject().system?.rules ?? [];
-    const rule = rules[this.index] ?? {};
+    const rule = this._pendingRule ?? foundry.utils.deepClone(rules[this.index] ?? {});
+    this._pendingRule = rule;
     const FormClass = RULE_ELEMENT_FORMS[String(rule.key)] ?? RuleElementForm;
     const ruleObject = this.document.rules?.find?.(r => r?.sourceIndex === this.index) ?? null;
 
+    let rendering = true;
     this._ruleForm = new FormClass({
       item: this.document,
       index: this.index,
       rule,
       object: ruleObject,
+      onUpdate: (updates) => {
+        if (rendering) {
+          this._pendingRule = foundry.utils.mergeObject(this._pendingRule ?? {}, updates, { applyOperators: true });
+          return;
+        }
+        const base = this._mergeFormIntoPending() ?? this._pendingRule ?? {};
+        this._pendingRule = foundry.utils.mergeObject(base, updates, { applyOperators: true });
+        this.render();
+      },
     });
+
+    const ruleTemplate = await this._ruleForm.render();
+    rendering = false;
 
     const activityHints = this.document.documentName === "Item" && this.document.system?.activities
       ? [...this.document.system.activities].map(a => ({
@@ -96,8 +111,8 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
       : [];
 
     return {
-      ruleTemplate: await this._ruleForm.render(),
-      rule,
+      ruleTemplate,
+      rule: this._pendingRule,
       index: this.index,
       activityHints,
     };
@@ -111,6 +126,14 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
       for (const input of ruleBody.querySelectorAll(".ptu-tagify")) {
         tagify(input);
       }
+      // Capture clicks before form listeners run so toggles see the latest input values.
+      ruleBody.addEventListener("click", () => {
+        const merged = this._mergeFormIntoPending();
+        if (merged) {
+          this._pendingRule = merged;
+          if (this._ruleForm) this._ruleForm.rule = merged;
+        }
+      }, { capture: true });
       this._ruleForm?.activateListeners(ruleBody);
     }
 
@@ -120,6 +143,7 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
     this._updateHookId = Hooks.on(this._updateHookName, (doc) => {
       if (doc.id === this.document.id && !this._isSaving) {
         this.document = doc;
+        this._pendingRule = null;
         const rules = doc.toObject().system?.rules ?? [];
         if (this.index >= rules.length) {
           this.close();
@@ -146,10 +170,7 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
     await this._saveRule();
   }
 
-  async _saveRule() {
-    const form = this.element.querySelector("form");
-    if (!form) return;
-
+  _readFormData(form) {
     // Empty tagify inputs break JSON.parse
     normalizeEmptyTagify(form);
 
@@ -178,6 +199,45 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
       }
     }
 
+    return { ruleData, wholeRuleValue };
+  }
+
+  _mergeFormIntoPending() {
+    const form = this.element?.querySelector("form");
+    if (!form) return null;
+
+    const { ruleData, wholeRuleValue } = this._readFormData(form);
+    if (wholeRuleValue !== null) {
+      try {
+        return JSON.parse(wholeRuleValue);
+      } catch {
+        return this._pendingRule;
+      }
+    }
+
+    const base = foundry.utils.deepClone(this._pendingRule ?? {});
+    const merged = foundry.utils.mergeObject(base, ruleData);
+    this._ruleForm?._updateObject(merged);
+
+    for (const field of ["predicate", "targetPredicate", "messagePredicate"]) {
+      const val = merged[field];
+      if (typeof val === "string" && val.trim()) {
+        try {
+          merged[field] = JSON.parse(val);
+        } catch {
+          // Keep raw string until save
+        }
+      }
+    }
+
+    return merged;
+  }
+
+  async _saveRule() {
+    const form = this.element.querySelector("form");
+    if (!form) return;
+
+    const { ruleData, wholeRuleValue } = this._readFormData(form);
     const rules = this.document.toObject().system?.rules ?? [];
 
     this._isSaving = true;

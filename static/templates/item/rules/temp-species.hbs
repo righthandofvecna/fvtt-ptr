@@ -4,7 +4,7 @@
         <input type="text" name="system.rules.{{index}}.uuid" value="{{rule.uuid}}" placeholder="Drag a Pokémon actor here, or paste UUID"/>
         {{#if species}}
         {{!--  TODO use actual links for this and all similar things! --}}
-            <a class="content-link ml-1" data-uuid="{{species.uuid}}">{{species.name}}</a>
+            <a class="content-link ml-1" data-link="" data-uuid="{{species.uuid}}" data-type="{{species.documentName}}">{{species.name}}</a>
         {{/if}}
     </div>
 </div>

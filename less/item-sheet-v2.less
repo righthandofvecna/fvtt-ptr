@@ -337,6 +337,44 @@
     border-color: var(--color-border-light-tertiary, rgba(128, 128, 128, 0.35));
   }
 
+  .ptu-dev-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 0.6rem;
+    padding: 0.45rem 0.65rem;
+    background-color: var(--ptu-dev-bg);
+    border: 1px dashed var(--ptu-dev-border);
+    border-left: 3px solid var(--ptu-dev-border);
+    border-radius: 4px;
+    font-size: 0.82rem;
+
+    .ptu-dev-summary-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .ptu-dev-summary-label {
+      flex: 0 0 120px;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ptu-dev-label);
+    }
+
+    .ptu-dev-summary-value {
+      font-weight: 600;
+    }
+
+    .ptu-dev-summary-note {
+      white-space: pre-wrap;
+      font-style: italic;
+      line-height: 1.35;
+    }
+  }
+
   .item-row.dev-automation {
     display: flex;
     flex-direction: row;
@@ -432,6 +470,8 @@
   }
 
   .form-group {
+    display: flex;
+    align-items: center;
     margin: 0;
     gap: 0.4rem;
 
@@ -439,17 +479,35 @@
       flex: 0 0 130px;
       font-weight: 600;
       font-size: 0.84rem;
+      line-height: 1.25;
     }
 
     > input,
     > select,
-    > .flexrow {
+    > tags.tagify,
+    > span,
+    > .flexrow,
+    > .ptu-select-preview {
       flex: 1 1 auto;
       min-width: 0;
     }
 
+    > .flexrow {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+
+      > input,
+      > select {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+      }
+    }
+
     > input[type="checkbox"] {
       flex: 0 0 auto;
+      margin: 0;
     }
 
     &.stacked {

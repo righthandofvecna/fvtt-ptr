@@ -220,6 +220,15 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const detailsType = item.type === "pokeball" ? "item" : item.type;
 
+    const automationStatus = item.getFlag("ptu", "automationStatus") ?? "needs-automation";
+    const automationStatusOptions = {
+      "needs-automation": "PTU.DevAutomation.Status.NeedsAutomation",
+      "completed": "PTU.DevAutomation.Status.Completed",
+      "requires-system-changes": "PTU.DevAutomation.Status.RequiresSystemChanges",
+      "no-automation-needed": "PTU.DevAutomation.Status.NoAutomationNeeded",
+      "delete": "PTU.DevAutomation.Status.Delete",
+    };
+
     return {
       ...context,
       item,
@@ -250,15 +259,10 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
       effectivePpCost: item.effectivePpCost,
       isPokeball: item.type === "pokeball" || item.system?.subtype === "pokeball",
       contentSets: CONFIG.PTU.contentSets,
-      automationStatus: item.getFlag("ptu", "automationStatus") ?? "needs-automation",
+      automationStatus,
+      automationStatusLabel: game.i18n.localize(automationStatusOptions[automationStatus] ?? automationStatus),
       devNote: item.getFlag("ptu", "devNote") ?? "",
-      automationStatusOptions: {
-        "needs-automation": "PTU.DevAutomation.Status.NeedsAutomation",
-        "completed": "PTU.DevAutomation.Status.Completed",
-        "requires-system-changes": "PTU.DevAutomation.Status.RequiresSystemChanges",
-        "no-automation-needed": "PTU.DevAutomation.Status.NoAutomationNeeded",
-        "delete": "PTU.DevAutomation.Status.Delete",
-      },
+      automationStatusOptions,
       prerequisitesValue: item.system.prerequisites?.join?.(", ") ?? "",
       keywordsValue: item.system.keywords?.join?.(", ") ?? "",
     };
