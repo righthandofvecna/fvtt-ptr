@@ -38,6 +38,9 @@ Please note that this branch is no longer receiving updates and is only compatib
 
 
 ## 🚨 Changes From Stable 🚨
+- Friendship and Spirit level cap calculation now accounts for trainer advancement track
+- Combined Token rule elements to a single TokenAlteration rule element
+- Added Party Breakdown section to the Party sheet
 - [Added Ten Strike keyword automation](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/1000)
 - [Added Triple Strike keyword automation](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/1001)
 - [Added Double Strike keyword automation](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/990)
