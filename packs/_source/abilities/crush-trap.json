@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger - The user successfully grapples a target.\nConnection - Wrap. \nWhen you activate this ability, you may immediately deal damage to the target with a Struggle Attack. There is no Accuracy Roll and thus this damage cannot miss, be a Critical Hit, or trigger any effect Ranges.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.26DAmIlAg7WbPpsM]{Wrap}\nTrigger: The user successfully grapples a target\nEffect: When you activate this ability, you may immediately deal damage to the target with a Struggle Attack. There is no Accuracy Roll and thus this damage cannot miss, be a Critical Hit, or trigger any effect Ranges.",
     "snippet": "",
     "rules": [
       {
@@ -35,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -69,14 +70,16 @@
   },
   "_id": "JHVtwJ5k0Gaar9sr",
   "effects": [],
-  "folder": null,
   "sort": 18100000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

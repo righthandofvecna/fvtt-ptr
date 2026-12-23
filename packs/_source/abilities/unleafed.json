@@ -1,11 +1,10 @@
 {
-  "folder": null,
   "name": "Unleafed",
   "type": "ability",
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user’s default Attack, Defense, Special Attack, Special Defense, and Speed Combat Stages are increased by 1, and gains +1 CS in those Stats.",
+    "effect": "The user’s default Attack, Defense, Special Attack, Special Defense, and Speed Combat Stages are increased by 1, and gains +1 CS in those Stats. Innate.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -66,7 +65,10 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
