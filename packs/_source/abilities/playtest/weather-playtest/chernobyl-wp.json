@@ -4,14 +4,14 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: Connection - Fallout. The user uses Fallout, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have Fallout instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.KPTl4Ok92yhWblt7].",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.YDm4cJcAZz4SH5gW]{Fallout}\nEffect: The user uses Fallout, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have Fallout instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.KPTl4Ok92yhWblt7].",
     "snippet": "",
     "rules": [
       {
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "Compendium.ptu.moves.Item.CEbkV0ydhLF7LQa7"
+        "uuid": "Compendium.ptu.moves.Item.YDm4cJcAZz4SH5gW"
       }
     ],
     "enabled": true,
@@ -73,7 +73,10 @@
   "folder": "MsdL8dYgE7JbY1ya",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

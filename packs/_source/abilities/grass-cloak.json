@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user's Evasion is increased by +2 while in Grassy Terrain. The user and allies adjacent to the user gain double the health from Grassy Terrain. Defensive",
+    "effect": "The user's Evasion is increased by +2 while in Grassy Terrain. The user and allies adjacent to the user gain double the health from Grassy Terrain. Defensive.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,7 +27,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -60,7 +62,6 @@
   },
   "_id": "mMKZsoPpjSxInDZQ",
   "effects": [],
-  "folder": null,
   "sort": 41800000,
   "ownership": {
     "default": 0
