@@ -296,6 +296,23 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       if (item.type === "pokeball" || item.system.subtype === "pokeball") {
         badges.push({ label: "Mod", value: item.system.modifier ?? 0 });
       }
+    } else if (item.type === "effect" && item.system.duration?.unit) {
+      const { value, unit, expiry } = item.system.duration;
+      const effectsConfig = CONFIG.PTU.data.effects;
+      const unitKey = effectsConfig.durationUnitOptions[unit];
+      const unitLabel = unitKey ? game.i18n.localize(unitKey) : unit;
+      let durationValue;
+      if (["unlimited", "encounter"].includes(unit)) {
+        durationValue = unitLabel;
+      } else {
+        durationValue = `${value ?? 0} ${unitLabel}`;
+        if (unit === "rounds" && expiry) {
+          const expiryKey = effectsConfig.expiryOptions[expiry];
+          const expiryLabel = expiryKey ? game.i18n.localize(expiryKey) : expiry;
+          durationValue = `${durationValue} (${expiryLabel})`;
+        }
+      }
+      badges.push({ label: "Duration", value: durationValue });
     }
 
     if (item.system.frequency?.type) {
