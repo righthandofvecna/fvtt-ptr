@@ -27,7 +27,10 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Innate",
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -60,12 +63,17 @@
   },
   "_id": "6RuqcD5wtQ6qZTB1",
   "effects": [],
-  "folder": null,
   "sort": 6600000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

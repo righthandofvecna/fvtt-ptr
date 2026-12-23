@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Sweet Scent. When this Ability is activated the user may use Sweet Scent as a Free Action, ignoring Frequency. Whenever the user hits a foe with Sweet Scent, that foe is Blinded for 1 full round.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.nJhqaS0PzJJ7w1pS]{Sweet Scent}\nEffect: When this Ability is activated the user may use Sweet Scent as a Free Action, ignoring Frequency. Whenever the user hits a foe with Sweet Scent, that foe is @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blinded} for 1 full round.",
     "snippet": "",
     "rules": [
       {
@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "scene",
       "max": 1,
@@ -66,10 +68,12 @@
     "automation": []
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

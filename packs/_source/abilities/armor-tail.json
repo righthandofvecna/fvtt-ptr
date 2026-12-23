@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger: An foe within Twin Beams Range uses a Priority Move or an Interrupt or Intercept Action.\nConnection - Twin Beams - The user may attack the triggering foe with Twin Beams as a Free Action Interrupt.\nBonus: The user cannot be targeted by Interrupt or Priority Moves and Interrupts may not be declared in response to the user's actions.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.Ad8f7gyjwE4CR0GJ]{Twin Beam}\nTrigger: An foe within Twin Beam's Range uses a Priority Move or an Interrupt or Intercept Action.\nEffect: The user may attack the triggering foe with Twin Beam as a Free Action Interrupt.\nBonus: The user cannot be targeted by Interrupt or Priority Moves and Interrupts may not be declared in response to the user's actions.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.Ad8f7gyjwE4CR0GJ"
+      }
+    ],
     "enabled": true,
     "slug": "armor-tail",
     "contentSet": "",
@@ -28,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "at-will",
@@ -62,14 +70,15 @@
   },
   "_id": "WeRuKq1Y0y5f5y5X",
   "effects": [],
-  "folder": null,
   "sort": 28800000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

@@ -27,7 +27,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Innate"
+    ],
     "frequency": {
       "type": "scene",
       "max": 2,
@@ -60,12 +62,18 @@
   },
   "_id": "nrE7GWATNXEX2kvS",
   "effects": [],
-  "folder": null,
   "sort": 43500000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
