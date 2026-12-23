@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user is immune to the damage and effects of Flying-Type and @CompSearch[moves keywords=Wind]{Wind Attacks}. If the user is hit by these attacks, the user gains +1 Speed CS.",
+    "effect": "The user is immune to the damage and effects of Flying-Type and @CompSearch[moves keywords=Wind]{Wind Attacks}. If the user is hit by these attacks, the user gains +1 Speed CS. Defensive.",
     "snippet": "",
     "rules": [
       {
@@ -21,7 +21,8 @@
         "selectors": "damage-received",
         "uuid": "Compendium.ptu.effects.Item.tX1gPdGIpP9k4jwv",
         "range": "2",
-        "value": ""
+        "value": "",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -84,7 +85,9 @@
   "folder": "MsdL8dYgE7JbY1ya",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

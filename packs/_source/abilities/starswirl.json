@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Rapid Spin. The user may activate this Ability to use Rapid Spin as a Rapid Action.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.dvjTasujiwEqMKec]{Rapid Spin}\nEffect: The user may activate this Ability to use Rapid Spin as a Rapid Action.",
     "snippet": "",
     "rules": [
       {
@@ -35,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -68,11 +69,13 @@
     "automation": []
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "abilityChosen": "advanced",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     },
     "LocknKey": {
       "IDKeysFlag": "",

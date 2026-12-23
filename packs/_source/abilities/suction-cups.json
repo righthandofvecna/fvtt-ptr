@@ -27,7 +27,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "at-will",
       "max": 0,
@@ -60,7 +62,6 @@
   },
   "_id": "ztjoTjB46kPDTEfV",
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "abilityChosen": "basic",

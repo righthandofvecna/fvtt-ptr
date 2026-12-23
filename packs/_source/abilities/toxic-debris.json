@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection: Toxic Spikes. When this Pokemon takes Physical damage, it may use Toxic Spikes as a Reaction.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.LyEh7DPaMxvOwU3G]{Toxic Spikes}\nEffect: When this Pokemon takes Physical damage, it may use Toxic Spikes as a Reaction.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.LyEh7DPaMxvOwU3G"
+      }
+    ],
     "enabled": true,
     "slug": "toxic-debris",
     "contentSet": "",
@@ -28,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -61,13 +69,15 @@
     "automation": []
   },
   "effects": [],
-  "folder": null,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

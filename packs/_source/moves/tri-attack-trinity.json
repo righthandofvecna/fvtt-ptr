@@ -2,7 +2,6 @@
   "name": "Tri Attack (Trinity)",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "Make a different attack roll for each target. \n\nIf Tri-Attack’s effect range is activated, do not roll for the effect; the first target can only be Frozen, the second can only be Burned, and the third can only be Paralyzed. \n\nAdditionally, you may use Tri-Attack as a Physical Attack if you wish.",
@@ -70,7 +69,7 @@
     "category": "Special",
     "damageBase": "8",
     "ac": "2",
-    "range": "Range 6",
+    "range": "Melee, 3 Targets",
     "contestType": "Beauty - Steady Performance",
     "stab": false,
     "damageBonus": 0,
@@ -86,7 +85,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
