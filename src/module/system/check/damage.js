@@ -208,20 +208,23 @@ class PTUDamageCheck extends PTUDiceCheck {
       }
     }
 
+    const target = this.contexts[0]?.actor ?? null;
+    const injectables = { move: this.item, item: this.item, actor: this.actor, activity: this.activity, target };
+
     modifiers.push(
-      ...extractModifiers(this.actor.synthetics, this.selectors, { injectables: { move: this.item, item: this.item, actor: this.actor, activity: this.activity }, test: this.targetOptions })
+      ...extractModifiers(this.actor.synthetics, this.selectors, { injectables, test: this.targetOptions })
     )
     damageBaseModifiers.push(
       ...extractModifiers(this.actor.synthetics, [
         "damage-base",
         ...buildItemDomains(this.item, "damage-base", this.activity),
-      ], { injectables: { move: this.item, item: this.item, actor: this.actor, activity: this.activity }, test: this.targetOptions })
+      ], { injectables, test: this.targetOptions })
     )
     diceModifiers.push(
       ...extractModifiers(this.actor.synthetics, [
         "damage-dice",
         ...buildItemDomains(this.item, "damage-dice", this.activity),
-      ], { injectables: { move: this.item, item: this.item, actor: this.actor, activity: this.activity }, test: this.targetOptions })
+      ], { injectables, test: this.targetOptions })
     )
 
     this.modifiers = modifiers;
