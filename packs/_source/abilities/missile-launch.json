@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Dragon Darts. The user places two Dreepy Tokens within 6m. The user may move all Dreepy Tokens it controls 4m as a Rapid Action. A Dreepy Token can freely enter other creatures’ squares as part of this movement, which destroys the token, and causes the creature to suffer an AC2 DB 5 Physical Dragon-Type attack as if from the user of Missile Launch.\nDreepy Tokens may be targeted. They have the same evasions as the user, and any damage destroys them (including from Smite damage).",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.5xTj8saDWmFXpW5d]{Dragon Darts}\nEffect: The user places two Dreepy Tokens within 6m. The user may move all Dreepy Tokens it controls 4m as a Rapid Action. A Dreepy Token can freely enter other creatures’ squares as part of this movement, which destroys the token, and causes the creature to suffer an AC2 DB 5 Physical Dragon-Type attack as if from the user of Missile Launch.\nDreepy Tokens may be targeted. They have the same evasions as the user, and any damage destroys them (including from Smite damage).",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.5xTj8saDWmFXpW5d"
+      }
+    ],
     "enabled": true,
     "slug": "missile-launch",
     "contentSet": "",
@@ -28,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -62,14 +70,16 @@
   },
   "_id": "1swztixracQ8neiG",
   "effects": [],
-  "folder": null,
   "sort": 3800000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

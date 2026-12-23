@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Ingrain. \nWhile the user has the Ingrain Coat, they may activate this Ability to gain 5 Damage Reduction.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.2ky0KrGcz81tQ5X3]{Ingrain}\nEffect: While the user has the Ingrain Coat, they may activate this Ability to gain 5 Damage Reduction.",
     "snippet": "",
     "rules": [
       {
@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "at-will",
       "max": 0,
@@ -67,14 +69,15 @@
   },
   "_id": "LUFr9s74PE0jFtUe",
   "effects": [],
-  "folder": null,
   "sort": 19700000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
