@@ -28,7 +28,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Innate"
     ],
     "frequency": {
       "type": "at-will",
@@ -62,12 +63,17 @@
   },
   "_id": "HAW2fVGthFfP6pUl",
   "effects": [],
-  "folder": null,
   "sort": 16400000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",
