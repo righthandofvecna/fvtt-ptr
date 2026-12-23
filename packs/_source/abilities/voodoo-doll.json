@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger - The user uses the Move Curse as a Ghost Type\nConnection - Curse. Choose an additional target within 8 meters of the user to become Cursed.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.5A0ZjnRjOwj1i7n8]{Curse}\nTrigger: The user uses the Move Curse as a Ghost Type\nEffect: Choose an additional target within 8 meters of the user to become @UUID[Compendium.ptu.effects.Item.Su7r4LU2xSVK9WY6]{Cursed}.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.5A0ZjnRjOwj1i7n8"
+      }
+    ],
     "enabled": true,
     "slug": "voodoo-doll",
     "contentSet": "",
@@ -28,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "static",
@@ -62,12 +70,17 @@
   },
   "_id": "b6Ml40xaf165bnzL",
   "effects": [],
-  "folder": null,
   "sort": 32600000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.4.3.61",

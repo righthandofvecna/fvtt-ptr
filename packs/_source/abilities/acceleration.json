@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "All Priority moves DB are increased by 2.",
+    "effect": "All @CompSearch[Moves keywords=Priority]{Priority} moves DB are increased by 2.",
     "snippet": "",
     "rules": [
       {
@@ -70,14 +70,15 @@
   },
   "_id": "DVS3REI6TiBkAVYn",
   "effects": [],
-  "folder": null,
   "sort": 12700000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
