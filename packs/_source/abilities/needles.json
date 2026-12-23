@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Needle Arm. Whenever the user hits a target with a Physical Melee attack, that target loses a Tick of Hit Points.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.JOu7BVqN29cQ2lj6]{Needle Arm}\nEffect: Whenever the user hits a target with a Physical Melee attack, that target loses a Tick of Hit Points.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.JOu7BVqN29cQ2lj6"
+      }
+    ],
     "enabled": true,
     "slug": "needles",
     "contentSet": "",
@@ -28,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "static",
@@ -63,12 +71,17 @@
   },
   "_id": "v3o36v2KvDpl44mY",
   "effects": [],
-  "folder": null,
   "sort": 50000000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",

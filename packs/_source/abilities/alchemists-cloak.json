@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user may hold a Herbal item within their cloak. This is in addition to any held items being held normally. This Herbal item may be consumed by the user as normal when appropriate, and does not count towards the Snack Food limit for the user. This Herbal Item cannot be removed, stolen, consumed, or destroyed by any external forces.",
+    "effect": "The user may hold a @CompSearch[Items keywords=Herbal]{Herbal} item within their cloak. This is in addition to any held items being held normally. This Herbal item may be consumed by the user as normal when appropriate, and does not count towards the Snack Food limit for the user. This Herbal Item cannot be removed, stolen, consumed, or destroyed by any external forces.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -61,12 +61,17 @@
   },
   "_id": "KzQd4x18FS1IU514",
   "effects": [],
-  "folder": null,
   "sort": 19300000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",

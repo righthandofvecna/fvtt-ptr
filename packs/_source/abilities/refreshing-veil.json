@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Aqua Ring. Whenever the user activates Aqua Ring, they may activate this Feature to cure themselves of all Persistent Status Effects.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.ywYeIhxlrHb9gOP1]{Aqua Ring}\nEffect: Whenever the user activates Aqua Ring, they may activate this Feature to cure themselves of all Persistent Status Effects.",
     "snippet": "",
     "rules": [
       {
@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "scene",
       "max": 1,
@@ -115,10 +117,12 @@
     }
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

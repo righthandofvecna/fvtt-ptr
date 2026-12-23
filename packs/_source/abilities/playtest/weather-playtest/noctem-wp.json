@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - New Moon. The user uses New Moon, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have New Moon instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.IbEa7GRGTQS4wjb6].",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.rWwBnjs1LCKcQPeC]{New Moon}\nEffect: The user uses New Moon, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have New Moon instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.IbEa7GRGTQS4wjb6].",
     "snippet": "",
     "rules": [
       {
@@ -29,7 +29,7 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.0AFgft7HHsIp6gdQ",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -122,7 +122,10 @@
   "folder": "MsdL8dYgE7JbY1ya",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

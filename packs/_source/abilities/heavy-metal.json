@@ -55,7 +55,10 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Innate",
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -88,7 +91,6 @@
     "activities": {}
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "showInTokenPanel": true,

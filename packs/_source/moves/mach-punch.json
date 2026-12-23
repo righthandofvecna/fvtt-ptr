@@ -146,7 +146,8 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "no-automation-needed"
+      "automationStatus": "no-automation-needed",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -158,6 +159,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }

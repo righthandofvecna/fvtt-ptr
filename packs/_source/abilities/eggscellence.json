@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Barrage. The user receives STAB when using Barrage and Egg Bomb. If Normal Typed, these moves deal Damage as if one step more effective on 16+.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.RaybG8UnxeR5oI9W]{Barrage}\nEffect: The user receives STAB when using Barrage and @UUID[Compendium.ptu.moves.Item.riD6q0hp8eSn1vpn]{Egg Bomb}. If Normal Typed, these moves deal Damage as if one step more effective on 16+.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.RaybG8UnxeR5oI9W"
+      }
+    ],
     "enabled": true,
     "slug": "eggscellence",
     "contentSet": "",
@@ -28,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "static",
@@ -63,12 +71,17 @@
   },
   "_id": "XSDmy8gY3vceZQdP",
   "effects": [],
-  "folder": null,
   "sort": 29500000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",

@@ -1,11 +1,10 @@
 {
-  "folder": null,
   "name": "Corrosive Toxins",
   "type": "ability",
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "Core",
-    "effect": "Effect: Connection - Toxic. The user may activate this Ability when using Toxic to allow the Move to ignore Immunity to the Status Affliction, Blessings, and the effects of Abilities that may prevent Hit Point loss from being Badly Poisoned (such as Magic Guard or Poison Heal).",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.eFxRUdqQgdnJybY4]{Toxic}\nEffect: The user may activate this Ability when using Toxic to allow the Move to ignore Immunity to the Status Affliction, Blessings, and the effects of Abilities that may prevent Hit Point loss from being Badly Poisoned (such as @UUID[Compendium.ptu.abilities.Item.3zEQl6AsWskjTjQy]{Magic Guard} or @UUID[Compendium.ptu.abilities.Item.SAJxzWp6ojhQRUVr]{Poison Heal}).",
     "snippet": "",
     "rules": [
       {
@@ -30,13 +29,14 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.moves.Item.eFxRUdqQgdnJybY4",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -119,7 +119,10 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

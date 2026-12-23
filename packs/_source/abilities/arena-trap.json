@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target - Trainers or Pokémon\nOnce Arena trap is activated, all foes within 5 meters of the user are considered Slowed. This does not affect targets of the Flying Type, or with a Levitate, Sky, or Burrow Speed of 4 or higher. The user may end the effect as a Free Action, and the effect ends if the user is fainted or returned to a Poké Ball.",
+    "effect": "Target: Trainers or Pokémon \nEffect: Once Arena trap is activated, all foes within 5 meters of the user are @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}. This does not affect targets of the Flying Type, or with a Levitate, Sky, or Burrow Speed of 4 or higher. The user may end the effect as a Free Action, and the effect ends if the user is fainted or returned to a Poké Ball.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -123,6 +123,12 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
-  "folder": null
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  }
 }

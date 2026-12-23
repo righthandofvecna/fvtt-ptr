@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Poison Tail. The user's Critical Hit Range on all Moves is increased by +2; any Moves with \"Tail\" in their name have their Critical Hit Range increased by +3 instead.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.MTBLJx5OwpfGk4xx]{Poison Tail}\nEffect: The user's Critical Hit Range on all Moves is increased by +2; any Moves with @CompSearch[Moves Tail]{\"Tail\"} in their name have their Critical Hit Range increased by +3 instead.",
     "snippet": "",
     "rules": [
       {
@@ -41,7 +41,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -74,10 +76,11 @@
     "activities": {}
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

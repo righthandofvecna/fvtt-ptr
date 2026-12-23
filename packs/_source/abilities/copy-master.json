@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Copycat. Whenever the user uses Copycat or Mimic, it gains +1 Combat Stage in a Stat of its choIce after the Move is resolved.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.SbluTZoOqsq2aRD0]{Copycat}\nEffect: Whenever the user uses Copycat or @UUID[Compendium.ptu.moves.Item.UHM3jig6NFhqO8Of]{Mimic}, it gains +1 Combat Stage in a Stat of its choIce after the Move is resolved.",
     "snippet": "",
     "rules": [
       {
@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -109,10 +111,11 @@
     }
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

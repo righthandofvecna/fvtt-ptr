@@ -129,14 +129,16 @@
   },
   "_id": "rVDriQTbYVaKgB3H",
   "effects": [],
-  "folder": null,
   "sort": 47300000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

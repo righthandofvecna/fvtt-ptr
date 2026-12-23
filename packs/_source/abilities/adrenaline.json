@@ -85,14 +85,15 @@
   },
   "_id": "iraMWIihGv8VSrp9",
   "effects": [],
-  "folder": null,
   "sort": 38900000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

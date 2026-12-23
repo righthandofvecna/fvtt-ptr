@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger - The user uses Hone Claws\nConnection - Hone Claws. When this Ability is activated, choose one effect; the user gains another Standard Action this round; or the user increase their Critical Hit Range on all attacks by +2 for the remainder of the encounter.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.rtmTimpeb0k1Njsy]{Hone Claws}\nTrigger: The user uses Hone Claws\nEffect: When this Ability is activated, choose one effect; the user gains another Standard Action this round; or the user increases their Critical Hit Range on all attacks by +2 for the remainder of the encounter.",
     "snippet": "",
     "rules": [
       {
@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "scene",
       "max": 1,
@@ -116,14 +118,16 @@
   },
   "_id": "jcSbKPK6sXljvB4l",
   "effects": [],
-  "folder": null,
   "sort": 39200000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

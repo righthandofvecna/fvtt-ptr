@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Charge. Whenever the user uses Charge, they gain +1 CS to Defense.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU]{Charge}\nEffect: Whenever the user uses Charge, they gain +1 CS to Defense.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU"
+      }
+    ],
     "enabled": true,
     "slug": "fluffy-charge",
     "contentSet": "",
@@ -27,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -103,14 +112,15 @@
   },
   "_id": "bUiMiOU66wPoi3Kd",
   "effects": [],
-  "folder": null,
   "sort": 33000000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

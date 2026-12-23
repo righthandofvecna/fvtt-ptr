@@ -1,7 +1,13 @@
 {
   "name": "Lead Skin",
   "type": "ability",
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "effects": [],
   "_id": "OH8MjYk5zxQgdXzn",
   "system": {
@@ -29,7 +35,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,

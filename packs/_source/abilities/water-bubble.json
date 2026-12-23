@@ -46,7 +46,8 @@
     "stackSlugs": false,
     "keywords": [
       "Weather",
-      "Signature"
+      "Signature",
+      "Defensive"
     ],
     "frequency": {
       "type": "static",
@@ -81,14 +82,15 @@
   },
   "_id": "hPvJidpbqlTYL1iF",
   "effects": [],
-  "folder": null,
   "sort": 38100000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

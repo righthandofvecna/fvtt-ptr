@@ -2,7 +2,6 @@
   "name": "Smokescreen",
   "type": "move",
   "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "Smokescreen creates a blast of Smoke that covers the target area; the Smoke persists until the end of the encounter, or until Defog or Whirlwind are used. All targets attacking from or into the Smoke receive a -3 penalty to Accuracy.",
@@ -133,7 +132,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

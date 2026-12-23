@@ -70,7 +70,9 @@
   "folder": "HTNFGIxy9zsCONjI",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     },
     "scene-packer": {
       "hash": "15d3779099155c65fec16a965857ba9549322c16",

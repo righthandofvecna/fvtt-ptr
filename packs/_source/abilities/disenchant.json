@@ -3,7 +3,9 @@
   "type": "ability",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "effects": [],
@@ -39,7 +41,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -116,7 +120,6 @@
     }
   },
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
-  "folder": null,
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",

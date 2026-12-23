@@ -4,16 +4,14 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger - The user hits a foe with Lick.\nConnection - Lick. The foe hit with Lick gains an Injury and becomes Burned.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.6ePYnDDvYpss2MsY]{Lick}\nTrigger - The user hits a foe with Lick\nEffect: The foe hit with Lick gains an Injury and becomes @UUID[Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj]{Burned}.",
     "snippet": "",
     "rules": [
       {
         "key": "GrantItem",
-        "predicate": {
-          "not": "move:spite"
-        },
         "allowDuplicate": false,
-        "uuid": "Compendium.ptu.moves.Item.7sMVSFGaJax6lWuM"
+        "uuid": "Compendium.ptu.moves.Item.6ePYnDDvYpss2MsY",
+        "predicate": []
       }
     ],
     "enabled": true,
@@ -37,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -120,7 +119,6 @@
   },
   "_id": "oumBrpoFEc8yQOoR",
   "effects": [],
-  "folder": null,
   "sort": 45000000,
   "ownership": {
     "default": 0
@@ -129,7 +127,7 @@
     "ptu": {
       "showInTokenPanel": true,
       "automationStatus": "needs-automation",
-      "devNote": "Is this right? It looks like it's giving spite?",
+      "devNote": "Is this right? It looks like it's giving spite?\n-\nCorrected to grant Lick -WW",
       "used": null
     }
   },

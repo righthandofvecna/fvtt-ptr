@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "+1 Def & Sp.Def Stage",
+    "effect": "+1 Def Stage",
     "snippet": "",
     "rules": [
       {
@@ -14,15 +14,8 @@
         "mode": "add",
         "path": "system.stats.def.stage.mod",
         "phase": "applyAEs",
-        "value": 1
-      },
-      {
-        "key": "ActiveEffectLike",
-        "predicate": [],
-        "mode": "add",
-        "path": "system.stats.spdef.stage.mod",
-        "phase": "applyAEs",
-        "value": 1
+        "value": 1,
+        "priority": null
       }
     ],
     "enabled": true,
@@ -51,7 +44,7 @@
     },
     "duration": {
       "value": -1,
-      "unit": "unlimited",
+      "unit": "encounter",
       "expiry": null
     },
     "start": {
@@ -71,7 +64,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

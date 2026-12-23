@@ -37,7 +37,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Innate"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -71,14 +73,15 @@
   },
   "_id": "cgCkAFBGJKoCme2x",
   "effects": [],
-  "folder": null,
   "sort": 34100000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

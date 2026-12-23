@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Rolling Fog. The user uses Rolling Fog, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have Rolling Fog instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.0GMIk3XYbhKK4xrZ].",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.8LmPzewqrpdkMjcr]{Rolling Fog}\nEffect: The user uses Rolling Fog, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have Rolling Fog instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.0GMIk3XYbhKK4xrZ].",
     "snippet": "",
     "rules": [
       {
@@ -29,7 +29,7 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.uw7VK1VsedaJlhl2",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -122,7 +122,10 @@
   "folder": "MsdL8dYgE7JbY1ya",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

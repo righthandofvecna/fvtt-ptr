@@ -1,7 +1,13 @@
 {
   "name": "Overshadow",
   "type": "ability",
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "effects": [],
   "_id": "8PqBcayhdjGjI9HG",
   "system": {
@@ -30,7 +36,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Defensive"
     ],
     "frequency": {
       "type": "static",

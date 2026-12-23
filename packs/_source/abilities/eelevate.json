@@ -61,7 +61,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Defensive"
     ],
     "frequency": {
       "type": "static",
@@ -145,7 +146,6 @@
     }
   },
   "_id": "CGrAkNCnDtquA9bN",
-  "folder": null,
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",

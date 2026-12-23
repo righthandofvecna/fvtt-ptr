@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Triple Kick. \nWhen the user uses the Move “Rapid Spin”, it has a range of “Burst 1”. @UUID[Compendium.ptu.moves.Item.RGT5L0tkI9I8l6eu]\nWhen the user uses the Move “Triple Kick”, one of the attacks made may be “Burst 1” instead of “Melee”. A given target may still only be hit once by a single use of Triple Kick, however. @UUID[Compendium.ptu.moves.Item.dVfouioNj802Rjhp]",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.87puwvWzfGqdOQVN]{Triple Kick} & Rapid Spin\nEffect: When the user uses the Move “Rapid Spin”, it has a range of “Burst 1”. @UUID[Compendium.ptu.moves.Item.RGT5L0tkI9I8l6eu]\nWhen the user uses the Move “Triple Kick”, one of the attacks made may be “Burst 1” instead of “Melee”. A given target may still only be hit once by a single use of Triple Kick, however. @UUID[Compendium.ptu.moves.Item.dVfouioNj802Rjhp]",
     "snippet": "",
     "rules": [
       {
@@ -47,7 +47,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "static",
@@ -81,11 +82,12 @@
     "activities": {}
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "abilityChosen": "high",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     },
     "LocknKey": {
       "IDKeysFlag": "",

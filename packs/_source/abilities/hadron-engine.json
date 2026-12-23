@@ -4,16 +4,14 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Electric Terrain. The user uses Electric Terrain as Rapid Action, ignoring Frequency and as if the Move was on its Movelist.\nBonus: While this Pokemon is in Electric Terrain, the user gains +2 Special Attack Combat Stages.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.j1LhD3Z6maB3Y9pi]{Electric Terrain}\nEffect: The user uses Electric Terrain as Rapid Action, ignoring Frequency.\nBonus: While this Pokemon is in Electric Terrain, the user gains +2 Special Attack Combat Stages.",
     "snippet": "",
     "rules": [
       {
         "key": "GrantItem",
-        "predicate": {
-          "not": "move:electric-terrain"
-        },
         "allowDuplicate": false,
-        "uuid": "Compendium.ptu.moves.Item.j1LhD3Z6maB3Y9pi"
+        "uuid": "Compendium.ptu.moves.Item.j1LhD3Z6maB3Y9pi",
+        "predicate": []
       }
     ],
     "enabled": true,
@@ -37,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -120,7 +119,6 @@
   },
   "_id": "meLoW2lriB0Pz6fo",
   "effects": [],
-  "folder": null,
   "sort": 42300000,
   "ownership": {
     "default": 0
@@ -129,8 +127,8 @@
     "ptu": {
       "showInTokenPanel": true,
       "used": null,
-      "automationStatus": "requires-system-changes",
-      "devNote": "joehisaishi - added Effect, this one's weird because it wants Electric Terrain in the user's Move Lists, but it's also a Connection Move. not going to make a new Electric Terrain just for this."
+      "automationStatus": "completed",
+      "devNote": "joehisaishi - added Effect, this one's weird because it wants Electric Terrain in the user's Move Lists, but it's also a Connection Move. not going to make a new Electric Terrain just for this.\n-\nAmended to remove the phrasing \"as if the Move was on its Movelist,\" moot as of the Tutoring Rework. -WW"
     }
   },
   "_stats": {

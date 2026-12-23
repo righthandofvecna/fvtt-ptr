@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "When an attack causes this Pokemons HP to drop below 50% of Maximum. This Pokemon lowers its Sp. Def and Def. CS by 1 and raises its Att, Sp. Atk, and Speed CS by 1. If the user's HP goes above 50% of max, these combat stages are returned to normal.",
+    "effect": "When an attack causes this Pokémon's HP to drop below 50% of Maximum, this Pokémon lowers its Sp. Def and Def. CS by 1 and raises its Atk, Sp. Atk, and Speed CS by 1. If the user's HP goes above 50% of max, these combat stages are returned to normal.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.effects.Item.c01eM7WOC6z1pPt8"
+      }
+    ],
     "enabled": true,
     "slug": "anger-shell",
     "contentSet": "",
@@ -22,7 +29,7 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.c01eM7WOC6z1pPt8",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -105,14 +112,15 @@
   },
   "_id": "qufzZI7dlctoYKN2",
   "effects": [],
-  "folder": null,
   "sort": 46100000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger - The user uses Stockpile, Surf, or Dive\nConnection - Stockpile. The next time the user is damaged, it rolls an AC 4 Physical Attack against the attacker, even if the user Faints. On a hit, the target loses 2 ticks of HP. In addition, if the hit roll was successful, on an even roll the target is Paralyzed; on an odd roll, the target instead loses 1 Defense CS.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.VTgi7fLjJYUtu8GT]{Stockpile}\nTrigger - The user uses Stockpile, @UUID[Compendium.ptu.moves.Item.pRxBTVSGS7ScdK5s]{Surf}, or @UUID[Compendium.ptu.moves.Item.5P4ZKecoBzCd8vh5]{Dive}\nEffect: The next time the user is damaged, it rolls an AC 4 Physical Attack against the attacker, even if the user Faints. On a hit, the target loses 2 ticks of HP. In addition, if the hit roll was successful, on an even roll the target is @UUID[Compendium.ptu.effects.Item.bzZaLfYxVyKbJOCo]{Paralyzed}; on an odd roll, the target instead loses 1 Defense CS.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.VTgi7fLjJYUtu8GT"
+      }
+    ],
     "enabled": true,
     "slug": "gulp-missile",
     "contentSet": "",
@@ -28,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -111,12 +119,18 @@
   },
   "_id": "8gIvUoh9qffr5Hgq",
   "effects": [],
-  "folder": null,
   "sort": 9000000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",

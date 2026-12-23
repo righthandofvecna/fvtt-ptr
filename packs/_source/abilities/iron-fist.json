@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user has the Damage Base for moves with the @CompSearch[moves keywords=Punch]{Punch Keyword} increased by 2.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.tfZD8XbANRwj7C1a]{Mach Punch}\nEffect: The user has the Damage Base for moves with the @CompSearch[moves keywords=Punch]{Punch Keyword} increased by 2.",
     "snippet": "",
     "rules": [
       {
@@ -15,6 +15,12 @@
         "hideIfDisabled": false,
         "selectors": "damage-base",
         "value": 2
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.tfZD8XbANRwj7C1a"
       }
     ],
     "enabled": true,
@@ -37,7 +43,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -91,6 +99,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }

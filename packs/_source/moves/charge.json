@@ -14,7 +14,8 @@
         "uuid": "Compendium.ptu.effects.Item.4wH3FJEq07P2aiBC",
         "range": "",
         "value": "",
-        "affects": "origin"
+        "affects": "origin",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -156,6 +157,5 @@
   "sort": 0,
   "ownership": {
     "default": 0
-  },
-  "folder": null
+  }
 }

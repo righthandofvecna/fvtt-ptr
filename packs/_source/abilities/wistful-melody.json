@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Sing. \nWhenever this Pokemon uses Sing, they may activate to his Ability to cause the targets to have their Attack and Special Attack lowered by -2 CS each, whether Sing successfully hits them or not. \n\nThis Ability does not affect targets with the Soundproof Ability.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.YD9PPN6tPaLMrvvm]{Sing}\nWhenever this Pokemon uses Sing, they may activate to his Ability to cause the targets to have their Attack and Special Attack lowered by -2 CS each, whether Sing successfully hits them or not. \nThis Ability does not affect targets with the @UUID[Compendium.ptu.abilities.Item.GyvsSbzvLJZitpqb]{Soundproof} Ability.",
     "snippet": "",
     "rules": [
       {
@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "scene",
       "max": 1,
@@ -115,10 +117,12 @@
     }
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     },
     "LocknKey": {
       "IDKeysFlag": "",

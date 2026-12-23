@@ -42,7 +42,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -76,7 +78,6 @@
   },
   "_id": "lH9tO883bqPwIbSP",
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "abilityChosen": "basic",

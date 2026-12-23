@@ -6,7 +6,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user loses a Tick of Hit Points, and gains a bonus to the triggering damage roll equal to 5 + their Tick Value. Absolution may be activated ignoring Frequency while in a New Moon.",
+    "effect": "The user loses a Tick of Hit Points, and gains a bonus to the triggering damage roll equal to 5 + their Tick Value. Absolution may be activated ignoring Frequency while in a @UUID[Compendium.ptu.journals.JournalEntry.XaqlAbknAD3Tpx5E.JournalEntryPage.JpLG9CyiU0Uo7pny]{New Moon}.",
     "snippet": "",
     "rules": [
       {
@@ -127,7 +127,10 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

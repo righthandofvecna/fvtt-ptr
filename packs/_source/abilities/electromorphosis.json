@@ -4,14 +4,14 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection: Charge. When this Pokemon takes damage, it may use Charge as a Free Action. Defensive.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU]{Charge}\nEffect: When this Pokemon takes damage, it may use Charge as a Free Action. Defensive.",
     "snippet": "",
     "rules": [
       {
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "Compendium.ptu.moves.Item.hi7gAfufnGgdttyo"
+        "uuid": "Compendium.ptu.moves.Item.qRvLgOrsmdXEsBsU"
       }
     ],
     "enabled": true,
@@ -35,7 +35,9 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Defensive",
+      "Connection"
     ],
     "frequency": {
       "type": "at-will",
@@ -111,7 +113,6 @@
     }
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "showInTokenPanel": true,

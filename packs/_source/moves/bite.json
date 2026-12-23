@@ -2,7 +2,6 @@
   "name": "Bite",
   "type": "move",
   "img": "systems/ptu/static/images/svg/types/dark_bkg.svg",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "Bite Flinches the target on 15+.",
@@ -15,7 +14,8 @@
         "uuid": "Compendium.ptu.effects.Item.xE6uIFWZoYXAZQxA",
         "range": "15",
         "value": "",
-        "affects": "target"
+        "affects": "target",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -155,7 +155,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

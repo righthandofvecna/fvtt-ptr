@@ -2,7 +2,6 @@
   "name": "Mimic",
   "type": "move",
   "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "Choose a Move that the target has used during the encounter. For the remainder of the encounter, that Move replaces Mimic on the user's Move List. Mimic cannot miss.",
@@ -133,7 +132,14 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",

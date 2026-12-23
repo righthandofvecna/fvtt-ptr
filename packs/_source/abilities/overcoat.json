@@ -28,7 +28,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Weather"
+      "Weather",
+      "Defensive"
     ],
     "frequency": {
       "type": "static",
@@ -83,6 +84,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }

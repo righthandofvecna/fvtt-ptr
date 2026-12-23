@@ -4,9 +4,16 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Sunny Day. The user uses Sunny Day as a Rapid Action, ignoring Frequency and as if the Move was on its Movelist.\nBonus: While in Sunny weather, this Pokemon gains +1 Attack Combat Stages. While in Hail, this Pokemon loses -1 CS Attack Combat Stages.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.q5LVpuZBDxntzB4D]{Sunny Day}\nEffect: The user uses Sunny Day as a Rapid Action, ignoring Frequency.\nBonus: While in Sunny weather, this Pokemon gains +1 Attack Combat Stages. While in Hail, this Pokemon loses -1 CS Attack Combat Stages.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.q5LVpuZBDxntzB4D"
+      }
+    ],
     "enabled": true,
     "slug": "orichalcum-pulse",
     "contentSet": "",
@@ -29,7 +36,8 @@
     "stackSlugs": false,
     "keywords": [
       "Weather",
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -112,14 +120,16 @@
   },
   "_id": "Szk69cpXPgpRcLIa",
   "effects": [],
-  "folder": null,
   "sort": 25600000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

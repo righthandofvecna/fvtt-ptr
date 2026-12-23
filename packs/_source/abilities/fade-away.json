@@ -49,7 +49,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "scene",
       "max": 1,
@@ -131,7 +133,6 @@
   },
   "_id": "aYkcWJw4LdxHdUkB",
   "effects": [],
-  "folder": null,
   "sort": 32100000,
   "ownership": {
     "default": 0
