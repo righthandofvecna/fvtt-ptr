@@ -1,47 +1,50 @@
 {
-  "folder": "Uv4mgOt4xtb28hzB",
-  "name": "Effect: Show Your Best!",
+  "folder": "tvdyRBwkRjmSsO3V",
+  "name": "Effect: I Believe In You!",
   "type": "effect",
-  "_id": "gRcD70tgms6rGKOm",
+  "_id": "cNMIhl2yvy7hWc6d",
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "Choose Def, or Sp.Def, all allies on the Field gain +1 CS in the chosen Stat and become Excited. @UUID[Compendium.ptu.effects.Item.R4VCsfCLQffgSWFO]",
+    "effect": "All allies on the Field gain a +2 Bonus to evasion for 1 full round and become Cheered.\n@UUID[Compendium.ptu.effects.Item.pZO043r8mNBFfbCD] ",
     "snippet": "",
     "rules": [
       {
-        "key": "ChoiceSet",
-        "choices": [
-          {
-            "value": "def",
-            "label": "Defense"
-          },
-          {
-            "value": "spdef",
-            "label": "Special Defense"
-          }
-        ],
-        "flag": "best",
-        "adjustName": false
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.evasion.physical.mod",
+        "phase": "applyAEs",
+        "value": 2,
+        "priority": null
       },
       {
         "key": "ActiveEffectLike",
         "predicate": [],
         "mode": "add",
-        "path": "system.stats.{item|flags.ptu.rulesSelections.best}.stage.mod",
+        "path": "system.modifiers.evasion.special.mod",
         "phase": "applyAEs",
-        "value": 1,
+        "value": 2,
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.evasion.speed.mod",
+        "phase": "applyAEs",
+        "value": 2,
         "priority": null
       }
     ],
     "enabled": true,
-    "slug": "show-your-best",
+    "slug": "i-believe-in-you",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
       "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-22T21:11:16.415Z",
+        "datetime": "2026-12-22T21:11:16.062Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
@@ -60,7 +63,7 @@
     },
     "duration": {
       "value": 1,
-      "unit": "encounter",
+      "unit": "rounds",
       "expiry": "turn-end"
     },
     "start": {
@@ -86,13 +89,13 @@
     "coreVersion": "14.371",
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
-    "createdTime": 1797973876519,
-    "modifiedTime": 1797973876519,
+    "createdTime": 1797973876210,
+    "modifiedTime": 1797995150643,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "sort": 0,
+  "sort": 200000,
   "ownership": {
     "default": 0
   }

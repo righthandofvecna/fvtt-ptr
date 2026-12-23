@@ -134,7 +134,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -142,7 +144,7 @@
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "createdTime": 1797973873150,
-    "modifiedTime": 1797973873150,
+    "modifiedTime": 1798006396787,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

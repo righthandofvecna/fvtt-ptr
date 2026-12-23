@@ -4,7 +4,7 @@
   "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
-    "effect": "Shift Action - The user may make a single Jump, adding +1 to their Long Jump and High Jump values, and gains a +2 Bonus to Evasion until the end of their next turn. *Grants +1 Long Jump",
+    "effect": "<p>The user may make a single Jump, adding +1 to their Long Jump and High Jump values, and gains a +2 Bonus to Evasion until the end of their next turn. *Grants +1 Long Jump</p>",
     "snippet": "",
     "rules": [
       {
@@ -46,9 +46,7 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [
-      "Shift Action"
-    ],
+    "keywords": [],
     "sheerForce": false,
     "toughClaws": false,
     "technician": false,
@@ -71,9 +69,9 @@
       "ppCost": null
     },
     "actionCost": {
-      "standard": false,
+      "standard": true,
       "rapid": false,
-      "shift": true,
+      "shift": false,
       "free": false,
       "extended": false
     },
@@ -149,7 +147,9 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": "This should not have been a shift action. -Dylan"
     }
   },
   "_stats": {
@@ -157,7 +157,7 @@
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "createdTime": 1797973871597,
-    "modifiedTime": 1797973871597,
+    "modifiedTime": 1797985756144,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

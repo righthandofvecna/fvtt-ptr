@@ -32,6 +32,12 @@
         "hideIfDisabled": false,
         "selectors": "physical-damage",
         "value": "@actor.system.stats.def.total - @actor.system.stats.atk.total"
+      },
+      {
+        "key": "GrantItem",
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.capabilities.Item.MDjGcQDO23J3hREi",
+        "predicate": []
       }
     ],
     "enabled": true,
@@ -88,7 +94,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1797973878459,
-    "modifiedTime": 1797973878459,
+    "modifiedTime": 1797998502481,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

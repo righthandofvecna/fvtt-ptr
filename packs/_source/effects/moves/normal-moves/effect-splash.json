@@ -34,6 +34,24 @@
         "predicate": [],
         "phase": "applyAEs",
         "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.capabilities.longJump",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": "",
+        "predicate": []
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.capabilities.highJump",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": "",
+        "predicate": []
       }
     ],
     "enabled": true,
@@ -79,7 +97,9 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "ownership": {
@@ -92,7 +112,7 @@
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "createdTime": 1797973877457,
-    "modifiedTime": 1797973877457,
+    "modifiedTime": 1797985810429,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

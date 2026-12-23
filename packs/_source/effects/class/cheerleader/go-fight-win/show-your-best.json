@@ -1,50 +1,47 @@
 {
-  "folder": "Uv4mgOt4xtb28hzB",
-  "name": "Effect: You Can Do It!",
+  "folder": "tvdyRBwkRjmSsO3V",
+  "name": "Effect: Show Your Best!",
   "type": "effect",
-  "_id": "d3TZl3w59v3WY9Ce",
+  "_id": "gRcD70tgms6rGKOm",
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "Choose Atk, Sp.Atk, or Spd, all allies on the Field gain +1 CS in the chosen Stat and become Encouraged. @UUID[Compendium.ptu.effects.Item.qRDaSypajeZhawMD]",
+    "effect": "Choose Def, or Sp.Def, all allies on the Field gain +1 CS in the chosen Stat and become Excited. @UUID[Compendium.ptu.effects.Item.R4VCsfCLQffgSWFO]",
     "snippet": "",
     "rules": [
       {
         "key": "ChoiceSet",
-        "flag": "doit",
         "choices": [
           {
-            "value": "atk",
-            "label": "Attack"
+            "value": "def",
+            "label": "Defense"
           },
           {
-            "value": "spatk",
-            "label": "Special Attack"
-          },
-          {
-            "value": "spd",
-            "label": "Speed"
+            "value": "spdef",
+            "label": "Special Defense"
           }
-        ]
+        ],
+        "flag": "best",
+        "adjustName": false
       },
       {
         "key": "ActiveEffectLike",
         "predicate": [],
         "mode": "add",
-        "path": "system.stats.{item|flags.ptu.rulesSelections.doit}.stage.mod",
+        "path": "system.stats.{item|flags.ptu.rulesSelections.best}.stage.mod",
         "phase": "applyAEs",
         "value": 1,
         "priority": null
       }
     ],
     "enabled": true,
-    "slug": "effect-you-can-do-it",
+    "slug": "show-your-best",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
       "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-22T21:11:16.063Z",
+        "datetime": "2026-12-22T21:11:16.415Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
@@ -89,13 +86,13 @@
     "coreVersion": "14.371",
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
-    "createdTime": 1797973876211,
-    "modifiedTime": 1797973876211,
+    "createdTime": 1797973876519,
+    "modifiedTime": 1797995160880,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "sort": 0,
+  "sort": 150000,
   "ownership": {
     "default": 0
   }

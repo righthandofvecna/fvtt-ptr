@@ -6,7 +6,21 @@
     "origin": "",
     "effect": "If the target's Hit Points are under 50%, Brine's Damage Base is increased to Damage Base 13 (4d10+10 / 35).",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Target Below Half Health",
+        "hideIfDisabled": true,
+        "selectors": "{item|id}-damage-base",
+        "value": 6,
+        "predicate": {
+          "lt": [
+            "{target|system.health.percent}",
+            "50"
+          ]
+        }
+      }
+    ],
     "enabled": true,
     "slug": "brine",
     "contentSet": "",
@@ -146,11 +160,18 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1797973872617,
-    "modifiedTime": 1797973872617,
+    "modifiedTime": 1797984650580,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": true
+    }
+  },
   "folder": null
 }

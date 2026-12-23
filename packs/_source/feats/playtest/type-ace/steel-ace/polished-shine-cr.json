@@ -4,7 +4,15 @@
     "origin": "",
     "effect": "Effect: The Critical and Effect Range of your Pokémon’s Steel-Type Moves is increased by +1.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "MassApplyEffect",
+        "uuid": "Compendium.ptu.effects.Item.zZ5iNtneZlpUDyuW",
+        "mode": "party",
+        "predicate": [],
+        "targetPredicate": []
+      }
+    ],
     "enabled": true,
     "slug": "polished-shine-cr",
     "contentSet": "class-rework",
@@ -66,49 +74,7 @@
     "name": "Polished Shine",
     "useCount": 0,
     "automation": [],
-    "activities": {
-      "ptuactivity00000": {
-        "_id": "ptuactivity00000",
-        "type": "utility",
-        "name": "",
-        "slug": "",
-        "sort": 0,
-        "consumption": {
-          "targets": []
-        },
-        "img": null,
-        "description": {
-          "chatFlavor": "",
-          "value": ""
-        },
-        "visibility": [],
-        "frequency": {
-          "type": "at-will",
-          "max": 0,
-          "custom": "",
-          "modifiers": {
-            "priorityLimited": false,
-            "priorityAdvanced": false,
-            "priority": false,
-            "reaction": false,
-            "interrupt": false
-          },
-          "ppCost": null
-        },
-        "actionCost": {
-          "standard": true,
-          "rapid": false,
-          "shift": false,
-          "free": false,
-          "extended": false,
-          "override": false
-        },
-        "range": {
-          "value": "",
-          "override": false
-        }
-      }
-    }
+    "activities": {}
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -132,7 +98,7 @@
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "createdTime": 1797973881253,
-    "modifiedTime": 1797973881253,
+    "modifiedTime": 1797997153809,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

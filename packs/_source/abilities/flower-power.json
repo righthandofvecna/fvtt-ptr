@@ -90,7 +90,9 @@
   "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "requires-system-changes",
+      "devNote": "The \"choice\" part isn't automatable yet -Dylan"
     }
   },
   "_stats": {
@@ -98,7 +100,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1797973872539,
-    "modifiedTime": 1797973872539,
+    "modifiedTime": 1797982153481,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

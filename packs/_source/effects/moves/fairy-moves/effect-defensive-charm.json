@@ -1,7 +1,7 @@
 {
   "name": "Effect: Defensive Charm",
   "type": "effect",
-  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "img": "systems/ptu/static/css/images/icons/effect_buff_icon.png",
   "system": {
     "origin": "",
     "effect": "Raise Defense or Special Defense by 1 stage, whichever has lower CS. If it's tied, raise both.",
@@ -511,7 +511,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": false
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -521,7 +523,7 @@
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "createdTime": 1797973872942,
-    "modifiedTime": 1797973872942,
+    "modifiedTime": 1798006409239,
     "lastModifiedBy": "ptubuilder000000"
   },
   "_id": "7q5bbZ3iZH3WXYNp",

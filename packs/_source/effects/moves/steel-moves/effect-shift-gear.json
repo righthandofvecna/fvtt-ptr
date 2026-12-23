@@ -1,7 +1,7 @@
 {
   "name": "Effect: Shift Gear",
   "type": "effect",
-  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "img": "systems/ptu/static/css/images/icons/effect_buff_icon.png",
   "system": {
     "origin": "",
     "effect": "+1 Atk CS, +2 Spd CS",
@@ -71,7 +71,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     },
     "scene-packer": {
@@ -93,7 +93,7 @@
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "createdTime": 1797973872568,
-    "modifiedTime": 1797973872568,
+    "modifiedTime": 1797995603274,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

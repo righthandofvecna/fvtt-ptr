@@ -6,7 +6,29 @@
     "origin": "",
     "effect": "The user becomes Invisible until the beginning of their next turn, and may immediately Shift. This Ability may be activated as an Interrupt when hit by a Physical attack; the user may declare the use of Fade Away to avoid all damage and/or effects of the move. Defensive.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "affects": "origin",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.vnIRClhKiIlu7b4t",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      },
+      {
+        "key": "Reminder",
+        "affects": "origin",
+        "selectors": "physical-attack",
+        "message": "Fade Away: You can use Fade Away as an interrupt to avoid all damage and effects of the move.",
+        "frequency": "always",
+        "messagePredicate": [
+          "attack:outcome:hit"
+        ],
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "fade-away",
     "contentSet": "",
@@ -114,13 +136,20 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1797973874499,
-    "modifiedTime": 1797973874499,
+    "modifiedTime": 1797982656764,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

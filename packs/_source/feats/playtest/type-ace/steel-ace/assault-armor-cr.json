@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target: Your Steel-Type Pokémon\nEffect: While this Feature is Bound, when the target uses a Steel-Type attack, it may use its Defense for their Damage Roll in place of the attack’s normal offensive stat. Once per Scene for a specific target, when the target takes super-effective damage, they gain Temporary Hit Points equal to twice your Athletics or Intimidate Rank.",
+    "effect": "<p><strong>Target:</strong> Your Steel-Type Pokémon</p><p><strong>Effect:</strong> While this Feature is Bound, when the target uses a Steel-Type attack, it may use its Defense for their Damage Roll in place of the attack’s normal offensive stat. Once per Scene for a specific target, when the target takes super-effective damage, they gain Temporary Hit Points equal to twice your Athletics or Intimidate Rank.</p>",
     "snippet": "",
     "rules": [
       {
@@ -46,7 +46,7 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.xyvgdG4xqWrAAPHV",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -160,7 +160,7 @@
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "createdTime": 1797973882656,
-    "modifiedTime": 1797973882656,
+    "modifiedTime": 1797997464921,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

@@ -7,7 +7,18 @@
     "origin": "",
     "effect": "The area becomes Grassy for 5 rounds. While Grassy, all Pokémon and Trainers standing on the ground recover 1/10th of their maximum Hit Points at the start of every turn, and Grass-Type attacks performed by grounded Pokémon and Trainers gain a +10 bonus to Damage Rolls.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "affects": "all",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.bcqSFuBrcVMXAMFW",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "grassy-terrain",
     "contentSet": "",
@@ -144,7 +155,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1797973879478,
-    "modifiedTime": 1797973879478,
+    "modifiedTime": 1797985502856,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

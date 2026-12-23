@@ -2,9 +2,89 @@
   "name": "Go, Fight, Win!",
   "system": {
     "origin": "Class Rework",
-    "effect": "Effect: Choose and perform one of the cheers below. You may perform each Cheer only once per Scene.\n\n» Don’t Stop Now!: All allies on the Field gain Temporary Hit Points equal to your Charm Rank and become Motivated. @UUID[Compendium.ptu.effects.Item.gLauExV34WJ0NvRX]\n\n» I Believe In You!: All allies on the Field gain a +2 Bonus to evasion for 1 full round and become Cheered. @UUID[Compendium.ptu.effects.Item.cNMIhl2yvy7hWc6d]\n@UUID[Compendium.ptu.effects.Item.pZO043r8mNBFfbCD] \n\n» Show Your Best!: Choose Def, or Sp.Def, all allies on the Field gain +1 CS in the chosen Stat and become Excited. @UUID[Compendium.ptu.effects.Item.gRcD70tgms6rGKOm] @UUID[Compendium.ptu.effects.Item.R4VCsfCLQffgSWFO]\n\n» You Can Do It!: Choose Atk, Sp.Atk, or Spd, all allies on the Field gain +1 CS in the chosen Stat and become Encouraged. @UUID[Compendium.ptu.effects.Item.d3TZl3w59v3WY9Ce] @UUID[Compendium.ptu.effects.Item.qRDaSypajeZhawMD]",
+    "effect": "<p>Effect: Choose and perform one of the cheers below. You may perform each Cheer only once per Scene.</p><p>» Don’t Stop Now!: All allies on the Field gain Temporary Hit Points equal to your Charm Rank and become Motivated.  @UUID[Compendium.ptu.effects.Item.YgrmtiVmB3qdILvx] @UUID[Compendium.ptu.effects.Item.gLauExV34WJ0NvRX]</p><p>» I Believe In You!: All allies on the Field gain a +2 Bonus to evasion for 1 full round and become Cheered. @UUID[Compendium.ptu.effects.Item.cNMIhl2yvy7hWc6d] @UUID[Compendium.ptu.effects.Item.pZO043r8mNBFfbCD]</p><p>» Show Your Best!: Choose Def, or Sp.Def, all allies on the Field gain +1 CS in the chosen Stat and become Excited. @UUID[Compendium.ptu.effects.Item.gRcD70tgms6rGKOm] @UUID[Compendium.ptu.effects.Item.R4VCsfCLQffgSWFO]</p><p>» You Can Do It!: Choose Atk, Sp.Atk, or Spd, all allies on the Field gain +1 CS in the chosen Stat and become Encouraged. @UUID[Compendium.ptu.effects.Item.d3TZl3w59v3WY9Ce] @UUID[Compendium.ptu.effects.Item.qRDaSypajeZhawMD]</p>",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-motivated-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.gLauExV34WJ0NvRX",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "Compendium.ptu.effects.Item.gLauExV34WJ0NvRX",
+        "uuid": "Compendium.ptu.effects.Item.YgrmtiVmB3qdILvx",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-cheered-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.pZO043r8mNBFfbCD",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "selectors": "{item|id}-cheered-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.cNMIhl2yvy7hWc6d",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-excited-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.R4VCsfCLQffgSWFO",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-excited-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.gRcD70tgms6rGKOm",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-encouraged-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.qRDaSypajeZhawMD",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-encouraged-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.d3TZl3w59v3WY9Ce",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "go-fight-win-cr",
     "contentSet": "class-rework",
@@ -69,13 +149,18 @@
       "ptuactivity00000": {
         "_id": "ptuactivity00000",
         "type": "utility",
-        "name": "",
-        "slug": "",
+        "name": "Don't Stop Now!",
+        "slug": "motivated",
         "sort": 0,
         "consumption": {
           "targets": [
             {
               "type": "itemUses",
+              "target": "",
+              "value": "1"
+            },
+            {
+              "type": "activityUses",
               "target": "",
               "value": "1"
             }
@@ -84,12 +169,168 @@
         "img": null,
         "description": {
           "chatFlavor": "",
-          "value": ""
+          "value": "Don't Stop Now!: All allies on the Field gain Temporary Hit Points equal to your Charm Rank and become Motivated."
         },
         "visibility": [],
         "frequency": {
-          "type": "at-will",
-          "max": 0,
+          "type": "scene",
+          "max": 1,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      },
+      "QzyLILhenElJwhlX": {
+        "_id": "QzyLILhenElJwhlX",
+        "type": "utility",
+        "name": "I Believe In You!",
+        "slug": "cheered",
+        "sort": 10,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            },
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": "I Believe In You!: All allies on the Field gain a +2 Bonus to evasion for 1 full round and become Cheered."
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "scene",
+          "max": 1,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      },
+      "qW9plYKuTcGVE0QV": {
+        "_id": "qW9plYKuTcGVE0QV",
+        "type": "utility",
+        "name": "Show Your Best!",
+        "slug": "excited",
+        "sort": 20,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            },
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": "Show Your Best!: Choose Def, or Sp.Def, all allies on the Field gain +1 CS in the chosen Stat and become Excited."
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "scene",
+          "max": 1,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      },
+      "KLYHWDzOWjTjEMgN": {
+        "_id": "KLYHWDzOWjTjEMgN",
+        "type": "utility",
+        "name": "You Can Do It!",
+        "slug": "encouraged",
+        "sort": 30,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            },
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": "You Can Do It!: Choose Atk, Sp.Atk, or Spd, all allies on the Field gain +1 CS in the chosen Stat and become Encouraged."
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "scene",
+          "max": 1,
           "custom": "",
           "modifiers": {
             "priorityLimited": false,
@@ -137,7 +378,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1797973878776,
-    "modifiedTime": 1797973878776,
+    "modifiedTime": 1797995332658,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
