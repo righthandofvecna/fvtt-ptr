@@ -14,7 +14,20 @@
       {{#each summaryBadges}}
         <span class="ptu-summary-badge">
           <span class="badge-label">{{label}}</span>
-          <span class="badge-value">{{value}}</span>
+          <span class="badge-value">
+            {{#if actionCostIcons.length}}
+              <span class="badge-action-costs">
+                {{#each actionCostIcons}}
+                  <span class="action-cost-entry" title="{{label}}">
+                    <ptu-icon class="action-cost-icon" src="{{src}}" aria-label="{{label}}"></ptu-icon>
+                    {{label}}
+                  </span>
+                {{/each}}
+              </span>
+            {{else}}
+              {{value}}
+            {{/if}}
+          </span>
         </span>
       {{/each}}
     </div>
@@ -64,6 +77,12 @@
                 <code class="activity-slug">{{slug}}</code>
               </div>
               <div class="activity-meta">
+                {{#each actionCostIcons}}
+                  <span class="action-cost-entry" title="{{label}}">
+                    <ptu-icon class="action-cost-icon" src="{{src}}" aria-label="{{label}}"></ptu-icon>
+                    {{label}}
+                  </span>
+                {{/each}}
                 {{#if freqLabel}}
                   <span>{{freqLabel}}{{#if maxUses}} ({{remaining}}/{{maxUses}}){{/if}}</span>
                 {{/if}}

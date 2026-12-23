@@ -36,50 +36,51 @@ export class GMControlPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     return {};
   }
 
-  static async #resetSceneUses() {
+  static async #resetFrequencyUses(types) {
     const updates = [];
     for (const actor of game.actors.values()) {
       for (const item of actor.items.values()) {
-        if (item.system.frequency?.type !== "scene") continue;
-        const max = item.system.frequency?.max ?? 0;
-        if (!max) continue;
-        updates.push(item.setFlag("ptu", "used", 0));
+        const update = {};
+        if (types.includes(item.system.frequency?.type) && item.flags.ptu?.used > 0) {
+          update["flags.ptu.used"] = 0;
+        }
+        if (item.system.activities) {
+          for (const activity of item.system.activities) {
+            if (types.includes(activity.frequency?.type) && activity.runtimeFlags.used > 0) {
+              update[`flags.ptu.activities.${activity.id}.used`] = 0;
+            }
+          }
+        }
+        if (Object.keys(update).length > 0) {
+          updates.push(item.update(update, { skipContentModified: true }));
+        }
       }
     }
     await Promise.all(updates);
     game.ptu.tokenPanel?.refresh?.();
+  }
+
+  static async #resetSceneUses() {
+    await GMControlPanel.#resetFrequencyUses(["scene"]);
     ui.notifications.info("Scene uses reset for all actors.");
   }
 
   static async #resetDailyUses() {
-    const updates = [];
+    const ppUpdates = [];
     for (const actor of game.actors.values()) {
-      // reset PP
-      if (actor.system.pp?.max > actor.system.pp?.value) updates.push(actor.update({ "system.pp.value": actor.system.pp.max ?? 0 }));
-      for (const item of actor.items.values()) {
-        if (!["daily", "scene"].includes(item.system.frequency?.type)) continue;
-        const max = item.system.frequency?.max ?? 0;
-        if (!max) continue;
-        updates.push(item.setFlag("ptu", "used", 0));
+      if (actor.system.pp?.max > actor.system.pp?.value) {
+        ppUpdates.push(actor.update({ "system.pp.value": actor.system.pp.max ?? 0 }));
       }
     }
-    await Promise.all(updates);
-    game.ptu.tokenPanel?.refresh?.();
+    await Promise.all([
+      ...ppUpdates,
+      GMControlPanel.#resetFrequencyUses(["daily", "scene"]),
+    ]);
     ui.notifications.info("Daily uses reset for all actors.");
   }
 
   static async #resetCustomFrequencyUses() {
-    const updates = [];
-    for (const actor of game.actors.values()) {
-      for (const item of actor.items.values()) {
-        if (item.system.frequency?.type !== "custom") continue;
-        const max = item.system.frequency?.max ?? 0;
-        if (!max) continue;
-        updates.push(item.setFlag("ptu", "used", 0));
-      }
-    }
-    await Promise.all(updates);
-    game.ptu.tokenPanel?.refresh?.();
+    await GMControlPanel.#resetFrequencyUses(["custom"]);
     ui.notifications.info("Custom frequency uses reset for all actors.");
   }
 

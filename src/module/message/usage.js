@@ -66,9 +66,16 @@ async function sendUsageMessage({ item, actor, activity = null }) {
   headerDiv.append(h3);
   flavorParts.unshift(headerDiv.outerHTML);
 
+  const rawEffect = activity?.description?.value?.trim()
+    ? activity.description.value
+    : (item.system.effect ?? "");
+  const effect = rawEffect
+    ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(rawEffect, { async: true, relativeTo: item })
+    : null;
+
   const content = await foundry.applications.handlebars.renderTemplate(
     "systems/ptu/static/templates/chat/usage.hbs",
-    { item, activity, tags }
+    { item, activity, tags, effect }
   );
 
   const speaker = ChatMessage.getSpeaker({ actor });

@@ -8,6 +8,17 @@ const ACTION_COST_ICONS = {
   extended: "systems/ptu/static/images/icons/ExtendedAction.svg",
 };
 
+export function buildActionCostIcons(actionCost) {
+  if (!actionCost) return [];
+  return Object.entries(ACTION_COST_ICONS)
+    .filter(([key]) => actionCost[key])
+    .map(([key, src]) => ({
+      key,
+      src,
+      label: game.i18n.localize(CONFIG.PTU.data.actionCosts[key]?.label ?? key),
+    }));
+}
+
 export class ActivityChoiceDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     classes: ["ptu", "ptu-activity-choice"],
@@ -42,13 +53,7 @@ export class ActivityChoiceDialog extends HandlebarsApplicationMixin(Application
       const maxUses = Math.max(1, activity.frequency?.max ?? 1);
       const used = Number(activity.runtimeFlags?.used ?? 0);
       const remaining = freq?.limited ? Math.max(0, maxUses - used) : null;
-      const actionCost = activity.effectiveActionCost ?? {};
-      const actionCostIcons = Object.entries(ACTION_COST_ICONS)
-        .filter(([key]) => actionCost[key])
-        .map(([key, src]) => ({
-          src,
-          label: game.i18n.localize(CONFIG.PTU.data.actionCosts[key]?.label ?? key),
-        }));
+      const actionCostIcons = buildActionCostIcons(activity.effectiveActionCost);
 
       return {
         id: activity.id,

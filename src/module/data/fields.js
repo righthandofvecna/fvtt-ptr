@@ -300,15 +300,20 @@ export class ActivitiesField extends ObjectField {
     });
   }
 
-  _cleanType(value, options) {
+  _cleanType(value, options = {}) {
     if (!value) return {};
     const cleaned = {};
     for (const [id, raw] of Object.entries(value)) {
-      if (!raw) continue;
-      const entry = { ...raw, _id: raw._id || id };
-      const ActivityCls = getActivityClass(entry.type);
+      if (id.startsWith("-=") || !raw || typeof raw !== "object") {
+        cleaned[id] = raw;
+        continue;
+      }
+      const existingSource = options.source?.[id];
+      const entry = options.partial ? { ...raw } : { ...raw, _id: raw._id || id };
+      const type = entry.type ?? existingSource?.type;
+      const ActivityCls = options.partial && !type ? null : getActivityClass(type);
       if (ActivityCls) {
-        cleaned[id] = ActivityCls.cleanData(entry, options);
+        cleaned[id] = ActivityCls.cleanData(entry, { ...options, source: existingSource });
       } else {
         cleaned[id] = entry;
       }

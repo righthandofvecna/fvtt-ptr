@@ -86,9 +86,9 @@
         </div>
         {{#unless (and strike (lt strike.index strike.count))}}
         <div class="flavor-text footer">
-            {{#if item.system.effect}}
+            {{#if effect}}
                 <div class="effect">
-                    <span>{{item.system.effect}}</span>
+                    <span>{{{effect}}}</span>
                 </div>
             {{/if}}
             <div class="tags">

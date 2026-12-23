@@ -12,6 +12,12 @@
                 <code class="activity-slug">{{slug}}</code>
               </div>
               <div class="activity-meta">
+                {{#each actionCostIcons}}
+                  <span class="action-cost-entry" title="{{label}}">
+                    <ptu-icon class="action-cost-icon" src="{{src}}" aria-label="{{label}}"></ptu-icon>
+                    {{label}}
+                  </span>
+                {{/each}}
                 {{#if freqLabel}}
                   <span>{{freqLabel}}{{#if maxUses}} ({{remaining}}/{{maxUses}}){{/if}}</span>
                 {{/if}}

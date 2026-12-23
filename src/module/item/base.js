@@ -103,14 +103,18 @@ class PTUItem extends Item {
     return this.visibleActivities.some(a => ["attack", "statusAttack", "capture"].includes(a.type));
   }
 
-  get onCooldown() {
+  get hasOwnCooldown() {
     const usePP = game.settings.get("ptu", "variant.usePP");
     const freq = this.system.frequency?.type ? CONFIG.PTU.data.frequencies[this.system.frequency.type] : null;
-    if (freq) {
-      if (freq.eot && (this.flags.ptu?.eot ?? 0) > 0) return true;
-      if (!usePP && freq.limited && (this.flags.ptu?.used ?? 0) >= Math.max(1, this.system.frequency.max ?? 1)) return true;
-      if (usePP && this.effectivePpCost > (this.actor?.system?.pp?.value ?? 0)) return true;
-    }
+    if (!freq) return false;
+    if (freq.eot && (this.flags.ptu?.eot ?? 0) > 0) return true;
+    if (!usePP && freq.limited && (this.flags.ptu?.used ?? 0) >= Math.max(1, this.system.frequency.max ?? 1)) return true;
+    if (usePP && this.effectivePpCost > (this.actor?.system?.pp?.value ?? 0)) return true;
+    return false;
+  }
+
+  get onCooldown() {
+    if (this.hasOwnCooldown) return true;
 
     if (this.hasActivities) {
       const visible = this.visibleActivities;
@@ -912,12 +916,14 @@ class PTUItem extends Item {
         .join("");
     })();
 
+    const effect = this.system.effect ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.system.effect, { async: true, relativeTo: this }) : null;
     const referenceEffect = this.referenceEffect ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@UUID[${foundry.utils.duplicate(this.referenceEffect)}]`, { async: true, relativeTo: this }) : null;
 
     const chatData = {
       user: game.user._id,
       item: this,
       tags,
+      effect,
       referenceEffect
     }
 
@@ -952,8 +958,7 @@ class PTUItem extends Item {
     const update = {};
 
     if (["eot", "scene"].includes(this.system.frequency?.type)) {
-      const max = this.system.frequency?.max ?? 0;
-      if (max && this.flags.ptu?.used > 0) {
+      if (this.flags.ptu?.used > 0) {
         update["flags.ptu.used"] = 0;
       }
       if (this.flags.ptu?.eot) {
@@ -964,9 +969,8 @@ class PTUItem extends Item {
     if (this.system.activities) {
       for (const activity of this.system.activities) {
         if (!["eot", "scene"].includes(activity.frequency?.type)) continue;
-        const max = activity.frequency?.max ?? 0;
         const flags = activity.runtimeFlags;
-        if (max && flags.used > 0) update[`flags.ptu.activities.${activity.id}.used`] = 0;
+        if (flags.used > 0) update[`flags.ptu.activities.${activity.id}.used`] = 0;
         if (flags.eot) update[`flags.ptu.activities.${activity.id}.-=eot`] = null;
       }
     }
@@ -1013,8 +1017,7 @@ class PTUItem extends Item {
     const update = {};
 
     if (["eot", "scene", "daily"].includes(this.system.frequency?.type)) {
-      const max = this.system.frequency?.max ?? 0;
-      if (max && this.flags.ptu?.used > 0) {
+      if (this.flags.ptu?.used > 0) {
         update["flags.ptu.used"] = 0;
       }
       if (this.flags.ptu?.eot) {
@@ -1025,9 +1028,8 @@ class PTUItem extends Item {
     if (this.system.activities) {
       for (const activity of this.system.activities) {
         if (!["eot", "scene", "daily"].includes(activity.frequency?.type)) continue;
-        const max = activity.frequency?.max ?? 0;
         const flags = activity.runtimeFlags;
-        if (max && flags.used > 0) update[`flags.ptu.activities.${activity.id}.used`] = 0;
+        if (flags.used > 0) update[`flags.ptu.activities.${activity.id}.used`] = 0;
         if (flags.eot) update[`flags.ptu.activities.${activity.id}.-=eot`] = null;
       }
     }

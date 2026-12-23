@@ -123,6 +123,7 @@ export class BaseActivity extends foundry.abstract.DataModel {
   }
 
   get onCooldown() {
+    if (this.item?.hasOwnCooldown) return true;
     const freq = CONFIG.PTU.data.frequencies[this.frequency?.type];
     if (!freq) return false;
     const flags = this.runtimeFlags;
@@ -252,10 +253,17 @@ export class BaseActivity extends foundry.abstract.DataModel {
       }
     }
 
-    // Any activity puts an EOT parent item on cooldown
+    // Any activity puts a limited or EOT parent item on cooldown unless already consumed via itemUses
     const itemFreq = CONFIG.PTU.data.frequencies[item.system?.frequency?.type];
     if (game.combat?.active && itemFreq?.eot) {
       accum.addItemUpdate(item, { "flags.ptu.eot": 2 }, true);
+    }
+    const consumesSelf = targets.some(
+      t => t.type === "itemUses" && t.resolveTargetItem(actor, item)?.id === item.id
+    );
+    if (!consumesSelf && itemFreq?.limited && !game.settings.get("ptu", "variant.usePP")) {
+      const used = accum.getPendingUsed(item, null);
+      accum.addItemUpdate(item, { "flags.ptu.used": used + 1 }, true);
     }
 
     if (accum.ppDelta > 0) {

@@ -282,8 +282,13 @@ export class PTUActivitySheet extends HandlebarsApplicationMixin(ApplicationV2) 
   static async #onRegenerateSlug(_event, _target) {
     const activity = this.activity;
     if (!activity) return;
-    const next = sluggify(activity.name || activity.type);
-    await this.item.update({ [`system.activities.${this.activityId}.slug`]: next });
+    const nameInput = this.element?.querySelector('input[name="name"]');
+    const name = nameInput ? nameInput.value : activity.name;
+    const next = sluggify(name || activity.type);
+    await this.item.update({
+      [`system.activities.${this.activityId}.name`]: name,
+      [`system.activities.${this.activityId}.slug`]: next,
+    });
   }
 
   static async #onResetActivityEOT(_event, _target) {

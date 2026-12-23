@@ -3,6 +3,7 @@ import { normalizeEmptyTagify, tagify } from "../../../util/tags.js";
 import { GithubSyncManager } from "../../apps/github-sync/manager.js";
 import { PTURuleElementDialog, prepareRulesListContext } from "../../apps/rule-element-dialog.js";
 import { PTUActivitySheet } from "../../activity/sheet.js";
+import { buildActionCostIcons } from "../../activity/choice-dialog.js";
 import { ACTIVITY_TYPES } from "../../activity/index.js";
 import { ACTIVATABLE_ITEM_TYPES } from "../../data/item/index.js";
 import { processConditionalsHTML } from "../../../scripts/hooks/conditional-enricher.js";
@@ -201,6 +202,7 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
           icon: a.metadata.icon,
           typeLabel: game.i18n.localize(a.metadata.label),
           freqLabel: freq ? game.i18n.localize(freq.label) : "",
+          actionCostIcons: buildActionCostIcons(a.effectiveActionCost),
           maxUses: freq?.limited ? maxUses : null,
           remaining: freq?.limited ? Math.max(0, maxUses - used) : null,
           eot: Boolean(freq?.eot && (a.runtimeFlags?.eot ?? 0) > 0),
@@ -336,6 +338,14 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
           value: freq.limited && max > 1 ? `${label} x${max}` : label,
         });
       }
+    }
+
+    const actionCostIcons = buildActionCostIcons(item.system.actionCost);
+    if (actionCostIcons.length) {
+      badges.push({
+        label: "Action",
+        actionCostIcons,
+      });
     }
     return badges;
   }
