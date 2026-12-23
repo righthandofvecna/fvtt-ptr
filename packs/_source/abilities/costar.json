@@ -1,11 +1,10 @@
 {
-  "folder": null,
   "name": "Costar",
   "type": "ability",
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Copycat. When you use Copycat on an Allied Pokemon, you may also copy it's stat changes.\n<br>\nBonus: When entering the battlefield, copy an allied Pokemons Stat Changes.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.SbluTZoOqsq2aRD0]{Copycat}\nEffect: When you use Copycat on an Allied Pokemon, you may also copy its stat changes.\nBonus: When entering the battlefield, copy an allied Pokemons Stat Changes.",
     "snippet": "",
     "rules": [
       {
@@ -36,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "scene",
@@ -71,7 +71,10 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {
