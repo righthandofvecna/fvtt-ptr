@@ -10,7 +10,7 @@ function registerSheets() {
     types: ["move", "feat", "edge", "pokeedge", "ability", "capability", "contestmove", "spiritaction", "item", "pokeball", "effect", "condition", "recipe", "reference", "dexentry"],
     makeDefault: true
   });
-  foundry.documents.collections.Items.registerSheet("ptu", CONFIG.PTU.Item.sheetClasses.species, { types: ["species"], makeDefault: true });
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "ptu", CONFIG.PTU.Item.sheetClasses.species, { types: ["species"], makeDefault: true });
 
   foundry.applications.apps.DocumentSheetConfig.registerSheet(JournalEntry, "ptu", CONFIG.PTU.Journal.Rulebook.journalClass, {
     types: ["base"],
