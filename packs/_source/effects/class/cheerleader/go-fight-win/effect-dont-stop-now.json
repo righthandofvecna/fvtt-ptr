@@ -1,0 +1,84 @@
+{
+  "folder": "tvdyRBwkRjmSsO3V",
+  "name": "Effect: Don't Stop Now!",
+  "type": "effect",
+  "_id": "YgrmtiVmB3qdILvx",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>You gain Temporary Hit Points equal to the user's Charm Rank.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "InstantChange",
+        "trigger": "onCreate",
+        "mode": "upgrade",
+        "path": "system.tempHp.value",
+        "value": "{origin|system.skills.charm.value.value}",
+        "priority": "",
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-dont-stop-now",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-23T09:13:31.550Z",
+        "version": {
+          "schema": null,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 1,
+      "unit": "turns",
+      "expiry": "turn-start"
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017211700,
+    "modifiedTime": 1798017211700,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -465,6 +465,11 @@ class PTUPokemonActor extends PTUActor {
     system.tp.pep.value = this.items.filter(x => x.type == "pokeedge" && x.system.origin?.toLowerCase() != "pusher").length;
     system.tp.pep.max = system.level.current > 0 ? Math.floor(system.level.current / 10) + 1 : 1;
 
+    system.movePool = {
+      total: this.moves.filter(m => !m.grantedBy).length,
+      max: 6 + (system.modifiers.movePool?.total ?? 0),
+    };
+
     system.evasion = this._calcEvasion();
 
     system.capabilities = this._calcCapabilities();

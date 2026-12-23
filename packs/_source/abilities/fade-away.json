@@ -6,19 +6,41 @@
     "origin": "",
     "effect": "The user becomes Invisible until the beginning of their next turn, and may immediately Shift. This Ability may be activated as an Interrupt when hit by a Physical attack; the user may declare the use of Fade Away to avoid all damage and/or effects of the move. Defensive.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "affects": "origin",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.vnIRClhKiIlu7b4t",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      },
+      {
+        "key": "Reminder",
+        "affects": "origin",
+        "selectors": "physical-attack",
+        "message": "Fade Away: You can use Fade Away as an interrupt to avoid all damage and effects of the move.",
+        "frequency": "always",
+        "messagePredicate": [
+          "attack:outcome:hit"
+        ],
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "fade-away",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.266Z",
+        "datetime": "2026-12-23T09:13:30.679Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -27,7 +49,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "scene",
       "max": 1,
@@ -56,24 +80,80 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "_id": "aYkcWJw4LdxHdUkB",
   "effects": [],
-  "folder": null,
   "sort": 32100000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692968394056,
-    "modifiedTime": 1797210809398,
+    "createdTime": 1798017210782,
+    "modifiedTime": 1798017210782,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

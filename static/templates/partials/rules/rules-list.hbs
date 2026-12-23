@@ -1,0 +1,30 @@
+<div class="ptu-rules-section">
+  {{#if rules.cards.length}}
+    <div class="ptu-rules-list">
+      {{#each rules.cards}}
+        <div class="ptu-rule-card{{#unless recognized}} unrecognized{{/unless}}">
+          <div class="ptu-rule-card-info">
+            <span class="ptu-rule-type">{{label}}</span>
+            {{#if sublabel}}<span class="ptu-rule-sublabel">{{sublabel}}</span>{{/if}}
+          </div>
+          {{#if @root.editable}}
+            <div class="ptu-rule-controls">
+              <a data-action="editRule" data-rule-index="{{index}}" title="{{localize 'ITEM.EditButton'}}"><i class="fas fa-edit"></i></a>
+              <a data-action="removeRule" data-rule-index="{{index}}" title="{{localize 'ITEM.DeleteButton'}}"><i class="fas fa-trash"></i></a>
+            </div>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+  {{#if editable}}
+    <div class="ptu-create-rule">
+      <select data-action="selectRuleType">
+        {{selectOptions rules.selection.types selected=rules.selection.selected localize=true}}
+      </select>
+      <button type="button" data-action="addRule">
+        <i class="fas fa-plus"></i> {{localize "ITEM.AddRulesButton"}}
+      </button>
+    </div>
+  {{/if}}
+</div>

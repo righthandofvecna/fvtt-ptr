@@ -1,7 +1,7 @@
 {
   "name": "Pursuit",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/DarkIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/dark_bkg.svg",
   "system": {
     "origin": "",
     "effect": "If an adjacent foe Shifts away without Disengaging, or a foe attempts to leave the Scene, Pursuit may be triggered as a Full Action Reaction. If a foe is Recalled or Switched Out, Pursuit may be triggered as a Full Action Interrupt. When triggered, the user may Shift with a +5 bonus to all movement speeds, ending adjacent to the triggering foe. The user may then attack with Pursuit, with a Damage Base of 8 (2d8+10 / 19).",
@@ -12,13 +12,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.343Z",
+        "datetime": "2026-12-23T09:13:28.938Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -67,15 +67,74 @@
     "leagueLegal": false,
     "type": "Dark",
     "category": "Physical",
-    "damageBase": 4,
-    "ac": 2,
+    "damageBase": "4",
+    "ac": "2",
     "range": "Melee",
     "contestType": "Smart - Good Show!",
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "attack",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "attack": {
+          "type": "",
+          "category": "",
+          "ac": ""
+        },
+        "damage": {
+          "base": "",
+          "bonus": null
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "_id": "4zyVHZ1t6PJsYzGX",
   "effects": [],
@@ -85,10 +144,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692963260348,
-    "modifiedTime": 1797210807876,
+    "createdTime": 1798017209950,
+    "modifiedTime": 1798017209950,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

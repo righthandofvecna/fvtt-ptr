@@ -49,7 +49,9 @@ class HealOnDamageDealtRuleElement extends RuleElementPTU {
 
   /** @override */
   static async description(source) {
-    return `${(source.percent ?? 0.5) * 100}%`;
+    const pct = source.percent ?? 0.5;
+    const absPct = Math.round(Math.abs(pct) * 100);
+    return pct < 0 ? `Recoil ${absPct}% of damage dealt` : `Heal ${absPct}% of damage dealt`;
   }
 
   /** @override */

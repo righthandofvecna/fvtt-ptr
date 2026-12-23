@@ -48,6 +48,7 @@ class PTUPartySheet extends FormApplication {
     ).toFixed(1);
 
     data.trainer = this.trainer;
+    data.partyBreakdown = this.#computePartyBreakdown();
     data.boxes = {
       party: {
         contents: this.party,
@@ -77,6 +78,171 @@ class PTUPartySheet extends FormApplication {
     }
 
     return data;
+  }
+
+  #computePartyBreakdown() {
+    if (!this.party?.length) return null;
+
+    const typeChart = CONFIG.PTU.data.typeEffectiveness;
+    const useNuclear = game.settings.get("ptu", "homebrew.nuclearType");
+    const useShadow = game.settings.get("ptu", "homebrew.shadowType");
+    const activeTypes = Object.keys(typeChart).filter(type => {
+      if (type === "Untyped") return false;
+      if (type === "Nuclear" && !useNuclear) return false;
+      if (type === "Shadow" && !useShadow) return false;
+      return true;
+    });
+
+    const members = this.party.map(mon => {
+      const moves = mon.moves;
+      const moveTypes = new Set(
+        moves
+          .filter(m => m.system.category === "Physical" || m.system.category === "Special")
+          .map(m => m.system.type)
+          .filter(t => t && t !== "Untyped")
+      );
+      const hasPhysical = moves.some(m => m.system.category === "Physical");
+      const hasSpecial = moves.some(m => m.system.category === "Special");
+
+      return {
+        mon,
+        moveTypes,
+        hasPhysical,
+        hasSpecial,
+        atk: mon.system.stats.atk.total ?? 0,
+        spatk: mon.system.stats.spatk.total ?? 0,
+        def: mon.system.stats.def.total ?? 0,
+        spdef: mon.system.stats.spdef.total ?? 0,
+        iwrAll: mon.iwr.all
+      };
+    });
+
+    const toTypeBadge = (type, extra = {}) => ({
+      name: type,
+      slug: type.toLowerCase(),
+      icon: typeChart[type].images.icon.replace("_bkg.svg", "_icon.svg"),
+      ...extra
+    });
+
+    const defensiveGaps = [];
+    for (const type of activeTypes) {
+      const key = type.toLowerCase();
+      let weakCount = 0;
+      let neutralCount = 0;
+      let resisted = false;
+
+      for (const { iwrAll } of members) {
+        const eff = iwrAll[key] ?? 1;
+        if (eff < 1) {
+          resisted = true;
+          break;
+        }
+        if (eff > 1) weakCount++;
+        else neutralCount++;
+      }
+
+      if (resisted) continue;
+
+      const parts = [];
+      if (weakCount > 0) parts.push(`${weakCount} weak`);
+      if (neutralCount > 0) parts.push(`${neutralCount} neutral`);
+      defensiveGaps.push(toTypeBadge(type, {
+        weakCount,
+        allWeak: weakCount === members.length,
+        tooltip: `${type}: no party resistances (${parts.join(", ")})`
+      }));
+    }
+
+    const offensiveGaps = [];
+    for (const defendingType of activeTypes) {
+      const chart = typeChart[defendingType]?.effectiveness ?? {};
+      const hasSuperEffective = members.some(({ moveTypes }) => {
+        for (const moveType of moveTypes) {
+          if ((chart[moveType] ?? 1) > 1) return true;
+        }
+        return false;
+      });
+
+      if (!hasSuperEffective) {
+        offensiveGaps.push(toTypeBadge(defendingType, {
+          tooltip: `No supereffective damaging move against ${defendingType}`
+        }));
+      }
+    }
+
+    let attackSkew = null;
+    if (members.every(m => m.atk > m.spatk && m.hasPhysical)) {
+      attackSkew = {
+        label: "All Physical Attackers",
+        icon: "/systems/ptu/static/images/svg/types/physical_bkg.svg",
+        kind: "physical",
+        detail: "Every party member has higher Attack than Sp. Atk and knows a Physical move."
+      };
+    } else if (members.every(m => m.spatk > m.atk && m.hasSpecial)) {
+      attackSkew = {
+        label: "All Special Attackers",
+        icon: "/systems/ptu/static/images/svg/types/special_bkg.svg",
+        kind: "special",
+        detail: "Every party member has higher Sp. Atk than Attack and knows a Special move."
+      };
+    }
+
+    let defenseSkew = null;
+    if (members.every(m => m.def > m.spdef)) {
+      defenseSkew = {
+        label: "All Physical Defenders",
+        icon: "/systems/ptu/static/images/svg/types/physical_bkg.svg",
+        kind: "physical",
+        detail: "Every party member has higher Defense than Sp. Def."
+      };
+    } else if (members.every(m => m.spdef > m.def)) {
+      defenseSkew = {
+        label: "All Special Defenders",
+        icon: "/systems/ptu/static/images/svg/types/special_bkg.svg",
+        kind: "special",
+        detail: "Every party member has higher Sp. Def than Defense."
+      };
+    }
+
+    const statMoveCallouts = [];
+    for (const { mon, atk, spatk, hasPhysical, hasSpecial } of members) {
+      if (atk > spatk && !hasPhysical) {
+        statMoveCallouts.push({
+          uuid: mon.uuid,
+          name: mon.name,
+          img: mon.img,
+          missingCategory: "Physical",
+          missingIcon: "/systems/ptu/static/images/svg/types/physical_bkg.svg",
+          detail: `Atk ${atk} > Sp. Atk ${spatk}, no Physical moves`
+        });
+      } else if (spatk > atk && !hasSpecial) {
+        statMoveCallouts.push({
+          uuid: mon.uuid,
+          name: mon.name,
+          img: mon.img,
+          missingCategory: "Special",
+          missingIcon: "/systems/ptu/static/images/svg/types/special_bkg.svg",
+          detail: `Sp. Atk ${spatk} > Atk ${atk}, no Special moves`
+        });
+      }
+    }
+
+    const hasIssues = Boolean(
+      defensiveGaps.length ||
+      offensiveGaps.length ||
+      attackSkew ||
+      defenseSkew ||
+      statMoveCallouts.length
+    );
+
+    return {
+      defensiveGaps,
+      offensiveGaps,
+      attackSkew,
+      defenseSkew,
+      statMoveCallouts,
+      hasIssues
+    };
   }
 
   _prepare(actor, strict = true) {
@@ -280,7 +446,7 @@ class PTUPartySheet extends FormApplication {
       event.currentTarget.classList.remove("dragover");
     });
 
-    html.find(".party-item[data-actor-uuid]").on('dblclick', async (event) => {
+    html.find(".party-item[data-actor-uuid], .breakdown-callout[data-actor-uuid]").on('dblclick', async (event) => {
       event.preventDefault();
       const actor = await fromUuid(event.currentTarget.dataset.actorUuid);
       actor?.sheet?.render(true);

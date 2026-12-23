@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user may hold a Herbal item within their cloak. This is in addition to any held items being held normally. This Herbal item may be consumed by the user as normal when appropriate, and does not count towards the Snack Food limit for the user. This Herbal Item cannot be removed, stolen, consumed, or destroyed by any external forces.",
+    "effect": "The user may hold a @CompSearch[Items keywords=Herbal]{Herbal} item within their cloak. This is in addition to any held items being held normally. This Herbal item may be consumed by the user as normal when appropriate, and does not count towards the Snack Food limit for the user. This Herbal Item cannot be removed, stolen, consumed, or destroyed by any external forces.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -12,13 +12,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.383Z",
+        "datetime": "2026-12-23T09:13:30.069Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -56,24 +56,31 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "_id": "KzQd4x18FS1IU514",
   "effects": [],
-  "folder": null,
   "sort": 19300000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692968394056,
-    "modifiedTime": 1797210808548,
+    "createdTime": 1798017210116,
+    "modifiedTime": 1798017210116,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

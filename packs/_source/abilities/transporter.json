@@ -4,21 +4,28 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger - You Teleport\nConnection - Teleport. You activate Teleporter as if your Teleporter value were three times its normal value; or you may take one willing adjacent Pokémon or Trainer along with you as you teleport so long as you are touching them when you activate Transporter. You may expend two uses of Transporter at once to choose both effects.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.RJi8fqc4Kx3yZnVJ]{Teleport}\nTrigger: You Teleport\nEffect: You activate Teleporter as if your Teleporter value were three times its normal value; or you may take one willing adjacent Pokémon or Trainer along with you as you teleport so long as you are touching them when you activate Transporter. You may expend two uses of Transporter at once to choose both effects.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.RJi8fqc4Kx3yZnVJ"
+      }
+    ],
     "enabled": true,
     "slug": "transporter",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.385Z",
+        "datetime": "2026-12-23T09:13:30.069Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -27,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "daily",
       "max": 3,
@@ -56,24 +65,80 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "_id": "OFj1GbCra6Otp6rj",
   "effects": [],
-  "folder": null,
   "sort": 22100000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692968394056,
-    "modifiedTime": 1797210808551,
+    "createdTime": 1798017210117,
+    "modifiedTime": 1798017210117,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

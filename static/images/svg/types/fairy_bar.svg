@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#5d4e5d" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#ec8fe6" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <path fill-rule="evenodd" d="M50.0,5.0 L61.9,21.4 L81.8,18.2 L78.6,38.1 L95.0,50.0 L78.6,61.9 L81.8,81.8 L61.9,78.6 L50.0,95.0 L38.1,78.6 L18.2,81.8 L21.4,61.9 L5.0,50.0 L21.4,38.1 L18.2,18.2 L38.1,21.4 Z M50,27 L57,43 L73,50 L57,57 L50,73 L43,57 L27,50 L43,43 Z" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">FAIRY</text>
+</svg>

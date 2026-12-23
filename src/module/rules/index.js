@@ -5,10 +5,8 @@ import { GrantItemRuleElement } from "./rule-element/grant-item/rule-element.js"
 import { RollOptionRuleElement } from "./rule-element/roll-option.js";
 import { ChoiceSetRuleElement } from "./rule-element/choice-set/rule-element.js";
 import { FlatModifierRuleElement } from "./rule-element/flat-modifier.js";
-import { TokenImageRuleElement } from "./rule-element/token-image.js";
+import { TokenAlterationRuleElement } from "./rule-element/token-alteration.js";
 import { TemporarySpeciesRuleElement } from "./rule-element/temp-species.js";
-import { TokenNameRuleElement } from "./rule-element/token-name.js";
-import { TokenLightRuleElement } from "./rule-element/token-light.js";
 import { TypeOverwriteRuleElement } from "./rule-element/type-overwrite.js";
 import { TempHPRuleElement } from "./rule-element/temp-hp.js";
 import { EffectivenessRuleElement } from "./rule-element/effectiveness.js";
@@ -26,9 +24,7 @@ class RuleElements {
     "RollOption": RollOptionRuleElement,
     "ChoiceSet": ChoiceSetRuleElement,
     "FlatModifier": FlatModifierRuleElement,
-    "TokenImage": TokenImageRuleElement,
-    "TokenName": TokenNameRuleElement,
-    "TokenLight": TokenLightRuleElement,
+    "TokenAlteration": TokenAlterationRuleElement,
     "TemporarySpecies": TemporarySpeciesRuleElement,
     "TypeOverwrite": TypeOverwriteRuleElement,
     "TempHP": TempHPRuleElement,

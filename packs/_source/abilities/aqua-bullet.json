@@ -4,21 +4,34 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Aqua Jet/Flip Turn. The user may use Water-Type Moves as a Full Action to gain Sky 10 and shift in a straight line before attempting to use their Move. When shifting this way, the user does not provoke attacks of opportunity.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.Htb3LXoNd24yFNEG]{Aqua Jet} & @UUID[Compendium.ptu.moves.Item.Hu61b2V3edzwrS1L]{Flip Turn}\nEffect: The user may use Water-Type Moves as a Full Action to gain Sky 10 and shift in a straight line before attempting to use their Move. When shifting this way, the user does not provoke @UUID[Compendium.ptu.moves.Item.lhaZXnE2PfttWp41]{Attacks of Opportunity}.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.Htb3LXoNd24yFNEG"
+      },
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.Hu61b2V3edzwrS1L"
+      }
+    ],
     "enabled": true,
     "slug": "aqua-bullet",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.377Z",
+        "datetime": "2026-12-23T09:13:32.116Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -27,7 +40,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -56,28 +71,31 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "_id": "zKMZu1mXxkBQA3Af",
   "effects": [],
-  "folder": null,
   "sort": 54000000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692968394056,
-    "modifiedTime": 1797210810501,
+    "createdTime": 1798017212214,
+    "modifiedTime": 1798017212214,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

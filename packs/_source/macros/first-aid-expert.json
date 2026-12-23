@@ -14,10 +14,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.3.v12-beta.1",
-    "coreVersion": "13.351",
-    "createdTime": 1680360335133,
-    "modifiedTime": 1732480934453,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1798017206069,
+    "modifiedTime": 1798017206069,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
@@ -27,9 +27,5 @@
   "ownership": {
     "default": 0
   },
-  "system": {
-    "slug": "first-aid-expert",
-    "contentSet": "",
-    "replacesSlug": ""
-  }
+  "approver": null
 }

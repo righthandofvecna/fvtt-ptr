@@ -2,7 +2,7 @@
   "name": "Portable Grower",
   "system": {
     "origin": "",
-    "effect": "Portable Growers can be used by those with @UUID[Compendium.ptu.edges.Item.DxmWdTGKbBORgNLD]{Green Thumb} to grow berries and herbs. Portable Growers protect the plants within them from external weather, and never need to be fertilized. Each Grower holds one plant.\n",
+    "effect": "Portable Growers can be used by those with @UUID[Compendium.ptu.edges.Item.DxmWdTGKbBORgNLD]{Green Thumb} to grow berries and herbs. Portable Growers protect the plants within them from external weather, and never need to be fertilized. Each Grower holds one plant.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -10,13 +10,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.017Z",
+        "datetime": "2026-12-23T09:13:30.739Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -54,15 +54,59 @@
       "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
-    "category": "",
-    "cost": "2000",
-    "consumable": "0",
+    "quantity": 1,
+    "category": "Misc",
+    "cost": 2000,
+    "consumable": 0,
     "subtype": "",
     "container": false,
     "automation": [],
     "name": "Portable Grower",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    },
+    "modifier": 0
   },
   "type": "item",
   "img": "systems/ptu/static/images/item_icons/portable grower.webp",
@@ -79,10 +123,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1683368819367,
-    "modifiedTime": 1797210809195,
+    "createdTime": 1798017210973,
+    "modifiedTime": 1798017210973,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect width="100" height="100" fill="#5A637B" />
+  <g fill="#ffffff" transform="translate(7 7) scale(0.86)">
+  <ellipse cx="50" cy="50" rx="42" ry="27" fill="none" stroke="#ffffff" stroke-width="6.5" /><ellipse cx="50" cy="50" rx="16" ry="10" fill="none" stroke="#ffffff" stroke-width="6" />
+  </g>
+</svg>

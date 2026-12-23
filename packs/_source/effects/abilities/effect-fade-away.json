@@ -1,0 +1,81 @@
+{
+  "folder": "HTNFGIxy9zsCONjI",
+  "name": "Effect: Fade Away",
+  "type": "effect",
+  "_id": "vnIRClhKiIlu7b4t",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>You are invisible until the beginning of your next turn, and may immediately Shift. While invisible, you gain a +4 to Evasion and may not perform Attacks.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "allowDuplicate": false,
+        "uuid": "Actor.o7pouqJnkpRWfAb0.Item.jznqzsfvPQiSgvwR",
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-23T09:13:33.281Z",
+        "version": {
+          "schema": null,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-start"
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017213442,
+    "modifiedTime": 1798017213442,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

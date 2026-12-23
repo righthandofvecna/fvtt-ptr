@@ -17,20 +17,19 @@
       "_id": "jah4XUcbHDUt6pfu",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207174,
+        "modifiedTime": 1798017207174,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Energy Root",
       "documentUuid": "Compendium.ptu.items.Item.7rq6umzCl1cTm5ny",
-      "description": "",
-      "_key": "!tables.results!hKHeP9ynrhTGSY21.jah4XUcbHDUt6pfu"
+      "description": ""
     },
     {
       "type": "document",
@@ -44,20 +43,19 @@
       "_id": "3cklVvWXWTJZE4r9",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Revival Herb",
       "documentUuid": "Compendium.ptu.items.Item.Qr4cNnGJVou1A9yQ",
-      "description": "",
-      "_key": "!tables.results!hKHeP9ynrhTGSY21.3cklVvWXWTJZE4r9"
+      "description": ""
     },
     {
       "type": "document",
@@ -71,20 +69,19 @@
       "_id": "DQObTjMeaoC3mBLq",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Mental Herb",
       "documentUuid": "Compendium.ptu.items.Item.cV0b4kZaHh5OuGC8",
-      "description": "",
-      "_key": "!tables.results!hKHeP9ynrhTGSY21.DQObTjMeaoC3mBLq"
+      "description": ""
     },
     {
       "type": "document",
@@ -98,20 +95,19 @@
       "_id": "w8d29Lo3Rlsn4EoO",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Power Herb",
       "documentUuid": "Compendium.ptu.items.Item.5IJIFPkP9KOMGQvx",
-      "description": "",
-      "_key": "!tables.results!hKHeP9ynrhTGSY21.w8d29Lo3Rlsn4EoO"
+      "description": ""
     },
     {
       "type": "document",
@@ -125,20 +121,19 @@
       "_id": "KvcTxQ3N4k7HU1wI",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "White Herb",
       "documentUuid": "Compendium.ptu.items.Item.nk3lnYxEsX1KqeAU",
-      "description": "",
-      "_key": "!tables.results!hKHeP9ynrhTGSY21.KvcTxQ3N4k7HU1wI"
+      "description": ""
     },
     {
       "type": "document",
@@ -152,20 +147,19 @@
       "_id": "ufoPmlKgNnv4DoJa",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Tiny Mushroom",
       "documentUuid": "Compendium.ptu.items.Item.w5F8OjCc7rGRSlXz",
-      "description": "",
-      "_key": "!tables.results!hKHeP9ynrhTGSY21.ufoPmlKgNnv4DoJa"
+      "description": ""
     },
     {
       "type": "document",
@@ -179,20 +173,19 @@
       "_id": "wNr9Jq8oIWP1iium",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Big Mushroom",
       "documentUuid": "Compendium.ptu.items.Item.qjXGxkVxalQcIpuD",
-      "description": "",
-      "_key": "!tables.results!hKHeP9ynrhTGSY21.wNr9Jq8oIWP1iium"
+      "description": ""
     },
     {
       "type": "document",
@@ -206,20 +199,19 @@
       "_id": "tS3U9U52XywNhQ4R",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Balm Mushroom",
       "documentUuid": "Compendium.ptu.items.Item.zwuNF6cJs843IqJj",
-      "description": "",
-      "_key": "!tables.results!hKHeP9ynrhTGSY21.tS3U9U52XywNhQ4R"
+      "description": ""
     }
   ],
   "replacement": true,
@@ -231,10 +223,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
-    "createdTime": 1697731485250,
-    "modifiedTime": 1710778630481,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1798017207174,
+    "modifiedTime": 1798017207174,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

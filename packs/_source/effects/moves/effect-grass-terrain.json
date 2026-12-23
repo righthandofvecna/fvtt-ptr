@@ -2,18 +2,31 @@
   "folder": "cCM0awlDiATvW03q",
   "name": "Effect: Grass Terrain",
   "type": "effect",
-  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "img": "systems/ptu/static/css/images/icons/effect_weather_icon.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "<p>While Grassy, all Pokémon and Trainers standing on the ground recover 1/10th of their maximum Hit Points at the start of every turn, and Grass-Type attacks performed by grounded Pokémon and Trainers gain a +10 bonus to Damage Rolls.</p>",
     "snippet": "",
     "rules": [
       {
         "key": "FlatModifier",
-        "predicate": [],
+        "predicate": {
+          "not": "self:location:sky"
+        },
         "hideIfDisabled": false,
         "selectors": "grass-damage",
         "value": 10
+      },
+      {
+        "key": "InstantChange",
+        "trigger": "onTurnStart",
+        "mode": "add",
+        "path": "system.health.value",
+        "value": "ceil({{actor|system.health.maximum}}/10)",
+        "priority": "",
+        "predicate": {
+          "not": "self:location:sky"
+        }
       }
     ],
     "enabled": true,
@@ -21,13 +34,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.401Z",
+        "datetime": "2026-12-23T09:13:31.915Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -36,7 +49,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Terrain"
+    ],
     "level": {
       "value": 1
     },
@@ -59,15 +74,17 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1711907830950,
-    "modifiedTime": 1797210810535,
+    "createdTime": 1798017212139,
+    "modifiedTime": 1798017212139,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

@@ -142,8 +142,8 @@ export class TokenPanel extends Application {
         })(),
         typeClass: move.system.type ? `type-${move.system.type.toLowerCase()}` : "",
       };
-      if (move.system.category) data.category = `/systems/ptu/static/css/images/types2/${move.system.category}IC_Icon.png`;
-      if (move.system.type) data.type = { icon: `/systems/ptu/static/css/images/types2/${move.system.type}IC_Icon.png`, name: move.system.type };
+      if (move.system.category) data.category = `/systems/ptu/static/images/svg/types/${move.system.category.toLowerCase()}_bkg.svg`;
+      if (move.system.type) data.type = { icon: CONFIG.PTU.data.typeEffectiveness[move.system.type]?.images.icon ?? CONFIG.PTU.data.typeEffectiveness["Untyped"].images.icon, name: move.system.type };
       data.actionCostIcons = buildActionCostIcons(move.system.actionCost ?? null);
       if (move.system.isStruggle) struggles.push(data);
       else if (move.system.keywords?.includes("Maneuver")) maneuvers.push(data);

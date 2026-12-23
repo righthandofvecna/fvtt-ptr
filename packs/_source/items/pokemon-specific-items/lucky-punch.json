@@ -26,13 +26,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.784Z",
+        "datetime": "2026-12-23T09:13:33.315Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -70,12 +70,14 @@
       "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
-    "category": "",
-    "cost": "2500",
+    "quantity": 1,
+    "category": "Pokemon Items",
+    "cost": 2500,
     "consumable": 0,
     "subtype": "",
-    "container": false
+    "container": false,
+    "activities": {},
+    "modifier": 0
   },
   "effects": [],
   "sort": 0,
@@ -92,9 +94,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1793131625505,
-    "modifiedTime": 1797210810922,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017213521,
+    "modifiedTime": 1798017213521,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

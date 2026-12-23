@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Granted by @UUID[Compendium.ptu.feats.Item.0OU4Rxiew8jWfPvq].\nGrants the @UUID[Compendium.ptu.abilities.Item.UiXw0PSczAe8X9BF]{Effect Spore} Ability and gives all Druid Features the <b>[+Attack]</b> Stat Tag.",
+    "effect": "Granted by @UUID[Compendium.ptu.feats.Item.0OU4Rxiew8jWfPvq].\nGrants the @UUID[Compendium.ptu.abilities.Item.bpK8mB9HhdS1vybW]{Life Force} Ability and gives all Druid Features the <b>[+Attack]</b> Stat Tag.",
     "snippet": "",
     "rules": [
       {
@@ -21,7 +21,7 @@
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "Compendium.ptu.abilities.Item.UiXw0PSczAe8X9BF"
+        "uuid": "Compendium.ptu.abilities.Item.bpK8mB9HhdS1vybW"
       }
     ],
     "enabled": true,
@@ -29,13 +29,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.821Z",
+        "datetime": "2026-12-23T09:13:29.277Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -72,7 +72,8 @@
       "bind": false,
       "type": "use"
     },
-    "leagueLegal": false
+    "leagueLegal": false,
+    "activities": {}
   },
   "effects": [],
   "flags": {
@@ -82,13 +83,12 @@
       "devNote": ""
     }
   },
-  "folder": null,
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210781669,
-    "modifiedTime": 1797210807922,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017209407,
+    "modifiedTime": 1798017209407,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
@@ -96,5 +96,6 @@
   "sort": 0,
   "ownership": {
     "default": 0
-  }
+  },
+  "folder": null
 }

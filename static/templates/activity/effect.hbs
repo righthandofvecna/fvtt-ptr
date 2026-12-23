@@ -1,0 +1,81 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="sheet" data-tab="effect">
+  <div class="ptu-form-grid">
+    {{#if hasAttackFields}}
+      <fieldset>
+        <legend>{{localize "PTU.Activity.AttackSettings"}}</legend>
+        <p class="hint">{{localize "PTU.Activity.InheritHint"}}</p>
+        <div class="form-group">
+          <label>{{localize "ITEM.Type"}}</label>
+          <select name="attack.type" {{#unless editable}}disabled{{/unless}}>
+            <option value="">{{localize "PTU.Activity.Inherit"}} ({{activity.effectiveType}})</option>
+            {{#each moveTypes}}
+              <option value="{{this}}" {{#if (eq ../source.attack.type this)}}selected{{/if}}>{{this}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ITEM.Category"}}</label>
+          <select name="attack.category" {{#unless editable}}disabled{{/unless}}>
+            <option value="">{{localize "PTU.Activity.Inherit"}} ({{activity.effectiveCategory}})</option>
+            {{selectOptions config.moves.categories selected=source.attack.category localize=true}}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ITEM.AC"}}</label>
+          <input type="text" name="attack.ac" value="{{source.attack.ac}}" placeholder="{{#if isMove}}{{item.system.ac}}{{else}}2{{/if}}" {{#unless editable}}disabled{{/unless}} />
+        </div>
+      </fieldset>
+    {{/if}}
+
+    {{#if isAttack}}
+      <fieldset>
+        <legend>{{localize "PTU.Activity.DamageSettings"}}</legend>
+        <div class="form-group">
+          <label>{{localize "ITEM.DamageBase"}}</label>
+          <input type="text" name="damage.base" value="{{source.damage.base}}" placeholder="{{#if isMove}}{{item.system.damageBase}}{{/if}}" {{#unless editable}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "ITEM.DamageBonus"}}</label>
+          <input type="number" name="damage.bonus" value="{{source.damage.bonus}}" placeholder="{{#if isMove}}{{item.system.damageBonus}}{{else}}0{{/if}}" {{#unless editable}}disabled{{/unless}} />
+        </div>
+      </fieldset>
+    {{/if}}
+
+    {{#if isCapture}}
+      <fieldset>
+        <legend>{{localize "PTU.Activity.CaptureSettings"}}</legend>
+        <div class="form-group">
+          <label>{{localize "ITEM.AC"}}</label>
+          <input type="number" name="capture.ac" value="{{source.capture.ac}}" placeholder="4" {{#unless editable}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "ITEM.Modifier"}}</label>
+          <input type="number" name="capture.modifier" value="{{source.capture.modifier}}" placeholder="{{item.system.modifier}}" {{#unless editable}}disabled{{/unless}} />
+        </div>
+      </fieldset>
+    {{/if}}
+
+    {{#if isContest}}
+      <fieldset>
+        <legend>{{localize "PTU.Activity.ContestSettings"}}</legend>
+        <div class="form-group">
+          <label>{{localize "ITEM.Type"}}</label>
+          <select name="contestType" {{#unless editable}}disabled{{/unless}}>
+            <option value="">{{localize "PTU.Activity.Inherit"}} ({{activity.effectiveContestType}})</option>
+            {{#each contestTypes}}
+              <option value="{{this}}" {{#if (eq ../source.contestType this)}}selected{{/if}}>{{this}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ITEM.Dice"}}</label>
+          <input type="number" name="dice" value="{{source.dice}}" placeholder="{{item.system.dice}}" {{#unless editable}}disabled{{/unless}} />
+        </div>
+      </fieldset>
+    {{/if}}
+
+    {{#unless (or hasAttackFields isCapture isContest)}}
+      <p class="hint">{{localize "PTU.Activity.UtilityHint"}}</p>
+    {{/unless}}
+  </div>
+</section>

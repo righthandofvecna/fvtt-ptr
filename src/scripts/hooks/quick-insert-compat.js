@@ -1,4 +1,40 @@
-import { getActiveContentSetKeys, buildHiddenSlugs, isHiddenByContentSet } from "../../util/content-sets.js";
+import {
+  getActiveContentSetKeys,
+  buildHiddenSlugs,
+  isHiddenByContentSet,
+  getContentSetShortSuffix,
+  appendContentSetSuffix,
+} from "../../util/content-sets.js";
+
+function syncQuickInsertItemSuffix(item) {
+  if (!item || item.parent || game.settings.get("ptu", "contentSetsEnabled")) return;
+  const quickInsert = globalThis.QuickInsert;
+  if (!game.modules.get("quick-insert")?.active || !quickInsert) return;
+  if (!getContentSetShortSuffix(item.system?.contentSet)) return;
+
+  const packId = item.pack || undefined;
+  const match = quickInsert.search(item.name, null, Number.MAX_SAFE_INTEGER).find(
+    r => r.item.uuid === item.uuid || (r.item.id === item.id && r.item.package === packId)
+  );
+  if (match) {
+    match.item.name = appendContentSetSuffix(match.item.name, item.system.contentSet);
+  }
+}
+
+async function syncQuickInsertPackSuffixes(pack) {
+  if (!pack || pack.documentName !== "Item" || game.settings.get("ptu", "contentSetsEnabled")) return;
+  const quickInsert = globalThis.QuickInsert;
+  if (!game.modules.get("quick-insert")?.active || !quickInsert) return;
+
+  await pack.getIndex({ fields: ["system.contentSet"] });
+  const results = quickInsert.search("", null, Number.MAX_SAFE_INTEGER)
+    .filter(r => r.item.package === pack.collection);
+
+  for (const result of results) {
+    const contentSet = pack.index.get(result.item.id)?.system?.contentSet;
+    result.item.name = appendContentSetSuffix(result.item.name, contentSet);
+  }
+}
 
 export const QuickInsertCompat = {
   listen() {
@@ -44,13 +80,32 @@ export const QuickInsertCompat = {
         // When not filtering, inject short labels so duplicate content-set versions are distinguishable
         for (const result of ptuResults) {
           const sys = game.packs.get(result.item.package)?.index.get(result.item.id)?.system ?? {};
-          const shortKey = sys.contentSet && CONFIG.PTU.contentSets[sys.contentSet]?.short;
-          if (shortKey) {
-            result.item.name = `${result.item.name} ${game.i18n.localize(shortKey)}`;
+          result.item.name = appendContentSetSuffix(result.item.name, sys.contentSet);
+        }
+        for (const result of allResults) {
+          if (!result.item.uuid?.startsWith("Item.")) continue;
+          const worldItem = game.items.get(result.item.id);
+          if (worldItem) {
+            result.item.name = appendContentSetSuffix(result.item.name, worldItem.system?.contentSet);
           }
         }
       }
     });
+
+    // Defer so Quick Insert finishes its own update/replace pass before re-applying the suffix
+    const scheduleSync = (item) => {
+      setTimeout(() => syncQuickInsertItemSuffix(item), 0);
+      setTimeout(() => syncQuickInsertItemSuffix(item), 250);
+    };
+    Hooks.on("updateItem", scheduleSync);
+    Hooks.on("createItem", scheduleSync);
+    Hooks.on("updateCompendium", (pack) => {
+      if (pack?.documentName !== "Item" || !pack.collection?.startsWith("ptu.")) return;
+      setTimeout(() => syncQuickInsertPackSuffixes(pack), 0);
+      setTimeout(() => syncQuickInsertPackSuffixes(pack), 250);
+    });
+    Hooks.on("renderPTUItemSheetV2", (app) => scheduleSync(app.document));
+    Hooks.on("renderPTUItemSheet", (app) => scheduleSync(app.document));
   }
 };
 

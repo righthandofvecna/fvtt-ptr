@@ -36,6 +36,85 @@
                     {{/unless}}
                 </div>
             </div>
+            {{#if (and (is name "party") @root.partyBreakdown)}}
+                <section class="party-breakdown mb-2">
+                    <h3>Party Breakdown</h3>
+                    {{#if @root.partyBreakdown.hasIssues}}
+                        <div class="breakdown-body">
+                            {{#if (or @root.partyBreakdown.attackSkew @root.partyBreakdown.defenseSkew)}}
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label">Team Skew</span>
+                                    <div class="breakdown-chips">
+                                        {{#if @root.partyBreakdown.attackSkew}}
+                                            <span class="breakdown-pill skew {{@root.partyBreakdown.attackSkew.kind}}" title="{{@root.partyBreakdown.attackSkew.detail}}">
+                                                <img src="{{@root.partyBreakdown.attackSkew.icon}}" alt="" />
+                                                {{@root.partyBreakdown.attackSkew.label}}
+                                            </span>
+                                        {{/if}}
+                                        {{#if @root.partyBreakdown.defenseSkew}}
+                                            <span class="breakdown-pill skew {{@root.partyBreakdown.defenseSkew.kind}}" title="{{@root.partyBreakdown.defenseSkew.detail}}">
+                                                <img src="{{@root.partyBreakdown.defenseSkew.icon}}" alt="" />
+                                                {{@root.partyBreakdown.defenseSkew.label}}
+                                            </span>
+                                        {{/if}}
+                                    </div>
+                                </div>
+                            {{/if}}
+                            {{#if @root.partyBreakdown.defensiveGaps.length}}
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label">No Resistances</span>
+                                    <div class="breakdown-chips">
+                                        {{#each @root.partyBreakdown.defensiveGaps as |type|}}
+                                            <span class="type-pill type-{{type.slug}}{{#if type.allWeak}} all-weak{{/if}}" title="{{type.tooltip}}">
+                                                <img src="{{type.icon}}" alt="{{type.name}}" />
+                                                {{type.name}}
+                                                {{#if type.weakCount}}
+                                                    <span class="pill-count">{{type.weakCount}}w</span>
+                                                {{/if}}
+                                            </span>
+                                        {{/each}}
+                                    </div>
+                                </div>
+                            {{/if}}
+                            {{#if @root.partyBreakdown.offensiveGaps.length}}
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label">No SE Coverage</span>
+                                    <div class="breakdown-chips">
+                                        {{#each @root.partyBreakdown.offensiveGaps as |type|}}
+                                            <span class="type-pill type-{{type.slug}}" title="{{type.tooltip}}">
+                                                <img src="{{type.icon}}" alt="{{type.name}}" />
+                                                {{type.name}}
+                                            </span>
+                                        {{/each}}
+                                    </div>
+                                </div>
+                            {{/if}}
+                            {{#if @root.partyBreakdown.statMoveCallouts.length}}
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label">Missing Primary Moves</span>
+                                    <div class="breakdown-chips">
+                                        {{#each @root.partyBreakdown.statMoveCallouts as |callout|}}
+                                            <div class="breakdown-callout" data-actor-uuid="{{callout.uuid}}" title="{{callout.detail}}">
+                                                <img class="callout-mon" src="{{callout.img}}" alt="{{callout.name}}" />
+                                                <span class="callout-name">{{callout.name}}</span>
+                                                <span class="callout-missing">
+                                                    <img src="{{callout.missingIcon}}" alt="" />
+                                                    No {{callout.missingCategory}}
+                                                </span>
+                                            </div>
+                                        {{/each}}
+                                    </div>
+                                </div>
+                            {{/if}}
+                        </div>
+                    {{else}}
+                        <div class="breakdown-body breakdown-clear">
+                            <i class="fas fa-check-circle"></i>
+                            No defensive, coverage, or role gaps detected.
+                        </div>
+                    {{/if}}
+                </section>
+            {{/if}}
         {{/each}}
     </div>
 </form>

@@ -1,7 +1,18 @@
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { formatValue } from "../description.js";
 import { RuleElementPTU } from "./base.js";
 
 export class ActionPointsRuleElement extends RuleElementPTU {
+  /** @override */
+  static async description(source) {
+    const parts = [];
+    const drained = formatValue(source.drainedValue);
+    const bound = formatValue(source.boundValue);
+    if (drained && Number(drained) !== 0) parts.push(`Drain ${drained}`);
+    if (bound && Number(bound) !== 0) parts.push(`Bind ${bound}`);
+    return parts.length ? `${parts.join(", ")} AP` : (source?.label ?? "");
+  }
+
   /** @override */
   static defineSchema() {
     return {

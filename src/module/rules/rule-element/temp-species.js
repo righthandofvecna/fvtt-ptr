@@ -1,9 +1,16 @@
+import { resolveUuidName } from "../description.js";
 import { RuleElementPTU } from "./base.js";
 
 /** Cache of asynchronously resolved compendium species documents keyed by UUID. */
 const _speciesUuidCache = new Map();
 
 export class TemporarySpeciesRuleElement extends RuleElementPTU {
+  /** @override */
+  static async description(source) {
+    if (source.species?.name) return source.species.name;
+    return (await resolveUuidName(source.uuid)) || (source?.label ?? "");
+  }
+
   /** @override */
   static defineSchema() {
     const { fields } = foundry.data;

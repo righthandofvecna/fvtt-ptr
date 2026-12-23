@@ -14,20 +14,19 @@
       "_id": "wYcaYJsIYgCyAvJx",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Pidgey",
       "documentUuid": "Compendium.ptu.species.Item.ahFk22OKDM9EkDF0",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.wYcaYJsIYgCyAvJx"
+      "description": ""
     },
     {
       "type": "document",
@@ -41,20 +40,19 @@
       "_id": "HP4AUZ40UDnfivAF",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Rattata-Alolan",
       "documentUuid": "Compendium.ptu.species.Item.5SvLS8wGXfM92agn",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.HP4AUZ40UDnfivAF"
+      "description": ""
     },
     {
       "type": "document",
@@ -68,20 +66,19 @@
       "_id": "8oPMCTvJJ1iZzsoz",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Raticate",
       "documentUuid": "Compendium.ptu.species.Item.o3jbb8VnWdJeffa8",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.8oPMCTvJJ1iZzsoz"
+      "description": ""
     },
     {
       "type": "document",
@@ -95,20 +92,19 @@
       "_id": "i98GbHvD7zjLmBC6",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Meowth",
       "documentUuid": "Compendium.ptu.species.Item.8VwNfzJbwmlWp5f0",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.i98GbHvD7zjLmBC6"
+      "description": ""
     },
     {
       "type": "document",
@@ -122,20 +118,19 @@
       "_id": "R2AGy2okmBkwGWNh",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Persian-Alolan",
       "documentUuid": "Compendium.ptu.species.Item.EJqz8EZbabLMvdtu",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.R2AGy2okmBkwGWNh"
+      "description": ""
     },
     {
       "type": "document",
@@ -149,20 +144,19 @@
       "_id": "6eej4GhrrEupTcxc",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Abra",
       "documentUuid": "Compendium.ptu.species.Item.kICphW9jGrSVZqya",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.6eej4GhrrEupTcxc"
+      "description": ""
     },
     {
       "type": "document",
@@ -176,20 +170,19 @@
       "_id": "1LDmbg88g8Qma3RS",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Kadabra",
       "documentUuid": "Compendium.ptu.species.Item.26yAzT2esdIilE8Y",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.1LDmbg88g8Qma3RS"
+      "description": ""
     },
     {
       "type": "document",
@@ -203,20 +196,19 @@
       "_id": "dV4Kq2oEw1sceh0g",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Alakazam",
       "documentUuid": "Compendium.ptu.species.Item.ugEfWwfcuRqGZIW0",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.dV4Kq2oEw1sceh0g"
+      "description": ""
     },
     {
       "type": "document",
@@ -230,20 +222,19 @@
       "_id": "vfuWddmJAw1xF2NZ",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Grimer",
       "documentUuid": "Compendium.ptu.species.Item.ZYHSslDUL8XpLo9s",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.vfuWddmJAw1xF2NZ"
+      "description": ""
     },
     {
       "type": "document",
@@ -257,20 +248,19 @@
       "_id": "rkksHEYtOziFikaj",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Muk",
       "documentUuid": "Compendium.ptu.species.Item.6RU9LEISRDloOtwl",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.rkksHEYtOziFikaj"
+      "description": ""
     },
     {
       "type": "document",
@@ -284,20 +274,19 @@
       "_id": "aySDiphqJe539Ofo",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gastly",
       "documentUuid": "Compendium.ptu.species.Item.eE7KbLWP5hL4dZrO",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.aySDiphqJe539Ofo"
+      "description": ""
     },
     {
       "type": "document",
@@ -311,20 +300,19 @@
       "_id": "fUM6d8L9erV8wYmj",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Haunter",
       "documentUuid": "Compendium.ptu.species.Item.pd1UPTfiwwhLnGEg",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.fUM6d8L9erV8wYmj"
+      "description": ""
     },
     {
       "type": "document",
@@ -338,20 +326,19 @@
       "_id": "Ept2zZwCGZsHbRWY",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gengar",
       "documentUuid": "Compendium.ptu.species.Item.z2tr8yRLv3ICUZKY",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Ept2zZwCGZsHbRWY"
+      "description": ""
     },
     {
       "type": "document",
@@ -365,20 +352,19 @@
       "_id": "OJfS1U5b9xulVSxG",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Hitmonlee",
       "documentUuid": "Compendium.ptu.species.Item.1LlTsQbjBBmhPWUB",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.OJfS1U5b9xulVSxG"
+      "description": ""
     },
     {
       "type": "document",
@@ -392,20 +378,19 @@
       "_id": "GsZ65b6qTigGs9Uy",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Hitmonchan",
       "documentUuid": "Compendium.ptu.species.Item.GYhMr0l31Fp3Igli",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.GsZ65b6qTigGs9Uy"
+      "description": ""
     },
     {
       "type": "document",
@@ -419,20 +404,19 @@
       "_id": "KXg6vzdONCaBremM",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Koffing",
       "documentUuid": "Compendium.ptu.species.Item.PvCR3F4My1rUMYDU",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.KXg6vzdONCaBremM"
+      "description": ""
     },
     {
       "type": "document",
@@ -446,20 +430,19 @@
       "_id": "z3XcRdkcYTEU16qv",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Weezing-Galarian",
       "documentUuid": "Compendium.ptu.species.Item.0DnVp6TazfQRxtfY",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.z3XcRdkcYTEU16qv"
+      "description": ""
     },
     {
       "type": "document",
@@ -473,20 +456,19 @@
       "_id": "JnZDdW01QSmgCzEW",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Chansey",
       "documentUuid": "Compendium.ptu.species.Item.qNog75LT1xY8Ln3S",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.JnZDdW01QSmgCzEW"
+      "description": ""
     },
     {
       "type": "document",
@@ -500,20 +482,19 @@
       "_id": "5XfmThHglndoCko0",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Mr.-Mime-Galarian",
       "documentUuid": "Compendium.ptu.species.Item.QO26nVznJW7B7Ern",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.5XfmThHglndoCko0"
+      "description": ""
     },
     {
       "type": "document",
@@ -527,20 +508,19 @@
       "_id": "ZZ15tztb0XnQFuCT",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Ditto",
       "documentUuid": "Compendium.ptu.species.Item.sGdk6ffNWhTk2oRd",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.ZZ15tztb0XnQFuCT"
+      "description": ""
     },
     {
       "type": "document",
@@ -554,20 +534,19 @@
       "_id": "Ef2GaMdxZBCLQ0JR",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Eevee",
       "documentUuid": "Compendium.ptu.species.Item.u0vJNmW9NyFphsjE",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Ef2GaMdxZBCLQ0JR"
+      "description": ""
     },
     {
       "type": "document",
@@ -581,20 +560,19 @@
       "_id": "BJLwDA8FW6MJZYjj",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207472,
+        "modifiedTime": 1798017207472,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Porygon",
       "documentUuid": "Compendium.ptu.species.Item.BqqcextiYnO5Qb6n",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.BJLwDA8FW6MJZYjj"
+      "description": ""
     },
     {
       "type": "document",
@@ -608,20 +586,19 @@
       "_id": "a1Tr0SH7gstkxrrg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Pichu",
       "documentUuid": "Compendium.ptu.species.Item.Jteq9o1fh9PVt7yH",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.a1Tr0SH7gstkxrrg"
+      "description": ""
     },
     {
       "type": "document",
@@ -635,20 +612,19 @@
       "_id": "cMbnL7DviAHxNJS0",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Espeon",
       "documentUuid": "Compendium.ptu.species.Item.HNRFraywvIajBBLm",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.cMbnL7DviAHxNJS0"
+      "description": ""
     },
     {
       "type": "document",
@@ -662,20 +638,19 @@
       "_id": "FnqdYTTMEDXjQiu4",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Umbreon",
       "documentUuid": "Compendium.ptu.species.Item.kYOZj5mN0qNPOX2F",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.FnqdYTTMEDXjQiu4"
+      "description": ""
     },
     {
       "type": "document",
@@ -689,20 +664,19 @@
       "_id": "exMpUUGutwCGlmt1",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Murkrow",
       "documentUuid": "Compendium.ptu.species.Item.lIxfEHFNYKiZe0Ow",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.exMpUUGutwCGlmt1"
+      "description": ""
     },
     {
       "type": "document",
@@ -716,20 +690,19 @@
       "_id": "tiu5nU9xnazGYudU",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Snubbull",
       "documentUuid": "Compendium.ptu.species.Item.EtKX4IYrYia7ZLuC",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.tiu5nU9xnazGYudU"
+      "description": ""
     },
     {
       "type": "document",
@@ -743,20 +716,19 @@
       "_id": "kMRJAcMQ62NHQpwx",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Granbull",
       "documentUuid": "Compendium.ptu.species.Item.4XAPfWJlofR3MR1D",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.kMRJAcMQ62NHQpwx"
+      "description": ""
     },
     {
       "type": "document",
@@ -770,20 +742,19 @@
       "_id": "JeWObQL4JWfpw5Mn",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Porygon2",
       "documentUuid": "Compendium.ptu.species.Item.8I1hSEapXz0VS5EY",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.JeWObQL4JWfpw5Mn"
+      "description": ""
     },
     {
       "type": "document",
@@ -797,20 +768,19 @@
       "_id": "qYMuTc9ME5eWom0y",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Smeargle",
       "documentUuid": "Compendium.ptu.species.Item.DmunR3NNS0rdFstq",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.qYMuTc9ME5eWom0y"
+      "description": ""
     },
     {
       "type": "document",
@@ -824,20 +794,19 @@
       "_id": "mQhwBGIDnbX92gxZ",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Tyrogue",
       "documentUuid": "Compendium.ptu.species.Item.hRHqju5msqZvwwip",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.mQhwBGIDnbX92gxZ"
+      "description": ""
     },
     {
       "type": "document",
@@ -851,20 +820,19 @@
       "_id": "26c0MSIGBep9KDF6",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Hitmontop",
       "documentUuid": "Compendium.ptu.species.Item.55I0OZPuWFiXovxw",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.26c0MSIGBep9KDF6"
+      "description": ""
     },
     {
       "type": "document",
@@ -878,20 +846,19 @@
       "_id": "VQABJ19S8KyFxwjT",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Blissey",
       "documentUuid": "Compendium.ptu.species.Item.L4FRV2B9QZDpTKL5",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.VQABJ19S8KyFxwjT"
+      "description": ""
     },
     {
       "type": "document",
@@ -905,20 +872,19 @@
       "_id": "I1FtmnDZdUTqqaEk",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Zigzagoon-Galarian",
       "documentUuid": "Compendium.ptu.species.Item.XBiGi89dKtkp2wZU",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.I1FtmnDZdUTqqaEk"
+      "description": ""
     },
     {
       "type": "document",
@@ -932,20 +898,19 @@
       "_id": "hZmGqkWHaXySWX3a",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Linoone",
       "documentUuid": "Compendium.ptu.species.Item.ExymNrsbDFattJjE",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.hZmGqkWHaXySWX3a"
+      "description": ""
     },
     {
       "type": "document",
@@ -959,20 +924,19 @@
       "_id": "IHN6CLqAPTelgFSP",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Ralts",
       "documentUuid": "Compendium.ptu.species.Item.hrwooVLlYNqpSrV5",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.IHN6CLqAPTelgFSP"
+      "description": ""
     },
     {
       "type": "document",
@@ -986,20 +950,19 @@
       "_id": "UgOjERvug3Q94Nfw",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Kirlia",
       "documentUuid": "Compendium.ptu.species.Item.crY12dYznPKvMZl9",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.UgOjERvug3Q94Nfw"
+      "description": ""
     },
     {
       "type": "document",
@@ -1013,20 +976,19 @@
       "_id": "W8FpuebevPxm7jhJ",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gardevoir",
       "documentUuid": "Compendium.ptu.species.Item.FMsviieOWCuzucl1",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.W8FpuebevPxm7jhJ"
+      "description": ""
     },
     {
       "type": "document",
@@ -1040,20 +1002,19 @@
       "_id": "VoWgpgjX2OpTmNdA",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Skitty",
       "documentUuid": "Compendium.ptu.species.Item.gooZpRrU0bDFWTdo",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.VoWgpgjX2OpTmNdA"
+      "description": ""
     },
     {
       "type": "document",
@@ -1067,20 +1028,19 @@
       "_id": "QNldreqUIAHNoYZm",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Delcatty",
       "documentUuid": "Compendium.ptu.species.Item.ch74Hyyn8rJhTa7y",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.QNldreqUIAHNoYZm"
+      "description": ""
     },
     {
       "type": "document",
@@ -1094,20 +1054,19 @@
       "_id": "TWZgaEFjyupHXPwR",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Plusle",
       "documentUuid": "Compendium.ptu.species.Item.5zFANi8rYzKtBOLY",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.TWZgaEFjyupHXPwR"
+      "description": ""
     },
     {
       "type": "document",
@@ -1121,20 +1080,19 @@
       "_id": "7XF701eSeKSHGEbv",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Minun",
       "documentUuid": "Compendium.ptu.species.Item.WZ4vsMnPe6vCk4Bg",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.7XF701eSeKSHGEbv"
+      "description": ""
     },
     {
       "type": "document",
@@ -1148,20 +1106,19 @@
       "_id": "8onw14q72tlrXjd1",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gulpin",
       "documentUuid": "Compendium.ptu.species.Item.boUJ8TFTOzFPi5O7",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.8onw14q72tlrXjd1"
+      "description": ""
     },
     {
       "type": "document",
@@ -1175,20 +1132,19 @@
       "_id": "ovWEfBvaqfbLfGE7",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Swalot",
       "documentUuid": "Compendium.ptu.species.Item.GtW4jVMRb00dt5IX",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.ovWEfBvaqfbLfGE7"
+      "description": ""
     },
     {
       "type": "document",
@@ -1202,20 +1158,19 @@
       "_id": "TEOiIE2R1D2IWFiX",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Swablu",
       "documentUuid": "Compendium.ptu.species.Item.oVPfRfj7bJgZtN5T",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.TEOiIE2R1D2IWFiX"
+      "description": ""
     },
     {
       "type": "document",
@@ -1229,20 +1184,19 @@
       "_id": "UtYZ9VDh2oH1kl1d",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Castform",
       "documentUuid": "Compendium.ptu.species.Item.uZPYv5RFTeKrD6sC",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.UtYZ9VDh2oH1kl1d"
+      "description": ""
     },
     {
       "type": "document",
@@ -1256,20 +1210,19 @@
       "_id": "O4M1h53XdR94YQux",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Shuppet",
       "documentUuid": "Compendium.ptu.species.Item.PGBUsOKzgDiTbtsY",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.O4M1h53XdR94YQux"
+      "description": ""
     },
     {
       "type": "document",
@@ -1283,20 +1236,19 @@
       "_id": "5ph7ywYVO0h3wAoY",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Banette",
       "documentUuid": "Compendium.ptu.species.Item.Ux3gJ5aVMWpBCU2d",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.5ph7ywYVO0h3wAoY"
+      "description": ""
     },
     {
       "type": "document",
@@ -1310,20 +1262,19 @@
       "_id": "z47OsoDlqvlbQT9I",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Starly",
       "documentUuid": "Compendium.ptu.species.Item.kwmmyDfRArlW3nT4",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.z47OsoDlqvlbQT9I"
+      "description": ""
     },
     {
       "type": "document",
@@ -1337,20 +1288,19 @@
       "_id": "5pWscq6rgvWk7ZvN",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Burmy",
       "documentUuid": "Compendium.ptu.species.Item.KbP1j9TqW7adXNiN",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.5pWscq6rgvWk7ZvN"
+      "description": ""
     },
     {
       "type": "document",
@@ -1364,20 +1314,19 @@
       "_id": "LebdYzo9UnHa88t6",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Wormadam-Trash",
       "documentUuid": "Compendium.ptu.species.Item.4Mo5hTklcHxXU0dj",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.LebdYzo9UnHa88t6"
+      "description": ""
     },
     {
       "type": "document",
@@ -1391,20 +1340,19 @@
       "_id": "V0UWRW0OjeEmzPtV",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Pachirisu",
       "documentUuid": "Compendium.ptu.species.Item.zO02cTGJ58UshE9j",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.V0UWRW0OjeEmzPtV"
+      "description": ""
     },
     {
       "type": "document",
@@ -1418,20 +1366,19 @@
       "_id": "cEv1JhFLLtAgOVDr",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Honchkrow",
       "documentUuid": "Compendium.ptu.species.Item.OWKFySD7gvHxeOio",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.cEv1JhFLLtAgOVDr"
+      "description": ""
     },
     {
       "type": "document",
@@ -1445,20 +1392,19 @@
       "_id": "8gpdcJaMlKoxmkUF",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Glameow",
       "documentUuid": "Compendium.ptu.species.Item.TtCnZc4rzV2omwRg",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.8gpdcJaMlKoxmkUF"
+      "description": ""
     },
     {
       "type": "document",
@@ -1472,20 +1418,19 @@
       "_id": "jrvnoZlu4Fx0E30t",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Purugly",
       "documentUuid": "Compendium.ptu.species.Item.Ov34NlYl6XCg3NCk",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.jrvnoZlu4Fx0E30t"
+      "description": ""
     },
     {
       "type": "document",
@@ -1499,20 +1444,19 @@
       "_id": "6nRnBU8jmk0xp52x",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207473,
+        "modifiedTime": 1798017207473,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Mime-Jr.",
       "documentUuid": "Compendium.ptu.species.Item.XNng8QIl2aTjJsgz",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.6nRnBU8jmk0xp52x"
+      "description": ""
     },
     {
       "type": "document",
@@ -1526,20 +1470,19 @@
       "_id": "ei6LB9JR6pumtfVg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Munchlax",
       "documentUuid": "Compendium.ptu.species.Item.CRKchq59v1EoOUDh",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.ei6LB9JR6pumtfVg"
+      "description": ""
     },
     {
       "type": "document",
@@ -1553,20 +1496,19 @@
       "_id": "pfuvuDqOcvR8nkZg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Porygon-Z",
       "documentUuid": "Compendium.ptu.species.Item.1XS0YfrXtVSaC1o7",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.pfuvuDqOcvR8nkZg"
+      "description": ""
     },
     {
       "type": "document",
@@ -1580,20 +1522,19 @@
       "_id": "MjcPOKaNW3a6EE4h",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gallade",
       "documentUuid": "Compendium.ptu.species.Item.oKHg7c26tS2MFSNa",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.MjcPOKaNW3a6EE4h"
+      "description": ""
     },
     {
       "type": "document",
@@ -1607,20 +1548,19 @@
       "_id": "vEDuR0gS5z5S29aa",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Rotom-Wash",
       "documentUuid": "Compendium.ptu.species.Item.GxDqerb1nco2wmJj",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.vEDuR0gS5z5S29aa"
+      "description": ""
     },
     {
       "type": "document",
@@ -1634,20 +1574,19 @@
       "_id": "7UqtDGnXPFTH8kT6",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Lillipup",
       "documentUuid": "Compendium.ptu.species.Item.0Igy5WWxII12GJQh",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.7UqtDGnXPFTH8kT6"
+      "description": ""
     },
     {
       "type": "document",
@@ -1661,20 +1600,19 @@
       "_id": "c8QSJcPeprJPj5gG",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Herdier",
       "documentUuid": "Compendium.ptu.species.Item.W4vHNLoSCub9EzB2",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.c8QSJcPeprJPj5gG"
+      "description": ""
     },
     {
       "type": "document",
@@ -1688,20 +1626,19 @@
       "_id": "Tqr1uhSPSsE2pCx7",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Purrloin",
       "documentUuid": "Compendium.ptu.species.Item.nPT1IPO30dNS8krh",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Tqr1uhSPSsE2pCx7"
+      "description": ""
     },
     {
       "type": "document",
@@ -1715,20 +1652,19 @@
       "_id": "fj8Ipm2gHwbvotH7",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Munna",
       "documentUuid": "Compendium.ptu.species.Item.genzrdlpkE0CuJDZ",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.fj8Ipm2gHwbvotH7"
+      "description": ""
     },
     {
       "type": "document",
@@ -1742,20 +1678,19 @@
       "_id": "AEG8iPKrzNI3LZ27",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Musharna",
       "documentUuid": "Compendium.ptu.species.Item.iXmHLSzKuAL7dF8i",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.AEG8iPKrzNI3LZ27"
+      "description": ""
     },
     {
       "type": "document",
@@ -1769,20 +1704,19 @@
       "_id": "Odst9xdnzd5W78nn",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Pidove",
       "documentUuid": "Compendium.ptu.species.Item.diBAC21V6gm5XfDr",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Odst9xdnzd5W78nn"
+      "description": ""
     },
     {
       "type": "document",
@@ -1796,20 +1730,19 @@
       "_id": "7LVhSTyghGaw4b46",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Tranquill",
       "documentUuid": "Compendium.ptu.species.Item.1GLfiepJEnwOCDAz",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.7LVhSTyghGaw4b46"
+      "description": ""
     },
     {
       "type": "document",
@@ -1823,20 +1756,19 @@
       "_id": "ELS2TvTI511KWjDU",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Audino",
       "documentUuid": "Compendium.ptu.species.Item.1jOSX8iqFgccZN8C",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.ELS2TvTI511KWjDU"
+      "description": ""
     },
     {
       "type": "document",
@@ -1850,20 +1782,19 @@
       "_id": "DfrqGyYgH0r84D2i",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Timburr",
       "documentUuid": "Compendium.ptu.species.Item.Cu9MqzGmnSlgozbm",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.DfrqGyYgH0r84D2i"
+      "description": ""
     },
     {
       "type": "document",
@@ -1877,20 +1808,19 @@
       "_id": "XPHfjEVDUU2ECxj2",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gurdurr",
       "documentUuid": "Compendium.ptu.species.Item.b8B8bD1GgnpwBkGa",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.XPHfjEVDUU2ECxj2"
+      "description": ""
     },
     {
       "type": "document",
@@ -1904,20 +1834,19 @@
       "_id": "LVWFSEOhxKr7rMW7",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Conkeldurr",
       "documentUuid": "Compendium.ptu.species.Item.VdX8cWP9TOGGW9CY",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.LVWFSEOhxKr7rMW7"
+      "description": ""
     },
     {
       "type": "document",
@@ -1931,20 +1860,19 @@
       "_id": "Cgk98OgdOf60bjuM",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Trubbish",
       "documentUuid": "Compendium.ptu.species.Item.DPG709Wd2UK5QxKr",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Cgk98OgdOf60bjuM"
+      "description": ""
     },
     {
       "type": "document",
@@ -1958,20 +1886,19 @@
       "_id": "1wCXQZWS9eE15qCQ",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Garbodor",
       "documentUuid": "Compendium.ptu.species.Item.3y0SvUMb9Y6A13JO",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.1wCXQZWS9eE15qCQ"
+      "description": ""
     },
     {
       "type": "document",
@@ -1985,20 +1912,19 @@
       "_id": "gAlkrKCJ4701ddsT",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Zorua",
       "documentUuid": "Compendium.ptu.species.Item.Js3wjL0AEWDDU3DO",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.gAlkrKCJ4701ddsT"
+      "description": ""
     },
     {
       "type": "document",
@@ -2012,20 +1938,19 @@
       "_id": "kIPikQ0agAUhSUD3",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Zoroark-Hisuian",
       "documentUuid": "Compendium.ptu.species.Item.OqCZvbmPyb3k1x3O",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.kIPikQ0agAUhSUD3"
+      "description": ""
     },
     {
       "type": "document",
@@ -2039,20 +1964,19 @@
       "_id": "rwmzZrhyHi3N955I",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gothita",
       "documentUuid": "Compendium.ptu.species.Item.GhTDohpIMyKAY0k4",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.rwmzZrhyHi3N955I"
+      "description": ""
     },
     {
       "type": "document",
@@ -2066,20 +1990,19 @@
       "_id": "Z29AEqOTmu0QwVbl",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gothorita",
       "documentUuid": "Compendium.ptu.species.Item.OAJivJl2h6iQOFFu",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Z29AEqOTmu0QwVbl"
+      "description": ""
     },
     {
       "type": "document",
@@ -2093,20 +2016,19 @@
       "_id": "tkOa9YrkMCboWhok",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gothitelle",
       "documentUuid": "Compendium.ptu.species.Item.2Gj16aFrg2j3RENZ",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.tkOa9YrkMCboWhok"
+      "description": ""
     },
     {
       "type": "document",
@@ -2120,20 +2042,19 @@
       "_id": "DNg1aYK9gJeZyTKE",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Solosis",
       "documentUuid": "Compendium.ptu.species.Item.MX7yHZ54aahd8bZl",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.DNg1aYK9gJeZyTKE"
+      "description": ""
     },
     {
       "type": "document",
@@ -2147,20 +2068,19 @@
       "_id": "oo1k7ZuAgHpH9cob",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Duosion",
       "documentUuid": "Compendium.ptu.species.Item.MQSj1Mbes86jrioM",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.oo1k7ZuAgHpH9cob"
+      "description": ""
     },
     {
       "type": "document",
@@ -2174,20 +2094,19 @@
       "_id": "Eoz4DVEkafW25EWI",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Reuniclus",
       "documentUuid": "Compendium.ptu.species.Item.VpaKmN8soEMujbcz",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Eoz4DVEkafW25EWI"
+      "description": ""
     },
     {
       "type": "document",
@@ -2201,20 +2120,19 @@
       "_id": "PRcfGpEpWcAlhPH3",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Joltik",
       "documentUuid": "Compendium.ptu.species.Item.sSEf2W8K5NyTWUhl",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.PRcfGpEpWcAlhPH3"
+      "description": ""
     },
     {
       "type": "document",
@@ -2228,20 +2146,19 @@
       "_id": "PnyBUDlWeqNoh0nu",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Klink",
       "documentUuid": "Compendium.ptu.species.Item.3aY5ivcokE7FYIQH",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.PnyBUDlWeqNoh0nu"
+      "description": ""
     },
     {
       "type": "document",
@@ -2255,20 +2172,19 @@
       "_id": "JJfQWITYbqaetAiD",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Klang",
       "documentUuid": "Compendium.ptu.species.Item.W2FkyIxMkt4iVE9T",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.JJfQWITYbqaetAiD"
+      "description": ""
     },
     {
       "type": "document",
@@ -2282,20 +2198,19 @@
       "_id": "SPaE41d7GHc2CoIo",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Klinklang",
       "documentUuid": "Compendium.ptu.species.Item.exEehHOT5mb36grb",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.SPaE41d7GHc2CoIo"
+      "description": ""
     },
     {
       "type": "document",
@@ -2309,20 +2224,19 @@
       "_id": "jdkgwo0MgqMRbmPI",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Litwick",
       "documentUuid": "Compendium.ptu.species.Item.9RbsMnZ5caNtQ6eF",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.jdkgwo0MgqMRbmPI"
+      "description": ""
     },
     {
       "type": "document",
@@ -2336,20 +2250,19 @@
       "_id": "7sjz3YUKeeqh4jjz",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Lampent",
       "documentUuid": "Compendium.ptu.species.Item.mVR70KWKiS3zhReP",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.7sjz3YUKeeqh4jjz"
+      "description": ""
     },
     {
       "type": "document",
@@ -2363,20 +2276,19 @@
       "_id": "NYc5akrWznKG9Uj7",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Chandelure",
       "documentUuid": "Compendium.ptu.species.Item.spuYwZpd31UIjlSe",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.NYc5akrWznKG9Uj7"
+      "description": ""
     },
     {
       "type": "document",
@@ -2390,20 +2302,19 @@
       "_id": "MwX2NkB8faZgv7Od",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Fletchling",
       "documentUuid": "Compendium.ptu.species.Item.51GGK7yA1WYCVhfu",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.MwX2NkB8faZgv7Od"
+      "description": ""
     },
     {
       "type": "document",
@@ -2417,20 +2328,19 @@
       "_id": "SAKBdBZbtaqIa0yd",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207474,
+        "modifiedTime": 1798017207474,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Furfrou",
       "documentUuid": "Compendium.ptu.species.Item.vDf21YRUPV8QWWQ5",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.SAKBdBZbtaqIa0yd"
+      "description": ""
     },
     {
       "type": "document",
@@ -2444,20 +2354,19 @@
       "_id": "Hq276JR25jzEPwjC",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Espurr",
       "documentUuid": "Compendium.ptu.species.Item.COcn86YZyNQvYEt6",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Hq276JR25jzEPwjC"
+      "description": ""
     },
     {
       "type": "document",
@@ -2471,20 +2380,19 @@
       "_id": "OaBXeNcPp0OkEJNw",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Meowstic-Female",
       "documentUuid": "Compendium.ptu.species.Item.B56tEVSEIVOBj6n0",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.OaBXeNcPp0OkEJNw"
+      "description": ""
     },
     {
       "type": "document",
@@ -2498,20 +2406,19 @@
       "_id": "rOY3keZbaEBkop0r",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Swirlix",
       "documentUuid": "Compendium.ptu.species.Item.wK2l7lyiOXKP4xkZ",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.rOY3keZbaEBkop0r"
+      "description": ""
     },
     {
       "type": "document",
@@ -2525,20 +2432,19 @@
       "_id": "EBd9GBHMpeJtNNJ6",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Slurpuff",
       "documentUuid": "Compendium.ptu.species.Item.AQd2ln2sW0vKXigm",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.EBd9GBHMpeJtNNJ6"
+      "description": ""
     },
     {
       "type": "document",
@@ -2552,20 +2458,19 @@
       "_id": "sxXcMQ7u29JglBr1",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Sylveon",
       "documentUuid": "Compendium.ptu.species.Item.1hqhrZ0VrBcKPVh5",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.sxXcMQ7u29JglBr1"
+      "description": ""
     },
     {
       "type": "document",
@@ -2579,20 +2484,19 @@
       "_id": "wdUisHNIvi3tdKzK",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Dedenne",
       "documentUuid": "Compendium.ptu.species.Item.sh7LjgWyHLOeQrGt",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.wdUisHNIvi3tdKzK"
+      "description": ""
     },
     {
       "type": "document",
@@ -2606,20 +2510,19 @@
       "_id": "ZLsKdhHWI3qZFazD",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Klefki",
       "documentUuid": "Compendium.ptu.species.Item.MKc4lqc31RFHzzAc",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.ZLsKdhHWI3qZFazD"
+      "description": ""
     },
     {
       "type": "document",
@@ -2633,20 +2536,19 @@
       "_id": "l3Kck9D5brtGOjaf",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Pumpkaboo-Large",
       "documentUuid": "Compendium.ptu.species.Item.D5WsMwJ5yMoihoa2",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.l3Kck9D5brtGOjaf"
+      "description": ""
     },
     {
       "type": "document",
@@ -2660,20 +2562,19 @@
       "_id": "NcPTSFsGjjTUhPhR",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gourgeist-Small",
       "documentUuid": "Compendium.ptu.species.Item.4yfC9DTwL9PqHEBR",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.NcPTSFsGjjTUhPhR"
+      "description": ""
     },
     {
       "type": "document",
@@ -2687,20 +2588,19 @@
       "_id": "UUehYPtFy6FEmpJz",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Cutiefly",
       "documentUuid": "Compendium.ptu.species.Item.X0uajHZoaRMUuSxJ",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.UUehYPtFy6FEmpJz"
+      "description": ""
     },
     {
       "type": "document",
@@ -2714,20 +2614,19 @@
       "_id": "Hw2pLLnIG8NwK36U",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Stufful",
       "documentUuid": "Compendium.ptu.species.Item.VtM44O7vwXCbWUPh",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Hw2pLLnIG8NwK36U"
+      "description": ""
     },
     {
       "type": "document",
@@ -2741,20 +2640,19 @@
       "_id": "6xIJwiRp2cAGIyHQ",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Comfey",
       "documentUuid": "Compendium.ptu.species.Item.fa7jOXBcHy7fz7VN",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.6xIJwiRp2cAGIyHQ"
+      "description": ""
     },
     {
       "type": "document",
@@ -2768,20 +2666,19 @@
       "_id": "GEfDEdjeoP4eGQ7i",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Mimikyu",
       "documentUuid": "Compendium.ptu.species.Item.GAm1UcvypDKAQjjn",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.GEfDEdjeoP4eGQ7i"
+      "description": ""
     },
     {
       "type": "document",
@@ -2795,20 +2692,19 @@
       "_id": "fNp3wsJ3Yqseczgi",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Corviknight",
       "documentUuid": "Compendium.ptu.species.Item.ZpvhYAKC95SC4nZ5",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.fNp3wsJ3Yqseczgi"
+      "description": ""
     },
     {
       "type": "document",
@@ -2822,20 +2718,19 @@
       "_id": "LuUiw7NLZQ0FGVlL",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Sinistea",
       "documentUuid": "Compendium.ptu.species.Item.vqQ5Ozh3ZXd5xiZr",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.LuUiw7NLZQ0FGVlL"
+      "description": ""
     },
     {
       "type": "document",
@@ -2849,20 +2744,19 @@
       "_id": "HvyDNA7eKSmoEHaU",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Polteageist",
       "documentUuid": "Compendium.ptu.species.Item.qktaQNYZRNF8TFGr",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.HvyDNA7eKSmoEHaU"
+      "description": ""
     },
     {
       "type": "document",
@@ -2876,20 +2770,19 @@
       "_id": "3lxwB9jLjArxXKF7",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Impidimp",
       "documentUuid": "Compendium.ptu.species.Item.okYNWJgMsds9EBBB",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.3lxwB9jLjArxXKF7"
+      "description": ""
     },
     {
       "type": "document",
@@ -2903,20 +2796,19 @@
       "_id": "8cDjpfqjPuAj4DPp",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Morgrem",
       "documentUuid": "Compendium.ptu.species.Item.wdTwL5OJEtf1rROj",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.8cDjpfqjPuAj4DPp"
+      "description": ""
     },
     {
       "type": "document",
@@ -2930,20 +2822,19 @@
       "_id": "VcQIQC2MmB8ymJfa",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Grimmsnarl",
       "documentUuid": "Compendium.ptu.species.Item.UOHpvGB85niPBIFJ",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.VcQIQC2MmB8ymJfa"
+      "description": ""
     },
     {
       "type": "document",
@@ -2957,20 +2848,19 @@
       "_id": "GkPjVoQblz2vulpi",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Mr.-Rime",
       "documentUuid": "Compendium.ptu.species.Item.MM130pPnlDaECIJz",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.GkPjVoQblz2vulpi"
+      "description": ""
     },
     {
       "type": "document",
@@ -2984,20 +2874,19 @@
       "_id": "Wz1TdhDK9epqLtLD",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Milcery",
       "documentUuid": "Compendium.ptu.species.Item.L8GHywmbFX9zWPtv",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.Wz1TdhDK9epqLtLD"
+      "description": ""
     },
     {
       "type": "document",
@@ -3011,20 +2900,19 @@
       "_id": "lsfKermZy35BOW2N",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Alcremie",
       "documentUuid": "Compendium.ptu.species.Item.07WB0Vrk99UxQz8W",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.lsfKermZy35BOW2N"
+      "description": ""
     },
     {
       "type": "document",
@@ -3038,20 +2926,19 @@
       "_id": "5L2D0oiBtJIa9uo0",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Indeedee-Female",
       "documentUuid": "Compendium.ptu.species.Item.L72Z23J9ZmuCCz0y",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.5L2D0oiBtJIa9uo0"
+      "description": ""
     },
     {
       "type": "document",
@@ -3065,20 +2952,19 @@
       "_id": "FOakIEINadXwalHN",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Tandemaus",
       "documentUuid": "Compendium.ptu.species.Item.SoV2au8tBqWyPoNY",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.FOakIEINadXwalHN"
+      "description": ""
     },
     {
       "type": "document",
@@ -3092,20 +2978,19 @@
       "_id": "zGC6DKKOkvxtCoGI",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Maushold",
       "documentUuid": "Compendium.ptu.species.Item.HexUqM3ecyrRZeQE",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.zGC6DKKOkvxtCoGI"
+      "description": ""
     },
     {
       "type": "document",
@@ -3119,20 +3004,19 @@
       "_id": "5HtLzosxNNsJ6Qhl",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Fidough",
       "documentUuid": "Compendium.ptu.species.Item.awtuugIhvIiKzuAQ",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.5HtLzosxNNsJ6Qhl"
+      "description": ""
     },
     {
       "type": "document",
@@ -3146,20 +3030,19 @@
       "_id": "zDBiK7HhBpK5xlkE",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Dachsbun",
       "documentUuid": "Compendium.ptu.species.Item.rLoDpvIjAWn2GTw1",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.zDBiK7HhBpK5xlkE"
+      "description": ""
     },
     {
       "type": "document",
@@ -3173,20 +3056,19 @@
       "_id": "8lYSunQk5tFKWeVi",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Squawkabilly",
       "documentUuid": "Compendium.ptu.species.Item.dO3edyB7w8HdVhOs",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.8lYSunQk5tFKWeVi"
+      "description": ""
     },
     {
       "type": "document",
@@ -3200,20 +3082,19 @@
       "_id": "FQAjfW3XTyNwCi8G",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Maschiff",
       "documentUuid": "Compendium.ptu.species.Item.nDeeMKyKYjavBj1X",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.FQAjfW3XTyNwCi8G"
+      "description": ""
     },
     {
       "type": "document",
@@ -3227,20 +3108,19 @@
       "_id": "tl3CRYrW4F5Fgxw3",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Mabosstiff",
       "documentUuid": "Compendium.ptu.species.Item.H9cWU32Wm6v1INRj",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.tl3CRYrW4F5Fgxw3"
+      "description": ""
     },
     {
       "type": "document",
@@ -3254,20 +3134,19 @@
       "_id": "ivKYmhACtOmSA9wg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Varoom",
       "documentUuid": "Compendium.ptu.species.Item.jVe1WVSlIH2mf132",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.ivKYmhACtOmSA9wg"
+      "description": ""
     },
     {
       "type": "document",
@@ -3281,20 +3160,19 @@
       "_id": "UpCIMdNYVKb1I4X8",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Revavroom",
       "documentUuid": "Compendium.ptu.species.Item.h2zVIMFEgX7UTmcm",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.UpCIMdNYVKb1I4X8"
+      "description": ""
     },
     {
       "type": "document",
@@ -3308,20 +3186,19 @@
       "_id": "X60yZdY35K7dj84l",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207475,
+        "modifiedTime": 1798017207475,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Cyclizar",
       "documentUuid": "Compendium.ptu.species.Item.Q4Oez7tIhaRW9D8L",
-      "description": "",
-      "_key": "!tables.results!HQUGbfeT8SVcTFDh.X60yZdY35K7dj84l"
+      "description": ""
     }
   ],
   "formula": "1d123",
@@ -3337,17 +3214,12 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
-    "createdTime": 1693317666238,
-    "modifiedTime": 1710778543880,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1798017207472,
+    "modifiedTime": 1798017207472,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "system": {
-    "slug": "city",
-    "contentSet": "",
-    "replacesSlug": ""
   }
 }

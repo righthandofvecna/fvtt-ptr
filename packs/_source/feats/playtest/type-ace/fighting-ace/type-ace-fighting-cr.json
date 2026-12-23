@@ -4,19 +4,54 @@
     "origin": "",
     "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot and learns the @UUID[Compendium.ptu.abilities.Item.O8o0wREFbrJUfJfq]{Focus} or @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist (Fighting)} Ability. You may target a Pokémon only once with Type Ace.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-focus-apply-effects",
+        "uuid": "Compendium.ptu.abilities.Item.O8o0wREFbrJUfJfq",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "modifications": [
+          {
+            "key": "system.tutorSlotCost",
+            "operation": "override",
+            "value": "1"
+          }
+        ],
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-type-strategist-apply-effects",
+        "uuid": "Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "modifications": [
+          {
+            "key": "system.tutorSlotCost",
+            "operation": "override",
+            "value": "1"
+          }
+        ],
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "type-ace-fighting-cr",
     "contentSet": "class-rework",
     "replacesSlug": "type-ace-fighting",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:34.877Z",
+        "datetime": "2026-12-23T09:13:38.330Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -72,7 +107,91 @@
     "class": "Type Ace (Fighting)",
     "name": "Type Ace",
     "useCount": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "Focus",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": "The target loses 1 Tutor Slot and learns @UUID[Compendium.ptu.abilities.Item.O8o0wREFbrJUfJfq]{Focus}."
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      },
+      "c3MyFYuYgfy3BRZ4": {
+        "_id": "c3MyFYuYgfy3BRZ4",
+        "type": "utility",
+        "name": "Type Strategist",
+        "slug": "",
+        "sort": 10,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": "The target loses 1 Tutor Slot and learns @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist (Fighting)}."
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/class_feat_icon.png",
@@ -81,7 +200,7 @@
     "ptu": {
       "prereqBackup": "2 Different Pokémon of the chosen Type, Type-Linked Skill* at Novice\nOR\nElemental Connection (of the chosen Type), 1 Pokémon of the chosen Type, Type-Linked Skill* at Novice\n*See Extras - Class Mechanics for details.",
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },
@@ -94,9 +213,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1710767018129,
-    "modifiedTime": 1797210815056,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017218580,
+    "modifiedTime": 1798017218580,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

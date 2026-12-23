@@ -2,7 +2,7 @@
   "folder": "fbTx2sE6CN3JvW6S",
   "name": "Origin Bolt",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/SteelIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/steel_bkg.svg",
   "system": {
     "origin": "Homebrew",
     "effect": "Origin Bolt Paralyzes the target on 15+. If the user used the Move Fortify on their last turn, they gain three Ticks of Temporary Hit Points.",
@@ -25,13 +25,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:34.347Z",
+        "datetime": "2026-12-23T09:13:38.520Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -87,7 +87,66 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "tutorSlotCost": 0
+    "tutorSlotCost": 0,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "attack",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "attack": {
+          "type": "",
+          "category": "",
+          "ac": ""
+        },
+        "damage": {
+          "base": "",
+          "bonus": null
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "effects": [],
   "ownership": {
@@ -100,10 +159,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1700092880072,
-    "modifiedTime": 1797210814465,
+    "createdTime": 1798017218730,
+    "modifiedTime": 1798017218730,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

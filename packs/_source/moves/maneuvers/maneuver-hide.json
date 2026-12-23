@@ -2,7 +2,7 @@
   "folder": "3AhTAywjx4AYtRjv",
   "name": "Maneuver: Hide",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/UntypedIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/untyped_bkg.svg",
   "system": {
     "origin": "",
     "effect": "You may Shift as if you are Slowed. If you end this movement behind Blocking Terrain or in Obscuring Terrain, make a Stealth skill check with a DC of 14 plus 1 for every creature that can observe you. On a success you become Hidden. While Hidden, you have +2 Evasion against single-target attacks. Area of effect attacks do not suffer this penalty. Additionally, your next single target attack against a creature while Hidden has an increased +2 bonus to Accuracy checks, and an increased Critical and Effect Range of +1.\n\nA creature can make a contested Perception Skill Check against your Stealth Skill Check to remove your Hidden condition. Your Hidden condition is also removed if you take a hostile action against a creature, or you are damaged by a direct attack.",
@@ -13,13 +13,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:34.906Z",
+        "datetime": "2026-12-23T09:13:39.275Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -74,7 +74,57 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "tutorSlotCost": 0
+    "tutorSlotCost": 0,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "effects": [],
   "flags": {
@@ -85,9 +135,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1708348808126,
-    "modifiedTime": 1797210815037,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017219488,
+    "modifiedTime": 1798017219488,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

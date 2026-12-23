@@ -4,21 +4,28 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger: An foe within Twin Beams Range uses a Priority Move or an Interrupt or Intercept Action.\nConnection - Twin Beams - The user may attack the triggering foe with Twin Beams as a Free Action Interrupt.\nBonus: The user cannot be targeted by Interrupt or Priority Moves and Interrupts may not be declared in response to the user's actions.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.Ad8f7gyjwE4CR0GJ]{Twin Beam}\nTrigger: An foe within Twin Beam's Range uses a Priority Move or an Interrupt or Intercept Action.\nEffect: The user may attack the triggering foe with Twin Beam as a Free Action Interrupt.\nBonus: The user cannot be targeted by Interrupt or Priority Moves and Interrupts may not be declared in response to the user's actions.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.Ad8f7gyjwE4CR0GJ"
+      }
+    ],
     "enabled": true,
     "slug": "armor-tail",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.993Z",
+        "datetime": "2026-12-23T09:13:30.481Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -28,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "at-will",
@@ -58,28 +66,73 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "_id": "WeRuKq1Y0y5f5y5X",
   "effects": [],
-  "folder": null,
   "sort": 28800000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692968394056,
-    "modifiedTime": 1797210809107,
+    "createdTime": 1798017210586,
+    "modifiedTime": 1798017210586,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

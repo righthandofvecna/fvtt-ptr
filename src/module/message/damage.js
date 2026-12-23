@@ -1,7 +1,12 @@
 import { extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
 import { applyPostAttackEffects, buildItemDomains } from "../rules/pipeline.js";
 import { DamageRoll } from "../system/damage/roll.js";
-import { combineStrikeOutcomes, doubleStrikeRollIndex, summarizeStrikes } from "../system/damage/double-strike.js";
+import {
+  combineStrikeOutcomes,
+  doubleStrikeRollIndex,
+  tripleStrikeRollIndex,
+  summarizeStrikes,
+} from "../system/damage/double-strike.js";
 import { ChatMessagePTU } from "./base.js";
 
 class DamageMessagePTU extends ChatMessagePTU {
@@ -12,10 +17,10 @@ class DamageMessagePTU extends ChatMessagePTU {
 
   async renderDamageHTML($html) {
     const outcomes = this.outcomes;
-    if (this.isDoubleStrike) this._renderDoubleStrikeRolls($html);
+    if (this.isMultiStrike) this._renderDoubleStrikeRolls($html);
     if (!outcomes) return await this._renderNoneTargetDamage($html);
 
-    if (!this.isDoubleStrike && Object.values(this.outcomes).some(o => o == "crit-hit")) {
+    if (!this.isMultiStrike && Object.values(this.outcomes).some(o => o == "crit-hit")) {
       const $el = $html.find(".dice-shadow.crit");
       if ($el.hasClass("hidden")) $el.removeClass("hidden");
     }
@@ -27,8 +32,16 @@ class DamageMessagePTU extends ChatMessagePTU {
     return !!this.flags?.ptu?.context?.doubleStrike;
   }
 
+  get isTripleStrike() {
+    return !!this.flags?.ptu?.context?.tripleStrike;
+  }
+
+  get isMultiStrike() {
+    return this.isDoubleStrike || this.isTripleStrike;
+  }
+
   /**
-     * Only show the Double Strike damage rolls that are relevant to the current (per-strike) target outcomes.
+     * Only show the Double/Triple Strike damage rolls that are relevant to the current (per-strike) target outcomes.
      */
   _renderDoubleStrikeRolls($html) {
     if (!this.outcomes) return $html;
@@ -38,7 +51,9 @@ class DamageMessagePTU extends ChatMessagePTU {
     const used = new Set();
     for (const target of targets) {
       const summary = summarizeStrikes(target.strikes, target.outcome);
-      if (summary.hits > 0) used.add(doubleStrikeRollIndex(summary));
+      if (summary.hits > 0) {
+        used.add(this.isTripleStrike ? tripleStrikeRollIndex(summary) : doubleStrikeRollIndex(summary));
+      }
     }
     if (used.size === 0) used.add(0);
 
@@ -236,9 +251,16 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
   const [effectiveness, multiplier] = getMAFromMode(mode);
 
   const originAttackOptions = message.flags.ptu.attack ?? {};
-  const originItem = (await fromUuid(originAttackOptions.actor))?.items.get(originAttackOptions.id) ?? null;
+  const originActor = await fromUuid(originAttackOptions.actor);
+  const originItem = originActor?.items.get(originAttackOptions.id) ?? originActor?.system?.attacks?.get(originAttackOptions.id) ?? null;
+  const activity = originAttackOptions.activityId
+    ? originItem?.system?.activities?.get(originAttackOptions.activityId) ?? message.activity
+    : message.activity;
 
-  const messageRollOptions = message.flags.ptu.context?.options ?? [];
+  const baseMessageOptions = message.flags.ptu.context?.options ?? [];
+  const messageRollOptions = activity
+    ? Array.from(new Set([...baseMessageOptions, ...activity.getRollOptions()]))
+    : baseMessageOptions;
   const originRollOptions = messageRollOptions
     .filter(o => o.startsWith("self:"))
     .map(o => o.replace(/^self/, "origin"));
@@ -250,9 +272,10 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
   const processedTargets = [];
 
   // Build domains that cover both -damage-received AND -apply-effects selectors, so ApplyEffect
-  // rule elements registered under either suffix suffix are found during damage application.
-  const itemDomainsReceived = buildItemDomains(originItem, "damage-received");
-  const itemDomainsApplyEffects = buildItemDomains(originItem, "apply-effects");
+  // rule elements registered under either suffix are found during damage application.
+  const itemDomainsReceived = buildItemDomains(originItem, "damage-received", activity);
+  const itemDomainsApplyEffects = buildItemDomains(originItem, "apply-effects", activity);
+  const itemDomainsDealt = buildItemDomains(originItem, "damage-dealt", activity);
   const targetDomains = [
     "damage-received",
     "apply-effects",
@@ -263,9 +286,11 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
   for (const token of targets) {
     if (!token.actor) continue;
 
-    const rollIndex = message.flags.ptu.context?.doubleStrike
-      ? doubleStrikeRollIndex(summarizeStrikes(token.strikes, token.outcome))
-      : token.outcome == "crit-hit" ? 1 : 0;
+    const rollIndex = message.flags.ptu.context?.tripleStrike
+      ? tripleStrikeRollIndex(summarizeStrikes(token.strikes, token.outcome))
+      : message.flags.ptu.context?.doubleStrike
+        ? doubleStrikeRollIndex(summarizeStrikes(token.strikes, token.outcome))
+        : token.outcome == "crit-hit" ? 1 : 0;
 
     const roll = message.rolls.at(rollIndex);
     if (!(roll instanceof DamageRoll)) return ui.notifications.error(game.i18n.localize("PTU.Notifications.InvalidRoll"));
@@ -281,6 +306,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
         origin: message.actor,
         target: token.actor,
         item: message.item,
+        activity,
         domains: targetDomains,
         options: messageRollOptions
       }),
@@ -291,6 +317,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
         origin: message.actor,
         target: token.actor,
         item: message.item,
+        activity,
         domains: targetDomains,
         options: messageRollOptions
       })
@@ -307,6 +334,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
       damage,
       token,
       item: message.item,
+      activity,
       effectiveness,
       rollOptions: applicationRollOptions,
       skipIWR
@@ -320,9 +348,10 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
   await applyPostAttackEffects({
     origin: message.actor,
     item: message.item,
+    activity,
     targets: processedTargets,
     targetDomains,
-    originDomains: ["damage-dealt", "apply-effects", ...buildItemDomains(originItem, "damage-dealt"), ...itemDomainsApplyEffects],
+    originDomains: ["damage-dealt", "apply-effects", ...itemDomainsDealt, ...itemDomainsApplyEffects],
     messageOptions: messageRollOptions,
     roll: Number(message.flags.ptu.context.accuracyRollResult ?? 0),
     linkedGroupId,
@@ -334,7 +363,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
       const healEntries = await extractHealOnDamageDealt({
         origin: message.actor,
         item: message.item,
-        domains: ["damage-dealt", ...buildItemDomains(originItem, "damage-dealt")],
+        domains: ["damage-dealt", ...itemDomainsDealt],
         options: messageRollOptions,
         damageTotal: totalActualDamageDealt,
       });

@@ -38,6 +38,19 @@ Please note that this branch is no longer receiving updates and is only compatib
 
 
 ## 🚨 Changes From Stable 🚨
+- Quick Insert integration bugfix (don't lose content set suffix on update)
+- Added `self:location:sky` and `self:location:underground` Roll Option automation
+- Added Damage Base modifier display to the damage dialog
+- Expanded Rule Elements (Ephemeral Effects, Apply Effects, Reminders)
+- Added Condition and Keyword Immunity automation
+- Added Guide to Contributing automation
+- Added "Activity" system for Items (ported from D&D5e Foundry system)
+- AppV2 Item sheets
+- Friendship and Spirit level cap calculation now accounts for trainer advancement track
+- Combined Token rule elements to a single TokenAlteration rule element
+- Added Party Breakdown section to the Party sheet
+- [Added Ten Strike keyword automation](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/1000)
+- [Added Triple Strike keyword automation](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/1001)
 - [Added Double Strike keyword automation](https://github.com/pokemon-tabletop-reunited/ptr1e/issues/990)
 - Fix usage consumption issues for certain Status moves
 - Compendium Search feature now also searches through the description field
@@ -61,7 +74,7 @@ Please note that this branch is no longer receiving updates and is only compatib
 Pokémon © 2002-2023 Pokémon. © 1995-2023 Nintendo/Creatures Inc./GAME FREAK inc. TM, ® and Pokémon character names are trademarks of Nintendo.
 No copyright or trademark infringement is intended in using Pokémon content for the PTU for FoundryVTT System.
 
-[foundry-shield]: https://img.shields.io/badge/Foundry-v13.348-success
+[foundry-shield]: https://img.shields.io/badge/Foundry-v14.371-success
 [foundry-url]: https://foundryvtt.com/
 [forks-shield]: https://img.shields.io/github/forks/dylanpiera/Foundry-Pokemon-Tabletop-United-System.svg
 [forks-url]: https://github.com/dylanpiera/Foundry-Pokemon-Tabletop-United-System/network/members

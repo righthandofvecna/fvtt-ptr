@@ -1,0 +1,18 @@
+<fieldset>
+  <legend>Reference Details</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Origin"}}</label>
+    <input type="text" name="system.origin" value="{{item.system.origin}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>Slug</label>
+    <div class="flexrow" style="gap: 0.25rem;">
+      <input type="text" name="system.slug" value="{{item.system.slug}}" {{#unless editing}}disabled{{/unless}} />
+      {{#if editing}}
+        <button type="button" class="icon-btn" data-action="regenerateSlug" title="(Re)generate Slug"><i class="fas fa-sync-alt"></i></button>
+      {{/if}}
+    </div>
+  </div>
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=false showReferenceEffect=true showSnippet=false showTokenPanel=false}}

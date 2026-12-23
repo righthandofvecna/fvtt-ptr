@@ -3,11 +3,32 @@ import { ImmunityData, ResistanceData, WeaknessData } from "../../actor/iwr.js";
 import { PTUModifier } from "../../actor/modifiers.js";
 import { PTUPredicate } from "../../system/predication.js";
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { formatValue } from "../description.js";
 import { RuleElementPTU } from "./base.js";
 
 class EffectivenessRuleElement extends RuleElementPTU {
   constructor(source, item, options) {
     super(source, item, options);
+  }
+
+  /** @override */
+  static async description(source) {
+    const type = typeof source.type === "string" && source.type
+      ? (source.type.includes("{") ? "Chosen type" : source.type.capitalize())
+      : "";
+    const rawVal = source.value;
+    const num = Number(rawVal);
+    let effect;
+    if (!Number.isNaN(num) && rawVal !== "" && rawVal !== null && rawVal !== undefined) {
+      if (num === 0) effect = "Immune";
+      else if (num < 1) effect = `Resist (×${num})`;
+      else if (num > 1) effect = `Weak (×${num})`;
+      else effect = "Normal (×1)";
+    } else {
+      const formatted = formatValue(rawVal);
+      effect = formatted ? `×${formatted}` : "";
+    }
+    return [type, effect].filter(Boolean).join(": ") || (source?.label ?? "");
   }
 
   /** @override */

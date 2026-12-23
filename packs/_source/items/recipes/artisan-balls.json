@@ -1,0 +1,63 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Artisan Balls",
+  "type": "recipe",
+  "_id": "DvbVgAvAIEefGGEG",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Allows you to craft @UUID[Compendium.ptu.items.Item.yJco0xyHka0Bfk0C]{Ultra}, @UUID[Compendium.ptu.items.Item.Be5yPkNoR5HYkp9h]{Dive}, @UUID[Compendium.ptu.items.Item.vwGtLLZ0U1mbHzEk]{Dusk}, @UUID[Compendium.ptu.items.Item.2kThT4G7lRriGgkb]{Heal}, @UUID[Compendium.ptu.items.Item.okhcdkoCYYKcNHMD]{Luxury}, \n@UUID[Compendium.ptu.items.Item.2CqsSkD7AQQPDcgl]{Nest}, @UUID[Compendium.ptu.items.Item.BVXqYbshv4HIgOmA]{Net}, @UUID[Compendium.ptu.items.Item.3WZ1SjFAF8nSQfBn]{Quick}, @UUID[Compendium.ptu.items.Item.ZnKwJTJTk5p5S6LV]{Repeat}, or @UUID[Compendium.ptu.items.Item.DHGOva7RuJIosngC]{Timer} Balls for @Poke[375]. Requires access to a @UUID[Compendium.ptu.items.Item.pDHEUiwQcKCdHJAI]{Poké Ball Tool Box}.\n@CompSearch[Items keywords=\"Artisan Balls\"]{Artisan Balls}",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "artisan-balls",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-23T09:13:30.523Z",
+        "version": {
+          "schema": 0.125,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "category": "PokeBalls",
+    "cost": "375",
+    "craftingCheck": "",
+    "result": "An Artisan Ball",
+    "ingredients": [],
+    "prerequisites": [
+      "Artisan Balls"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017210644,
+    "modifiedTime": 1798017210644,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

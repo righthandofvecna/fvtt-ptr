@@ -8,22 +8,22 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:burmy",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/412s_1.webp"
+        "img": "/systems/ptu/static/images/sprites/412s_1.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:burmy",
           {
             "not": "self:pokemon:shiny"
           }
         ],
-        "value": "/systems/ptu/static/images/sprites/412_1.webp"
+        "img": "/systems/ptu/static/images/sprites/412_1.webp"
       },
       {
         "key": "TypeOverwrite",
@@ -35,13 +35,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.326Z",
+        "datetime": "2026-12-23T09:13:28.875Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -85,9 +85,9 @@
     "exportSource": null,
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1776268989640,
-    "modifiedTime": 1797210807747,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017209138,
+    "modifiedTime": 1798017209138,
     "lastModifiedBy": "ptubuilder000000"
   },
   "_id": "759SE77gMLIDVChl",

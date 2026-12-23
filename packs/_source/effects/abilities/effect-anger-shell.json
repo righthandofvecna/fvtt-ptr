@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "When an attack causes this Pokémon's HP to drop below 50% of Maximum, this Pokémon lowers its Sp. Def and Def. CS by 1 and raises its Atk, Sp. Atk, and Speed CS by 1. If the user's HP goes above 50% of max, these combat stages are returned to normal.",
     "snippet": "",
     "rules": [
       {
@@ -12,8 +12,22 @@
         "predicate": [],
         "mode": "subtract",
         "path": "system.stats.def.stage.mod",
-        "phase": "applyAEs",
-        "value": 1,
+        "phase": "afterDerived",
+        "value": {
+          "brackets": [
+            {
+              "start": 50,
+              "end": 100,
+              "value": ""
+            },
+            {
+              "start": -100,
+              "end": 49,
+              "value": 1
+            }
+          ],
+          "field": "actor|system.health.percent"
+        },
         "priority": null
       },
       {
@@ -21,8 +35,22 @@
         "predicate": [],
         "mode": "subtract",
         "path": "system.stats.spdef.stage.mod",
-        "phase": "applyAEs",
-        "value": 1,
+        "phase": "afterDerived",
+        "value": {
+          "brackets": [
+            {
+              "start": 50,
+              "end": 100,
+              "value": ""
+            },
+            {
+              "start": -100,
+              "end": 49,
+              "value": 1
+            }
+          ],
+          "field": "actor|system.health.percent"
+        },
         "priority": null
       },
       {
@@ -30,8 +58,22 @@
         "predicate": [],
         "mode": "add",
         "path": "system.stats.atk.stage.mod",
-        "phase": "applyAEs",
-        "value": 1,
+        "phase": "afterDerived",
+        "value": {
+          "brackets": [
+            {
+              "start": 50,
+              "end": 100,
+              "value": ""
+            },
+            {
+              "start": -100,
+              "end": 49,
+              "value": 1
+            }
+          ],
+          "field": "actor|system.health.percent"
+        },
         "priority": null
       },
       {
@@ -39,8 +81,22 @@
         "predicate": [],
         "mode": "add",
         "path": "system.stats.spatk.stage.mod",
-        "phase": "applyAEs",
-        "value": 1,
+        "phase": "afterDerived",
+        "value": {
+          "brackets": [
+            {
+              "start": 50,
+              "end": 100,
+              "value": ""
+            },
+            {
+              "start": -100,
+              "end": 49,
+              "value": 1
+            }
+          ],
+          "field": "actor|system.health.percent"
+        },
         "priority": null
       },
       {
@@ -48,8 +104,22 @@
         "predicate": [],
         "mode": "add",
         "path": "system.stats.spd.stage.mod",
-        "phase": "applyAEs",
-        "value": 1,
+        "phase": "afterDerived",
+        "value": {
+          "brackets": [
+            {
+              "start": 50,
+              "end": 100,
+              "value": ""
+            },
+            {
+              "start": -100,
+              "end": 49,
+              "value": 1
+            }
+          ],
+          "field": "actor|system.health.percent"
+        },
         "priority": null
       }
     ],
@@ -58,13 +128,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.402Z",
+        "datetime": "2026-12-23T09:13:31.916Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -97,15 +167,17 @@
   "folder": "HTNFGIxy9zsCONjI",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1711639937494,
-    "modifiedTime": 1797210810536,
+    "createdTime": 1798017212140,
+    "modifiedTime": 1798017212140,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

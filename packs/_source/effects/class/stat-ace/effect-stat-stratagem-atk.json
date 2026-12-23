@@ -24,13 +24,13 @@
     "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.403Z",
+        "datetime": "2026-12-23T09:13:31.917Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -79,9 +79,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210783688,
-    "modifiedTime": 1797210810538,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017212140,
+    "modifiedTime": 1798017212140,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

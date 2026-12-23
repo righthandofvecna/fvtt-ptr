@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#585550" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#c5b78c" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <mask id="rock-cracks"><rect width="100" height="100" fill="white" /><path d="M84 12 L62 60 M62 60 L28 86 M62 60 L82 76" stroke="black" stroke-width="7.5" stroke-linejoin="miter" stroke-linecap="square" fill="none" /></mask><polygon mask="url(#rock-cracks)" points="8,49 41,15 78,15 92,49 74,73 56,90 29,82 13,66" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">ROCK</text>
+</svg>

@@ -1,8 +1,7 @@
 {
   "name": "Flip Turn",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/WaterIC_Icon.png",
-  "folder": null,
+  "img": "systems/ptu/static/images/svg/types/water_bkg.svg",
   "system": {
     "origin": "",
     "effect": "If Flip Turn successfully hits its target, the user deals damage and then immediately is returned to its Poke Ball in the same turn. A New Pokemon may immediately be sent out. Using Flip Turn lets a Trapped user be recalled.",
@@ -13,13 +12,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.808Z",
+        "datetime": "2026-12-23T09:13:32.084Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -68,15 +67,74 @@
     "leagueLegal": false,
     "type": "Water",
     "category": "Physical",
-    "damageBase": 6,
-    "ac": 2,
+    "damageBase": "6",
+    "ac": "2",
     "range": "Melee",
     "contestType": "Cool - Inversed Appeal",
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "attack",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "attack": {
+          "type": "",
+          "category": "",
+          "ac": ""
+        },
+        "damage": {
+          "base": "",
+          "bonus": null
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "_id": "Hu61b2V3edzwrS1L",
   "effects": [],
@@ -84,15 +142,22 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692963260348,
-    "modifiedTime": 1797210809993,
+    "createdTime": 1798017212311,
+    "modifiedTime": 1798017212311,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

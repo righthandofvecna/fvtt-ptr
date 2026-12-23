@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#4d525a" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#8fa9de" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <path d="M10 56 C10 30 30 22 57 18 C72 16 85 11 94 6 C90 21 82 32 67 37 C78 35 86 32 91 28 C85 41 74 49 58 51 C68 51 76 49 82 46 C74 59 63 65 47 65 C55 66 63 65 69 62 C60 77 45 84 31 84 C17 84 10 72 10 56 Z" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">FLYING</text>
+</svg>

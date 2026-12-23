@@ -84,7 +84,7 @@
  * @returns {string}
  */
 function slugify(name) {
-  let startsNegativeNumber = name.trim().match(/^-\d/) !== null;
+  const startsNegativeNumber = name.trim().match(/^-+\d/) !== null;
   return (startsNegativeNumber ? "-" : "") + name.toLowerCase().replace("'", "").replace(/[^a-z0-9]+/gi, " ").trim().replace(/\s+|-{2,}/g, "-");
 }
 

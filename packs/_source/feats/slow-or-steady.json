@@ -41,13 +41,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.130Z",
+        "datetime": "2026-12-23T09:13:30.789Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -95,7 +95,8 @@
     "class": "Fortress",
     "automation": [],
     "name": "Slow or Steady",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {}
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -113,10 +114,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1683368078913,
-    "modifiedTime": 1797210809415,
+    "createdTime": 1798017211116,
+    "modifiedTime": 1798017211116,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Pokémon with Wind Rider are immune to damage from @CompSearch[moves keywords=Wind]{Wind Moves} and its Attack is increased by one stage when hit by one.\n\nWhen Tailwind takes effect on its side or when the Pokémon with Wind Rider is sent into battle while Tailwind is in effect on its side, its Attack is increased by one stage in addition to receiving the speed boosting effect of Tailwind.\n\nDespite being classified as a wind move, Sandstorm does not interact with Wind Rider at all. ",
+    "effect": "Pokémon with Wind Rider are immune to damage from @CompSearch[moves keywords=Wind]{Wind Moves} and its Attack is increased by one stage when hit by one.\n\nWhen Tailwind takes effect on its side or when the Pokémon with Wind Rider is sent into battle while Tailwind is in effect on its side, its Attack is increased by one stage in addition to receiving the speed boosting effect of Tailwind.\n\nDespite being classified as a wind move, Sandstorm does not interact with Wind Rider at all.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -12,13 +12,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.876Z",
+        "datetime": "2026-12-23T09:13:29.312Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -58,7 +58,8 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "_id": "C6aRawvdZOrPx2xK",
   "effects": [],
@@ -74,10 +75,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692968394056,
-    "modifiedTime": 1797210808034,
+    "createdTime": 1798017209521,
+    "modifiedTime": 1798017209521,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

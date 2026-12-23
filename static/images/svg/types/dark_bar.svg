@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#45454a" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#5a5465" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <circle cx="50" cy="50" r="39" fill="none" stroke="#ffffff" stroke-width="5.5" /><path d="M46 13 A37 37 0 1 0 46 87 C61 81 69 67 69 50 C69 33 61 19 46 13 Z" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">DARK</text>
+</svg>

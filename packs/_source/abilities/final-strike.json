@@ -11,7 +11,7 @@
         "key": "FlatModifier",
         "predicate": [],
         "hideIfDisabled": false,
-        "selectors": "normal-damage-roll",
+        "selectors": "normal-damage",
         "value": {
           "brackets": [
             {
@@ -34,13 +34,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:25.294Z",
+        "datetime": "2026-12-23T09:13:26.113Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -80,7 +80,8 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "_id": "0bUa9e3ACezbXogj",
   "effects": [],
@@ -91,18 +92,19 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692968394056,
-    "modifiedTime": 1797210806333,
+    "createdTime": 1798017207544,
+    "modifiedTime": 1798017207544,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

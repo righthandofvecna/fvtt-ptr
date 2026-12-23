@@ -4,19 +4,27 @@
     "origin": "",
     "effect": "Effect: The Critical and Effect Range of your Pokémon’s Steel-Type Moves is increased by +1.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "MassApplyEffect",
+        "uuid": "Compendium.ptu.effects.Item.zZ5iNtneZlpUDyuW",
+        "mode": "party",
+        "predicate": [],
+        "targetPredicate": []
+      }
+    ],
     "enabled": true,
     "slug": "polished-shine-cr",
     "contentSet": "class-rework",
     "replacesSlug": "polished-shine",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:34.162Z",
+        "datetime": "2026-12-23T09:13:37.358Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -65,7 +73,8 @@
     "class": "Type Ace (Steel)",
     "name": "Polished Shine",
     "useCount": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -87,9 +96,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1710767205181,
-    "modifiedTime": 1797210814335,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017217598,
+    "modifiedTime": 1798017217598,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

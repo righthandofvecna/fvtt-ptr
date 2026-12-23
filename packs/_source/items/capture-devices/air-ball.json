@@ -23,13 +23,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.930Z",
+        "datetime": "2026-12-23T09:13:32.360Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -64,19 +64,73 @@
     },
     "ap": {
       "cost": 0,
-      "bind": false
+      "bind": false,
+      "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
+    "quantity": 1,
     "category": "PokeBalls",
-    "cost": "300",
-    "consumable": "0",
-    "modifier": null,
+    "cost": 300,
+    "consumable": 0,
+    "modifier": 0,
     "subtype": "",
     "container": false,
     "automation": [],
     "name": "Air Ball",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "capture",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemQuantity",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "capture": {
+          "ac": null,
+          "modifier": null
+        }
+      }
+    }
   },
   "type": "pokeball",
   "img": "systems/ptu/static/images/item_icons/air ball.webp",
@@ -93,10 +147,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1683368782462,
-    "modifiedTime": 1797210810121,
+    "createdTime": 1798017212545,
+    "modifiedTime": 1798017212545,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

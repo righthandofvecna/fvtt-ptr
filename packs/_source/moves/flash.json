@@ -1,7 +1,7 @@
 {
   "name": "Flash",
   "type": "move",
-  "img": "/systems/ptu/css/images/types2/NormalIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Lower the Accuracy of all legal targets by 1. *Grants @UUID[Compendium.ptu.capabilities.Item.v4OOr4KlIO0DKw5r]{Glow}.",
@@ -32,13 +32,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:33.561Z",
+        "datetime": "2026-12-23T09:13:37.265Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -92,7 +92,62 @@
     "damageBonus": 0,
     "isStruggle": false,
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "statusAttack",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "attack": {
+          "type": "",
+          "category": "",
+          "ac": ""
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "effects": [],
   "flags": {
@@ -106,9 +161,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210786239,
-    "modifiedTime": 1797210813673,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017217445,
+    "modifiedTime": 1798017217445,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
@@ -116,5 +171,6 @@
   "sort": 0,
   "ownership": {
     "default": 0
-  }
+  },
+  "folder": null
 }

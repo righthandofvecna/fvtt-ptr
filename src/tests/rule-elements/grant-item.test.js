@@ -76,3 +76,22 @@ TestRegistry.register(CATEGORY, "GrantItem | cascade delete removes granted item
 
   await deleteTestActor(actor);
 });
+
+TestRegistry.register(CATEGORY, "GrantItem | granting effect origin propagates to granted item", async () => {
+  let actor = await createTestPokemonNoSpecies();
+  const uuid = await getGrantableItemUUID();
+  const origin = "Actor.testOrigin12345";
+
+  await addEffectWithRules(actor, [{
+    key: "GrantItem",
+    uuid,
+    onDeleteActions: { grantee: "cascade" },
+  }], { name: "[TEST] GrantItem Origin", extraSystem: { origin } });
+
+  actor = game.actors.get(actor.id);
+  const grantedAbility = actor.items.find(i => i.type === "ability" && i.slug === "adaptability");
+  assertDefined(grantedAbility, "Granted 'Adaptability' ability should be present on actor");
+  assertEqual(grantedAbility.system.origin, origin, "Granted item should inherit the granting effect's origin");
+
+  await deleteTestActor(actor);
+});

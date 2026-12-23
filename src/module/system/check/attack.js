@@ -2,6 +2,7 @@ import { sluggify } from "../../../util/misc.js";
 import { CheckModifier, PTUModifier, StatisticModifier } from "../../actor/modifiers.js";
 import { PTUCondition } from "../../item/index.js";
 import { extractModifiers } from "../../rules/helpers.js";
+import { buildItemDomains } from "../../rules/pipeline.js";
 import { PTUDiceCheck } from "./check.js";
 import { AttackRoll } from "./rolls/attack-roll.js";
 
@@ -44,11 +45,11 @@ class PTUAttackCheck extends PTUDiceCheck {
   prepareModifiers() {
     super.prepareModifiers();
 
-    // Add accuracy check modifier to the existing modifiers
+    const acRaw = this.activity?.effectiveAc ?? this.item.system.ac;
     this.modifiers.unshift(new PTUModifier({
       slug: "accuracy-check",
       label: "Accuracy Check",
-      modifier: isNaN(Number(this.item.system.ac)) ? Infinity : -Number(this.item.system.ac)
+      modifier: acRaw === "" || acRaw === null || acRaw === undefined || isNaN(Number(acRaw)) ? Infinity : -Number(acRaw)
     }));
 
     // Add accuracy bonus modifier if it exists
@@ -69,8 +70,9 @@ class PTUAttackCheck extends PTUDiceCheck {
       for (const context of this.contexts) {
         if (typeof context.distance !== "number" || isNaN(context.distance)) continue;
 
+        const rangeStr = this.activity?.effectiveRange ?? this.item.system.range ?? "";
         const range = this.isRangedAttack
-          ? Number(this.item.system.range.match(/\d+/)?.[0] ?? 1)
+          ? Number(rangeStr.match(/\d+/)?.[0] ?? 1)
           : 1;
 
         if (context.distance > range) {
@@ -95,11 +97,7 @@ class PTUAttackCheck extends PTUDiceCheck {
 
     critRangeModifiers.push(...extractModifiers(this.actor.synthetics, [
       "crit-range",
-      `${this.item.id}-crit-range`,
-      `${this.item.slug}-crit-range`,
-      `${sluggify(this.item.system.category)}-crit-range`,
-      `${sluggify(this.item.system.type)}-crit-range`,
-      `${this.item.system.frequency?.type ?? "at-will"}-crit-range`
+      ...buildItemDomains(this.item, "crit-range", this.activity),
     ], { test: this.options }));
 
     this.critRangeModifiers = critRangeModifiers;
@@ -146,6 +144,8 @@ class PTUAttackCheck extends PTUDiceCheck {
         actor: this.actor.uuid,
         id: this.item.realId ?? this.item._id,
         name: this.item.name,
+        activityId: this.activity?.id ?? null,
+        activitySlug: this.activity?.activitySlug ?? null,
         targets: (() => {
           const targets = this.contexts;
           if (!targets) return null;
@@ -190,17 +190,18 @@ class PTUAttackCheck extends PTUDiceCheck {
         }
         else {
           const stuck = (context.options.has("target:condition:stuck") && !context.options.has("target:types:ghost"));
-          switch (this.item?.system.category) {
+          const category = this.activity?.effectiveCategory ?? this.item?.system.category;
+          switch (category) {
             case "Status": {
               target.statistic.push(new PTUModifier({
                 slug: "speed-evasion",
                 label: "Speed Evasion",
-                modifier: stuck ? 0 : (context.actor.system.evasion.speed ?? 0)
+                modifier: stuck ? 0 : (context.actor.system.evasion?.speed ?? 0)
               }));
               break;
             }
             case "Physical": {
-              const { physical, speed } = context.actor.system.evasion;
+              const { physical = 0, speed = 0 } = context.actor.system.evasion ?? {};
               if (stuck ? true : physical > speed) {
                 target.statistic.push(new PTUModifier({
                   slug: "physical-evasion",
@@ -218,7 +219,7 @@ class PTUAttackCheck extends PTUDiceCheck {
               break;
             }
             case "Special": {
-              const { special, speed } = context.actor.system.evasion;
+              const { special = 0, speed = 0 } = context.actor.system.evasion ?? {};
               if (stuck ? true : special > speed) {
                 target.statistic.push(new PTUModifier({
                   slug: "special-evasion",
@@ -267,8 +268,8 @@ class PTUAttackCheck extends PTUDiceCheck {
       title,
       dcs,
       type: "attack-roll",
-      // Double Strike moves make two separate Attack Rolls
-      strikes: this.item?.isDoubleStrike ? 2 : 1
+      // Double Strike / Triple Strike moves make 2 or 3 separate Attack Rolls
+      strikes: this.item?.isTripleStrike ? 3 : this.item?.isDoubleStrike ? 2 : 1
     },
     callback
     );
@@ -285,26 +286,30 @@ class PTUAttackCheck extends PTUDiceCheck {
     const base = super.createFlavor({ extraTags, inverse, title, type: "attack-roll" });
 
     const typeAndCategoryHeader = (() => {
+      const resolvedType = this.activity?.effectiveType ?? this.item.system.type ?? "Untyped";
+      const resolvedCategory = this.activity?.effectiveCategory ?? this.item.system.category ?? "Status";
+      const typeBar = CONFIG.PTU.data.typeEffectiveness[resolvedType]?.images?.bar;
+
       const header = document.createElement("div");
-      header.classList.add("header-bar");
-      header.classList.add("type-category");
-
-      const type = document.createElement("div");
-      type.classList.add("type-img");
-
-      const typeImg = document.createElement("img");
-      typeImg.src = CONFIG.PTU.data.typeEffectiveness[this.item.system.type].images.bar;
-      type.append(typeImg);
+      header.classList.add("header-bar", "type-category");
 
       const category = document.createElement("div");
       category.classList.add("type-img");
-
       const categoryImg = document.createElement("img");
-      categoryImg.src = `/systems/ptu/static/css/images/categories/${this.item.system.category}.png`;
+      categoryImg.src = `/systems/ptu/static/images/svg/types/${resolvedCategory.toLowerCase()}_bar.svg`;
       category.append(categoryImg);
+      header.append(category);
 
-      header.append(category, type);
-      return header
+      if (typeBar) {
+        const type = document.createElement("div");
+        type.classList.add("type-img");
+        const typeImg = document.createElement("img");
+        typeImg.src = typeBar;
+        type.append(typeImg);
+        header.append(type);
+      }
+
+      return header;
     })();
 
     return [base.at(0), typeAndCategoryHeader, base.at(1)]

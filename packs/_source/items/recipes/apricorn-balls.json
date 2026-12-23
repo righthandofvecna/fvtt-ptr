@@ -11,11 +11,18 @@
     "rules": [],
     "enabled": true,
     "slug": "apricorn-balls",
-    "contentSet": "rework-2",
+    "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-23T09:13:30.739Z",
+        "version": {
+          "schema": 0.125,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
@@ -23,7 +30,7 @@
     },
     "stackSlugs": false,
     "keywords": [],
-    "category": "Poké Ball",
+    "category": "PokeBalls",
     "cost": "0",
     "craftingCheck": "",
     "result": "An Apricorn Ball",
@@ -38,5 +45,19 @@
       "automationStatus": "needs-automation",
       "devNote": ""
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017210973,
+    "modifiedTime": 1798017210973,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

@@ -1,6 +1,7 @@
 import { PTUModifier } from "../../actor/modifiers.js";
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
-import { extractModifiers } from "../helpers.js";
+import { formatAffects, resolveUuidName } from "../description.js";
+import { applyItemModifications, extractModifiers } from "../helpers.js";
 import { buildItemDomains } from "../pipeline.js";
 import { RuleElementPTU } from "./base.js";
 
@@ -11,8 +12,13 @@ class ApplyEffectRuleElement extends RuleElementPTU {
 
   /** @override */
   static async description(source) {
-    const obj = await fromUuid(source.uuid);
-    return (obj?.name ?? "").replace("Effect: ", "");
+    const name = (await resolveUuidName(source.uuid)) || (source?.label ?? "");
+    const affects = formatAffects(source.affects ?? "target");
+    const extras = [];
+    if (source.range) extras.push(`${source.range}+`);
+    if (source.even) extras.push("even");
+    const suffix = extras.length ? ` (${extras.join(", ")})` : "";
+    return [name, affects].filter(Boolean).join(" ") + suffix;
   }
 
   /** @override */
@@ -30,6 +36,18 @@ class ApplyEffectRuleElement extends RuleElementPTU {
       even: new fields.BooleanField({ required: false, nullable: false, initial: false }),
       linked: new fields.BooleanField({ required: false, nullable: false, initial: false }),
       overwrites: new fields.ObjectField({ required: false, nullable: false, initial: undefined }),
+      modifications: new fields.ArrayField(
+        new fields.SchemaField({
+          key: new fields.StringField({ required: true, nullable: false, blank: false, initial: undefined }),
+          operation: new fields.StringField({
+            required: true, nullable: false,
+            choices: ["add", "subtract", "remove", "multiply", "override", "upgrade", "downgrade"],
+            initial: "override"
+          }),
+          value: new fields.StringField({ required: true, nullable: false, initial: "" }),
+        }),
+        { required: false, nullable: false, initial: [] }
+      ),
     };
   }
 
@@ -96,6 +114,11 @@ class ApplyEffectRuleElement extends RuleElementPTU {
         }
 
         const itemObject = grantedItem.toObject();
+        if (this.modifications?.length) {
+          applyItemModifications(itemObject, this.modifications, {
+            resolveString: (v) => this.resolveInjectedProperties(v),
+          });
+        }
         itemObject.system.effect ??= "";
         itemObject.system.effect += `<blockquote>Applied by ${this.label ?? this.item.name} from ${this.actor.name}</blockquote>`;
 

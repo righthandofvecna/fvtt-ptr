@@ -1,0 +1,59 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="sheet" data-tab="identity">
+  <div class="ptu-form-grid">
+    <div class="ptu-activity-img-row">
+      <img class="activity-sheet-img" src="{{activity.displayImg}}" alt="{{activity.displayName}}" data-action="pickImage" title="{{localize 'PTU.Activity.PickImage'}}" />
+      <div class="flexcol" style="flex: 1; gap: 0.4rem;">
+        <div class="form-group">
+          <label>{{localize "Name"}}</label>
+          <input type="text" name="name" value="{{source.name}}" placeholder="{{activityTypeLabel}}" {{#unless editable}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "PTU.Activity.Slug"}}</label>
+          <div class="flexrow" style="gap: 0.25rem; align-items: center;">
+            <input type="text" name="slug" value="{{source.slug}}" placeholder="{{activity.activitySlug}}" {{#unless editable}}disabled{{/unless}} />
+            {{#if editable}}
+              <button type="button" class="icon-btn" data-action="regenerateSlug" title="Regenerate Slug"><i class="fas fa-sync-alt"></i></button>
+            {{/if}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "PTU.Activity.ChatFlavor"}}</label>
+      <input type="text" name="description.chatFlavor" value="{{source.description.chatFlavor}}" {{#unless editable}}disabled{{/unless}} />
+    </div>
+
+    <div class="form-group stacked">
+      <label>{{localize "PTU.Activity.Description"}}</label>
+      <textarea name="description.value" rows="3" {{#unless editable}}disabled{{/unless}}>{{source.description.value}}</textarea>
+    </div>
+
+    <div class="form-group stacked">
+      <label>{{localize "PTU.Activity.Visibility"}}</label>
+      <div class="attached-input">
+        <button type="button" class="attachment" data-action="toggleVisibilityMode" {{#unless editable}}disabled{{/unless}}>
+          {{#if visibilityIsMultiple}}Multiple{{else}}Complex{{/if}}
+        </button>
+        {{#if visibilityIsMultiple}}
+          <input type="text" class="ptu-tagify predicate-list" name="visibility" value="{{json source.visibility}}" data-dtype="JSON" {{#unless editable}}disabled{{/unless}} />
+        {{else}}
+          <input type="text" name="visibility" value="{{visibilityJson}}" placeholder='[]' {{#unless editable}}disabled{{/unless}} />
+        {{/if}}
+      </div>
+      <p class="hint">{{localize "PTU.Activity.VisibilityHint"}}</p>
+    </div>
+
+    <div class="form-group stacked">
+      <label>{{localize "PTU.RuleElementDialog.ActivitySelectors"}}</label>
+      <div class="hint-chips">
+        {{#each selectorPreview}}
+          <button type="button" class="selector-chip" data-action="copySelector" data-selector="{{this}}" title="Copy to clipboard">
+            <code>{{this}}</code>
+            <i class="fas fa-copy"></i>
+          </button>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>

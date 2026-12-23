@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/item_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: When the user creates a @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.rMX0Jwj508pAaIWZ] Weather Condition, its duration is increased by 3 turns.\nBonus: The user is immune to the detrimental effects of @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.rMX0Jwj508pAaIWZ] Weather Conditions.\n",
+    "effect": "Effect: When the user creates a @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.rMX0Jwj508pAaIWZ] Weather Condition, its duration is increased by 3 turns.\nBonus: The user is immune to the detrimental effects of @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.rMX0Jwj508pAaIWZ] Weather Conditions.",
     "snippet": "",
     "rules": [
       {
@@ -19,13 +19,13 @@
     "contentSet": "weather-playtest",
     "replacesSlug": "rough-clay",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.014Z",
+        "datetime": "2026-12-23T09:13:29.875Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -65,12 +65,14 @@
       "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
-    "category": "",
-    "cost": "3000",
+    "quantity": 1,
+    "category": "Pokemon Items",
+    "cost": 3000,
     "consumable": 0,
     "subtype": "",
-    "container": false
+    "container": false,
+    "activities": {},
+    "modifier": 0
   },
   "effects": [],
   "sort": 0,
@@ -87,9 +89,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1707854163341,
-    "modifiedTime": 1797210808137,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017210069,
+    "modifiedTime": 1798017210069,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

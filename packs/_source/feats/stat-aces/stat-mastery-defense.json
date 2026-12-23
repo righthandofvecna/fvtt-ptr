@@ -2,7 +2,7 @@
   "name": "Stat Mastery (Defense)",
   "system": {
     "origin": "",
-    "effect": "Stat Mastery’s Effect depends on your Chosen Stat:\n\nDefense Effect: Whenever your Pokémon do not spend their Shift Action to Shift during a turn, they gain +5 Damage Reduction for one full round.\n",
+    "effect": "Stat Mastery’s Effect depends on your Chosen Stat:\n\nDefense Effect: Whenever your Pokémon do not spend their Shift Action to Shift during a turn, they gain +5 Damage Reduction for one full round.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -10,13 +10,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.519Z",
+        "datetime": "2026-12-23T09:13:30.244Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -64,7 +64,8 @@
     "tags": "[Branch]",
     "name": "Stat Mastery",
     "useCount": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -78,9 +79,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1708348212239,
-    "modifiedTime": 1797210808841,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017210547,
+    "modifiedTime": 1798017210547,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

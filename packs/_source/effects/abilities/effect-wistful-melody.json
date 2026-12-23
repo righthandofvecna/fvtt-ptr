@@ -31,13 +31,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:25.604Z",
+        "datetime": "2026-12-23T09:13:26.202Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -70,7 +70,9 @@
   "folder": "HTNFGIxy9zsCONjI",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     },
     "scene-packer": {
       "hash": "15d3779099155c65fec16a965857ba9549322c16",
@@ -94,9 +96,9 @@
     "exportSource": null,
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1776294799991,
-    "modifiedTime": 1797210806389,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017207592,
+    "modifiedTime": 1798017207592,
     "lastModifiedBy": "ptubuilder000000"
   },
   "_id": "1ECxBbebP97Qez4T",

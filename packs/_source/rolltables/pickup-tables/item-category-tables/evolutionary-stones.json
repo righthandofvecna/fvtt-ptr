@@ -17,20 +17,19 @@
       "_id": "eLND140j8UO1eM4E",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Fire Stone",
       "documentUuid": "Compendium.ptu.items.Item.lxmklcU0XcSdh9G7",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.eLND140j8UO1eM4E"
+      "description": ""
     },
     {
       "type": "document",
@@ -44,20 +43,19 @@
       "_id": "bHspv2TWSjF0spbZ",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Water Stone",
       "documentUuid": "Compendium.ptu.items.Item.AG560Qb5L1AslrQE",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.bHspv2TWSjF0spbZ"
+      "description": ""
     },
     {
       "type": "document",
@@ -71,20 +69,19 @@
       "_id": "rSBY0YfY0tm73sIu",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Thunder Stone",
       "documentUuid": "Compendium.ptu.items.Item.ryvj0WeeE5fKiwxQ",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.rSBY0YfY0tm73sIu"
+      "description": ""
     },
     {
       "type": "document",
@@ -98,20 +95,19 @@
       "_id": "1rfTpmHrhE3wgXlO",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Leaf Stone",
       "documentUuid": "Compendium.ptu.items.Item.0mGUZY8Uj2keO5a2",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.1rfTpmHrhE3wgXlO"
+      "description": ""
     },
     {
       "type": "document",
@@ -125,20 +121,19 @@
       "_id": "5BCrbxC7UBR9rcp6",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Moon Stone",
       "documentUuid": "Compendium.ptu.items.Item.5ECVx9CV4q7awLVL",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.5BCrbxC7UBR9rcp6"
+      "description": ""
     },
     {
       "type": "document",
@@ -152,20 +147,19 @@
       "_id": "HGva2xvzB0WNr3oT",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Sun Stone",
       "documentUuid": "Compendium.ptu.items.Item.w3GldI1Jc6Zm3DXs",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.HGva2xvzB0WNr3oT"
+      "description": ""
     },
     {
       "type": "document",
@@ -179,20 +173,19 @@
       "_id": "1nbirxoO2EiEeZKO",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Shiny Stone",
       "documentUuid": "Compendium.ptu.items.Item.pAQBFBZV5HgjZSTg",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.1nbirxoO2EiEeZKO"
+      "description": ""
     },
     {
       "type": "document",
@@ -206,20 +199,19 @@
       "_id": "7K9ABaRPdpuBcx2r",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Dusk Stone",
       "documentUuid": "Compendium.ptu.items.Item.sOuoExlzgFEylP0J",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.7K9ABaRPdpuBcx2r"
+      "description": ""
     },
     {
       "type": "document",
@@ -233,20 +225,19 @@
       "_id": "EqP6cclP6qQPaEzo",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207175,
+        "modifiedTime": 1798017207175,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Dawn Stone",
       "documentUuid": "Compendium.ptu.items.Item.UWDW5oXZ7CP789Jo",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.EqP6cclP6qQPaEzo"
+      "description": ""
     },
     {
       "type": "document",
@@ -260,20 +251,19 @@
       "_id": "YvTYyHlcwztNmVJi",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Ice Stone",
       "documentUuid": "Compendium.ptu.items.Item.cwek3Rs7GIWQwEiS",
-      "description": "",
-      "_key": "!tables.results!wdOETkq5aY7M7hJg.YvTYyHlcwztNmVJi"
+      "description": ""
     }
   ],
   "replacement": true,
@@ -285,10 +275,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
-    "createdTime": 1697733042736,
-    "modifiedTime": 1710778630507,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1798017207175,
+    "modifiedTime": 1798017207175,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

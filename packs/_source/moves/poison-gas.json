@@ -1,8 +1,7 @@
 {
   "name": "Poison Gas",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/PoisonIC_Icon.png",
-  "folder": null,
+  "img": "systems/ptu/static/images/svg/types/poison_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Poison Gas Poisons all legal targets.",
@@ -15,7 +14,8 @@
         "selectors": "{item|id}-apply-effects",
         "uuid": "Compendium.ptu.effects.Item.299X6pActAV8ITz7",
         "range": "",
-        "value": ""
+        "value": "",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -23,13 +23,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.340Z",
+        "datetime": "2026-12-23T09:13:28.938Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -38,7 +38,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Intoxicating"
+    ],
     "sheerForce": false,
     "toughClaws": false,
     "technician": false,
@@ -83,22 +85,79 @@
     "damageBonus": 0,
     "isStruggle": false,
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "statusAttack",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "attack": {
+          "type": "",
+          "category": "",
+          "ac": ""
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "_id": "2YHDxImu2aLCkeYO",
   "effects": [],
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "used": null
+      "used": null,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210781585,
-    "modifiedTime": 1797210807872,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017209945,
+    "modifiedTime": 1798017209945,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
@@ -106,5 +165,6 @@
   "sort": 0,
   "ownership": {
     "default": 0
-  }
+  },
+  "folder": null
 }

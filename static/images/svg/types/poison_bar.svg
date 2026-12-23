@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#524958" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#aa6bc8" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <path fill-rule="evenodd" d="M50 9 C24 9 9 25 9 46 C9 60 15 70 25 75 L25 83 C25 89 28 93 32.5 93 C37 93 40 89 40 83 L40 80 L42.5 80 L42.5 83 C42.5 89 45.5 93 50 93 C54.5 93 57.5 89 57.5 83 L57.5 80 L60 80 L60 83 C60 89 63 93 67.5 93 C72 93 75 89 75 83 L75 75 C85 70 91 60 91 46 C91 25 76 9 50 9 Z M50 23 C67 23 77 33 77 46 C77 59 67 69 50 69 C33 69 23 59 23 46 C23 33 33 23 50 23 Z" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">POISON</text>
+</svg>

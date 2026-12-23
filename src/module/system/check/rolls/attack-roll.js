@@ -39,11 +39,22 @@ export class AttackRoll extends CheckRoll {
       return targets;
     })();
 
+    const activity = attack?.activityId
+      ? item?.system?.activities?.get(attack.activityId) ?? null
+      : null;
+
+    const rawEffect = activity?.description?.value?.trim()
+      ? activity.description.value
+      : (item?.system?.effect ?? "");
+    const effect = rawEffect
+      ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(rawEffect, { async: true, relativeTo: item })
+      : null;
+
     const tags = await (async () => {
       if(!item) return [];
 
       const tags = [];
-      if(item.system.effect) tags.push({slug: "effect", label: game.i18n.localize("PTU.Tags.Effect"), value: item.system.effect });
+      if(rawEffect) tags.push({slug: "effect", label: game.i18n.localize("PTU.Tags.Effect"), value: rawEffect });
       if(item.system.frequency?.type) tags.push({slug: "frequency", label: game.i18n.localize("PTU.Tags.Frequency"), value: item.system.frequency.type });
       if(item.system.range) tags.push({slug: "range", label: game.i18n.localize("PTU.Tags.Range"), value: item.system.range });
       return tags;
@@ -56,6 +67,7 @@ export class AttackRoll extends CheckRoll {
       total: isPrivate ? "?" : Math.round(this.total * 100) / 100,
       attack: this.options.attack ?? options.attack ?? null,
       item,
+      effect,
       canRollDamage: this.roller === game.user || game.user.isGM,
       self: actor,
       targets,

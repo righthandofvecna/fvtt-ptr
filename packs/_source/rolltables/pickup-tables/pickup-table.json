@@ -16,19 +16,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "You find nothing",
-      "name": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.Q9Vjopy6kn3YfNPN"
+      "name": ""
     },
     {
       "type": "text",
@@ -42,19 +41,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "Random X-Item",
-      "name": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.woIelH6GpMNIZiPS"
+      "name": ""
     },
     {
       "type": "document",
@@ -68,20 +66,19 @@
       "flags": {},
       "img": "icons/svg/d20-grey.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "X-Items",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.lxTuzJBSGZRyBsAA",
-      "description": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.yw9U1CNF3SMJxpZu"
+      "description": ""
     },
     {
       "type": "text",
@@ -95,19 +92,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "Random Berry",
-      "name": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.1IWUgbeQxXk8ymMI"
+      "name": ""
     },
     {
       "type": "document",
@@ -121,20 +117,19 @@
       "flags": {},
       "img": "icons/svg/d20-grey.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Berries",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.VGT1XpKrVSjqueBr",
-      "description": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.fqEN8FCjnoJuzgqS"
+      "description": ""
     },
     {
       "type": "text",
@@ -148,19 +143,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "Random Pokeball",
-      "name": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.PtbNjtm01GA6q59N"
+      "name": ""
     },
     {
       "type": "document",
@@ -174,20 +168,19 @@
       "flags": {},
       "img": "icons/svg/d20-grey.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Pokeballs",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.w8CSPcS7XUtTKQxw",
-      "description": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.MIJbqHP065Rg0Wdz"
+      "description": ""
     },
     {
       "type": "text",
@@ -201,19 +194,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "Random Restorative",
-      "name": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.KgwjmbjUzyz3SAXJ"
+      "name": ""
     },
     {
       "type": "document",
@@ -227,20 +219,19 @@
       "flags": {},
       "img": "icons/svg/d20-grey.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Restoratives",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.YgeeOFNtOR1ywSbW",
-      "description": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.rxk0VhKhJvuU2wTE"
+      "description": ""
     },
     {
       "type": "text",
@@ -254,19 +245,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "Random Evolutionary Stone",
-      "name": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.8oCvvy8WYfGUepyV"
+      "name": ""
     },
     {
       "type": "document",
@@ -280,20 +270,19 @@
       "flags": {},
       "img": "icons/svg/d20-grey.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Evolutionary Stones",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.wdOETkq5aY7M7hJg",
-      "description": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.hPi9Ooj4CQvzADF9"
+      "description": ""
     },
     {
       "type": "text",
@@ -307,19 +296,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "Random Vitamin",
-      "name": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.I23hQLGnNBM1oX2K"
+      "name": ""
     },
     {
       "type": "document",
@@ -333,20 +321,19 @@
       "flags": {},
       "img": "icons/svg/d20-grey.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Vitamins",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.Jz6VDOAcaGNtMA0v",
-      "description": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.W6eBiRnSjTylldr4"
+      "description": ""
     },
     {
       "type": "text",
@@ -360,19 +347,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "Random Held Item",
-      "name": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.JEO6rJzFpQefNKKt"
+      "name": ""
     },
     {
       "type": "document",
@@ -386,20 +372,19 @@
       "flags": {},
       "img": "icons/svg/d20-grey.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Held Items",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.MlmOVH32wiSuP3sh",
-      "description": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.m4JHqqzTbGQLWacw"
+      "description": ""
     },
     {
       "type": "text",
@@ -413,19 +398,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "Random TM",
-      "name": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.6cF7TEEpmOPxMds4"
+      "name": ""
     },
     {
       "type": "document",
@@ -439,20 +423,19 @@
       "flags": {},
       "img": "icons/svg/d20-grey.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207177,
+        "modifiedTime": 1798017207177,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "TMs",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.Hir8FWBHOgL0enD3",
-      "description": "",
-      "_key": "!tables.results!s0b5aT318cnMx8fX.dekJa54q9tSxW875"
+      "description": ""
     }
   ],
   "replacement": true,
@@ -464,10 +447,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
-    "createdTime": 1697734411337,
-    "modifiedTime": 1710778630495,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1798017207176,
+    "modifiedTime": 1798017207176,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

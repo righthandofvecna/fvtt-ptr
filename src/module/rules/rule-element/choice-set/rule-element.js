@@ -2,6 +2,7 @@ import { isItemUUID, isObject, sluggify } from "../../../../util/misc.js";
 import { PTUItem } from "../../../item/base.js";
 import { PTUPredicate } from "../../../system/predication.js";
 import { PredicateField, ResolvableValueField } from "../../../system/schema-data-fields.js";
+import { resolveUuidName } from "../../description.js";
 import { RuleElementPTU } from "../base.js";
 import { ChoiceSetPrompt } from "./prompt.js";
 
@@ -33,6 +34,26 @@ class ChoiceSetRuleElement extends RuleElementPTU {
       this.ignored = true;
       this.suppressSiblingRules = true;
     }
+  }
+
+  /** @override */
+  static async description(source) {
+    if (source.selection !== null && source.selection !== undefined && source.selection !== "") {
+      if (typeof source.selection === "string" && isItemUUID(source.selection)) {
+        const name = await resolveUuidName(source.selection);
+        if (name) return name;
+      }
+      return typeof source.selection === "object"
+        ? (source.selection.label ?? source.label ?? "")
+        : String(source.selection);
+    }
+    if (typeof source.choices === "string" && source.choices) {
+      return `Choose from ${source.choices}`;
+    }
+    if (Array.isArray(source.choices) && source.choices.length > 0) {
+      return `${source.choices.length} choice${source.choices.length === 1 ? "" : "s"}`;
+    }
+    return source?.label ?? "";
   }
 
   /** @override */

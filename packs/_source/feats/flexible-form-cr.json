@@ -41,13 +41,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:35.213Z",
+        "datetime": "2026-12-23T09:13:38.805Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -94,7 +94,8 @@
     "free": false,
     "repeatable": false,
     "class": "Miasmic",
-    "name": "Flexible Form [CR]"
+    "name": "Flexible Form [CR]",
+    "activities": {}
   },
   "effects": [],
   "flags": {
@@ -107,9 +108,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210787547,
-    "modifiedTime": 1797210815364,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017218983,
+    "modifiedTime": 1798017218983,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

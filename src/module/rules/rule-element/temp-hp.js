@@ -1,7 +1,14 @@
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { formatSignedValue } from "../description.js";
 import { RuleElementPTU } from "./base.js";
 
 export class TempHPRuleElement extends RuleElementPTU {
+  /** @override */
+  static async description(source) {
+    const value = formatSignedValue(source.value);
+    return value ? `${value} Temp HP` : (source?.label ?? "");
+  }
+
   /** @override */
   static defineSchema() {
     const { fields } = foundry.data;

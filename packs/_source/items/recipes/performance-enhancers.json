@@ -14,8 +14,15 @@
     "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
-      "version": null,
-      "lastMigration": null
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-23T09:13:30.193Z",
+        "version": {
+          "schema": 0.125,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
     },
     "referenceEffect": "",
     "source": {
@@ -26,7 +33,7 @@
       "Researcher",
       "Apothecary"
     ],
-    "category": "Pokémon Items",
+    "category": "Pokemon Items",
     "cost": "4900",
     "craftingCheck": "",
     "result": "PP Up or Heart Booster",
@@ -46,5 +53,19 @@
       "automationStatus": "needs-automation",
       "devNote": ""
     }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017210280,
+    "modifiedTime": 1798017210280,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

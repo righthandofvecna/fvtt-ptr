@@ -46,6 +46,21 @@ import { PackLoader } from '../../module/apps/compendium-browser/index.js';
 import PTURuleBookJournal from '../../module/apps/rulebook-journal.js';
 import { PTUKeywordJournalPage } from '../../module/journal/keyword-page.js';
 import { BaseEffectPTU } from '../../module/item/effect-types/base.js';
+import { ACTIVITY_TYPES } from '../../module/activity/index.js';
+import { CONSUMPTION_TYPES } from '../../module/data/fields.js';
+import {
+  MoveData,
+  FeatData,
+  EdgeData,
+  PokeEdgeData,
+  AbilityData,
+  CapabilityData,
+  ContestMoveData,
+  SpiritActionData,
+  ItemItemData,
+  PokeballData,
+} from '../../module/data/item/index.js';
+import { PTUItemSheetV2 } from '../../module/item/sheet/sheet-v2.js';
 
 const data = {
   skills: {
@@ -330,6 +345,8 @@ const combat = {
 
 export const PTUCONFIG = {
   automation,
+  activityTypes: ACTIVITY_TYPES,
+  consumptionTypes: CONSUMPTION_TYPES,
   ActiveEffect: {
     documentClass: ActiveEffectPTU
   },
@@ -390,6 +407,18 @@ export const PTUCONFIG = {
       spiritaction: PTUSpiritAction,
       recipe: PTURecipe,
     },
+    dataModels: {
+      move: MoveData,
+      feat: FeatData,
+      edge: EdgeData,
+      pokeedge: PokeEdgeData,
+      ability: AbilityData,
+      capability: CapabilityData,
+      contestmove: ContestMoveData,
+      spiritaction: SpiritActionData,
+      item: ItemItemData,
+      pokeball: PokeballData,
+    },
     sheetClasses: {
       item: PTUItemSheet,
       pokeball: PTUItemSheet,
@@ -401,6 +430,7 @@ export const PTUCONFIG = {
       effect: PTUEffectSheet,
       species: PTUSpeciesSheet,
       recipe: PTURecipeSheet,
+      sheetV2: PTUItemSheetV2,
     },
     baseEffect: BaseEffectPTU
   },

@@ -15,19 +15,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207173,
+        "modifiedTime": 1798017207173,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "You find nothing...",
-      "name": "",
-      "_key": "!tables.results!HJLKR2GJX3S7eGAk.OnC7GrZ2pPzKNOmg"
+      "name": ""
     },
     {
       "type": "text",
@@ -41,19 +40,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207173,
+        "modifiedTime": 1798017207173,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "You find some shards!",
-      "name": "",
-      "_key": "!tables.results!HJLKR2GJX3S7eGAk.B95l6X6nUhghUVol"
+      "name": ""
     },
     {
       "type": "text",
@@ -67,19 +65,18 @@
       "flags": {},
       "img": "icons/svg/d20-black.svg",
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207173,
+        "modifiedTime": 1798017207173,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "description": "Lots of shards!",
-      "name": "",
-      "_key": "!tables.results!HJLKR2GJX3S7eGAk.0KjheiDtZQXSCYx6"
+      "name": ""
     },
     {
       "type": "document",
@@ -93,20 +90,19 @@
       "_id": "0B1KFloYPId94bYG",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207173,
+        "modifiedTime": 1798017207173,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Shards Table",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.ddYBtN5sIfEAku9l",
-      "description": "",
-      "_key": "!tables.results!HJLKR2GJX3S7eGAk.0B1KFloYPId94bYG"
+      "description": ""
     },
     {
       "type": "document",
@@ -120,20 +116,19 @@
       "_id": "7LBdCWe7V2SyJAQC",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207173,
+        "modifiedTime": 1798017207173,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Dowsing Check",
       "documentUuid": "Compendium.ptu.rolltables.RollTable.HJLKR2GJX3S7eGAk",
-      "description": "",
-      "_key": "!tables.results!HJLKR2GJX3S7eGAk.7LBdCWe7V2SyJAQC"
+      "description": ""
     }
   ],
   "replacement": true,
@@ -145,10 +140,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
-    "createdTime": 1703190751490,
-    "modifiedTime": 1710778630460,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1798017207173,
+    "modifiedTime": 1798017207173,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

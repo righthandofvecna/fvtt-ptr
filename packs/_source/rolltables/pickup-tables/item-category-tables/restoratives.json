@@ -17,20 +17,19 @@
       "_id": "aY7nAlP93sYyYzXs",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Energy Powder",
       "documentUuid": "Compendium.ptu.items.Item.AbfaIrLufx5RwVvv",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.aY7nAlP93sYyYzXs"
+      "description": ""
     },
     {
       "type": "document",
@@ -44,20 +43,19 @@
       "_id": "cBhS2FuZB9p8A4oh",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Potion",
       "documentUuid": "Compendium.ptu.items.Item.2kQmUgVMnwb8JfW4",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.cBhS2FuZB9p8A4oh"
+      "description": ""
     },
     {
       "type": "document",
@@ -71,20 +69,19 @@
       "_id": "d0u2HyajvfPmG1kH",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Antidote",
       "documentUuid": "Compendium.ptu.items.Item.HzoRdjFC7xbRj460",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.d0u2HyajvfPmG1kH"
+      "description": ""
     },
     {
       "type": "document",
@@ -98,20 +95,19 @@
       "_id": "Z6OcDT9OwbwX49uY",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Paralyze Heal",
       "documentUuid": "Compendium.ptu.items.Item.qlgi2CMVsHbNLJqI",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.Z6OcDT9OwbwX49uY"
+      "description": ""
     },
     {
       "type": "document",
@@ -125,20 +121,19 @@
       "_id": "Efhn6ToDYaJU6u0w",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Burn Heal",
       "documentUuid": "Compendium.ptu.items.Item.WgG0d3bNUMElJxk5",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.Efhn6ToDYaJU6u0w"
+      "description": ""
     },
     {
       "type": "document",
@@ -152,20 +147,19 @@
       "_id": "aJaWkfliCz5g3gQk",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Ice Heal",
       "documentUuid": "Compendium.ptu.items.Item.7he7IuXJJDfvWhyC",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.aJaWkfliCz5g3gQk"
+      "description": ""
     },
     {
       "type": "document",
@@ -179,20 +173,19 @@
       "_id": "Wlb9m1FGEwKm9Lyl",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Revive",
       "documentUuid": "Compendium.ptu.items.Item.1HkqyxFShtqF6wac",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.Wlb9m1FGEwKm9Lyl"
+      "description": ""
     },
     {
       "type": "document",
@@ -206,20 +199,19 @@
       "_id": "dnehuAIMgQ9NroRN",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Heal Powder",
       "documentUuid": "Compendium.ptu.items.Item.QKBzIqjfqHls2ivw",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.dnehuAIMgQ9NroRN"
+      "description": ""
     },
     {
       "type": "document",
@@ -233,20 +225,19 @@
       "_id": "PARrDtIKnisrwgGq",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Revival Herb",
       "documentUuid": "Compendium.ptu.items.Item.Qr4cNnGJVou1A9yQ",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.PARrDtIKnisrwgGq"
+      "description": ""
     },
     {
       "type": "document",
@@ -260,20 +251,19 @@
       "_id": "g81E6Tagtgm9SvAF",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Super Potion",
       "documentUuid": "Compendium.ptu.items.Item.SpizuCWOBHGbyOyd",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.g81E6Tagtgm9SvAF"
+      "description": ""
     },
     {
       "type": "document",
@@ -287,20 +277,19 @@
       "_id": "f4wUWGXsAZCOFghx",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Full Heal",
       "documentUuid": "Compendium.ptu.items.Item.5P6ANxofYLtykhvN",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.f4wUWGXsAZCOFghx"
+      "description": ""
     },
     {
       "type": "document",
@@ -314,20 +303,19 @@
       "_id": "kdvU4nihJXl48B3E",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Energy Root",
       "documentUuid": "Compendium.ptu.items.Item.7rq6umzCl1cTm5ny",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.kdvU4nihJXl48B3E"
+      "description": ""
     },
     {
       "type": "document",
@@ -341,20 +329,19 @@
       "_id": "bTBDDsy5Bhi8ziPs",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Hyper Potion",
       "documentUuid": "Compendium.ptu.items.Item.4m1zVnoahZHlSVcd",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.bTBDDsy5Bhi8ziPs"
+      "description": ""
     },
     {
       "type": "document",
@@ -368,20 +355,19 @@
       "_id": "gMNqjFKV4GGp4dVx",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017207176,
+        "modifiedTime": 1798017207176,
+        "lastModifiedBy": "ptubuilder000000",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Full Restore",
       "documentUuid": "Compendium.ptu.items.Item.Tb8yKIXVEcWvhmvk",
-      "description": "",
-      "_key": "!tables.results!YgeeOFNtOR1ywSbW.gMNqjFKV4GGp4dVx"
+      "description": ""
     }
   ],
   "replacement": true,
@@ -393,10 +379,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
-    "createdTime": 1697733035976,
-    "modifiedTime": 1710778630512,
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1798017207176,
+    "modifiedTime": 1798017207176,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

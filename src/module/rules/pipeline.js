@@ -1,4 +1,4 @@
-import { dispatchReminders, extractApplyEffects, extractWeatherBoundEffects } from "./helpers.js";
+import { dispatchReminders, dispatchRuleHookAsync, extractApplyEffects, extractEphemeralEffects, extractWeatherBoundEffects } from "./helpers.js";
 import { sendPendingWeatherMessage, computeWeatherMode } from "../message/weather-apply.js";
 
 /**
@@ -36,21 +36,29 @@ function buildOutcomeOptions(outcome) {
  * @param {string}       suffix  e.g. "apply-effects", "damage-received", "damage-dealt"
  * @returns {string[]}
  */
-function buildItemDomains(item, suffix) {
+function buildItemDomains(item, suffix, activity = null) {
   if (!item) return [];
   const domains = [];
   if (item.id) domains.push(`${item.id}-${suffix}`);
   if (item.slug) domains.push(`${item.slug}-${suffix}`);
-  if (item.type === "move") {
-    if (item.system.category) {
-      domains.push(`${item.system.category.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
-    }
-    if (item.system.type) {
-      domains.push(`${item.system.type.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
-    }
-    domains.push(`${item.system.frequency?.type ?? "at-will"}-${suffix}`);
+
+  const actSlug = activity?.activitySlug;
+  if (actSlug) {
+    if (item.id) domains.push(`${item.id}-${actSlug}-${suffix}`);
+    if (item.slug) domains.push(`${item.slug}-${actSlug}-${suffix}`);
   }
-  return domains;
+
+  const category = activity?.effectiveCategory ?? (item.type === "move" ? item.system.category : null);
+  const type = activity?.effectiveType ?? (item.type === "move" ? item.system.type : null);
+  if (category) domains.push(`${category.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
+  if (type) domains.push(`${type.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
+  if (item.type === "move" || activity) {
+    const itemFreq = item.system.frequency?.type ?? "at-will";
+    domains.push(`${itemFreq}-${suffix}`);
+    const actFreq = activity?.frequency?.type;
+    if (actFreq && actFreq !== itemFreq) domains.push(`${actFreq}-${suffix}`);
+  }
+  return Array.from(new Set(domains));
 }
 
 /**
@@ -121,6 +129,7 @@ async function createEffectsAndNotify(actor, effects) {
 async function applyPostAttackEffects({
   origin,
   item,
+  activity = null,
   targets,
   targetDomains,
   originDomains,
@@ -136,6 +145,7 @@ async function applyPostAttackEffects({
   // Per-target effects
   for (const { actor, createOn, outcome } of targets) {
     if (!actor) continue;
+    if (actor.getImmuneKeyword(item)) continue;
 
 
     const outcomeOptions = buildOutcomeOptions(outcome);
@@ -148,6 +158,7 @@ async function applyPostAttackEffects({
       origin,
       target: actor,
       item,
+      activity,
       domains: targetDomains,
       options: targetOptions,
       roll,
@@ -157,7 +168,38 @@ async function applyPostAttackEffects({
       foundry.utils.setProperty(e, "flags.ptu.originActorUUID", origin.uuid);
     }
     stampLinkedGroup(effects, linkedGroupId);
-    if (effects.length > 0) await createEffectsAndNotify(createOn ?? actor, effects);
+    if (effects.length > 0) {
+      let targetActor = createOn ?? actor;
+      if (!createOn) {
+        const ephemeralEffects = [
+          ...await extractEphemeralEffects({
+            affects: "target",
+            origin,
+            target: actor,
+            item,
+            activity,
+            domains: targetDomains,
+            options: targetOptions,
+          }),
+          ...await extractEphemeralEffects({
+            affects: "origin",
+            origin,
+            target: actor,
+            item,
+            activity,
+            domains: targetDomains,
+            options: targetOptions,
+          }),
+        ];
+        if (ephemeralEffects.length > 0) {
+          const originRollOptions = targetOptions
+            .filter(o => o.startsWith("self:"))
+            .map(o => o.replace(/^self/, "origin"));
+          targetActor = actor.getContextualClone(originRollOptions, ephemeralEffects);
+        }
+      }
+      await createEffectsAndNotify(targetActor, effects);
+    }
 
     // Reminder (target side)
     await dispatchReminders({
@@ -165,6 +207,7 @@ async function applyPostAttackEffects({
       origin,
       target: actor,
       item,
+      activity,
       domains: targetDomains,
       options: targetOptions,
       roll,
@@ -180,6 +223,7 @@ async function applyPostAttackEffects({
     origin,
     target: origin,
     item,
+    activity,
     domains: originDomains,
     options: originOptions,
     roll,
@@ -193,6 +237,7 @@ async function applyPostAttackEffects({
     origin,
     target: targets[0]?.actor ?? origin,
     item,
+    activity,
     domains: originDomains,
     options: originOptions,
     roll,
@@ -223,6 +268,12 @@ async function applyPostAttackEffects({
   } catch (err) {
     console.error("PTU | Failed to extract/send weather-bound effects:", err);
   }
+
+  await dispatchRuleHookAsync(origin.rules, "afterRoll", {
+    domains: originDomains,
+    rollOptions: originOptions,
+    roll,
+  });
 }
 
 export {

@@ -8,15 +8,15 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "species:deoxys-normal",
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/386s_ATK.webp"
+        "img": "/systems/ptu/static/images/sprites/386s_ATK.webp"
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": {
           "and": [
             "species:deoxys-normal",
@@ -25,7 +25,7 @@
             }
           ]
         },
-        "value": "/systems/ptu/static/images/sprites/386_ATK.webp"
+        "img": "/systems/ptu/static/images/sprites/386_ATK.webp"
       },
       {
         "key": "TemporarySpecies",
@@ -43,11 +43,11 @@
         "uuid": "Compendium.ptu.abilities.Item.uVkMT6jTSPTTuAY7"
       },
       {
-        "key": "TokenName",
+        "key": "TokenAlteration",
         "predicate": [
           "species:deoxys-normal"
         ],
-        "value": "Deoxys-Attack"
+        "name": "Deoxys-Attack"
       }
     ],
     "enabled": true,
@@ -55,13 +55,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:31.113Z",
+        "datetime": "2026-12-23T09:13:32.903Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -98,10 +98,10 @@
   "flags": {},
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1695369259719,
-    "modifiedTime": 1797210811249,
+    "createdTime": 1798017213002,
+    "modifiedTime": 1798017213002,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

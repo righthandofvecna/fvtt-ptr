@@ -226,13 +226,13 @@
     "contentSet": "class-rework",
     "replacesSlug": "terrain-talent-rank-2",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:36.218Z",
+        "datetime": "2026-12-23T09:13:40.496Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -281,7 +281,8 @@
     "free": false,
     "repeatable": false,
     "class": "Survivalist",
-    "name": "Terrain Talent [CR]Rank 1 [CR]"
+    "name": "Terrain Talent [CR]Rank 1 [CR]",
+    "activities": {}
   },
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
   "type": "feat",
@@ -298,9 +299,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210788290,
-    "modifiedTime": 1797210816349,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017220671,
+    "modifiedTime": 1798017220671,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

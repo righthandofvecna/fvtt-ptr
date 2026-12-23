@@ -4,14 +4,14 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Effect: Connection - Sunny Day. The user uses Sunny Day, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have Sunny Day instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.YBWVC5IMxZYqnabl].",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.q5LVpuZBDxntzB4D]{Sunny Day}\nEffect: The user uses Sunny Day, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have Sunny Day instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.YBWVC5IMxZYqnabl].",
     "snippet": "",
     "rules": [
       {
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "Compendium.ptu.moves.Item.m787MkYyENqNyGOb"
+        "uuid": "Compendium.ptu.moves.Item.q5LVpuZBDxntzB4D"
       }
     ],
     "enabled": true,
@@ -19,13 +19,13 @@
     "contentSet": "weather-playtest",
     "replacesSlug": "drought",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.993Z",
+        "datetime": "2026-12-23T09:13:30.482Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -67,13 +67,65 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "effects": [],
   "folder": "MsdL8dYgE7JbY1ya",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     },
     "LocknKey": {
       "IDKeysFlag": "",
@@ -88,9 +140,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1707854107379,
-    "modifiedTime": 1797210809108,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017210587,
+    "modifiedTime": 1798017210587,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

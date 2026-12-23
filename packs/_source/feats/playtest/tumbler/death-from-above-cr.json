@@ -32,13 +32,13 @@
     "contentSet": "class-rework",
     "replacesSlug": "death-from-above",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:35.215Z",
+        "datetime": "2026-12-23T09:13:38.806Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -88,7 +88,8 @@
     "class": "Tumbler",
     "automation": [],
     "name": "Death From Above",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {}
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -107,9 +108,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1706116152349,
-    "modifiedTime": 1797210815366,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017218985,
+    "modifiedTime": 1798017218985,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

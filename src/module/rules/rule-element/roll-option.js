@@ -38,7 +38,11 @@ class RollOptionRuleElement extends RuleElementPTU {
 
   /** @override */
   static async description(source) {
-    return (source?.option ?? "");
+    const option = source?.option ?? "";
+    if (!option) return source?.label ?? "";
+    const prefix = source?.value === false ? "Disable " : "";
+    const domain = source?.domain && source.domain !== "all" ? ` (${source.domain})` : "";
+    return `${prefix}${option}${domain}`;
   }
 
   #resolveOption() {

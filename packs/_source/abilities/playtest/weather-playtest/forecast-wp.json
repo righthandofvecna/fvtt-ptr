@@ -4,14 +4,14 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Weather Ball. The user’s Forme changes depending on the weather. If there are multiple Weather Effects on the field, choose one Forme for the user to be that corresponds with an existing Weather effect. When there is no active weather, the user changes back to their base Forme.\n- Sunny Forme in Sun Weather\n- Rainy Forme in Rain Weather\n- Snowy Forme in Hail Weather\n- Dusty Forme in Sand Weather\n- Foggy Forme in Fog Weather\n- Windy Forme in Wind Weather\n- Gloomy Forme in New Moon Weather\n- Smoggy Forme in Acid Rain Weather\n- Shady Forme in Shadow Sky Weather\n- Glowy Forme in Fallout Weather",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.GWZv0em5fcIPGnFo]{Weather Ball}\nEffect: The user’s Forme changes depending on the weather. If there are multiple Weather Effects on the field, choose one Forme for the user to be that corresponds with an existing Weather effect. When there is no active weather, the user changes back to their base Forme.\n- Sunny Forme in Sun Weather\n- Rainy Forme in Rain Weather\n- Snowy Forme in Hail Weather\n- Dusty Forme in Sand Weather\n- Foggy Forme in Fog Weather\n- Windy Forme in Wind Weather\n- Gloomy Forme in New Moon Weather\n- Smoggy Forme in Acid Rain Weather\n- Shady Forme in Shadow Sky Weather\n- Glowy Forme in Fallout Weather",
     "snippet": "",
     "rules": [
       {
         "key": "GrantItem",
         "predicate": [],
         "allowDuplicate": false,
-        "uuid": "Compendium.ptu.moves.Item.rBIPrDXPi37mBqNZ"
+        "uuid": "Compendium.ptu.moves.Item.GWZv0em5fcIPGnFo"
       }
     ],
     "enabled": true,
@@ -19,13 +19,13 @@
     "contentSet": "weather-playtest",
     "replacesSlug": "forecast",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.092Z",
+        "datetime": "2026-12-23T09:13:29.672Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Connection"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -63,21 +65,24 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "effects": [],
   "folder": "MsdL8dYgE7JbY1ya",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1708348768299,
-    "modifiedTime": 1797210808299,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017209900,
+    "modifiedTime": 1798017209900,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

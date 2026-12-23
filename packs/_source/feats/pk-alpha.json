@@ -29,13 +29,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.667Z",
+        "datetime": "2026-12-23T09:13:31.495Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -83,7 +83,8 @@
     "class": "Telekinetic",
     "automation": [],
     "name": "PK Alpha",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {}
   },
   "type": "feat",
   "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
@@ -98,10 +99,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1683368078947,
-    "modifiedTime": 1797210809805,
+    "createdTime": 1798017211672,
+    "modifiedTime": 1798017211672,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

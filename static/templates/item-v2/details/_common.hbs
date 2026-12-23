@@ -1,0 +1,42 @@
+<fieldset>
+  <legend>Description &amp; Tags</legend>
+  {{#if showKeywords}}
+    <div class="form-group">
+      <label>{{localize "ITEM.Keywords"}}</label>
+      {{#if editing}}
+        <input type="text" class="ptu-tagify system-keywords" name="system.keywords" value="{{json item.system.keywords}}" data-dtype="JSON" />
+      {{else}}
+        <span>{{keywordsValue}}</span>
+      {{/if}}
+    </div>
+  {{/if}}
+  {{#if showReferenceEffect}}
+    <div class="form-group">
+      <label>{{localize "ITEM.ReferenceEffect"}}</label>
+      <span class="effect-link">{{#if referenceEffect}}{{{referenceEffect}}}{{else}}None{{/if}}</span>
+      {{#if (and editing referenceEffect)}}
+        <button type="button" class="icon-btn" data-action="clearReferenceEffect" title="Clear Linked Effect"><i class="fas fa-times"></i></button>
+      {{/if}}
+    </div>
+  {{/if}}
+  <div class="form-group stacked">
+    <label>{{localize "ITEM.Effect"}}</label>
+    <prose-mirror name="system.effect" value="{{source.system.effect}}" toggled>
+      {{{enrichedEffect}}}
+    </prose-mirror>
+  </div>
+  {{#if showSnippet}}
+    <div class="form-group stacked">
+      <label>{{localize "ITEM.Snippet"}}</label>
+      <prose-mirror name="system.snippet" value="{{source.system.snippet}}" toggled>
+        {{{enrichedSnippet}}}
+      </prose-mirror>
+    </div>
+  {{/if}}
+  {{#if showTokenPanel}}
+    <div class="form-group">
+      <label>{{localize "ITEM.ShowInTokenPanel"}}</label>
+      <input type="checkbox" name="flags.ptu.showInTokenPanel" {{checked item.showInTokenPanel}} {{#unless editing}}disabled{{/unless}} />
+    </div>
+  {{/if}}
+</fieldset>

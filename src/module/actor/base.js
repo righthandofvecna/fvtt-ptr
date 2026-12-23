@@ -1,3 +1,4 @@
+import { sluggify } from "../../util/misc.js";
 import { PTUCombatant } from "../combat/combatant.js";
 import { PTUCondition } from "../item/index.js";
 import { ChatMessagePTU } from "../message/base.js";
@@ -546,6 +547,17 @@ class PTUActor extends Actor {
   prePrepareDerivedData() {
     this.system.typing = this._calculateTyping();
 
+    // Set location roll option from token elevation before rule elements run so rules can override or read it
+    delete this.flags.ptu.rollOptions.all["self:location:sky"];
+    delete this.flags.ptu.rollOptions.all["self:location:underground"];
+    const tokenDoc = this.token ?? (canvas?.ready ? this.getActiveTokens(true, true)[0] : null);
+    const elevation = tokenDoc?.elevation ?? 0;
+    if (elevation > 0) {
+      this.flags.ptu.rollOptions.all["self:location:sky"] = true;
+    } else if (elevation < 0) {
+      this.flags.ptu.rollOptions.all["self:location:underground"] = true;
+    }
+
     // Call pre-derived-preparation `RuleElement` hooks
     dispatchRuleHook(this.rules, "beforePrepareData");
 
@@ -778,6 +790,14 @@ class PTUActor extends Actor {
     return this.getRollOptions(domains).filter(o => o.startsWith(prefix));
   }
 
+  getImmuneKeyword(item) {
+    const keywords = item?.system?.keywords;
+    if (!keywords?.length) return null;
+    const rollOptions = this.rollOptions?.all;
+    if (!rollOptions) return null;
+    return keywords.find(kw => rollOptions[`self:immune:keyword:${sluggify(kw)}`]) ?? null;
+  }
+
   /** Disable Active Effects as they are replaced by RuleElements
      * @override */
   applyActiveEffects() {
@@ -814,6 +834,30 @@ class PTUActor extends Actor {
     if (embeddedName === "ActiveEffect") {
       console.warn("PTU | Active Effects are disabled.");
       return false;
+    }
+
+    if (embeddedName === "Item") {
+      const rollOptions = this.rollOptions?.all ?? {};
+      data = data.filter(itemData => {
+        if (itemData.type !== "effect" && itemData.type !== "condition") return true;
+        const rawSlug = itemData.system?.slug || sluggify(itemData.name ?? "");
+        const rollOptionSlug = rawSlug.replace(/^(?:[a-z]+-)?(?:effect)-/, "");
+        const blockedByEffect = Boolean(
+          rawSlug && (
+            rollOptions[`self:immune:effect:${rawSlug}`] ||
+            rollOptions[`self:immune:effect:${rollOptionSlug}`]
+          )
+        );
+        const blockedByKeyword = Boolean(this.getImmuneKeyword(itemData));
+        if (blockedByEffect || blockedByKeyword) {
+          if (!context.massApplyEffect) {
+            ui.notifications.info(`${this.name} is immune to ${itemData.name}.`);
+          }
+          return false;
+        }
+        return true;
+      });
+      if (data.length === 0) return [];
     }
 
     return super.createEmbeddedDocuments(embeddedName, data, context);
@@ -871,6 +915,7 @@ class PTUActor extends Actor {
     damage,
     token,
     item,
+    activity = null,
     effectiveness,
     rollOptions = new Set(),
     breakdown = [],
@@ -880,6 +925,7 @@ class PTUActor extends Actor {
     const health = this.system.health;
     if (!health) return 0;
 
+    const damageCategory = activity?.effectiveCategory ?? item?.system?.category;
     const flatDamage = effectiveness === -1;
     if (flatDamage) effectiveness = 1;
 
@@ -904,8 +950,8 @@ class PTUActor extends Actor {
         return value;
       }
 
-      if (item?.system.category == "Physical") return this.system.stats.def.total;
-      if (item?.system.category == "Special") return this.system.stats.spdef.total;
+      if (damageCategory == "Physical") return this.system.stats.def.total;
+      if (damageCategory == "Special") return this.system.stats.spdef.total;
       return 0;
     })();
     const damageAbsorbedByDefense = currentDamage > 0 ? Math.min(currentDamage, defense) : 0;
@@ -913,15 +959,15 @@ class PTUActor extends Actor {
     if (damageAbsorbedByDefense > 0 && !applications.some(a => a.category == "defense")) {
       applications.push({
         category: "defense",
-        type: game.i18n.localize(`PTU.Modifiers.${item.system.category == "Special" ? "Special" : ""}Defense`),
+        type: game.i18n.localize(`PTU.Modifiers.${damageCategory == "Special" ? "Special" : ""}Defense`),
         adjustment: -1 * damageAbsorbedByDefense
       })
     }
 
     const damageReduction = (() => {
       if (flatDamage) return 0;
-      if (item?.system.category == "Physical") return this.system.modifiers.damageReduction.physical.total;
-      if (item?.system.category == "Special") return this.system.modifiers.damageReduction.special.total;
+      if (damageCategory == "Physical") return this.system.modifiers.damageReduction.physical.total;
+      if (damageCategory == "Special") return this.system.modifiers.damageReduction.special.total;
       return 0;
     })();
     const damageAbsorbedByReduction = currentDamage > 0 ? Math.min(currentDamage - damageAbsorbedByDefense, damageReduction) : 0;
@@ -934,17 +980,33 @@ class PTUActor extends Actor {
       })
     }
 
-    const { finalDamage, additionalApplications } = typeof damage === "number"
-      ? skipIWR || flatDamage
-        ? { finalDamage: currentDamage, additionalApplications: [] }
-        : { finalDamage: Math.max((currentDamage - damageAbsorbedByDefense - damageAbsorbedByReduction), 1), additionalApplications: [] }
-      : skipIWR || flatDamage
-        ? { finalDamage: currentDamage, additionalApplications: [] }
-        : this.applyIWR({ actor: this, damage: { ...damage, reduced: currentDamage - damageAbsorbedByDefense - damageAbsorbedByReduction }, item, effectiveness, rollOptions });
+    const immuneKeyword = !skipIWR ? this.getImmuneKeyword(item) : null;
+    const { finalDamage, additionalApplications } = immuneKeyword
+      ? { finalDamage: 0, additionalApplications: [{ category: "immunity", type: `${this.name} is immune to ${immuneKeyword} moves`, adjustment: -1 * currentDamage }] }
+      : typeof damage === "number"
+        ? skipIWR || flatDamage
+          ? { finalDamage: currentDamage, additionalApplications: [] }
+          : { finalDamage: Math.max((currentDamage - damageAbsorbedByDefense - damageAbsorbedByReduction), 1), additionalApplications: [] }
+        : skipIWR || flatDamage
+          ? { finalDamage: currentDamage, additionalApplications: [] }
+          : this.applyIWR({ actor: this, damage: { ...damage, reduced: currentDamage - damageAbsorbedByDefense - damageAbsorbedByReduction }, item, activity, effectiveness, rollOptions });
 
     applications.push(...additionalApplications);
 
-    const hpUpdate = this.calculateHealthDelta(finalDamage <= 0 ? finalDamage : Math.max(1, finalDamage));
+    let cappedDamage = finalDamage <= 0 ? finalDamage : Math.max(1, finalDamage);
+    if (cappedDamage > 0 && this.rollOptions.all["ability:sturdy"]) {
+      const sturdyCap = Math.ceil(health.total / 2);
+      if (cappedDamage > sturdyCap) {
+        applications.push({
+          category: "damage-reduction",
+          type: game.i18n.localize("PTU.Modifiers.Sturdy"),
+          adjustment: -1 * (cappedDamage - sturdyCap),
+        });
+        cappedDamage = sturdyCap;
+      }
+    }
+
+    const hpUpdate = this.calculateHealthDelta(cappedDamage);
     const hpDamage = hpUpdate.totalApplied;
 
     const preUpdateSource = this.toObject();
@@ -1111,7 +1173,7 @@ class PTUActor extends Actor {
     }
   }
 
-  applyIWR({ actor, damage, item, effectiveness, rollOptions }) {
+  applyIWR({ actor, damage, item, activity = null, effectiveness, rollOptions }) {
     if (actor.isDead) {
       return { finalDamage: 0, applications: [] };
     }
@@ -1119,16 +1181,27 @@ class PTUActor extends Actor {
     const { total, totalCritImmune, reduced } = damage;
 
     const { immunities, weaknesses, resistances } = actor.iwr;
+    const damageType = activity?.effectiveType ?? item?.system?.type;
+    const damageCategory = activity?.effectiveCategory ?? item?.system?.category;
 
     const applications = (() => {
       const formalDescription = new Set([
         ...[
           "damage",
-          `damage:type:${item.system.type?.toLocaleLowerCase(game.i18n.lang)}`,
-          `damage:category:${item.system.category?.toLocaleLowerCase(game.i18n.lang)}`,
+          `damage:type:${damageType?.toLocaleLowerCase(game.i18n.lang)}`,
+          `damage:category:${damageCategory?.toLocaleLowerCase(game.i18n.lang)}`,
         ].flat(),
         ...rollOptions
       ])
+
+      const immuneKeyword = actor.getImmuneKeyword(item);
+      if (immuneKeyword) {
+        return [{
+          category: "immunity",
+          type: `${actor.name} is immune to ${immuneKeyword} moves`,
+          adjustment: -1 * reduced,
+        }];
+      }
 
       // Step 1: Immunities
       const immunity = immunities.find(i => i.test(formalDescription))
@@ -1193,10 +1266,11 @@ class PTUActor extends Actor {
 
       // Step 5: Applicator Effectiveness
       if (effectiveness != 1) {
+        const displayEffectiveness = effectiveness > 2 ? Math.log2(effectiveness) : effectiveness == 2 ? 1.5 : effectiveness;
         applications.push({
           category: "effectiveness",
-          type: game.i18n.format("PTU.Modifiers.Effectiveness", { effectiveness }),
-          modifier: effectiveness
+          type: game.i18n.format("PTU.Modifiers.Effectiveness", { effectiveness: displayEffectiveness }),
+          modifier: displayEffectiveness
         })
       }
 
@@ -1408,12 +1482,17 @@ class PTUActor extends Actor {
     if (this.primaryUpdater === game.user) {
       // effect removal is handled in effect-tracker.js
 
-      // Remove EOT flags
-      const itemsWithEOTFlags = this.items.filter(i => i.flags.ptu?.eot);
-      if (itemsWithEOTFlags.length) await this.updateEmbeddedDocuments("Item", itemsWithEOTFlags.map(i => ({
-        _id: i.id,
-        "flags.ptu.-=eot": null
-      })));
+      // Remove EOT flags on items and their activities
+      const eotUpdates = [];
+      for (const item of this.items) {
+        const update = {};
+        if (item.flags.ptu?.eot) update["flags.ptu.-=eot"] = null;
+        for (const [actId, actFlags] of Object.entries(item.flags.ptu?.activities ?? {})) {
+          if (actFlags?.eot) update[`flags.ptu.activities.${actId}.-=eot`] = null;
+        }
+        if (Object.keys(update).length > 0) eotUpdates.push({ _id: item.id, ...update });
+      }
+      if (eotUpdates.length) await this.updateEmbeddedDocuments("Item", eotUpdates);
 
       // Fire onCombatEnd rule element hooks
       const actorUpdates = {};
@@ -1455,8 +1534,8 @@ class PTUActor extends Actor {
           damageBase: isStrugglePlus ? 5 : 4,
           stab: false,
           frequency: { type: "at-will", max: 0 },
-          actionCost: { standard: true, swift: false, move: false, free: false },
-          ap: 0,
+          actionCost: { standard: true, rapid: false, shift: false, free: false, extended: false },
+          ap: { cost: 0, type: "use" },
           isStruggle: true,
           isRangedStruggle: isRangedStruggle,
           category: category,
@@ -2181,9 +2260,8 @@ class PTUActor extends Actor {
     return super.modifyTokenAttribute(attribute, value, isDelta, isBar);
   }
 
-  getStackableItem(itemData) {
-    const stackableItem = this.items.getName(itemData.name);
-    return stackableItem?.canStack ? stackableItem : null;
+  getStackableItem(item) {
+    return this.items.find(i => i.canStackWith(item)) ?? null;
   }
 
   _setDefaultChanges() {

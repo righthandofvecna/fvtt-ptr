@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#475858" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#73cec0" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <g transform="rotate(-90 50 50)"><path d="M50 5 L60.5 23.5 L50 42 L39.5 23.5 Z" /></g>
+  <g transform="rotate(-30 50 50)"><path d="M50 5 L60.5 23.5 L50 42 L39.5 23.5 Z" /></g>
+  <g transform="rotate(30 50 50)"><path d="M50 5 L60.5 23.5 L50 42 L39.5 23.5 Z" /></g>
+  <g transform="rotate(90 50 50)"><path d="M50 5 L60.5 23.5 L50 42 L39.5 23.5 Z" /></g>
+  <g transform="rotate(150 50 50)"><path d="M50 5 L60.5 23.5 L50 42 L39.5 23.5 Z" /></g>
+  <g transform="rotate(210 50 50)"><path d="M50 5 L60.5 23.5 L50 42 L39.5 23.5 Z" /></g>
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">ICE</text>
+</svg>

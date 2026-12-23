@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#455547" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#63bc5a" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <mask id="leaf-veins"><rect width="100" height="100" fill="white" /><polygon points="18,75 30,84 70,22" fill="black" /><polygon points="25,67 28,37 32,64" fill="black" /><polygon points="43,53 46,28 52,48" fill="black" /><polygon points="47,45 71,49 47,53" fill="black" /><polygon points="34,63 65,67 34,71" fill="black" /></mask><path mask="url(#leaf-veins)" d="M20 74 C10 58 10 34 24 20 C37 10 58 9 80 11 C85 32 86 58 76 76 C66 88 46 91 32 83 Z" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">GRASS</text>
+</svg>

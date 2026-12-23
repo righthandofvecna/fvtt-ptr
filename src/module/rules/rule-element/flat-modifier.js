@@ -1,11 +1,19 @@
 import { sluggify } from "../../../util/misc.js";
 import { PTUModifier } from "../../actor/modifiers.js";
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { formatSelectors, formatSignedValue } from "../description.js";
 import { RuleElementPTU } from "./base.js";
 
 class FlatModifierRuleElement extends RuleElementPTU {
   constructor(source, item, options) {
     super(source, item, options);
+  }
+
+  /** @override */
+  static async description(source) {
+    const value = formatSignedValue(source.value);
+    const selectors = formatSelectors(source.selectors);
+    return [value, selectors].filter(Boolean).join(" ") || (source?.label ?? "");
   }
 
   /** @override */

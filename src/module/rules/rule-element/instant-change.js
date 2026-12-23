@@ -1,4 +1,5 @@
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { formatActorPath, formatModeValue, formatTrigger } from "../description.js";
 import { applyValueOperation } from "../helpers.js";
 import { RuleElementPTU } from "./base.js";
 
@@ -16,6 +17,16 @@ import { RuleElementPTU } from "./base.js";
  *   - system.ap.value      → [0, ap.max]
  */
 class InstantChangeRuleElement extends RuleElementPTU {
+  /** @override */
+  static async description(source) {
+    const change = formatModeValue(source.mode, source.value);
+    const target = formatActorPath(source.path);
+    const trigger = formatTrigger(source.trigger ?? "onTurnStart");
+    const core = [change, target].filter(Boolean).join(" ");
+    if (!core) return source?.label ?? "";
+    return trigger ? `${core} (${trigger})` : core;
+  }
+
   /** @override */
   static defineSchema() {
     const { fields } = foundry.data;

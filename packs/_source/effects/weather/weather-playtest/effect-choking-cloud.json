@@ -2,7 +2,7 @@
   "folder": "VXd9n6naiPNthfVe",
   "name": "Effect: Choking Cloud",
   "type": "effect",
-  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "img": "/systems/ptu/static/css/images/icons/effect_weather_icon.png",
   "system": {
     "origin": "",
     "effect": "<span>@Embed[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.gkgZ3BYSGis8Uhxi caption=false]</span>\n<blockquote>Due to the nature of global effects, setting expiration on them will not do anything, so please manually track expiration.</blockquote>",
@@ -31,7 +31,8 @@
         "selectors": "damage-received",
         "uuid": "Compendium.ptu.effects.Item.299X6pActAV8ITz7",
         "range": "20",
-        "value": ""
+        "value": "",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -39,13 +40,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.592Z",
+        "datetime": "2026-12-23T09:13:30.145Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -84,15 +85,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1708178841231,
-    "modifiedTime": 1797210808775,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017210241,
+    "modifiedTime": 1798017210241,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

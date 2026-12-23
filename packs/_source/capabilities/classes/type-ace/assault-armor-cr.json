@@ -1,0 +1,151 @@
+{
+  "folder": "MUF5o44cWu6DLkNr",
+  "name": "Assault Armor",
+  "type": "capability",
+  "_id": "MDjGcQDO23J3hREi",
+  "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Once per Scene, when you take super-effective damage, you gain Temporary Hit Points equal to twice the originator's Athletics or Intimidate Rank.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "InstantChange",
+        "trigger": "onRoll",
+        "mode": "upgrade",
+        "path": "system.tempHp.value",
+        "value": "2*max({trainer|system.skills.athletics.value.total}, {trainer|system.skills.intimidate.value.total}, 0)",
+        "priority": "",
+        "predicate": [],
+        "selectors": [
+          "{item|id}-apply-effects"
+        ]
+      },
+      {
+        "key": "Reminder",
+        "affects": "target",
+        "selectors": "damage-received",
+        "message": "{actor|name} can use Assault Armor to gain Temporary Hit Points!",
+        "frequency": "always",
+        "messagePredicate": [
+          "move:super-effective"
+        ],
+        "predicate": [],
+        "ignoreCooldown": false
+      }
+    ],
+    "enabled": true,
+    "slug": "assault-armor-cr",
+    "contentSet": "class-rework",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-23T09:13:28.344Z",
+        "version": {
+          "schema": null,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": {
+      "type": "scene",
+      "max": 1,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "activities": {
+      "mrh2EOQtqqIzzXvD": {
+        "_id": "mrh2EOQtqqIzzXvD",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 100,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false,
+      "used": null
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017208860,
+    "modifiedTime": 1798017208860,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

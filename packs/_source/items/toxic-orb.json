@@ -17,13 +17,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.279Z",
+        "datetime": "2026-12-23T09:13:32.742Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -62,15 +62,17 @@
       "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
-    "category": "",
-    "cost": "4800",
-    "consumable": "0",
+    "quantity": 1,
+    "category": "Pokemon Items",
+    "cost": 4800,
+    "consumable": 0,
     "subtype": "",
     "container": false,
     "automation": [],
     "name": "Toxic Orb",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {},
+    "modifier": 0
   },
   "type": "item",
   "img": "/systems/ptu/static/css/images/icons/item_icon.png",
@@ -87,10 +89,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1683368837466,
-    "modifiedTime": 1797210810463,
+    "createdTime": 1798017212909,
+    "modifiedTime": 1798017212909,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

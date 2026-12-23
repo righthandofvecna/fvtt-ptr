@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#605045" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#ff9d55" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <path fill-rule="evenodd" d="M52 6 C59 23 73 29 79 44 C86 61 80 82 61 90 C41 98 18 85 16 64 C14 48 25 35 34 26 C32 37 35 44 41 48 C37 31 43 16 52 6 Z M47 47 C46 52 46 57 47 64 C44 64 41 61 41 55 C36 60 33 71 39 77 C46 84 57 81 60 73 C64 62 54 55 47 47 Z" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">FIRE</text>
+</svg>

@@ -12,13 +12,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.122Z",
+        "datetime": "2026-12-23T09:13:31.752Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -58,7 +58,8 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "effects": [],
   "ownership": {
@@ -74,9 +75,9 @@
     "exportSource": null,
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1776552138766,
-    "modifiedTime": 1797210810249,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017211919,
+    "modifiedTime": 1798017211919,
     "lastModifiedBy": "ptubuilder000000"
   },
   "_id": "v1b8OFRPmjjQnXNv",

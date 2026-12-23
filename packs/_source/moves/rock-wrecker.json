@@ -1,7 +1,7 @@
 {
   "name": "Rock Wrecker",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/RockIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/rock_bkg.svg",
   "system": {
     "origin": "",
     "effect": "*Grants Materializer",
@@ -12,13 +12,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:34.579Z",
+        "datetime": "2026-12-23T09:13:38.891Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -69,15 +69,74 @@
     "leagueLegal": false,
     "type": "Rock",
     "category": "Physical",
-    "damageBase": 15,
-    "ac": 4,
+    "damageBase": "15",
+    "ac": "4",
     "range": "Melee",
     "contestType": "Tough - Seen Nothing Yet",
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "attack",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "attack": {
+          "type": "",
+          "category": "",
+          "ac": ""
+        },
+        "damage": {
+          "base": "",
+          "bonus": null
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "_id": "uJIYs5b22o0rRX9s",
   "effects": [],
@@ -87,10 +146,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692963260348,
-    "modifiedTime": 1797210814713,
+    "createdTime": 1798017219097,
+    "modifiedTime": 1798017219097,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

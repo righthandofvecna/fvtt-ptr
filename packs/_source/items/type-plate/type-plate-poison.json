@@ -29,13 +29,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:31.599Z",
+        "datetime": "2026-12-23T09:13:34.507Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -75,15 +75,17 @@
       "type": "use"
     },
     "leagueLegal": false,
-    "quantity": "1",
-    "category": "",
-    "cost": "",
-    "consumable": "0",
+    "quantity": 1,
+    "category": "Pokemon Items",
+    "cost": 0,
+    "consumable": 0,
     "subtype": "",
     "container": false,
     "automation": [],
     "name": "Type Plate (Bug)",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {},
+    "modifier": 0
   },
   "type": "item",
   "img": "/systems/ptu/static/images/item_icons/Dream_Toxic_Plate_Sprite.png",
@@ -104,9 +106,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1710773546360,
-    "modifiedTime": 1797210811747,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017214687,
+    "modifiedTime": 1798017214687,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

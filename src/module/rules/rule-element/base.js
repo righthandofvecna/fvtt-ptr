@@ -264,7 +264,7 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      * @param source string that should be parsed
      * @return the looked up value on the specific object
      */
-  resolveInjectedProperties(source, {actor, item} = this) {
+  resolveInjectedProperties(source, {actor, item, target} = this) {
     // If the source is null, a number or a string without any injected properties, return it as-is
     if (source === null || typeof source === "number" || (typeof source === "string" && !source.includes("{"))) {
       return source;
@@ -272,27 +272,28 @@ class RuleElementPTU extends foundry.abstract.DataModel {
 
     // If the source is an array, resolve each element
     if (Array.isArray(source)) {
-      return source.map((element) => this.resolveInjectedProperties(element, {actor, item}));
+      return source.map((element) => this.resolveInjectedProperties(element, {actor, item, target}));
     }
 
     // If the source is an object, clone before resolving each value so templates are never mutated in-place
     if (typeof source === "object") {
       const resolved = {};
       for (const [key, value] of Object.entries(source)) {
-        resolved[key] = this.resolveInjectedProperties(value, { actor, item });
+        resolved[key] = this.resolveInjectedProperties(value, { actor, item, target });
       }
       return resolved;
     }
 
     // If the source is a string, parse it for injected properties
     if (typeof source === "string") {
-      const regex = /{(actor|item|trainer|rule)\|([^\{\}]*)}/g;
+      const regex = /{(actor|item|trainer|rule|target)\|([^\{\}]*)}/g;
       function replaceFunc(_match, key, prop) {
         const data = (() => {
           if (key === "rule") return this;
           if (key === "actor") return actor;
           if (key === "trainer") return actor.trainer;
           if (key === "item") return item;
+          if (key === "target") return target;
           return this.item;
         })();
 

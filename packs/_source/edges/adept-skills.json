@@ -230,13 +230,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.179Z",
+        "datetime": "2026-12-23T09:13:28.327Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -281,7 +281,8 @@
     "free": false,
     "repeatable": true,
     "name": "Adept Skills",
-    "useCount": 0
+    "useCount": 0,
+    "activities": {}
   },
   "type": "edge",
   "img": "/systems/ptu/static/css/images/icons/edge_icon.png",
@@ -299,14 +300,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1683367953803,
-    "modifiedTime": 1797210807520,
+    "createdTime": 1798017208844,
+    "modifiedTime": 1798017208844,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "_id": "w2e269IE7eNm8oBc",
-  "sort": 0
+  "sort": 0,
+  "folder": null
 }

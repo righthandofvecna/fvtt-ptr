@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <g fill="#ffffff">
+  <mask id="leaf-veins"><rect width="100" height="100" fill="white" /><polygon points="18,75 30,84 70,22" fill="black" /><polygon points="25,67 28,37 32,64" fill="black" /><polygon points="43,53 46,28 52,48" fill="black" /><polygon points="47,45 71,49 47,53" fill="black" /><polygon points="34,63 65,67 34,71" fill="black" /></mask><path mask="url(#leaf-veins)" d="M20 74 C10 58 10 34 24 20 C37 10 58 9 80 11 C85 32 86 58 76 76 C66 88 46 91 32 83 Z" />
+  </g>
+</svg>

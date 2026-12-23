@@ -4,25 +4,32 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "When an attack causes this Pokemons HP to drop below 50% of Maximum. This Pokemon lowers its Sp. Def and Def. CS by 1 and raises its Att, Sp. Atk, and Speed CS by 1. If the user's HP goes above 50% of max, these combat stages are returned to normal.",
+    "effect": "When an attack causes this Pokémon's HP to drop below 50% of Maximum, this Pokémon lowers its Sp. Def and Def. CS by 1 and raises its Atk, Sp. Atk, and Speed CS by 1. If the user's HP goes above 50% of max, these combat stages are returned to normal.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.effects.Item.c01eM7WOC6z1pPt8"
+      }
+    ],
     "enabled": true,
     "slug": "anger-shell",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.910Z",
+        "datetime": "2026-12-23T09:13:31.511Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.c01eM7WOC6z1pPt8",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -58,28 +65,73 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "_id": "qufzZI7dlctoYKN2",
   "effects": [],
-  "folder": null,
   "sort": 46100000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692968394056,
-    "modifiedTime": 1797210810022,
+    "createdTime": 1798017211571,
+    "modifiedTime": 1798017211571,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

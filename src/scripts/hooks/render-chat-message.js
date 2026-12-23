@@ -38,18 +38,33 @@ export const RenderChatMessage = {
           const originUUID = message.flags?.ptu?.origin?.actor;
           const originActor = originUUID ? await fromUuid(originUUID) : null;
 
-          if (!originActor?.synthetics?.applyEffects) return;
+          if (!originActor) return;
 
           // Use the domains stored at send-time; this correctly handles phantom items
           // (non-materialized spirit actions) whose UUIDs cannot be resolved via fromUuid().
           const domains = message.flags?.ptu?.context?.domains ?? ["apply-effects"];
 
-          const hasEffects = domains.some(domain => {
+          const hasApplyEffects = originActor.synthetics?.applyEffects && domains.some(domain => {
             const entry = originActor.synthetics.applyEffects[domain];
             return (entry?.target?.length > 0) || (entry?.origin?.length > 0) || (entry?.allies?.length > 0) || (entry?.enemies?.length > 0) || (entry?.all?.length > 0);
           });
 
-          if (hasEffects) $applyButton.show();
+          const hasReminders = originActor.synthetics?.reminders && domains.some(domain => {
+            const entry = originActor.synthetics.reminders[domain];
+            return Object.keys(entry?.target ?? {}).length > 0 || Object.keys(entry?.origin ?? {}).length > 0;
+          });
+
+          const hasInstantChanges = originActor.rules?.some(rule => {
+            if (rule.ignored || rule.key !== "InstantChange" || rule.trigger !== "onRoll") return false;
+            return rule.resolveSelectors().some(s => domains.includes(s));
+          });
+
+          const hasRollOptionsToRemove = originActor.rules?.some(rule => {
+            if (rule.ignored || rule.key !== "RollOption" || !rule.removeAfterRoll || !rule.value) return false;
+            return domains.includes(rule.domain);
+          });
+
+          if (hasApplyEffects || hasReminders || hasInstantChanges || hasRollOptionsToRemove) $applyButton.show();
         })();
       }
 
@@ -133,50 +148,47 @@ export const RenderChatMessage = {
         $html.find(".buttons .button[data-action='revert-damage']").remove();
       }
 
-      // Handle IWR tooltips
-      if (message.flags.ptu?.appliedDamage) {
-        const iwrInfo = $html.find(".iwr")[0];
-        if (iwrInfo) {
-          const iwrApplications = (() => {
-            try {
-              const parsed = JSON.parse(iwrInfo?.dataset.applications ?? "null");
-              return Array.isArray(parsed) &&
-                                parsed.every(
-                                  (a) =>
-                                    a instanceof Object &&
-                                        "category" in a &&
-                                        typeof a.category === "string" &&
-                                        "type" in a &&
-                                        typeof a.type === "string" &&
+      const iwrInfo = $html.find(".iwr")[0];
+      if (iwrInfo) {
+        const iwrApplications = (() => {
+          try {
+            const parsed = JSON.parse(iwrInfo?.dataset.applications ?? "null");
+            return Array.isArray(parsed) &&
+                              parsed.every(
+                                (a) =>
+                                  a instanceof Object &&
+                                      "category" in a &&
+                                      typeof a.category === "string" &&
+                                      "type" in a &&
+                                      typeof a.type === "string" &&
+                                      (
                                         (
-                                          (
-                                            "adjustment" in a &&
-                                                typeof a.adjustment === "number"
-                                          )
-                                            ||
-                                            (
-                                              "modifier" in a &&
-                                                typeof a.modifier === "number"
-                                            )
+                                          "adjustment" in a &&
+                                              typeof a.adjustment === "number"
                                         )
-                                )
-                ? parsed
-                : null;
-            } catch {
-              return null;
-            }
-          })();
-
-          if (iwrApplications) {
-            $(iwrInfo).tooltipster({
-              theme: "crb-hover",
-              maxWidth: 400,
-              content: await foundry.applications.handlebars.renderTemplate("systems/ptu/static/templates/chat/iwr-breakdown.hbs", {
-                applications: iwrApplications,
-              }),
-              contentAsHTML: true,
-            });
+                                          ||
+                                          (
+                                            "modifier" in a &&
+                                              typeof a.modifier === "number"
+                                          )
+                                      )
+                              )
+              ? parsed
+              : null;
+          } catch {
+            return null;
           }
+        })();
+
+        if (iwrApplications) {
+          $(iwrInfo).tooltipster({
+            theme: "crb-hover",
+            maxWidth: 400,
+            content: await foundry.applications.handlebars.renderTemplate("systems/ptu/static/templates/chat/iwr-breakdown.hbs", {
+              applications: iwrApplications,
+            }),
+            contentAsHTML: true,
+          });
         }
       }
 

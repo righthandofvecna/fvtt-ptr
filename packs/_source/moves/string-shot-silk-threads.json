@@ -1,8 +1,7 @@
 {
   "name": "String Shot (Silk Threads)",
   "type": "move",
-  "img": "/systems/ptu/static/css/images/types2/BugIC_Icon.png",
-  "folder": null,
+  "img": "systems/ptu/static/images/svg/types/bug_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Lower the Speed of all legal targets by 2 Combat Stages. If this lowers their Speed Combat Stage to -6, or if their Speed Combat Stage was already at -6, they are instead Stuck. *Grants Threaded",
@@ -14,7 +13,8 @@
         "selectors": "{item|id}-damage-received",
         "uuid": "Compendium.ptu.effects.Item.eMPsvGnslThZfXly",
         "range": "1",
-        "value": ""
+        "value": "",
+        "linked": false
       },
       {
         "key": "ApplyEffect",
@@ -22,7 +22,8 @@
         "selectors": "{item|id}-damage-received",
         "uuid": "Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt",
         "range": "1",
-        "value": ""
+        "value": "",
+        "linked": false
       },
       {
         "key": "ApplyEffect",
@@ -30,7 +31,8 @@
         "selectors": "{item|id}-damage-received",
         "uuid": "Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI",
         "range": "1",
-        "value": ""
+        "value": "",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -38,13 +40,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:25.757Z",
+        "datetime": "2026-12-23T09:13:27.041Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -98,7 +100,62 @@
     "damageBonus": 0,
     "isStruggle": false,
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "statusAttack",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "attack": {
+          "type": "",
+          "category": "",
+          "ac": ""
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "effects": [],
   "ownership": {
@@ -106,7 +163,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
@@ -114,11 +173,12 @@
     "exportSource": null,
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1776296543541,
-    "modifiedTime": 1797210806405,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017208461,
+    "modifiedTime": 1798017208461,
     "lastModifiedBy": "ptubuilder000000"
   },
   "_id": "1exun56GiRIRLVLj",
-  "sort": 0
+  "sort": 0,
+  "folder": null
 }

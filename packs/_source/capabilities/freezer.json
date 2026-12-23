@@ -18,13 +18,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.185Z",
+        "datetime": "2026-12-23T09:13:28.344Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -61,7 +61,8 @@
       "bind": false,
       "type": "use"
     },
-    "leagueLegal": false
+    "leagueLegal": false,
+    "activities": {}
   },
   "_id": "O0LMo4PRnTk008ds",
   "effects": [],
@@ -71,10 +72,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1693042188180,
-    "modifiedTime": 1797210807536,
+    "createdTime": 1798017208860,
+    "modifiedTime": 1798017208860,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
@@ -85,5 +86,6 @@
       "devNote": "",
       "showInTokenPanel": false
     }
-  }
+  },
+  "folder": null
 }

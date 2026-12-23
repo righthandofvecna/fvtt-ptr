@@ -2,7 +2,7 @@
  * Apply a standardized rule-element value operation (`add`, `subtract`, `remove`,
  * `multiply`, `downgrade`, `upgrade`, `override`) to a current value.
  *
- * Shared by AELikeRuleElement, InstantChangeRuleElement, and GrantItemRuleElement.
+ * Shared by AELikeRuleElement, InstantChangeRuleElement, GrantItemRuleElement, and ApplyEffectRuleElement.
  *
  * @param {*} current
  * @param {*} change
@@ -195,12 +195,12 @@ async function extractHealOnDamageDealt({ origin, item, domains, options, damage
   ).flatMap(e => e ?? []);
 }
 
-async function extractEphemeralEffects({ affects, origin, target, item, domains, options }) {
+async function extractEphemeralEffects({ affects, origin, target, item, domains, options, activity = null }) {
   if (!(origin && target)) return [];
 
   const affectsInverse = affects === "target" ? "origin" : "target";
   const [effectsFrom, effectsTo] = affects === "target" ? [origin, target] : [target, origin];
-  const fullOptions = [...options, ...effectsTo.getSelfRollOptions(affects), ...(item?.getRollOptionsWithTarget?.(target, domains) ?? [])];
+  const fullOptions = [...options, ...effectsTo.getSelfRollOptions(affects), ...(item?.getRollOptionsWithTarget?.(target, domains, activity) ?? [])];
   const resolvables = item?.type == "move" ? { move: item } : {};
   const ee = [];
   ee.push(...domains.flatMap(s => effectsFrom.synthetics.ephemeralEffects[s]?.[affects] ?? []));
@@ -212,11 +212,11 @@ async function extractEphemeralEffects({ affects, origin, target, item, domains,
   ).flatMap(e => e ?? [])
 }
 
-async function extractApplyEffects({ affects, origin, target, item, domains, options, roll }) {
+async function extractApplyEffects({ affects, origin, target, item, domains, options, roll, activity = null }) {
   if (!(origin && target)) return [];
 
   const [effectsFrom, effectsTo] = affects === "target" ? [origin, target] : [target, origin];
-  const fullOptions = [...options, ...effectsTo.getSelfRollOptions(affects), ...(item?.getRollOptionsWithTarget?.(target, domains) ?? [])];
+  const fullOptions = [...options, ...effectsTo.getSelfRollOptions(affects), ...(item?.getRollOptionsWithTarget?.(target, domains, activity) ?? [])];
   const resolvables = item?.type == "move" ? { move: item } : {};
   return (
     await Promise.all(
@@ -227,11 +227,11 @@ async function extractApplyEffects({ affects, origin, target, item, domains, opt
   ).flatMap(e => e ?? [])
 }
 
-async function extractReminders({ affects, origin, target, item, domains, options, roll }) {
+async function extractReminders({ affects, origin, target, item, domains, options, roll, activity = null }) {
   if (!(origin && target)) return [];
 
   const [effectsFrom, effectsTo] = affects === "target" ? [origin, target] : [target, origin];
-  const fullOptions = [...options, ...effectsTo.getSelfRollOptions(affects), ...(item?.getRollOptionsWithTarget?.(target, domains) ?? [])];
+  const fullOptions = [...options, ...effectsTo.getSelfRollOptions(affects), ...(item?.getRollOptionsWithTarget?.(target, domains, activity) ?? [])];
   const resolvables = item?.type == "move" ? { move: item } : {};
 
   // Deduplicate constructs by reminderId before calling them so a Reminder RE
@@ -318,7 +318,41 @@ async function extractWeatherBoundEffects({ origin, item, domains, options, roll
   return results;
 }
 
+/**
+ * Apply structured rule-element modifications to a plain item source object in-place.
+ *
+ * @param {object} itemSource
+ * @param {Array<{ key: string, operation?: string, value: string }>} modifications
+ * @param {object} [options]
+ * @param {(s: string) => string} [options.resolveString]
+ */
+function applyItemModifications(itemSource, modifications, { resolveString } = {}) {
+  for (const mod of modifications) {
+    const key = resolveString ? resolveString(mod.key) : mod.key;
+    if (!key) continue;
+
+    let value = mod.value;
+    try { value = JSON.parse(value); } catch { /* not JSON, keep as string */ }
+
+    const current = foundry.utils.getProperty(itemSource, key);
+    const result = applyValueOperation(current, value, mod.operation ?? "override", {
+      resolveString,
+    });
+    if (!result.ok) continue;
+
+    if (result.arrayAction === "push" && Array.isArray(current)) {
+      if (!current.includes(result.value)) current.push(result.value);
+    } else if (result.arrayAction === "remove" && Array.isArray(current)) {
+      const idx = current.indexOf(result.value);
+      if (idx !== -1) current.splice(idx, 1);
+    } else {
+      foundry.utils.setProperty(itemSource, key, result.value);
+    }
+  }
+}
+
 export {
+  applyItemModifications,
   applyValueOperation,
   dispatchRuleHook,
   dispatchRuleHookAsync,

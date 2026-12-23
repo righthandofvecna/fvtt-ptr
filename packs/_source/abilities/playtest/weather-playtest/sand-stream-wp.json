@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Sandstorm. The user uses Sandstorm, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have Sandstorm instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.EsuHFXwpAtJdxs0Q].\nBonus: The user is immune to Hit Point loss from @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.rMX0Jwj508pAaIWZ] Weathers.\n\n@UUID[Compendium.ptu.effects.Item.DkBFKH0w90KHOHYf]",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.3jz7zyx1rMs8IPYg]{Sandstorm}\nEffect: The user uses Sandstorm, ignoring Frequency. The user can choose to consume an additional use of this Ability as a Free Action to have Sandstorm instead set @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.EsuHFXwpAtJdxs0Q].\nBonus: The user is immune to Hit Point loss from @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.rMX0Jwj508pAaIWZ] Weathers.",
     "snippet": "",
     "rules": [
       {
@@ -20,13 +20,13 @@
     "contentSet": "weather-playtest",
     "replacesSlug": "sand-stream",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.093Z",
+        "datetime": "2026-12-23T09:13:29.673Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -68,7 +68,56 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "effects": [],
   "folder": "MsdL8dYgE7JbY1ya",
@@ -76,7 +125,8 @@
     "ptu": {
       "showInTokenPanel": true,
       "automationStatus": "needs-automation",
-      "devNote": ""
+      "devNote": "",
+      "used": null
     },
     "LocknKey": {
       "IDKeysFlag": "",
@@ -91,9 +141,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1707854107379,
-    "modifiedTime": 1797210808300,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017209901,
+    "modifiedTime": 1798017209901,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

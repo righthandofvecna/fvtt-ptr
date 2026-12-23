@@ -17,7 +17,7 @@
     <div class="d-flex flex-row">
         <input type="text" name="system.rules.{{index}}.uuid" value="{{rule.uuid}}" />
         {{#if granted}}
-            <a class="granted content-link ml-1" data-uuid="{{granted.uuid}}">
+            <a class="granted content-link ml-1" data-link="" data-uuid="{{granted.uuid}}" data-type="{{granted.documentName}}">
                 <img src="{{granted.img}}"/>
                 {{granted.name}}
             </a>

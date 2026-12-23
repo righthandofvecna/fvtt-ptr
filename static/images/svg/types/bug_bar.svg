@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#4d553f" />
+  <polygon points="0,0 60,0 40,44 0,44" fill="#91c12f" />
+  <g transform="translate(3.50 4.00) scale(0.3600)">
+    <g fill="#ffffff">
+  <path d="M38 22 L28 9 L33 6 L43 20 Z" /><path d="M62 22 L72 9 L67 6 L57 20 Z" /><path d="M50 18 C61 18 69 24 72 31 L28 31 C31 24 39 18 50 18 Z" /><path d="M26 35 C13 42 9 59 15 74 C20 88 32 94 40 90 C45 88 47 80 47 69 L47 35 Z" /><path d="M74 35 C87 42 91 59 85 74 C80 88 68 94 60 90 C55 88 53 80 53 69 L53 35 Z" />
+  </g>
+  </g>
+  <text transform="translate(124 35.5) scale(0.72 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">BUG</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="200" height="44">
+  <rect width="200" height="44" fill="#7f3032" />
+  <polygon points="160,0 200,0 200,44 140,44" fill="#9d525f" />
+  <text transform="translate(76 35.5) scale(0.65 1.05)" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#ffffff">PHYSICAL</text>
+  <g transform="translate(159.50 3.50) scale(0.3700)">
+    <g fill="#ffffff">
+  <polygon points="50,32 66,16 65,34 92,22 76,46 92,50 76,54 92,78 65,66 66,84 50,68 34,84 35,66 8,78 24,54 8,50 24,46 8,22 35,34 34,16" fill="#ffffff" />
+  </g>
+  </g>
+</svg>

@@ -371,10 +371,11 @@ function calcLevelCap({ trainerLevel, friendship }={}) {
   }
   if (formula === "friendshipSpirit") {
     friendship ??= 0;
+    const effectiveTrainerLevel = trainerLevel * tlModifier;
     return Math.ceil(
       5 + 
-            (79/50) * trainerLevel + 
-            (4/3) * friendship * Math.pow(1 + (trainerLevel/34), 2)
+      (79/50) * effectiveTrainerLevel + 
+      (4/3) * friendship * Math.pow(1 + (effectiveTrainerLevel/34), 2)
     );
   }
   if (formula === "simplifiedFriendship") {

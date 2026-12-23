@@ -5,13 +5,13 @@
   "img": "/systems/ptu/static/css/images/icons/species_icon.png",
   "system": {
     "schema": {
-      "version": 0.121,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-10-03T04:49:20.503Z",
+        "datetime": "2026-12-23T09:13:35.706Z",
         "version": {
-          "schema": null,
-          "foundry": "14.367",
-          "system": "4.4.3.45"
+          "schema": 0.125,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
         }
       }
     },
@@ -489,14 +489,15 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1705606236926,
-    "modifiedTime": 1797210816885,
+    "createdTime": 1798017216578,
+    "modifiedTime": 1798017216578,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "_id": "6N4UOMctgbee5k3j",
-  "sort": 700000
+  "sort": 700000,
+  "flags": {}
 }

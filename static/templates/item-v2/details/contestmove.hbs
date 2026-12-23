@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>Contest Move Details</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Type"}}</label>
+    <div class="ptu-select-preview">
+      <select name="system.type" {{#unless editing}}disabled{{/unless}}>
+        {{#each types}}
+          <option value="{{this}}" {{#if (eq ../item.system.type this)}}selected{{/if}}>{{this}}</option>
+        {{/each}}
+      </select>
+      {{#if moveVisuals.typeBarImg}}
+        <img class="ptu-move-bar-preview" src="{{moveVisuals.typeBarImg}}" alt="{{moveVisuals.typeLabel}}" title="{{moveVisuals.typeLabel}}" />
+      {{/if}}
+    </div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Dice"}}</label>
+    <input type="number" name="system.dice" value="{{item.system.dice}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_frequency.hbs hasAP=false}}
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=true showReferenceEffect=false showSnippet=true showTokenPanel=true}}

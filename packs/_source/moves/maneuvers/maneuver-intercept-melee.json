@@ -2,7 +2,7 @@
   "folder": "3AhTAywjx4AYtRjv",
   "name": "Maneuver: Intercept Melee",
   "type": "move",
-  "img": "systems/ptu/static/css/images/types2/UntypedIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/untyped_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Trigger: An Ally within Movement Range is hit by an adjacent for.\nEffect: You move to the Ally and Push the triggering Ally 1 Meter away from you, and Shift to occupy their space, and are hit by the triggering attack.\n\nNote: If the target that was Intercepted was hit by an Area of Effect Move, and the 1 meter push does not remove them from the Area of Effect, the Intercept has no effect since they are still in the area of the attack – it would cause the Interceptor to be hit by the Move however.\n\nAdditional Rules:\n» Pokémon and Trainers may only Intercept against Priority and Interrupt Moves if they are faster than the user of those Moves.\n» Moves that cannot miss (such as Aura Sphere or Swift) cannot be Intercepted.\n» Pokémon and Trainers cannot attempt Intercepts if they are Asleep, Confused, Enraged, Frozen, Stuck, Paralyzed, or otherwise unable to move.\n» Intercepts may not be used to move the Intercepting Pokémon or Trainer OUT of the way of an attack. They will always be hit, regardless.\n» Pokémon may spend Spirit down to -1 to Intercept.\n» Trainers by default may only Intercept using a Full Action, Interrupt.\n» Pokémon by default may only Intercept by spending their Shift & Rapid Action + 1 Spirit, as an Interrupt.",
@@ -13,13 +13,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:32.154Z",
+        "datetime": "2026-12-23T09:13:34.945Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -74,7 +74,57 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "tutorSlotCost": 0
+    "tutorSlotCost": 0,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "effects": [],
   "sort": 600000,
@@ -88,10 +138,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1696797763032,
-    "modifiedTime": 1797210812321,
+    "createdTime": 1798017215209,
+    "modifiedTime": 1798017215209,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

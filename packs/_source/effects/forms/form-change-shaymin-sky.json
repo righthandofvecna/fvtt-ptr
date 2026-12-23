@@ -8,18 +8,18 @@
     "snippet": "",
     "rules": [
       {
-        "key": "TokenImage",
-        "value": "/systems/ptu/static/images/sprites/492_Sky.webp",
+        "key": "TokenAlteration",
+        "img": "/systems/ptu/static/images/sprites/492_Sky.webp",
         "predicate": {
           "not": "self:pokemon:shiny"
         }
       },
       {
-        "key": "TokenImage",
+        "key": "TokenAlteration",
         "predicate": [
           "self:pokemon:shiny"
         ],
-        "value": "/systems/ptu/static/images/sprites/492s_Sky.webp"
+        "img": "/systems/ptu/static/images/sprites/492s_Sky.webp"
       },
       {
         "key": "TemporarySpecies",
@@ -34,13 +34,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.091Z",
+        "datetime": "2026-12-23T09:13:31.550Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -78,10 +78,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1711653143321,
-    "modifiedTime": 1797210810227,
+    "createdTime": 1798017211701,
+    "modifiedTime": 1798017211701,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

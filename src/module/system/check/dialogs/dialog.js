@@ -12,7 +12,7 @@ export class CheckDialog extends Application {
      * @param {StatisticModifier} context.statistic
      * @returns {Promise<{fortuneType: String, rollMode: String, statistic: StatisticModifier}>}
      */
-  static async DisplayDialog({title, fortuneType, rollMode, statistic, type}) {
+  static async DisplayDialog({title, fortuneType, rollMode, statistic, type, damageBaseModifiers = []}) {
     return new Promise((resolve) => {
       const dialog = new CheckDialog({
         resolve,
@@ -20,19 +20,24 @@ export class CheckDialog extends Application {
         fortuneType, 
         rollMode,
         statistic,
-        type
+        type,
+        damageBaseModifiers
       });
       dialog.render(true);
     });
   }
 
-  constructor({resolve, title, fortuneType, rollMode, statistic, type}) {
+  constructor({resolve, title, fortuneType, rollMode, statistic, type, damageBaseModifiers = []}) {
     super({title});
 
     this.resolve = resolve;
     this.fortuneType = fortuneType;
     this.rollMode = rollMode;
     this.check = statistic;
+    this.damageBaseModifiers = damageBaseModifiers;
+    for (const modifier of this.damageBaseModifiers) {
+      modifier.enabled = !modifier.ignored;
+    }
     this.substitutions = [];
 
     this.extraClasses = (() => {
@@ -65,10 +70,24 @@ export class CheckDialog extends Application {
     const rollMode =
             this.rollMode === "roll" ? game.settings.get("core", "rollMode") : this.rollMode;
 
+    const hasDamageBase = this.damageBaseModifiers.length > 0;
+    const totalDamageBase = hasDamageBase
+      ? Math.max(
+        Object.values(this.damageBaseModifiers.reduce((a, b) => {
+          if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+          return a;
+        }, {})).reduce((a, b) => a + b, 0),
+        1
+      )
+      : null;
+
     return {
       appId: this.id,
       modifiers: this.check.modifiers,
       totalModifier: this.check.totalModifier,
+      damageBaseModifiers: this.damageBaseModifiers,
+      totalDamageBase,
+      damageBaseFormula: hasDamageBase ? (CONFIG.PTU.data.dbData?.[totalDamageBase] ?? null) : null,
       rollModes: CONFIG.Dice.rollModes,
       rollMode,
       showRollDialogs: true,
@@ -115,7 +134,18 @@ export class CheckDialog extends Application {
       });
     }
 
-    for (const checkbox of $html.find(".dialog-row input[type=checkbox]")) {
+    for (const checkbox of $html.find(".dialog-row input[data-db-modifier-index]")) {
+      checkbox.addEventListener("click", (event) => {
+        const index = Number(event.currentTarget.dataset.dbModifierIndex);
+        const modifier = this.damageBaseModifiers[index];
+        if (!modifier) return;
+        modifier.ignored = !event.currentTarget.checked;
+        modifier.enabled = event.currentTarget.checked;
+        this.render();
+      });
+    }
+
+    for (const checkbox of $html.find(".dialog-row input[data-modifier-index]")) {
       checkbox.addEventListener("click", (event) => {
         const checkbox = event.currentTarget;
         const index = Number(checkbox.dataset.modifierIndex);
@@ -251,7 +281,7 @@ export class CheckModifiersDialog extends Application {
       });
     }
 
-    for (const checkbox of $html.find(".dialog-row input[type=checkbox]")) {
+    for (const checkbox of $html.find(".dialog-row input[data-modifier-index]")) {
       checkbox.addEventListener("click", (event) => {
         const checkbox = event.currentTarget;
         const index = Number(checkbox.dataset.modifierIndex);

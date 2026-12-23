@@ -2,13 +2,13 @@
   "type": "species",
   "system": {
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:59.468Z",
+        "datetime": "2026-12-23T09:14:02.168Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -496,9 +496,9 @@
     "exportSource": null,
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1776553455439,
-    "modifiedTime": 1797210839806,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017242608,
+    "modifiedTime": 1798017242608,
     "lastModifiedBy": "ptubuilder000000"
   },
   "_id": "u34ibC6Y5nNkz7s5",

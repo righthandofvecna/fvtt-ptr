@@ -1,0 +1,22 @@
+<fieldset>
+  <legend>Spirit Action Details</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Trigger"}}</label>
+    <input type="text" name="system.trigger" value="{{item.system.trigger}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Cost"}}</label>
+    <input type="number" name="system.cost" value="{{item.system.cost}}" min="0" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.Origin"}}</label>
+    <input type="text" name="system.origin" value="{{item.system.origin}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.ActiveAction"}}</label>
+    <input type="checkbox" name="system.active" {{checked item.system.active}} {{#unless editing}}disabled{{/unless}} />
+  </div>
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_frequency.hbs hasAP=false}}
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=false showReferenceEffect=false showSnippet=false showTokenPanel=false}}

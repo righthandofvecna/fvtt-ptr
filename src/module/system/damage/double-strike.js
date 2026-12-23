@@ -61,6 +61,15 @@ function doubleStrikeRollIndex({ hits, crits }) {
   return crits > 0 ? 1 : 0;
 }
 
+/**
+ * @param {{hits: number, crits: number}} summary
+ * @returns {number} The index of the damage roll to use for a Triple Strike damage message
+ */
+function tripleStrikeRollIndex({ hits, crits }) {
+  if (hits >= 3) return 5 + Math.min(Math.max(crits, 0), 3);
+  return doubleStrikeRollIndex({ hits, crits });
+}
+
 /** Hits & crits represented by each of the five Double Strike damage rolls. */
 const DOUBLE_STRIKE_VARIANTS = [
   { index: 0, hits: 1, crits: 0 },
@@ -70,4 +79,21 @@ const DOUBLE_STRIKE_VARIANTS = [
   { index: 4, hits: 2, crits: 2 },
 ];
 
-export { isHitOutcome, combineStrikeOutcomes, summarizeStrikes, doubleStrikeRollIndex, DOUBLE_STRIKE_VARIANTS }
+/** Hits & crits represented by each of the nine Triple Strike damage rolls. */
+const TRIPLE_STRIKE_VARIANTS = [
+  ...DOUBLE_STRIKE_VARIANTS,
+  { index: 5, hits: 3, crits: 0 },
+  { index: 6, hits: 3, crits: 1 },
+  { index: 7, hits: 3, crits: 2 },
+  { index: 8, hits: 3, crits: 3 },
+];
+
+export {
+  isHitOutcome,
+  combineStrikeOutcomes,
+  summarizeStrikes,
+  doubleStrikeRollIndex,
+  tripleStrikeRollIndex,
+  DOUBLE_STRIKE_VARIANTS,
+  TRIPLE_STRIKE_VARIANTS,
+}

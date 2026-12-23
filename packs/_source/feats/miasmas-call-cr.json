@@ -41,13 +41,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.518Z",
+        "datetime": "2026-12-23T09:13:30.243Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -94,8 +94,9 @@
     "notes": "",
     "free": false,
     "repeatable": false,
-    "class": "Miasmic ",
-    "name": "Miasma’s Call [CR]"
+    "class": "Miasmic",
+    "name": "Miasma’s Call [CR]",
+    "activities": {}
   },
   "effects": [],
   "flags": {
@@ -108,9 +109,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210782317,
-    "modifiedTime": 1797210808838,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017210546,
+    "modifiedTime": 1798017210546,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -1,0 +1,14 @@
+<fieldset>
+  <legend>Ability Details</legend>
+  <div class="form-group">
+    <label>{{localize "ITEM.Tier"}}</label>
+    <input type="text" name="system.tier" value="{{item.system.tier}}" {{#unless editing}}disabled{{/unless}} />
+  </div>
+  <div class="form-group">
+    <label>{{localize "ITEM.TutorSlotCost"}}</label>
+    <input type="number" name="system.tutorSlotCost" value="{{item.system.tutorSlotCost}}" min="0" {{#unless editing}}disabled{{/unless}} />
+  </div>
+</fieldset>
+
+{{> systems/ptu/static/templates/item-v2/details/_frequency.hbs hasAP=false}}
+{{> systems/ptu/static/templates/item-v2/details/_common.hbs showKeywords=true showReferenceEffect=true showSnippet=true showTokenPanel=true}}

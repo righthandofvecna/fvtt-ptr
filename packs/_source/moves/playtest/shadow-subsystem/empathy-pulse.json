@@ -3,7 +3,7 @@
   "name": "Empathy Pulse",
   "type": "move",
   "_id": "xEwozu4vSNVgqbUm",
-  "img": "systems/ptu/static/css/images/types2/FightingIC_Icon.png",
+  "img": "systems/ptu/static/images/svg/types/fighting_bkg.svg",
   "system": {
     "origin": "",
     "effect": "Empathy Pulse lowers the target’s Special Attack 1 Combat Stage on 18+, and is a Critical Hit on 19+.\nBonus: Empathy Pulse is treated as being super effective against the Shadow Type.",
@@ -41,13 +41,13 @@
     "contentSet": "shadow-playtest",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:34.907Z",
+        "datetime": "2026-12-23T09:13:39.276Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -100,7 +100,66 @@
     "stab": false,
     "damageBonus": 0,
     "isStruggle": false,
-    "tutorSlotCost": 0
+    "tutorSlotCost": 0,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "attack",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "attack": {
+          "type": "",
+          "category": "",
+          "ac": ""
+        },
+        "damage": {
+          "base": "",
+          "bonus": null
+        }
+      }
+    },
+    "isRangedStruggle": false
   },
   "effects": [],
   "sort": 0,
@@ -116,10 +175,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1697668842165,
-    "modifiedTime": 1797210815039,
+    "createdTime": 1798017219491,
+    "modifiedTime": 1798017219491,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

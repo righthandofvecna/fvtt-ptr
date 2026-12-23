@@ -4,21 +4,28 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Barrage. The user receives STAB when using Barrage and Egg Bomb. If Normal Typed, these moves deal Damage as if one step more effective on 16+.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.RaybG8UnxeR5oI9W]{Barrage}\nEffect: The user receives STAB when using Barrage and @UUID[Compendium.ptu.moves.Item.riD6q0hp8eSn1vpn]{Egg Bomb}. If Normal Typed, these moves deal Damage as if one step more effective on 16+.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "predicate": [],
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.RaybG8UnxeR5oI9W"
+      }
+    ],
     "enabled": true,
     "slug": "eggscellence",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:28.993Z",
+        "datetime": "2026-12-23T09:13:30.481Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -28,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "static",
@@ -58,24 +66,31 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "_id": "XSDmy8gY3vceZQdP",
   "effects": [],
-  "folder": null,
   "sort": 29500000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
+    "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1692968394056,
-    "modifiedTime": 1797210809108,
+    "createdTime": 1798017210586,
+    "modifiedTime": 1798017210586,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  }
+  },
+  "folder": null
 }

@@ -25,7 +25,7 @@ export function sluggify(text, { camel } = { camel: null }) {
   // A hyphen by its lonesome would be wiped: return it as-is
   if (text === "-") return text;
 
-  const startsNegativeNumber = text.trim().match(/^-\d/) !== null;
+  const startsNegativeNumber = text.trim().match(/^-+\d/) !== null;
 
   if (camel === null)
     return (startsNegativeNumber ? "-" : "") + text
@@ -235,4 +235,18 @@ export async function getItemFromCompendium({ uuid, name, type, item }) {
     found = await getItemFromCompendium({ uuid: item.flags?.core?.sourceId, name: item.name, type: item.type });
   }
   return found;
+}
+
+export function copyToClipboard(text) {
+  if (!text) return;
+  game.clipboard.copyPlainText(text);
+  ui.notifications.info(game.i18n.format("PTU.ClipboardNotification", { clipText: text }));
+}
+
+export function getAvailableTypes() {
+  return Object.keys(CONFIG.PTU.data.typeEffectiveness).filter(t => {
+    if (t === "Nuclear" && !game.settings.get("ptu", "homebrew.nuclearType")) return false;
+    if (t === "Shadow" && !game.settings.get("ptu", "homebrew.shadowType")) return false;
+    return true;
+  });
 }

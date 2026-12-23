@@ -1,0 +1,47 @@
+<header class="ptu-item-header">
+  <div class="item-avatar-frame">
+    <img
+      class="item-avatar{{#if editing}} editable{{/if}}"
+      src="{{item.img}}"
+      alt="{{item.name}}"
+      {{#if editing}}data-action="pickImage" title="Click to change image"{{/if}}
+    />
+  </div>
+  <div class="header-main">
+    {{#if editing}}
+      <input class="item-name-input" type="text" name="name" value="{{item.name}}" placeholder="Name" />
+    {{else}}
+      <h2 class="item-name-display">{{item.name}}</h2>
+    {{/if}}
+    <div class="header-meta">
+      <span class="type-badge">{{item.type}}</span>
+      {{#if moveVisuals.typeLabel}}
+        <span class="ptu-meta-chip ptu-type-chip">
+          {{#if moveVisuals.typeIconImg}}<img src="{{moveVisuals.typeIconImg}}" alt="{{moveVisuals.typeLabel}}" />{{/if}}
+          {{moveVisuals.typeLabel}}
+        </span>
+      {{/if}}
+      {{#if moveVisuals.categoryLabel}}
+        <span class="ptu-meta-chip ptu-category-chip">
+          {{#if moveVisuals.categoryIconImg}}<img src="{{moveVisuals.categoryIconImg}}" alt="{{moveVisuals.categoryLabel}}" />{{/if}}
+          {{moveVisuals.categoryLabel}}
+        </span>
+      {{/if}}
+      {{#if item.system.origin}}
+        <span class="origin-label">{{item.system.origin}}</span>
+      {{/if}}
+      {{#if eotCooldown}}
+        <button type="button" class="mini-btn" data-action="resetEOT" title="{{localize 'ITEM.ResetEOT'}}">
+          <i class="fas fa-undo"></i> EOT
+        </button>
+      {{/if}}
+    </div>
+  </div>
+  <div class="header-controls">
+    {{#if item.usable}}
+      <button type="button" class="mini-btn" data-action="useItem" title="Use">
+        <i class="fas fa-bolt"></i>
+      </button>
+    {{/if}}
+  </div>
+</header>

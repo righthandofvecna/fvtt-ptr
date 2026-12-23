@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Changes the weather to @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.2C7HSokfWnJFysjJ] while the user is in battle. If the user is switched out or Fainted, Whiteout is removed, and the weather becomes @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.FTqtnKvnn0QYJjHC] for 5 rounds.",
+    "effect": "Changes the weather to @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.2C7HSokfWnJFysjJ] while the user is in battle. If the user is switched out or Fainted, Whiteout is removed, and the weather becomes @UUID[Compendium.ptu.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.FTqtnKvnn0QYJjHC] for 5 rounds. Innate.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -12,13 +12,13 @@
     "contentSet": "weather-playtest",
     "replacesSlug": "blanketing-firn",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.538Z",
+        "datetime": "2026-12-23T09:13:30.970Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -60,13 +60,16 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {}
   },
   "effects": [],
   "folder": "MsdL8dYgE7JbY1ya",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     },
     "LocknKey": {
       "IDKeysFlag": "",
@@ -81,9 +84,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1707854107379,
-    "modifiedTime": 1797210809653,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017211072,
+    "modifiedTime": 1798017211072,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

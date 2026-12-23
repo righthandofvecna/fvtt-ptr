@@ -114,7 +114,9 @@
     },
     "ResetEOT": "Reset EOT Tracking",
     "ContentSet": "Content Set",
-    "ReplacesSlug": "Replaces Slug"
+    "ReplacesSlug": "Replaces Slug",
+    "Trigger": "Trigger",
+    "ActiveAction": "Active Action"
   },
 
   "SPECIES.Height": "Height",
@@ -176,9 +178,7 @@
     "RollOption": "Roll Option",
     "ChoiceSet": "Choice Set",
     "FlatModifier": "Flat Modifier",
-    "TokenImage": "Token Image",
-    "TokenName": "Token Name",
-    "TokenLight": "Token Light",
+    "TokenAlteration": "Token Alteration",
     "TemporarySpecies": "Temporary Species",
     "TypeOverwrite": "Type Overwrite",
     "TempHP": "Temporary HP",
@@ -520,14 +520,8 @@
       "FlatModifier": {
         "Label": "Flat Modifier"
       },
-      "TokenImage": {
-        "Label": "Token Image"
-      },
-      "TokenName": {
-        "Label": "Token Name"
-      },
-      "TokenLight": {
-        "Label": "Token Light"
+      "TokenAlteration": {
+        "Label": "Token Alteration"
       },
       "TemporarySpecies": {
         "Label": "Temporary Species"
@@ -828,6 +822,7 @@
       "Apply": "Apply Damage",
       "CaptureRoll": "Capture Roll",
       "CaptureCheck": "Capture Check",
+      "CaptureDC": "Capture DC",
       "CriticalCapture": "Critical Capture",
       "CaptureNoTarget": "You need to target a Pokémon to capture",
       "CaptureWrongTarget": "You need to target a Pokémon to capture",
@@ -871,6 +866,12 @@
       "DamageLabel": "Double Strike: {hits} Hit(s), {crits} Crit(s)",
       "CritTag": "Crit adds non-doubled Damage Base",
       "InvalidDoubledDamageBase": "Could not determine the doubled Damage Base for this Double Strike move."
+    },
+    "TripleStrike": {
+      "Tag": "Triple Strike",
+      "DamageLabel": "Triple Strike: {hits} Hit(s), {crits} Crit(s)",
+      "CritTag": "Crit adds base Damage Base",
+      "InvalidTripledDamageBase": "Could not determine the multiplied Damage Base for this Triple Strike move."
     },
     "ApplyButtons": {
       "Apply": "Apply Damage",
@@ -920,6 +921,7 @@
       "Defense": "Defense",
       "SpecialDefense": "Special Defense",
       "DamageReduction": "Damage Reduction",
+      "Sturdy": "Sturdy",
       "Effectiveness": "Applicator Effectiveness",
       "Combined": "Effectiveness Total",
       "ItemOverwrite": {
@@ -1056,6 +1058,8 @@
         "PredicateHint": "Roll options from this actor that are required for the reminder to fire.",
         "MessagePredicate": "Message Predicate",
         "MessagePredicateHint": "Roll options from the message that are required for the message to fire.",
+        "IgnoreCooldown": "Send on Cooldown",
+        "IgnoreCooldownHint": "Send this reminder even if the connected item is on cooldown.",
         "Frequency": {
           "Label": "Frequency",
           "Always": "Always",
@@ -1555,6 +1559,74 @@
     "KeywordJournalPageSheet": "Keyword Page Sheet",
     "KeywordRuleElementDialog": {
       "Title": "Edit Rule Element"
+    },
+    "SheetModeEdit": "Edit Mode",
+    "SheetModePlay": "Play Mode",
+    "RuleElementDialog": {
+      "Title": "Edit Rule Element",
+      "ActivitySelectors": "Activity Selectors"
+    },
+    "Activity": {
+      "AddButton": "Add Activity",
+      "AddTitle": "Add Activity",
+      "Type": "Activity Type",
+      "Empty": "No activities configured.",
+      "PickImage": "Click to change activity image",
+      "Slug": "Slug",
+      "ChatFlavor": "Chat Flavor",
+      "Description": "Description",
+      "Visibility": "Visibility Predicate",
+      "VisibilityHint": "Optional JSON predicate array controlling when this activity is shown.",
+      "OverrideItem": "Override Item",
+      "Inherit": "Inherit",
+      "InheritHint": "Leave blank to inherit values from the parent item.",
+      "OnCooldown": "On Cooldown",
+      "AttackSettings": "Attack Settings",
+      "DamageSettings": "Damage Settings",
+      "CaptureSettings": "Capture Settings",
+      "ContestSettings": "Contest Settings",
+      "UtilityHint": "Utility activities have no additional effect parameters.",
+      "Base": {
+        "Label": "Activity"
+      },
+      "Attack": {
+        "Label": "Attack"
+      },
+      "StatusAttack": {
+        "Label": "Status Attack"
+      },
+      "Utility": {
+        "Label": "Utility"
+      },
+      "Capture": {
+        "Label": "Capture"
+      },
+      "Contest": {
+        "Label": "Contest"
+      },
+      "Choice": {
+        "Title": "Choose Activity"
+      },
+      "Tab": {
+        "Activities": "Activities",
+        "Identity": "Identity",
+        "Activation": "Activation",
+        "Effect": "Effect"
+      },
+      "Consumption": {
+        "Label": "Consumption",
+        "Empty": "No consumption targets configured.",
+        "ThisItem": "This Item",
+        "ActivityUses": "Activity Uses",
+        "ItemUses": "Item Uses",
+        "ItemQuantity": "Item Quantity",
+        "AP": "Action Points",
+        "Spirit": "Spirit",
+        "Attribute": "Attribute"
+      },
+      "Warning": {
+        "NotAvailable": "This activity is not currently available."
+      }
     },
     "Frequency": {
       "AtWill": {

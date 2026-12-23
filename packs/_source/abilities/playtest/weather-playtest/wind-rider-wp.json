@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user is immune to the damage and effects of Flying-Type and @CompSearch[moves keywords=Wind]{Wind Attacks}. If the user is hit by these attacks, the user gains +1 Speed CS.",
+    "effect": "The user is immune to the damage and effects of Flying-Type and @CompSearch[moves keywords=Wind]{Wind Attacks}. If the user is hit by these attacks, the user gains +1 Speed CS. Defensive.",
     "snippet": "",
     "rules": [
       {
@@ -21,7 +21,8 @@
         "selectors": "damage-received",
         "uuid": "Compendium.ptu.effects.Item.tX1gPdGIpP9k4jwv",
         "range": "2",
-        "value": ""
+        "value": "",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -29,13 +30,13 @@
     "contentSet": "weather-playtest",
     "replacesSlug": "wind-rider",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:29.540Z",
+        "datetime": "2026-12-23T09:13:30.975Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -78,21 +79,66 @@
     "leagueLegal": false,
     "tier": "",
     "tutorSlotCost": 0,
-    "automation": []
+    "automation": [],
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "utility",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      }
+    }
   },
   "effects": [],
   "folder": "MsdL8dYgE7JbY1ya",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1707854107379,
-    "modifiedTime": 1797210809656,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017211075,
+    "modifiedTime": 1798017211075,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

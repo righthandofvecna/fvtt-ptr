@@ -55,3 +55,27 @@ export function buildHiddenSlugs(activeSetKeys, entries) {
 export function isHiddenByContentSet(slug, contentSet, hiddenSlugs, activeSetKeys) {
   return hiddenSlugs.has(slug) || (!!contentSet && !activeSetKeys.includes(contentSet));
 }
+
+/**
+ * Returns the localized short suffix (e.g. "[CR]") for a content set when
+ * content sets are disabled, or null when no suffix should be displayed.
+ * @param {string | undefined} contentSet
+ * @returns {string | null}
+ */
+export function getContentSetShortSuffix(contentSet) {
+  if (!contentSet || game.settings.get("ptu", "contentSetsEnabled")) return null;
+  const shortKey = CONFIG.PTU.contentSets?.[contentSet]?.short;
+  return shortKey ? game.i18n.localize(shortKey) : null;
+}
+
+/**
+ * Appends the content-set short suffix to a name if applicable and not already present.
+ * @param {string} name
+ * @param {string | undefined} contentSet
+ * @returns {string}
+ */
+export function appendContentSetSuffix(name, contentSet) {
+  const suffix = getContentSetShortSuffix(contentSet);
+  if (!suffix || name.endsWith(suffix)) return name;
+  return `${name} ${suffix}`;
+}

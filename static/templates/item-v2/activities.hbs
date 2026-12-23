@@ -1,0 +1,71 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="activities">
+  <div class="ptu-activities-section">
+    {{#if activities.length}}
+      <div class="ptu-activities-list">
+        {{#each activities}}
+          <div class="ptu-activity-card{{#if onCooldown}} is-cooldown{{/if}}{{#unless isVisible}} is-hidden{{/unless}}">
+            <img class="activity-img" src="{{img}}" alt="{{name}}" />
+            <div class="activity-info">
+              <div class="activity-title">
+                <strong>{{name}}</strong>
+                <span class="activity-type"><i class="{{icon}}"></i> {{typeLabel}}</span>
+                <code class="activity-slug">{{slug}}</code>
+              </div>
+              <div class="activity-meta">
+                {{#each actionCostIcons}}
+                  <span class="action-cost-entry" title="{{label}}">
+                    <ptu-icon class="action-cost-icon" src="{{src}}" aria-label="{{label}}"></ptu-icon>
+                    {{label}}
+                  </span>
+                {{/each}}
+                {{#if freqLabel}}
+                  <span>{{freqLabel}}{{#if maxUses}} ({{remaining}}/{{maxUses}}){{/if}}</span>
+                {{/if}}
+                {{#if consumptionCount}}
+                  <span>{{consumptionCount}} cost(s)</span>
+                {{/if}}
+                {{#if hasVisibilityRule}}
+                  <span title="Has visibility predicate"><i class="fas fa-eye{{#unless isVisible}}-slash{{/unless}}"></i></span>
+                {{/if}}
+                {{#if eot}}
+                  <span class="activity-badge eot">EOT</span>
+                {{/if}}
+                {{#if onCooldown}}
+                  <span class="activity-badge cooldown">{{localize "PTU.Activity.OnCooldown"}}</span>
+                {{/if}}
+              </div>
+            </div>
+            <div class="activity-controls">
+              {{#if @root.item.actor}}
+                <a data-action="useActivity" data-activity-id="{{id}}" title="Use"><i class="fas fa-play"></i></a>
+              {{/if}}
+              {{#if @root.canEdit}}
+                <a data-action="editActivity" data-activity-id="{{id}}" title="{{localize 'ITEM.EditButton'}}"><i class="fas fa-edit"></i></a>
+              {{/if}}
+              {{#if @root.editing}}
+                {{#if canMoveUp}}
+                  <a data-action="moveActivityUp" data-activity-id="{{id}}" title="Move Up"><i class="fas fa-arrow-up"></i></a>
+                {{/if}}
+                {{#if canMoveDown}}
+                  <a data-action="moveActivityDown" data-activity-id="{{id}}" title="Move Down"><i class="fas fa-arrow-down"></i></a>
+                {{/if}}
+                <a data-action="duplicateActivity" data-activity-id="{{id}}" title="Duplicate"><i class="fas fa-copy"></i></a>
+                <a data-action="deleteActivity" data-activity-id="{{id}}" title="{{localize 'ITEM.DeleteButton'}}"><i class="fas fa-trash"></i></a>
+              {{/if}}
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">{{localize "PTU.Activity.Empty"}}</p>
+    {{/if}}
+
+    {{#if editing}}
+      <div class="ptu-activities-footer">
+        <button type="button" data-action="addActivity">
+          <i class="fas fa-plus"></i> {{localize "PTU.Activity.AddButton"}}
+        </button>
+      </div>
+    {{/if}}
+  </div>
+</section>

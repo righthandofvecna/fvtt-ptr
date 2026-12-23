@@ -1,16 +1,21 @@
 import { sluggify } from '../../../util/misc.js';
-import { PTUCondition, PTUItem } from '../index.js';
+import { PTUItem } from '../index.js';
 import { PTUAttackCheck } from '../../system/check/attack.js';
 import { PTUDamageCheck } from '../../system/check/damage.js';
 import { resolveDbFormula } from '../../../util/value-resolver.js';
 import { RuleElements } from "../../rules/index.js";
 class PTUMove extends PTUItem {
   get rollable() {
+    if (this.hasActivities) {
+      return this.visibleActivities.some(a => a.type === "attack" || a.type === "statusAttack");
+    }
     return !(isNaN(Number(this.system.ac ?? undefined)) && !this.isDamaging);
   }
 
   get usable() {
-    return !!this.actor && !this.rollable && this.system.frequency?.type !== "static";
+    if (!this.actor) return false;
+    if (this.hasActivities) return this.visibleActivities.length > 0;
+    return !this.rollable && this.system.frequency?.type !== "static";
   }
 
   get showInTokenPanel() {
@@ -58,12 +63,20 @@ class PTUMove extends PTUItem {
     return true;
   }
 
+  get isTenStrike() {
+    return (!!this.rollOptions.item["move:range:ten-strike"]) || (!!this.rollOptions.item["move:ten-strike"]);
+  }
+
   get isFiveStrike() {
     return (!!this.rollOptions.item["move:range:five-strike"]) || (!!this.rollOptions.item["move:five-strike"]);
   }
 
   get isDoubleStrike() {
     return (!!this.rollOptions.item["move:range:double-strike"]) || (!!this.rollOptions.item["move:double-strike"]);
+  }
+
+  get isTripleStrike() {
+    return (!!this.rollOptions.item["move:range:triple-strike"]) || (!!this.rollOptions.item["move:triple-strike"]);
   }
 
   /**
@@ -188,6 +201,11 @@ class PTUMove extends PTUItem {
     const actor = this.actor;
     if (!actor) return null;
 
+    const activity = params.activity
+      ?? this.system.activities?.find(a => a.type === "attack" || a.type === "statusAttack")
+      ?? null;
+    if (activity) return await activity.roll(params);
+
     const attackRollOptions = this.getRollOptions("attack");
     const rollOptions = [...actor.getRollOptions(this.selectors), ...attackRollOptions];
 
@@ -206,22 +224,18 @@ class PTUMove extends PTUItem {
     return await check.executeAttack(params.callback ?? null, null);
   }
 
-  /**
-     * Roll damage for this move, running the full PTUDamageCheck pipeline.
-     * @param {object} [params={}]
-     * @param {Event}   [params.event]
-     * @param {any[]}   [params.targets]  Array of {actor, token, outcome} objects from a prior attack message.
-     * @param {any}     [params.token]
-     * @param {string[]} [params.options]
-     * @param {number}  [params.rollResult]
-     * @param {Function} [params.callback]
-     * @returns {Promise<DamageRoll|null>}
-     */
   async damage(params = {}) {
     const actor = this.actor;
     if (!actor) return null;
 
-    const domains = this.selectors.map(s => s.replace("attack", "damage"));
+    const activity = params.activity
+      ?? this.system.activities?.getByType?.("attack")?.[0]
+      ?? null;
+    if (activity) return await activity.rollDamage(params);
+
+    const domains = this.selectors.map(s =>
+      s === "attack" ? "damage" : s.replace(/-attack$/, "-damage").replace(/^attack-roll$/, "damage-roll")
+    );
     const accuracyRollResult = params.rollResult;
 
     const preTargets = params.targets?.length > 0 ? params.targets : [...game.user.targets];
@@ -292,18 +306,16 @@ class PTUMove extends PTUItem {
   }
 
   /** @override */
-  getRollOptionsWithTarget(target, domains = []) {
+  getRollOptionsWithTarget(target, _domains = [], activity = null) {
     if (!target) return [];
     const toReturn = new Set();
-        
-    // calculate effectiveness
-    const effectiveness = target?.iwr?.all?.[sluggify(this.system.type)] ?? 1;
+    const moveType = activity?.effectiveType ?? this.system.type;
+    const effectiveness = target?.iwr?.all?.[sluggify(moveType)] ?? 1;
     if (effectiveness > 1) {
       toReturn.add("move:super-effective");
     } else if (effectiveness < 1) {
       toReturn.add("move:not-very-effective");
     }
-        
     return Array.from(new Set(toReturn)).sort();
   }
 
@@ -334,57 +346,6 @@ class PTUMove extends PTUItem {
       }
     }
     return this.rules;
-  }
-
-  /** @override */
-  async use(options = {}) {
-    if (!this.actor) return;
-    if (this.isUsageProhibited()) return;
-    // Rollable moves: run the attack check, then optionally chain damage.
-    if (this.rollable) {
-      return await this.roll({
-        event: options.event,
-        targets: options.targets,
-        token: options.token,
-        callback: async (rolls, targets, msg, event) => {
-          await this.consume();
-          await this._applyAPEffectIfNeeded();
-
-          if (!this.isDamaging) {
-            // The message may be flagged resolved=true when autoRollDamage is
-            // enabled and targets are present. Reset it so the Apply Effects
-            // button is shown for status moves (attack-only, no damage roll).
-            if (msg.flags?.ptu?.resolved) await msg.update({ "flags.ptu.resolved": false });
-            return;
-          }
-
-          if (!game.settings.get("ptu", "autoRollDamage")) return;
-
-          const params = {
-            event,
-            options: msg.context?.options ?? [],
-            actor: msg.actor,
-            targets: msg.targets,
-            rollResult: msg.context?.rollResult ?? null,
-          };
-          const result = await this.damage(params);
-          if (result === null) {
-            await msg.update({ "flags.ptu.resolved": false });
-          }
-        }
-      });
-    }
-
-    if (this.system.frequency?.type === "static") return;
-
-    const message = await super.use(options);
-
-    const conditions = new Set(this.actor.getFilteredRollOptions("condition"));
-    if (conditions.has("condition:confused")) {
-      await PTUCondition.HandleConfusion(this, this.actor);
-    }
-
-    return message;
   }
 }
 

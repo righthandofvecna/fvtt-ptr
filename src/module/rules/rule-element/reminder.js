@@ -1,3 +1,4 @@
+import { formatAffects, formatSelectors } from "../description.js";
 import { RuleElementPTU } from "./base.js";
 import { PredicateField } from "../../system/schema-data-fields.js";
 
@@ -7,6 +8,17 @@ import { PredicateField } from "../../system/schema-data-fields.js";
  * private chat messages to owners when selectors trigger.
  */
 class ReminderRuleElement extends RuleElementPTU {
+  /** @override */
+  static async description(source) {
+    const affects = formatAffects(source.affects ?? "origin");
+    const selectors = formatSelectors(source.selectors);
+    const header = [affects, selectors ? `on ${selectors}` : ""].filter(Boolean).join(" ");
+    const msg = typeof source.message === "string" ? source.message.trim() : "";
+    if (!msg) return header || (source?.label ?? "");
+    const preview = msg.length > 50 ? `${msg.slice(0, 47)}...` : msg;
+    return header ? `${header}: ${preview}` : preview;
+  }
+
   /** @override */
   static defineSchema() {
     const { fields } = foundry.data;
@@ -19,6 +31,7 @@ class ReminderRuleElement extends RuleElementPTU {
       affects: new fields.StringField({ required: true, choices: ["origin", "target"], initial: "origin" }),
       message: new fields.StringField({ required: true, nullable: false, blank: false, initial: "{actor|name}: {item|name} can be used." }),
       frequency: new fields.StringField({ required: false, nullable: true, initial: "always" }),
+      ignoreCooldown: new fields.BooleanField({ required: false, nullable: false, initial: false }),
       messagePredicate: new PredicateField(),
     };
   }
@@ -36,6 +49,7 @@ class ReminderRuleElement extends RuleElementPTU {
     for (const selector of selectors) {
       const construct = async (options = {}) => {
         if (!this.test()) return null;
+        if (!this.ignoreCooldown && this.item?.onCooldown) return null;
         if (!this.resolveInjectedProperties(this.messagePredicate).test(options.test ?? this.actor.getRollOptions())) return null;
 
         // Enforce frequency / mute

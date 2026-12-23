@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/capability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Your eyes are used to very low levels of light. You do not suffer @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blindness} for being in Low-Light conditions. If you would be @UUID[Compendium.ptu.effects.Item.bgmIrNI1jJHTVwVN]{Totally Blinded} by complete darkness, you instead suffer the penalties of Blindness, and may make Survival Checks instead of Acrobatics to avoid becoming @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Tripped}. You are immune to @UUID[Compendium.ptu.moves.Item.XklsarNBfkknbU8O]{Stealth Rock} Hazards. ",
+    "effect": "Your eyes are used to very low levels of light. You do not suffer @UUID[Compendium.ptu.effects.Item.g2QutQJutABxFIw6]{Blindness} for being in Low-Light conditions. If you would be @UUID[Compendium.ptu.effects.Item.bgmIrNI1jJHTVwVN]{Totally Blinded} by complete darkness, you instead suffer the penalties of Blindness, and may make Survival Checks instead of Acrobatics to avoid becoming @UUID[Compendium.ptu.moves.Item.wF3ORK20xylO1ZGs]{Tripped}. You are immune to @UUID[Compendium.ptu.moves.Item.XklsarNBfkknbU8O]{Stealth Rock} Hazards.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -13,13 +13,13 @@
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:27.822Z",
+        "datetime": "2026-12-23T09:13:29.278Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -57,7 +57,8 @@
       "bind": false,
       "type": "use"
     },
-    "leagueLegal": false
+    "leagueLegal": false,
+    "activities": {}
   },
   "effects": [],
   "flags": {
@@ -70,9 +71,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1797210781676,
-    "modifiedTime": 1797210807926,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017209410,
+    "modifiedTime": 1798017209410,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

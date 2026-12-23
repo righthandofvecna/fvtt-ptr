@@ -39,6 +39,10 @@ export const Init = {
       // Define custom Entity classes
       CONFIG.Actor.documentClass = PTUCONFIG.Actor.proxy;
       CONFIG.Item.documentClass = PTUCONFIG.Item.proxy;
+      CONFIG.Item.dataModels ??= {};
+      for (const [type, model] of Object.entries(PTUCONFIG.Item.dataModels)) {
+        CONFIG.Item.dataModels[type] = model;
+      }
 
       // Register typed JournalEntryPage document classes
       CONFIG.JournalEntryPage.documentClasses ??= {};

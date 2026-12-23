@@ -1,0 +1,119 @@
+<section class="tab active" data-group="primary" data-tab="overview">
+  {{#if (or moveVisuals.typeBarImg moveVisuals.categoryBarImg)}}
+    <div class="ptu-move-bars">
+      {{#if moveVisuals.typeBarImg}}
+        <img class="ptu-move-bar" src="{{moveVisuals.typeBarImg}}" alt="{{moveVisuals.typeLabel}}" title="{{moveVisuals.typeLabel}}" />
+      {{/if}}
+      {{#if moveVisuals.categoryBarImg}}
+        <img class="ptu-move-bar" src="{{moveVisuals.categoryBarImg}}" alt="{{moveVisuals.categoryLabel}}" title="{{moveVisuals.categoryLabel}}" />
+      {{/if}}
+    </div>
+  {{/if}}
+  {{#if summaryBadges.length}}
+    <div class="ptu-summary-badges">
+      {{#each summaryBadges}}
+        <span class="ptu-summary-badge">
+          <span class="badge-label">{{label}}</span>
+          <span class="badge-value">
+            {{#if actionCostIcons.length}}
+              <span class="badge-action-costs">
+                {{#each actionCostIcons}}
+                  <span class="action-cost-entry" title="{{label}}">
+                    <ptu-icon class="action-cost-icon" src="{{src}}" aria-label="{{label}}"></ptu-icon>
+                    {{label}}
+                  </span>
+                {{/each}}
+              </span>
+            {{else}}
+              {{value}}
+            {{/if}}
+          </span>
+        </span>
+      {{/each}}
+    </div>
+  {{/if}}
+  {{#if item.system.keywords.length}}
+    <div class="ptu-keyword-chips">
+      {{#each item.system.keywords}}
+        <span class="keyword-chip">{{this}}</span>
+      {{/each}}
+    </div>
+  {{/if}}
+  {{#if devMode}}
+    <div class="ptu-dev-summary">
+      <div class="ptu-dev-summary-row">
+        <span class="ptu-dev-summary-label">{{localize "PTU.DevAutomation.Status.Label"}}</span>
+        <span class="ptu-dev-summary-value">{{automationStatusLabel}}</span>
+      </div>
+      {{#if devNote}}
+        <div class="ptu-dev-summary-row">
+          <span class="ptu-dev-summary-label">{{localize "PTU.DevAutomation.Note.Label"}}</span>
+          <span class="ptu-dev-summary-note">{{devNote}}</span>
+        </div>
+      {{/if}}
+    </div>
+  {{/if}}
+  <div class="ptu-item-effect">
+    {{#if itemEffect}}
+      {{{itemEffect}}}
+    {{else}}
+      <p class="hint">No description.</p>
+    {{/if}}
+    {{#if referenceEffect}}
+      <div class="ptu-ref-effect">{{{referenceEffect}}}</div>
+    {{/if}}
+  </div>
+  {{#if (and hasActivitiesTab activities.length)}}
+    <div class="ptu-overview-section">
+      <h3>{{localize "PTU.Activity.Tab.Activities"}}</h3>
+      <div class="ptu-activities-list">
+        {{#each activities}}
+          <div class="ptu-activity-card{{#if onCooldown}} is-cooldown{{/if}}{{#unless isVisible}} is-hidden{{/unless}}">
+            <img class="activity-img" src="{{img}}" alt="{{name}}" />
+            <div class="activity-info">
+              <div class="activity-title">
+                <strong>{{name}}</strong>
+                <span class="activity-type"><i class="{{icon}}"></i> {{typeLabel}}</span>
+                <code class="activity-slug">{{slug}}</code>
+              </div>
+              <div class="activity-meta">
+                {{#each actionCostIcons}}
+                  <span class="action-cost-entry" title="{{label}}">
+                    <ptu-icon class="action-cost-icon" src="{{src}}" aria-label="{{label}}"></ptu-icon>
+                    {{label}}
+                  </span>
+                {{/each}}
+                {{#if freqLabel}}
+                  <span>{{freqLabel}}{{#if maxUses}} ({{remaining}}/{{maxUses}}){{/if}}</span>
+                {{/if}}
+                {{#if consumptionCount}}
+                  <span>{{consumptionCount}} cost(s)</span>
+                {{/if}}
+                {{#if hasVisibilityRule}}
+                  <span title="Has visibility predicate"><i class="fas fa-eye{{#unless isVisible}}-slash{{/unless}}"></i></span>
+                {{/if}}
+                {{#if eot}}
+                  <span class="activity-badge eot">EOT</span>
+                {{/if}}
+                {{#if onCooldown}}
+                  <span class="activity-badge cooldown">{{localize "PTU.Activity.OnCooldown"}}</span>
+                {{/if}}
+              </div>
+            </div>
+            {{#if @root.item.actor}}
+              <div class="activity-controls">
+                <a data-action="useActivity" data-activity-id="{{id}}" title="Use"><i class="fas fa-play"></i></a>
+              </div>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+  {{#if (and hasRulesTab rules.cards.length)}}
+    <div class="ptu-overview-section">
+      <h3>Rules</h3>
+      {{> systems/ptu/static/templates/partials/rules/rules-list.hbs rules=rules editable=false}}
+    </div>
+  {{/if}}
+</section>

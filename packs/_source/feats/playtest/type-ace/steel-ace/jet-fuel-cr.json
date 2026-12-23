@@ -13,13 +13,13 @@
     "contentSet": "class-rework",
     "replacesSlug": "jet-fuel",
     "schema": {
-      "version": 0.122,
+      "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-14T01:13:30.621Z",
+        "datetime": "2026-12-23T09:13:32.689Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
-          "system": "4.4.3.61"
+          "system": "4.5.0.1"
         }
       }
     },
@@ -66,7 +66,8 @@
     "notes": "",
     "free": false,
     "repeatable": false,
-    "class": "Type Ace (Steel)"
+    "class": "Type Ace (Steel)",
+    "activities": {}
   },
   "effects": [],
   "flags": {
@@ -84,9 +85,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.4.3.61",
-    "createdTime": 1710767205181,
-    "modifiedTime": 1797210810776,
+    "systemVersion": "4.5.0.1",
+    "createdTime": 1798017212927,
+    "modifiedTime": 1798017212927,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {
