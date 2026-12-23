@@ -235,7 +235,7 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       automationStatusLabel: game.i18n.localize(automationStatusOptions[automationStatus] ?? automationStatus),
       devNote: item.getFlag("ptu", "devNote") ?? "",
       automationStatusOptions,
-      prerequisitesValue: item.system.prerequisites?.join?.(", ") ?? "",
+      prerequisitesValue: (item.resolvedPrerequisites ?? item.system.prerequisites)?.join?.(", ") ?? "",
       keywordsValue: item.system.keywords?.join?.(", ") ?? "",
     };
   }
@@ -313,6 +313,14 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
         }
       }
       badges.push({ label: "Duration", value: durationValue });
+    }
+
+    const prerequisites = item.resolvedPrerequisites ?? item.system.prerequisites;
+    if (prerequisites?.length) {
+      badges.push({
+        label: game.i18n.localize("ITEM.Prerequisites"),
+        value: prerequisites.join(", "),
+      });
     }
 
     if (item.system.frequency?.type) {
