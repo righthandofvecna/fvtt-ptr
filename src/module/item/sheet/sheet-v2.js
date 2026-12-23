@@ -429,8 +429,8 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
     }
 
-    if (expanded.system?.slug !== undefined) {
-      expanded.system.slug = sluggify(expanded.system.slug ?? "");
+    if (expanded.system?.slug !== undefined && expanded.system.slug !== this.item.system.slug) {
+      expanded.system.slug = sluggify(expanded.system.slug);
     }
 
     if (expanded.system?.ingredients && !Array.isArray(expanded.system.ingredients)) {

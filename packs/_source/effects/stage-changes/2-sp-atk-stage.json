@@ -1,8 +1,8 @@
 {
   "folder": "5JYnxAF0NlgrFybG",
-  "name": "-2 SpAtk Stage",
+  "name": "+2 SpAtk Stage",
   "type": "effect",
-  "img": "/systems/ptu/static/css/images/icons/effect_debuff_icon.png",
+  "img": "/systems/ptu/static/css/images/icons/effect_buff_icon.png",
   "system": {
     "origin": "",
     "effect": "",
@@ -11,7 +11,7 @@
       {
         "key": "ActiveEffectLike",
         "predicate": [],
-        "mode": "subtract",
+        "mode": "add",
         "path": "system.stats.spatk.stage.mod",
         "phase": "applyAEs",
         "value": 2,
@@ -25,7 +25,7 @@
     "schema": {
       "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-22T21:11:12.807Z",
+        "datetime": "2026-12-22T21:11:12.357Z",
         "version": {
           "schema": 0.122,
           "foundry": "14.371",
@@ -38,9 +38,7 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": true,
-    "keywords": [
-      "Negative Stage Change"
-    ],
+    "keywords": [],
     "level": {
       "value": 1
     },
@@ -63,17 +61,15 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
-      "devNote": ""
+      "showInTokenPanel": true
     }
   },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
-    "createdTime": 1797973872942,
-    "modifiedTime": 1797979006095,
+    "createdTime": 1797973872567,
+    "modifiedTime": 1797973872567,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {
@@ -84,7 +80,7 @@
       "systemVersion": "4.2.5"
     }
   },
-  "_id": "88ox8BzCHkdSsgne",
+  "_id": "6Opkg5d0WZcTzTN1",
   "sort": 0,
   "ownership": {
     "default": 0

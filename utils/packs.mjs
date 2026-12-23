@@ -369,12 +369,17 @@ async function extractPacks(packName, entryName) {
     }
 
     // Write document JSON files.
+    const writtenPaths = new Set();
     for ( const doc of docs ) {
       if ( entryName && doc.name?.toLowerCase() !== entryName ) continue;
       cleanPackEntry(doc);
       const outputName = doc.system?.slug || slugify(doc.name);
       const parent = containers[doc.system?.container] ?? (doc.folder ? { path: folderPaths[doc.folder] ?? "" } : null);
       const filePath = path.join(dest, parent?.path ?? "", `${outputName}.json`);
+      if ( writtenPaths.has(filePath) ) {
+        throw new Error(`Filename collision while extracting ${packPath}: ${filePath} (doc ${doc._id} "${doc.name}")`);
+      }
+      writtenPaths.add(filePath);
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
       await writeFile(filePath, `${JSON.stringify(doc, null, 2)}\n`, { mode: 0o664 });
       logger.info(`Extracted ${doc._id} (${doc.name})`);
@@ -389,6 +394,6 @@ async function extractPacks(packName, entryName) {
  * @returns {string}
  */
 function slugify(name) {
-  let startsNegativeNumber = name.trim().match(/^-\d/) !== null;
+  const startsNegativeNumber = name.trim().match(/^-+\d/) !== null;
   return (startsNegativeNumber ? "-" : "") + name.toLowerCase().replace("'", "").replace(/[^a-z0-9]+/gi, " ").trim().replace(/\s+|-{2,}/g, "-");
 }

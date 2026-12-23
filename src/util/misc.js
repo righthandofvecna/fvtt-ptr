@@ -25,7 +25,7 @@ export function sluggify(text, { camel } = { camel: null }) {
   // A hyphen by its lonesome would be wiped: return it as-is
   if (text === "-") return text;
 
-  const startsNegativeNumber = text.trim().match(/^-\d/) !== null;
+  const startsNegativeNumber = text.trim().match(/^-+\d/) !== null;
 
   if (camel === null)
     return (startsNegativeNumber ? "-" : "") + text
