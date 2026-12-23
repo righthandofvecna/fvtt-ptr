@@ -57,4 +57,20 @@ function normalizeEmptyTagify(form) {
   }
 }
 
-export { tagify, normalizeEmptyTagify }
+function parseTagList(value) {
+  if (Array.isArray(value)) return value.map(s => s?.value ?? s).filter(Boolean);
+  if (typeof value !== "string") return [];
+  const trimmed = value.trim();
+  if (!trimmed) return [];
+  if (trimmed.startsWith("[")) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      return Array.isArray(parsed) ? parsed.map(s => s?.value ?? s).filter(Boolean) : [];
+    } catch {
+      return [];
+    }
+  }
+  return trimmed.split(",").map(s => s.trim()).filter(Boolean);
+}
+
+export { tagify, normalizeEmptyTagify, parseTagList }
