@@ -28,7 +28,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Defensive"
     ],
     "frequency": {
       "type": "static",
@@ -62,14 +63,15 @@
   },
   "_id": "gr1A3zKeXqMxFO6T",
   "effects": [],
-  "folder": null,
   "sort": 37800000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

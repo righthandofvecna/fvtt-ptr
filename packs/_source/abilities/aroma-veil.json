@@ -27,7 +27,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -80,6 +82,5 @@
       "devNote": "",
       "showInTokenPanel": false
     }
-  },
-  "folder": null
+  }
 }

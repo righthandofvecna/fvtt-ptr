@@ -60,14 +60,16 @@
   },
   "_id": "bpK8mB9HhdS1vybW",
   "effects": [],
-  "folder": null,
   "sort": 33400000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

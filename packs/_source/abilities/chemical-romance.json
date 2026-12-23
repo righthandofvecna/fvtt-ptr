@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Sweet Scent. Whenever the user hits a male target with Poison Gas, Smog, Sweet Scent, Toxic, or Venom Drench, that target becomes Infatuated with the user.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.nJhqaS0PzJJ7w1pS]{Sweet Scent}\nEffect: Whenever the user hits a male target with @UUID[Compendium.ptu.moves.Item.2YHDxImu2aLCkeYO]{Poison Gas}, @UUID[Compendium.ptu.moves.Item.1C4eSkywCcdopGkD]{Smog}, Sweet Scent, @UUID[Compendium.ptu.moves.Item.eFxRUdqQgdnJybY4]{Toxic}, or @UUID[Compendium.ptu.moves.Item.oYlTFgi4c74YPeW6]{Venom Drench}, that target becomes @UUID[Compendium.ptu.effects.Item.ABTHN2VM50VQabZq]{Infatuated} with the user.",
     "snippet": "",
     "rules": [
       {
@@ -35,7 +35,8 @@
     },
     "stackSlugs": false,
     "keywords": [
-      "Signature"
+      "Signature",
+      "Connection"
     ],
     "frequency": {
       "type": "static",
@@ -68,10 +69,11 @@
     "automation": []
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
