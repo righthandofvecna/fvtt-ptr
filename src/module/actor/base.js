@@ -547,6 +547,17 @@ class PTUActor extends Actor {
   prePrepareDerivedData() {
     this.system.typing = this._calculateTyping();
 
+    // Set location roll option from token elevation before rule elements run so rules can override or read it
+    delete this.flags.ptu.rollOptions.all["self:location:sky"];
+    delete this.flags.ptu.rollOptions.all["self:location:underground"];
+    const tokenDoc = this.token ?? (canvas?.ready ? this.getActiveTokens(true, true)[0] : null);
+    const elevation = tokenDoc?.elevation ?? 0;
+    if (elevation > 0) {
+      this.flags.ptu.rollOptions.all["self:location:sky"] = true;
+    } else if (elevation < 0) {
+      this.flags.ptu.rollOptions.all["self:location:underground"] = true;
+    }
+
     // Call pre-derived-preparation `RuleElement` hooks
     dispatchRuleHook(this.rules, "beforePrepareData");
 

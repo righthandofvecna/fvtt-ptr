@@ -252,6 +252,10 @@ class PTUTokenDocument extends TokenDocument {
   /** @override */
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
+
+    if ("elevation" in changed && this.actor) {
+      this.actor.reset();
+    }
         
     // Detect manual resizing and mark the token as manually resized
     if (('width' in changed || 'height' in changed) && 
