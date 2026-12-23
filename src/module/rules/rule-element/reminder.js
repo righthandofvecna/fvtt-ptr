@@ -1,3 +1,4 @@
+import { formatAffects, formatSelectors } from "../description.js";
 import { RuleElementPTU } from "./base.js";
 import { PredicateField } from "../../system/schema-data-fields.js";
 
@@ -7,6 +8,17 @@ import { PredicateField } from "../../system/schema-data-fields.js";
  * private chat messages to owners when selectors trigger.
  */
 class ReminderRuleElement extends RuleElementPTU {
+  /** @override */
+  static async description(source) {
+    const affects = formatAffects(source.affects ?? "origin");
+    const selectors = formatSelectors(source.selectors);
+    const header = [affects, selectors ? `on ${selectors}` : ""].filter(Boolean).join(" ");
+    const msg = typeof source.message === "string" ? source.message.trim() : "";
+    if (!msg) return header || (source?.label ?? "");
+    const preview = msg.length > 50 ? `${msg.slice(0, 47)}...` : msg;
+    return header ? `${header}: ${preview}` : preview;
+  }
+
   /** @override */
   static defineSchema() {
     const { fields } = foundry.data;

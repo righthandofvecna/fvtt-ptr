@@ -1,5 +1,6 @@
 import { PTUModifier } from "../../actor/modifiers.js";
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { formatActorPath, formatModeValue } from "../description.js";
 import { applyValueOperation } from "../helpers.js";
 import { RuleElementPTU } from "./base.js";
 
@@ -11,6 +12,16 @@ class AELikeRuleElement extends RuleElementPTU {
     if (!hasExplicitPriority) {
       this.priority = AELikeRuleElement.CHANGE_MODES[this.mode] ?? 100;
     }
+  }
+
+  /** @override */
+  static async description(source) {
+    const change = formatModeValue(source.mode, source.value);
+    const target = formatActorPath(source.path);
+    const parts = [change, target].filter(Boolean);
+    if (!parts.length) return source?.label ?? "";
+    const phase = source.phase === "beforeRoll" ? " (on roll)" : "";
+    return `${parts.join(" ")}${phase}`;
   }
 
   static defineSchema() {

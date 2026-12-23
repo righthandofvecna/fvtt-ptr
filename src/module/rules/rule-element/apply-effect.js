@@ -1,5 +1,6 @@
 import { PTUModifier } from "../../actor/modifiers.js";
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
+import { formatAffects, resolveUuidName } from "../description.js";
 import { extractModifiers } from "../helpers.js";
 import { buildItemDomains } from "../pipeline.js";
 import { RuleElementPTU } from "./base.js";
@@ -11,8 +12,13 @@ class ApplyEffectRuleElement extends RuleElementPTU {
 
   /** @override */
   static async description(source) {
-    const obj = await fromUuid(source.uuid);
-    return (obj?.name ?? "").replace("Effect: ", "");
+    const name = (await resolveUuidName(source.uuid)) || (source?.label ?? "");
+    const affects = formatAffects(source.affects ?? "target");
+    const extras = [];
+    if (source.range) extras.push(`${source.range}+`);
+    if (source.even) extras.push("even");
+    const suffix = extras.length ? ` (${extras.join(", ")})` : "";
+    return [name, affects].filter(Boolean).join(" ") + suffix;
   }
 
   /** @override */

@@ -4,6 +4,18 @@ import { RuleElementPTU, isBracketedValue } from "./base.js";
 
 export class TokenAlterationRuleElement extends RuleElementPTU {
   /** @override */
+  static async description(source) {
+    const parts = [];
+    if (source.name) parts.push(`Name: ${source.name}`);
+    if (source.img) parts.push("Image");
+    if (source.scale) parts.push(`Scale: ${source.scale}×`);
+    if (source.tint) parts.push(`Tint: ${source.tint}`);
+    if (typeof source.alpha === "number") parts.push(`Alpha: ${source.alpha}`);
+    if (source.light) parts.push("Light");
+    return parts.join(", ") || (source?.label ?? "");
+  }
+
+  /** @override */
   static defineSchema() {
     const { fields } = foundry.data;
     return {

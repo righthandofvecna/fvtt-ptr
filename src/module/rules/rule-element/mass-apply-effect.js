@@ -1,6 +1,7 @@
 import { measureDistanceCuboid } from "../../canvas/helpers.js";
 import { PTUPredicate } from "../../system/index.js";
 import { PredicateField } from "../../system/schema-data-fields.js";
+import { resolveUuidName } from "../description.js";
 import { RuleElementPTU } from "./base.js";
 
 class MassApplyEffectRuleElement extends RuleElementPTU {
@@ -16,9 +17,18 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
     };
   }
 
+  /** @override */
   static async description(source) {
-    const obj = await fromUuid(source.uuid);
-    return (obj?.name ?? "").replace("Effect: ", "");
+    const name = (await resolveUuidName(source.uuid)) || (source?.label ?? "");
+    const mode = source.mode ?? "party";
+    let target = mode;
+    if (mode === "emanation") {
+      target = source.range ? `within ${source.range}m` : "nearby";
+    }
+    if (source.includeSelf) {
+      target += " & self";
+    }
+    return name ? `${name} to ${target}` : `to ${target}`;
   }
 
   /** A stable key identifying this specific rule element instance. */

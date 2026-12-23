@@ -2,6 +2,7 @@ import { PTUItem } from "../../../item/index.js";
 import { MigrationList } from "../../../migration/index.js";
 import { MigrationRunner } from "../../../migration/runner/index.js";
 import { applyValueOperation } from "../../helpers.js";
+import { resolveUuidName } from "../../description.js";
 import { RuleElementPTU } from "../base.js";
 
 class GrantItemRuleElement extends RuleElementPTU {
@@ -52,8 +53,7 @@ class GrantItemRuleElement extends RuleElementPTU {
 
   /** @override */
   static async description(source) {
-    const obj = await fromUuid(source.uuid);
-    return (obj?.name ?? "").replace("Effect: ", "");
+    return (await resolveUuidName(source.uuid)) || (source?.label ?? "");
   }
 
   static ON_DELETE_ACTIONS = ["cascade", "detach", "restrict"];
