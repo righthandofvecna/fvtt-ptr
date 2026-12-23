@@ -2,7 +2,6 @@
   "name": "Bone Club",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/GroundIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "Bone Club Flinches the target on 18+.",
@@ -15,7 +14,8 @@
         "uuid": "Compendium.ptu.effects.Item.xE6uIFWZoYXAZQxA",
         "range": "18",
         "value": "",
-        "affects": "target"
+        "affects": "target",
+        "linked": false
       }
     ],
     "enabled": true,
@@ -95,7 +95,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

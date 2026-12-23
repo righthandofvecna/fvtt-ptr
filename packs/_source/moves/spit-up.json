@@ -2,7 +2,6 @@
   "name": "Spit Up",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/NormalIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "For each Stockpiled Count the user has, Spit Up's Damage Base is increased by 8. If the user has no Stockpiled count, Spit Up cannot be used.",
@@ -90,7 +89,9 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "used": 0
+      "used": 0,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

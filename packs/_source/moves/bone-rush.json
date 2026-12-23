@@ -2,7 +2,6 @@
   "name": "Bone Rush",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/GroundIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "",
@@ -68,8 +67,8 @@
     "leagueLegal": false,
     "type": "Ground",
     "category": "Physical",
-    "damageBase": 3,
-    "ac": 4,
+    "damageBase": "3",
+    "ac": "4",
     "range": "Melee",
     "contestType": "Tough - Reliable",
     "stab": false,
@@ -86,7 +85,9 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "no-automation-needed"
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true
     }
   },
   "_stats": {

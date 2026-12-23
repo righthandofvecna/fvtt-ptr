@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Stockpile\nWhenever the user uses @UUID[Compendium.ptu.moves.Item.CbxiHzGex7oTghfX]{Swallow} or @UUID[Compendium.ptu.moves.Item.srUwReOeuVGAPTa5]{Spit Up}, it may treat the Stockpile Count as if it was one higher. This Ability has no effect if the Stockpile Counter is already 3.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.VTgi7fLjJYUtu8GT]{Stockpile}\nEffect: Whenever the user uses @UUID[Compendium.ptu.moves.Item.CbxiHzGex7oTghfX]{Swallow} or @UUID[Compendium.ptu.moves.Item.srUwReOeuVGAPTa5]{Spit Up}, it may treat the Stockpile Count as if it was one higher. This Ability has no effect if the Stockpile Counter is already 3.",
     "snippet": "",
     "rules": [
       {

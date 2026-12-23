@@ -2,7 +2,6 @@
   "name": "Smog",
   "type": "move",
   "img": "/systems/ptu/static/css/images/types2/PoisonIC_Icon.png",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "Smog Poisons all legal targets on an Even-Numbered Roll.",
@@ -18,7 +17,8 @@
         "range": "even",
         "value": "",
         "affects": "target",
-        "even": true
+        "even": true,
+        "linked": false
       }
     ],
     "enabled": true,
@@ -41,7 +41,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Intoxicating"
+    ],
     "sheerForce": false,
     "toughClaws": false,
     "technician": false,
@@ -96,7 +98,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

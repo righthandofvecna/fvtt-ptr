@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Connection - Smokescreen\nEffect: All targets that begin or end their turn in the target's Smokescreen have their Accuracy lowered by -1. This penalty may occur multiple times. This stacks with the usual penalties from Smokescreen.",
+    "effect": "Connection - @UUID[Compendium.ptu.moves.Item.kvvdzOdMFvhMbQga]{Smokescreen}\nEffect: All targets that begin or end their turn in the target's Smokescreen have their Accuracy lowered by -1. This penalty may occur multiple times. This stacks with the usual penalties from Smokescreen.",
     "snippet": "",
     "rules": [
       {
