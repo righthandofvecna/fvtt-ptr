@@ -302,10 +302,19 @@ export class ActivitiesField extends ObjectField {
 
   _cleanType(value, options = {}) {
     if (!value) return {};
+    const operators = foundry.data.operators;
+    const DataFieldOperator = operators?.DataFieldOperator;
     const cleaned = {};
     for (const [id, raw] of Object.entries(value)) {
-      if (id.startsWith("-=") || !raw || typeof raw !== "object") {
+      if (id.startsWith("-=") || !raw || typeof raw !== "object" || (DataFieldOperator && raw instanceof DataFieldOperator)) {
         cleaned[id] = raw;
+        continue;
+      }
+      if (operators && Object.hasOwn(raw, "__$OPERATOR$__")) {
+        const opName = raw.__$OPERATOR$__;
+        cleaned[id] = opName === "ForcedDeletion" && operators.ForcedDeletion
+          ? new operators.ForcedDeletion()
+          : raw;
         continue;
       }
       const existingSource = options.source?.[id];

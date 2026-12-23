@@ -54,6 +54,20 @@ class ApplyEffectForm extends RuleElementForm {
         this.updateItem({ range: "even", even: true });
       }
     });
+
+    html.querySelector("[data-action=modification-add]")?.addEventListener("click", () => {
+      const modifications = [...(this.rule.modifications ?? []), { key: "", operation: "override", value: "" }];
+      this.updateItem({ modifications });
+    });
+
+    for (const btn of html.querySelectorAll("[data-action=modification-delete]")) {
+      btn.addEventListener("click", (event) => {
+        const idx = Number(event.target.closest("[data-idx]")?.dataset.idx);
+        const modifications = [...(this.rule.modifications ?? [])];
+        modifications.splice(idx, 1);
+        this.updateItem({ modifications });
+      });
+    }
   }
 
   /** @override */
@@ -66,6 +80,11 @@ class ApplyEffectForm extends RuleElementForm {
     }
     if(Array.isArray(formData.predicate) && formData.predicate.every(p => !!p.value)) {
       formData.predicate = formData.predicate.map(s => s.value).filter(s => !!s)
+    }
+
+    // Normalize modifications: Foundry serializes nested inputs as an object keyed by index
+    if (formData.modifications && !Array.isArray(formData.modifications)) {
+      formData.modifications = Object.values(formData.modifications);
     }
 
     // Remove empty string, null, or falsy values for certain optional parameters

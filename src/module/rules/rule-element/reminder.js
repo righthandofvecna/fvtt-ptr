@@ -31,6 +31,7 @@ class ReminderRuleElement extends RuleElementPTU {
       affects: new fields.StringField({ required: true, choices: ["origin", "target"], initial: "origin" }),
       message: new fields.StringField({ required: true, nullable: false, blank: false, initial: "{actor|name}: {item|name} can be used." }),
       frequency: new fields.StringField({ required: false, nullable: true, initial: "always" }),
+      ignoreCooldown: new fields.BooleanField({ required: false, nullable: false, initial: false }),
       messagePredicate: new PredicateField(),
     };
   }
@@ -48,6 +49,7 @@ class ReminderRuleElement extends RuleElementPTU {
     for (const selector of selectors) {
       const construct = async (options = {}) => {
         if (!this.test()) return null;
+        if (!this.ignoreCooldown && this.item?.onCooldown) return null;
         if (!this.resolveInjectedProperties(this.messagePredicate).test(options.test ?? this.actor.getRollOptions())) return null;
 
         // Enforce frequency / mute

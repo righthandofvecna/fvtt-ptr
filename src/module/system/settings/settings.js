@@ -232,6 +232,10 @@ export function registerSettings() {
       game.ptu.compendiumBrowser.packLoader.reset();
       game.ptu.compendiumBrowser.initCompendiumList();
       globalThis.QuickInsert?.forceIndex();
+      ui.items?.render();
+      for (const app of foundry.applications.instances.values()) {
+        if (app.collection?.documentName === "Item") app.render();
+      }
     }
   });
 

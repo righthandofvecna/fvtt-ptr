@@ -57,6 +57,15 @@
     </div>
 </div>
 
+{{!-- Ignore Cooldown --}}
+<div class="form-group">
+    <label class="short">{{localize "PTU.RuleEditor.Reminder.IgnoreCooldown"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="checkbox" name="system.rules.{{index}}.ignoreCooldown" {{checked rule.ignoreCooldown}} />
+    </div>
+    <p class="hint">{{localize "PTU.RuleEditor.Reminder.IgnoreCooldownHint"}}</p>
+</div>
+
 {{!-- Message Predicate --}}
 <div class="form-group">
     <label class="short">{{localize "PTU.RuleEditor.Reminder.MessagePredicate"}}</label>

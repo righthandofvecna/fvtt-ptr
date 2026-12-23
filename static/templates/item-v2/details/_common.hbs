@@ -14,6 +14,9 @@
     <div class="form-group">
       <label>{{localize "ITEM.ReferenceEffect"}}</label>
       <span class="effect-link">{{#if referenceEffect}}{{{referenceEffect}}}{{else}}None{{/if}}</span>
+      {{#if (and editing referenceEffect)}}
+        <button type="button" class="icon-btn" data-action="clearReferenceEffect" title="Clear Linked Effect"><i class="fas fa-times"></i></button>
+      {{/if}}
     </div>
   {{/if}}
   <div class="form-group stacked">

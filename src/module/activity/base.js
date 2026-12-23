@@ -319,6 +319,12 @@ export class BaseActivity extends foundry.abstract.DataModel {
 
   async delete(options = {}) {
     if (!this.item) return null;
-    return this.item.update({ [`system.activities.-=${this.id}`]: null }, options);
+    const ForcedDeletion = foundry.data.operators?.ForcedDeletion;
+    return this.item.update(
+      ForcedDeletion
+        ? { [`system.activities.${this.id}`]: new ForcedDeletion() }
+        : { [`system.activities.-=${this.id}`]: null },
+      options
+    );
   }
 }

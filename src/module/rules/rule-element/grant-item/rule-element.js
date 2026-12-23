@@ -1,7 +1,7 @@
 import { PTUItem } from "../../../item/index.js";
 import { MigrationList } from "../../../migration/index.js";
 import { MigrationRunner } from "../../../migration/runner/index.js";
-import { applyValueOperation } from "../../helpers.js";
+import { applyItemModifications } from "../../helpers.js";
 import { resolveUuidName } from "../../description.js";
 import { RuleElementPTU } from "../base.js";
 
@@ -126,9 +126,14 @@ class GrantItemRuleElement extends RuleElementPTU {
     const grantedSource = grantedItem.toObject();
     grantedSource._id = foundry.utils.randomID();
 
-    // Apply structured modifications to the granted item source before it is created
+    if (itemSource.type === "effect" && itemSource.system?.origin) {
+      grantedSource.system.origin = itemSource.system.origin;
+    }
+
     if (this.modifications?.length) {
-      this.#applyModifications(grantedSource);
+      applyItemModifications(grantedSource, this.modifications, {
+        resolveString: (v) => this.resolveInjectedProperties(v),
+      });
     }
 
     if (["feat", "edge"].includes(grantedSource.type) && this.item?.slug !== 'grant-training-feature') {
@@ -254,36 +259,6 @@ class GrantItemRuleElement extends RuleElementPTU {
     for (const rule of grantedItem.rules) {
       const ruleSource = grantedSource.system.rules[grantedItem.rules.indexOf(rule)];
       await rule.preCreate?.({ ...args, itemSource: grantedSource, context, ruleSource, grantChain });
-    }
-  }
-
-  /**
-     * Apply the structured modifications list to a plain item source object.
-     * @param {object} itemSource - The toObject() snapshot of the item to modify in-place.
-     */
-  #applyModifications(itemSource) {
-    for (const mod of this.modifications) {
-      const key = this.resolveInjectedProperties(mod.key);
-      if (!key) continue;
-
-      // Parse the value: try JSON, then coerce to number, fall back to raw string
-      let value = mod.value;
-      try { value = JSON.parse(value); } catch { /* not JSON, keep as string */ }
-
-      const current = foundry.utils.getProperty(itemSource, key);
-      const result = applyValueOperation(current, value, mod.operation ?? "override", {
-        resolveString: (v) => this.resolveInjectedProperties(v),
-      });
-      if (!result.ok) continue;
-
-      if (result.arrayAction === "push" && Array.isArray(current)) {
-        if (!current.includes(result.value)) current.push(result.value);
-      } else if (result.arrayAction === "remove" && Array.isArray(current)) {
-        const idx = current.indexOf(result.value);
-        if (idx !== -1) current.splice(idx, 1);
-      } else {
-        foundry.utils.setProperty(itemSource, key, result.value);
-      }
     }
   }
 }

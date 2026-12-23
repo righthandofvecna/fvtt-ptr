@@ -135,6 +135,15 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
         }
       }, { capture: true });
       this._ruleForm?.activateListeners(ruleBody);
+      // Listen for changes so form structure updates can happen
+      ruleBody.addEventListener("change", (event) => {
+        if (!event.target.matches("select, input[type='radio'], input[type='checkbox']")) return;
+        const merged = this._mergeFormIntoPending();
+        if (merged) {
+          this._pendingRule = merged;
+          this.render();
+        }
+      });
     }
 
     if (this._updateHookId !== undefined) {

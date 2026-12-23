@@ -708,8 +708,8 @@ class PTUItem extends Item {
       };
 
       for (const selector of uniqueSelectors) {
-        const synthetics = (this.actor.synthetics.applyEffects[selector] ??= { target: [], origin: [] });
-        synthetics.origin.push(construct);
+        const synthetics = (this.actor.synthetics.applyEffects[selector] ??= {});
+        (synthetics.origin ??= []).push(construct);
       }
     }
   }

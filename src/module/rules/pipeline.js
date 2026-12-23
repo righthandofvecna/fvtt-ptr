@@ -1,4 +1,4 @@
-import { dispatchReminders, extractApplyEffects, extractEphemeralEffects, extractWeatherBoundEffects } from "./helpers.js";
+import { dispatchReminders, dispatchRuleHookAsync, extractApplyEffects, extractEphemeralEffects, extractWeatherBoundEffects } from "./helpers.js";
 import { sendPendingWeatherMessage, computeWeatherMode } from "../message/weather-apply.js";
 
 /**
@@ -268,6 +268,12 @@ async function applyPostAttackEffects({
   } catch (err) {
     console.error("PTU | Failed to extract/send weather-bound effects:", err);
   }
+
+  await dispatchRuleHookAsync(origin.rules, "afterRoll", {
+    domains: originDomains,
+    rollOptions: originOptions,
+    roll,
+  });
 }
 
 export {

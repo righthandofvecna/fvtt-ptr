@@ -48,6 +48,7 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
       sendToChat: PTUItemSheetV2.#onSendToChat,
       commitToGithub: PTUItemSheetV2.#onCommitToGithub,
       resetEOT: PTUItemSheetV2.#onResetEOT,
+      clearReferenceEffect: PTUItemSheetV2.#onClearReferenceEffect,
       copyClipboard: PTUItemSheetV2.#onCopyClipboard,
       regenerateSlug: PTUItemSheetV2.#onRegenerateSlug,
       addActivity: PTUItemSheetV2.#onAddActivity,
@@ -515,6 +516,11 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
   }
 
+  static async #onClearReferenceEffect(_event, _target) {
+    if (!this.isEditing) return;
+    await this.item.update({ "system.referenceEffect": "" });
+  }
+
   static #onCopyClipboard(_event, target) {
     copyToClipboard(target.dataset.clipboard);
   }
@@ -586,7 +592,12 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async #onDeleteActivity(_event, target) {
     const id = target.dataset.activityId;
     if (!id) return;
-    await this.item.update({ [`system.activities.-=${id}`]: null });
+    const ForcedDeletion = foundry.data.operators?.ForcedDeletion;
+    await this.item.update(
+      ForcedDeletion
+        ? { [`system.activities.${id}`]: new ForcedDeletion() }
+        : { [`system.activities.-=${id}`]: null }
+    );
   }
 
   static async #onMoveActivityUp(_event, target) {

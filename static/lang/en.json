@@ -1058,6 +1058,8 @@
         "PredicateHint": "Roll options from this actor that are required for the reminder to fire.",
         "MessagePredicate": "Message Predicate",
         "MessagePredicateHint": "Roll options from the message that are required for the message to fire.",
+        "IgnoreCooldown": "Send on Cooldown",
+        "IgnoreCooldownHint": "Send this reminder even if the connected item is on cooldown.",
         "Frequency": {
           "Label": "Frequency",
           "Always": "Always",
