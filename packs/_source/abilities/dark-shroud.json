@@ -1,5 +1,4 @@
 {
-  "folder": null,
   "name": "Dark Shroud",
   "type": "ability",
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
@@ -35,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -72,7 +73,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

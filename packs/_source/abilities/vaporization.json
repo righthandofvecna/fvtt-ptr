@@ -1,11 +1,10 @@
 {
-  "folder": null,
   "name": "Vaporization",
   "type": "ability",
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Water-type Moves used by or targeting a creature within 2 meters of the user fail to activate, using Frequency as normal.\nBonus: When ending their turn within 2 meters of the user, Water-type creatures lose one Tick of Hit Points.",
+    "effect": "Water-type Moves used by or targeting a creature within 2 meters of the user fail to activate, using Frequency as normal. Innate.\nBonus: When ending their turn within 2 meters of the user, Water-type creatures lose one Tick of Hit Points.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -67,7 +66,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
