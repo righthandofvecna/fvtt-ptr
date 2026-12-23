@@ -37,8 +37,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.7znCkHSW9AWIyFIA"
+      "category": null
     },
     {
       "sort": 200000,
@@ -75,8 +74,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.PpVSKNbWaYunSvs7"
+      "category": null
     },
     {
       "sort": 300000,
@@ -90,7 +88,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><span><strong>Fire-Type Attacks gain +2 DB, and Ice-Type Attacks have their DB decreased by 2.</strong></span></p></li><li><p><span><strong>Grass-Types gain +1 to their Movement Capabilities, and their Initiative is increased by +5.</strong></span></p></li></ul>",
+        "content": "<ul><li><p><span><strong>Fire-Type Attacks gain +2 DB, and Ice-Type Attacks have their DB decreased by 2.</strong></span></p></li><li><p><span><strong>Grass-Types gain +1 to their Movement Capabilities, and their Initiative is increased by +5.</strong></span></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.8WiOH4IOYo2geGWJ]{Effect: Sunny}</p>",
         "markdown": ""
       },
       "video": {
@@ -113,8 +111,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.ETqz0t2fRNU5t0Ty"
+      "category": null
     },
     {
       "sort": 400000,
@@ -128,7 +125,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><span>Fire-Type Attacks gain +2 DB, and Ice-Type Attacks have their DB decreased by 2.</span></p></li><li><p><span>Grass-Types gain +1 to their Movement Capabilities, and their Initiative is increased by +5.</span></p></li><li><p><span><strong>Fire-Type Attacks are one step more effective on Water-Types (if a Move is Resisted, it is now Neutral).</strong></span></p></li><li><p><span><strong>All non-Fire and Grass Type creatures suffer -2 to their Accuracy and Save rolls.</strong></span></p></li><li><p><span><strong>Fire-Type Moves and Physical Steel-Type Moves now inflict @UUID[Compendium.ptu.effects.NA1Vn8A2h6JIIUhj]{Burn} on 19+. If the Move already Burns, the Effect Range for Burn increases by 2.</strong></span></p></li></ul>",
+        "content": "<ul><li><p><span>Fire-Type Attacks gain +2 DB, and Ice-Type Attacks have their DB decreased by 2.</span></p></li><li><p><span>Grass-Types gain +1 to their Movement Capabilities, and their Initiative is increased by +5.</span></p></li><li><p><span><strong>Fire-Type Attacks are one step more effective on Water-Types (if a Move is Resisted, it is now Neutral).</strong></span></p></li><li><p><span><strong>All non-Fire and Grass Type creatures suffer -2 to their Accuracy and Save rolls.</strong></span></p></li><li><p><span><strong>Fire-Type Moves and Physical Steel-Type Moves now inflict @UUID[Compendium.ptu.effects.NA1Vn8A2h6JIIUhj]{Burn} on 19+. If the Move already Burns, the Effect Range for Burn increases by 2.</strong></span></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.fXsxr8akxM4wQfdy]{Effect: Blistering Heat}</p>",
         "markdown": ""
       },
       "video": {
@@ -151,8 +148,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.YBWVC5IMxZYqnabl"
+      "category": null
     },
     {
       "sort": 500000,
@@ -166,7 +162,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Fire-Type Attacks <strong>gain +3 DB</strong>, and <strong>all Ice-Type and Water-Type Attacks fail to activate</strong>.</p></li><li><p><strong>Fire-Type Attacks are one step more super effective on all Types, and are super effective against Water-Types</strong>.</p></li><li><p><strong>All Abilities that trigger off of Sunny Weather have their effect values double</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Fire-Type Moves and Physical Steel-Type Moves <strong>now inflict @UUID[Compendium.ptu.effects.NA1Vn8A2h6JIIUhj]{Burn} on 17+.</strong> If the Move already Burns, <strong>the Effect Range for Burn increases by 4</strong>.</p></li></ul>",
+        "content": "<ul><li><p>Fire-Type Attacks <strong>gain +3 DB</strong>, and <strong>all Ice-Type and Water-Type Attacks fail to activate</strong>.</p></li><li><p><strong>Fire-Type Attacks are one step more super effective on all Types, and are super effective against Water-Types</strong>.</p></li><li><p><strong>All Abilities that trigger off of Sunny Weather have their effect values double</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Fire-Type Moves and Physical Steel-Type Moves <strong>now inflict @UUID[Compendium.ptu.effects.NA1Vn8A2h6JIIUhj]{Burn} on 17+.</strong> If the Move already Burns, <strong>the Effect Range for Burn increases by 4</strong>.</p></li></ul><p>@UUID[Compendium.ptu.effects.Item.6qF9MzHQZJAeRBr6]{Effect: Desiccating Heat}</p>",
         "markdown": ""
       },
       "video": {
@@ -189,8 +185,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.4faymH1bVfUFQiUM"
+      "category": null
     },
     {
       "sort": 600000,
@@ -227,8 +222,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.Qc9bA1Xjk6QTyp3a"
+      "category": null
     },
     {
       "sort": 700000,
@@ -242,7 +236,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><strong>Water-Type Attacks gain +2 DB, and Fire-Type Attacks have their DB decreased by 2.</strong></p></li><li><p><strong>All creatures gain +1 Accuracy with Electric-Type Moves.</strong></p></li></ul>",
+        "content": "<ul><li><p><strong>Water-Type Attacks gain +2 DB, and Fire-Type Attacks have their DB decreased by 2.</strong></p></li><li><p><strong>All creatures gain +1 Accuracy with Electric-Type Moves.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.ivcFORwpOWT0PAwd]{Effect: Rainy}</p>",
         "markdown": ""
       },
       "video": {
@@ -265,8 +259,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.1BAkTJOr6EgKdt6j"
+      "category": null
     },
     {
       "sort": 800000,
@@ -280,7 +273,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Water-Type Attacks gain +2 DB, and Fire-Type Attacks have their DB decreased by 2.</p></li><li><p>All creatures gain +1 Accuracy with Electric-Type Moves.</p></li><li><p><strong>All Water-Type creatures may utilize their Swim Capability in place of their Overland Capability.</strong></p></li><li><p><strong>Physical Ranged Moves suffer -1 Accuracy versus target(s) 4 or more meters away.</strong></p></li><li><p><strong>At the end of their turn, a creature within a Thunderstorm might be struck by lightning. If they fail a DC 8 Save, they lose 3 Ticks of Hit Points. This effect is considered to be an Electric-Type Ranged Attack originating from the creature’s square; apply Weakness, Resistance, and applicable Abilities.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>"
+        "content": "<ul><li><p>Water-Type Attacks gain +2 DB, and Fire-Type Attacks have their DB decreased by 2.</p></li><li><p>All creatures gain +1 Accuracy with Electric-Type Moves.</p></li><li><p><strong>All Water-Type creatures may utilize their Swim Capability in place of their Overland Capability.</strong></p></li><li><p><strong>Physical Ranged Moves suffer -1 Accuracy versus target(s) 4 or more meters away.</strong></p></li><li><p><strong>At the end of their turn, a creature within a Thunderstorm might be struck by lightning. If they fail a DC 8 Save, they lose 3 Ticks of Hit Points. This effect is considered to be an Electric-Type Ranged Attack originating from the creature’s square; apply Weakness, Resistance, and applicable Abilities.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.L76G6hMXT01pms8o]{Effect: Thunderstorm}</p>"
       },
       "video": {
         "controls": true,
@@ -302,8 +295,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.18guO0fFJfsCaMDp"
+      "category": null
     },
     {
       "sort": 900000,
@@ -317,7 +309,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Water-Type Attacks gain <strong>+3 DB</strong>, <strong>Fire-Type Attacks fail to activate</strong>, and <strong>all creatures on the field are treated as if they have the @UUID[Compendium.ptu.abilities.VeCeKD06r2h3Iuyd]{Damp} Ability</strong>.</p></li><li><p><strong>All creatures</strong> may utilize their Swim Capability in place of their Overland Capability, <strong>and all non-Water Type creatures cannot use the Flying or Levitate Capability</strong>.</p></li><li><p><strong>Physical Ranged Moves suffer -3 Accuracy</strong> versus target(s) 4 or more meters away.</p></li><li><p><strong>When a Damaging Electric Type attack hits any number of targets, all creatures adjacent to the target(s) lose 1 Tick of Hit Points. A creature can only lose 1 Tick of Hit Points from this effect each time this effect resolves (meaning that an AoE doesn’t stack multiple Ticks on bystanders). This effect is considered to be Electric-Type; apply Weakness, Resistance, and applicable Abilities.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>"
+        "content": "<ul><li><p>Water-Type Attacks gain <strong>+3 DB</strong>, <strong>Fire-Type Attacks fail to activate</strong>, and <strong>all creatures on the field are treated as if they have the @UUID[Compendium.ptu.abilities.VeCeKD06r2h3Iuyd]{Damp} Ability</strong>.</p></li><li><p><strong>All creatures</strong> may utilize their Swim Capability in place of their Overland Capability, <strong>and all non-Water Type creatures cannot use the Flying or Levitate Capability</strong>.</p></li><li><p><strong>Physical Ranged Moves suffer -3 Accuracy</strong> versus target(s) 4 or more meters away.</p></li><li><p><strong>When a Damaging Electric Type attack hits any number of targets, all creatures adjacent to the target(s) lose 1 Tick of Hit Points. A creature can only lose 1 Tick of Hit Points from this effect each time this effect resolves (meaning that an AoE doesn’t stack multiple Ticks on bystanders). This effect is considered to be Electric-Type; apply Weakness, Resistance, and applicable Abilities.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.ZlTAJ7wtshgov2B4]{Effect: Deluge}</p>"
       },
       "video": {
         "controls": true,
@@ -339,8 +331,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.P9g71CQGub5KzQHo"
+      "category": null
     },
     {
       "sort": 1000000,
@@ -377,8 +368,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.dQEKXsTMNe7jOaqH"
+      "category": null
     },
     {
       "sort": 1100000,
@@ -392,7 +382,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><strong>Ice-Type Moves are Critical Hits on 19-20. If a Move already has an extended Critical Hit range, that range is increased by +2.</strong></p></li><li><p><strong>Ice-Type creatures gain +5 Physical Damage Reduction.</strong></p></li></ul>"
+        "content": "<ul><li><p><strong>Ice-Type Moves are Critical Hits on 19-20. If a Move already has an extended Critical Hit range, that range is increased by +2.</strong></p></li><li><p><strong>Ice-Type creatures gain +5 Physical Damage Reduction.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.kdMo2CqufGgmJUyg]{Effect: Snowy}</p>"
       },
       "video": {
         "controls": true,
@@ -414,8 +404,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.ZYjNu2vxlx8lAGBt"
+      "category": null
     },
     {
       "sort": 1200000,
@@ -429,7 +418,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Ice-Type Moves are Critical Hits on 19-20. If a Move already has an extended Critical Hit range, that range is increased by +2.</p></li><li><p>Ice-Type creatures gain <strong>+10</strong> Physical Damage Reduction.</p></li><li><p><strong>All non-Ice Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>@UUID[Compendium.ptu.moves.nJnfeqvu1znRWtOl]{Spikes} and @UUID[Compendium.ptu.moves.XklsarNBfkknbU8O]{Stealth Rock} Hazards gain the Ice-Type.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Ice-Type Moves and Physical Steel-Type Moves now @UUID[Compendium.ptu.effects.7F4dkJoDuD7wNcEK]{Freeze} on 19+. If the Move already Freezes, the Effect Range for Freeze increases by 1.</strong></p></li></ul>"
+        "content": "<ul><li><p>Ice-Type Moves are Critical Hits on 19-20. If a Move already has an extended Critical Hit range, that range is increased by +2.</p></li><li><p>Ice-Type creatures gain <strong>+10</strong> Physical Damage Reduction.</p></li><li><p><strong>All non-Ice Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>@UUID[Compendium.ptu.moves.nJnfeqvu1znRWtOl]{Spikes} and @UUID[Compendium.ptu.moves.XklsarNBfkknbU8O]{Stealth Rock} Hazards gain the Ice-Type.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Ice-Type Moves and Physical Steel-Type Moves now @UUID[Compendium.ptu.effects.7F4dkJoDuD7wNcEK]{Freeze} on 19+. If the Move already Freezes, the Effect Range for Freeze increases by 1.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.lwfzwWniBPCUy4Lm]{Effect: Hailstorm}</p>"
       },
       "video": {
         "controls": true,
@@ -451,8 +440,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.FTqtnKvnn0QYJjHC"
+      "category": null
     },
     {
       "sort": 1300000,
@@ -466,7 +454,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Ice-Type Moves are <strong>Critical Hits on 18-20</strong>. If a Move already has an extended Critical Hit range, <strong>that range is increased by +3</strong>.</p></li><li><p>Ice-Type creatures gain +10 Physical Damage Reduction.</p></li><li><p>All non-Ice Type creatures lose a Tick of Hit Points at the end of their turn, <strong>and are always @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Damaging Water-Type Moves deal damage as if they were Ice-Type.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All Hazards</strong> gain the Ice-Type.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Ice-Type Moves and Physical Steel-Type Moves <strong>now @UUID[Compendium.ptu.effects.7F4dkJoDuD7wNcEK]{Freeze} on 18+</strong>. If the Move already Freezes, <strong>the Effect Range for Freeze increases by 2</strong>.</p></li></ul>"
+        "content": "<ul><li><p>Ice-Type Moves are <strong>Critical Hits on 18-20</strong>. If a Move already has an extended Critical Hit range, <strong>that range is increased by +3</strong>.</p></li><li><p>Ice-Type creatures gain +10 Physical Damage Reduction.</p></li><li><p>All non-Ice Type creatures lose a Tick of Hit Points at the end of their turn, <strong>and are always @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Damaging Water-Type Moves deal damage as if they were Ice-Type.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All Hazards</strong> gain the Ice-Type.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Ice-Type Moves and Physical Steel-Type Moves <strong>now @UUID[Compendium.ptu.effects.7F4dkJoDuD7wNcEK]{Freeze} on 18+</strong>. If the Move already Freezes, <strong>the Effect Range for Freeze increases by 2</strong>.</p></li></ul><p>@UUID[Compendium.ptu.effects.Item.lyGTa3a3oLvpX3t9]{Effect: Whiteout}</p>"
       },
       "video": {
         "controls": true,
@@ -488,8 +476,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.2C7HSokfWnJFysjJ"
+      "category": null
     },
     {
       "sort": 1400000,
@@ -526,8 +513,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.rMX0Jwj508pAaIWZ"
+      "category": null
     },
     {
       "sort": 1500000,
@@ -541,7 +527,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><strong>Fire-Type and Electric-Type Attacks have their DB decreased by 2.</strong></p></li><li><p><strong>Rock-Type and Ground-Type creatures gain +5 Special Damage Reduction.</strong></p></li></ul>",
+        "content": "<ul><li><p><strong>Fire-Type and Electric-Type Attacks have their DB decreased by 2.</strong></p></li><li><p><strong>Rock-Type and Ground-Type creatures gain +5 Special Damage Reduction.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.OMjhFmpjqqaYBskG]{Effect: Dusty}</p>",
         "markdown": ""
       },
       "video": {
@@ -564,8 +550,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.HDXMSgAoga7IZ5sh"
+      "category": null
     },
     {
       "sort": 1600000,
@@ -579,7 +564,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Fire-Type and Electric-Type Attacks have their DB decreased by 2.</p></li><li><p>Rock-Type and Ground-Type creatures gain <strong>+10</strong> Special Damage Reduction.</p></li><li><p><strong>All non-Ground, Rock and Steel Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Special Ranged Moves suffer -1 Accuracy versus target(s) 4 or more meters away.</strong></p></li><li><p><strong>All non-Ground and Rock Type creatures receive a penalty of -3 to their Fly Movement Capability (if applicable) and a penalty of -1 to all of their other Movement Capabilities.</strong></p></li></ul>"
+        "content": "<ul><li><p>Fire-Type and Electric-Type Attacks have their DB decreased by 2.</p></li><li><p>Rock-Type and Ground-Type creatures gain <strong>+10</strong> Special Damage Reduction.</p></li><li><p><strong>All non-Ground, Rock and Steel Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Special Ranged Moves suffer -1 Accuracy versus target(s) 4 or more meters away.</strong></p></li><li><p><strong>All non-Ground and Rock Type creatures receive a penalty of -3 to their Fly Movement Capability (if applicable) and a penalty of -1 to all of their other Movement Capabilities.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.DkBFKH0w90KHOHYf]{Effect: Duststorm}</p>"
       },
       "video": {
         "controls": true,
@@ -601,8 +586,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.EsuHFXwpAtJdxs0Q"
+      "category": null
     },
     {
       "sort": 1700000,
@@ -616,7 +600,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Fire-Type and Electric-Type Attacks have their <strong>DB decreased by 3</strong>.</p></li><li><p>Rock-Type and Ground-Type creatures gain +10 Special Damage Reduction <strong>and +10 to their Initiative</strong>.</p></li><li><p>All non-Ground, Rock and Steel Type creatures <strong>lose two Ticks of Hit Points</strong> at the end of their turn, <strong>and are always considered @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Special Ranged Moves <strong>suffer -3 Accuracy</strong> versus target(s) 4 or more meters away.</p></li><li><p><strong>Rock-Type and Ground-Type creatures heal a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>",
+        "content": "<ul><li><p>Fire-Type and Electric-Type Attacks have their <strong>DB decreased by 3</strong>.</p></li><li><p>Rock-Type and Ground-Type creatures gain +10 Special Damage Reduction <strong>and +10 to their Initiative</strong>.</p></li><li><p>All non-Ground, Rock and Steel Type creatures <strong>lose two Ticks of Hit Points</strong> at the end of their turn, <strong>and are always considered @UUID[Compendium.ptu.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Special Ranged Moves <strong>suffer -3 Accuracy</strong> versus target(s) 4 or more meters away.</p></li><li><p><strong>Rock-Type and Ground-Type creatures heal a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.YQYxjFgbTbujbgNj]{Effect: Dust Bowl}</p>",
         "markdown": ""
       },
       "video": {
@@ -639,8 +623,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.y5XB5KR2FF2XysmZ"
+      "category": null
     },
     {
       "sort": 1800000,
@@ -677,8 +660,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.Bx9kAIdxsDdKWl09"
+      "category": null
     },
     {
       "sort": 1900000,
@@ -692,7 +674,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><strong>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as 1 size smaller than usual for this calculation.</strong></p></li><li><p><strong>Creatures can only see clearly in a 4m radius from themselves. Every meter beyond that between a creature and another square imposes a -1 penalty to Accuracy Rolls and Perception Checks regarding that square and its occupants. This does not affect Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.ptu.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or detecting senses other than vision.</strong></p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote>"
+        "content": "<ul><li><p><strong>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as 1 size smaller than usual for this calculation.</strong></p></li><li><p><strong>Creatures can only see clearly in a 4m radius from themselves. Every meter beyond that between a creature and another square imposes a -1 penalty to Accuracy Rolls and Perception Checks regarding that square and its occupants. This does not affect Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.ptu.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or detecting senses other than vision.</strong></p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.VdynW8bacSFsyubM]{Effect: Foggy}</p>"
       },
       "video": {
         "controls": true,
@@ -714,8 +696,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.a6wZkR8rJNlKHrFe"
+      "category": null
     },
     {
       "sort": 2000000,
@@ -729,7 +710,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as 1 size smaller than usual for this calculation.</p></li><li><p>Creatures can only see clearly in a <strong>2m radius</strong> of themselves. Every meter beyond that between a creature and another square imposes a <strong>-2 penalty to Accuracy Rolls and Perception Checks</strong> regarding that square and its occupants. This does not affect Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.ptu.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or detecting senses other than vision.</p></li><li><p><strong>Flanked creatures take +5 bonus damage from all Damaging Attacks. Psychic-Type creatures cannot be Flanked, and Bug-Type creatures are always considered to be Flanking.</strong></p></li><li><p><strong>Psychic-Type creatures have the Effect Range of their Moves increased by +1, and receive a +2 bonus to all Combat Maneuver rolls.</strong></p></li><li><p><strong>All Stealth checks made to Hide are rolled as if they were 1 Skill Rank higher. Each additional Rank above Master confers an additional +2 to the roll result.</strong></p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote>",
+        "content": "<ul><li><p>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as 1 size smaller than usual for this calculation.</p></li><li><p>Creatures can only see clearly in a <strong>2m radius</strong> of themselves. Every meter beyond that between a creature and another square imposes a <strong>-2 penalty to Accuracy Rolls and Perception Checks</strong> regarding that square and its occupants. This does not affect Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.ptu.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or detecting senses other than vision.</p></li><li><p><strong>Flanked creatures take +5 bonus damage from all Damaging Attacks. Psychic-Type creatures cannot be Flanked, and Bug-Type creatures are always considered to be Flanking.</strong></p></li><li><p><strong>Psychic-Type creatures have the Effect Range of their Moves increased by +1, and receive a +2 bonus to all Combat Maneuver rolls.</strong></p></li><li><p><strong>All Stealth checks made to Hide are rolled as if they were 1 Skill Rank higher. Each additional Rank above Master confers an additional +2 to the roll result.</strong></p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.uw7VK1VsedaJlhl2]{Effect: Heavy Fog}</p>",
         "markdown": ""
       },
       "video": {
@@ -752,8 +733,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.0GMIk3XYbhKK4xrZ"
+      "category": null
     },
     {
       "sort": 2100000,
@@ -767,7 +747,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as <strong>2 sizes</strong> smaller than usual for this calculation.</p></li><li><p><strong>All creatures are @UUID[Compendium.ptu.effects.g2QutQJutABxFIw6]{Blinded}. Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.ptu.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or other detecting senses other than vision are not Blinded from Tule Fog.</strong></p></li><li><p>Flanked creatures take <strong>+10 bonus damage</strong> from all Damaging Attacks. Psychic-Type creatures cannot be Flanked, and Bug-Type creatures are always considered to be Flanking.</p></li><li><p>Psychic-Type creatures have the Effect Range of their Moves <strong>increased by +2</strong>, and receive a <strong>+5 bonus to all Combat Maneuver rolls</strong>.</p></li><li><p>All Stealth checks made to Hide are rolled as if they were <strong>2 Skill Ranks higher</strong>. Each additional Rank above Master confers an <strong>additional +3 to the roll result</strong>.</p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote>",
+        "content": "<ul><li><p>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as <strong>2 sizes</strong> smaller than usual for this calculation.</p></li><li><p><strong>All creatures are @UUID[Compendium.ptu.effects.g2QutQJutABxFIw6]{Blinded}. Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.ptu.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or other detecting senses other than vision are not Blinded from Tule Fog.</strong></p></li><li><p>Flanked creatures take <strong>+10 bonus damage</strong> from all Damaging Attacks. Psychic-Type creatures cannot be Flanked, and Bug-Type creatures are always considered to be Flanking.</p></li><li><p>Psychic-Type creatures have the Effect Range of their Moves <strong>increased by +2</strong>, and receive a <strong>+5 bonus to all Combat Maneuver rolls</strong>.</p></li><li><p>All Stealth checks made to Hide are rolled as if they were <strong>2 Skill Ranks higher</strong>. Each additional Rank above Master confers an <strong>additional +3 to the roll result</strong>.</p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.sY0fzMJmAQ5N9Vty]{Effect: Tule Fog}</p>",
         "markdown": ""
       },
       "video": {
@@ -790,8 +770,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.6ePgZ3VcQU5qUr65"
+      "category": null
     },
     {
       "sort": 2200000,
@@ -828,8 +807,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.mgeqyDD0g79XNU28"
+      "category": null
     },
     {
       "sort": 2300000,
@@ -843,7 +821,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><strong>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the @UUID[Compendium.ptu.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +5 to their Initiative.</strong></p></li><li><p><strong>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} gain +2 DB.</strong></p></li></ul>",
+        "content": "<ul><li><p><strong>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the @UUID[Compendium.ptu.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +5 to their Initiative.</strong></p></li><li><p><strong>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} gain +2 DB.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.V1g2a7Lhik7xaT9q]{Effect: Windy}</p>",
         "markdown": ""
       },
       "video": {
@@ -866,8 +844,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.CvjwDBLUgtnD8ebr"
+      "category": null
     },
     {
       "sort": 2400000,
@@ -881,7 +858,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the @UUID[Compendium.ptu.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +5 to their Initiative.</p></li><li><p>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} gain +2 DB.</p></li><li><p><strong>All creatures with the Fly Movement Capability receive a +1 bonus to that Capability.</strong></p></li><li><p><strong>Flying-Type creatures and creatures with the @UUID[Compendium.ptu.abilities.C6aRawvdZOrPx2xK]{Wind Rider} Ability treat their Flying-Type Moves as having the “Priority” Keyword.</strong></p></li><li><p><strong>When Pushed, all creatures are Pushed an additional X meters (minimum of 0), where X is equal to 3 minus their Weight Class. Additionally, all moves with the “Dash”, “Reckless”, and “Smite” Keywords without the “Push” Keyword gain the “Push” Keyword and receive the following effect: “Target(s) hit by this Move are Pushed 1 meter.”</strong></p></li></ul>"
+        "content": "<ul><li><p>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the @UUID[Compendium.ptu.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +5 to their Initiative.</p></li><li><p>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} gain +2 DB.</p></li><li><p><strong>All creatures with the Fly Movement Capability receive a +1 bonus to that Capability.</strong></p></li><li><p><strong>Flying-Type creatures and creatures with the @UUID[Compendium.ptu.abilities.C6aRawvdZOrPx2xK]{Wind Rider} Ability treat their Flying-Type Moves as having the “Priority” Keyword.</strong></p></li><li><p><strong>When Pushed, all creatures are Pushed an additional X meters (minimum of 0), where X is equal to 3 minus their Weight Class. Additionally, all moves with the “Dash”, “Reckless”, and “Smite” Keywords without the “Push” Keyword gain the “Push” Keyword and receive the following effect: “Target(s) hit by this Move are Pushed 1 meter.”</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.aTWbprrKwjb4xyiu]{Effect: Gale}</p>"
       },
       "video": {
         "controls": true,
@@ -903,8 +880,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.HdTyaqw3uARLJjZf"
+      "category": null
     },
     {
       "sort": 2500000,
@@ -918,7 +894,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the Wind Rider Ability <strong>gain +10 to their Initiative</strong>.</p></li><li><p>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} <strong>gain +3 DB</strong>.</p></li><li><p>All creatures with the Fly Movement Capability receive a +1 bonus to that Capability. <strong>Flying-Type creatures and creatures with the Wind Rider Ability gain an additional +2 bonus to their Fly and/or Levitate Capability, if able.</strong></p></li><li><p><strong>The Flying-Type now resists the Types it is normally weak against. Non-Flying Type creatures with the @UUID[Compendium.ptu.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +10 Damage Reduction.</strong></p></li><li><p>When Pushed, all creatures are Pushed an additional X meters (minimum of 0), where X is equal to <strong>6 minus their Weight Class</strong>. Additionally, all moves with the “Dash”, “Reckless”, and “Smite” Keywords without the “Push” Keyword gain the “Push” Keyword and receive the following effect: “Target(s) hit by this Move are Pushed 1 meter.”</p></li></ul>"
+        "content": "<ul><li><p>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the Wind Rider Ability <strong>gain +10 to their Initiative</strong>.</p></li><li><p>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} <strong>gain +3 DB</strong>.</p></li><li><p>All creatures with the Fly Movement Capability receive a +1 bonus to that Capability. <strong>Flying-Type creatures and creatures with the Wind Rider Ability gain an additional +2 bonus to their Fly and/or Levitate Capability, if able.</strong></p></li><li><p><strong>The Flying-Type now resists the Types it is normally weak against. Non-Flying Type creatures with the @UUID[Compendium.ptu.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +10 Damage Reduction.</strong></p></li><li><p>When Pushed, all creatures are Pushed an additional X meters (minimum of 0), where X is equal to <strong>6 minus their Weight Class</strong>. Additionally, all moves with the “Dash”, “Reckless”, and “Smite” Keywords without the “Push” Keyword gain the “Push” Keyword and receive the following effect: “Target(s) hit by this Move are Pushed 1 meter.”</p></li></ul><p>@UUID[Compendium.ptu.effects.Item.GQKD8EKwCeB7Wpeo]{Effect: Cyclone}</p>"
       },
       "video": {
         "controls": true,
@@ -940,8 +916,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.CrZdaAJwy5UHjurj"
+      "category": null
     },
     {
       "sort": 2600000,
@@ -978,8 +953,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.JpLG9CyiU0Uo7pny"
+      "category": null
     },
     {
       "sort": 2700000,
@@ -993,7 +967,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><strong>Ghost, Dark, and Fairy-Type Attacks gain +2 DB.</strong></p></li><li><p><strong>The Light Level is treated as @UUID[Compendium.ptu.journals.cP772AChmDjr486z.JournalEntryPage.rzEXd4hoGRL4V2AS]{Darkness} for all non-Ghost, Dark, and Fairy-Type creatures.</strong></p></li></ul><blockquote><p>In Foundry you can turn off Global Illumination to activate this, normal light sources such as Flashlights &amp; the Glow Capability still function, and so would things like Darkvision.</p></blockquote>",
+        "content": "<ul><li><p><strong>Ghost, Dark, and Fairy-Type Attacks gain +2 DB.</strong></p></li><li><p><strong>The Light Level is treated as @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.rzEXd4hoGRL4V2AS]{Darkness} for all non-Ghost, Dark, and Fairy-Type creatures.</strong></p></li></ul><blockquote><p>In Foundry you can turn off Global Illumination to activate this, normal light sources such as Flashlights &amp; the Glow Capability still function, and so would things like Darkvision.</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.VtrMd7ye9vcTIu6y]{Effect: Gloomy}</p>",
         "markdown": ""
       },
       "video": {
@@ -1016,8 +990,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.6wkggQtDJlMSKDQT"
+      "category": null
     },
     {
       "sort": 2800000,
@@ -1031,7 +1004,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Ghost, Dark, and Fairy-Type Attacks gain +2 DB.</p></li><li><p>The Light Level is treated as @UUID[Compendium.ptu.journals.cP772AChmDjr486z.JournalEntryPage.rzEXd4hoGRL4V2AS]{Darkness} for all non-Ghost, Dark, and Fairy-Type creatures.</p></li></ul><blockquote><p>In Foundry you can turn off Global Illumination to activate this, normal light sources such as Flashlights &amp; the Glow Capability still function, and so would things like Darkvision.</p></blockquote><ul><li><p><strong>When a Ghost, Dark, or Fairy-Type creature inflicts a Persistent or Volatile Status Affliction on a target, that target is also Cursed.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>When used by a creature with the Ghost, Dark, or Fairy-Type, all Moves with the @CompSearch[moves keywords=Hazard]{Hazard Keyword} increase their Range by +2, and the number of Hazards they create is increased by 50% (minimum 1).</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>When a creature comes into contact with or is affected by a @CompSearch[moves keywords=Hazard]{Hazard} created by Ghost, Dark, and Fairy-Type creature, that creature loses a Tick of Hit Points, in addition to the Hazard’s normal effects.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>",
+        "content": "<ul><li><p>Ghost, Dark, and Fairy-Type Attacks gain +2 DB.</p></li><li><p>The Light Level is treated as @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.rzEXd4hoGRL4V2AS]{Darkness} for all non-Ghost, Dark, and Fairy-Type creatures.</p></li></ul><blockquote><p>In Foundry you can turn off Global Illumination to activate this, normal light sources such as Flashlights &amp; the Glow Capability still function, and so would things like Darkvision.</p></blockquote><ul><li><p><strong>When a Ghost, Dark, or Fairy-Type creature inflicts a Persistent or Volatile Status Affliction on a target, that target is also Cursed.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>When used by a creature with the Ghost, Dark, or Fairy-Type, all Moves with the @CompSearch[moves keywords=Hazard]{Hazard Keyword} increase their Range by +2, and the number of Hazards they create is increased by 50% (minimum 1).</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>When a creature comes into contact with or is affected by a @CompSearch[moves keywords=Hazard]{Hazard} created by Ghost, Dark, and Fairy-Type creature, that creature loses a Tick of Hit Points, in addition to the Hazard’s normal effects.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.0AFgft7HHsIp6gdQ]{Effect: Umbra}</p>",
         "markdown": ""
       },
       "video": {
@@ -1054,8 +1027,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.IbEa7GRGTQS4wjb6"
+      "category": null
     },
     {
       "sort": 2900000,
@@ -1069,7 +1041,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Ghost, Dark, and Fairy-Type Attacks <strong>gain +3 DB</strong>.</p></li><li><p>The Light Level is treated as @UUID[Compendium.ptu.journals.cP772AChmDjr486z.JournalEntryPage.rzEXd4hoGRL4V2AS]{Darkness} for all non-Ghost, Dark, and Fairy-Type creatures. <strong>Additionally, all Ghost, Dark, and Fairy-Type creatures gain +1 Evasion and have the Effect Range of their Moves increased by +2.</strong></p></li></ul><blockquote><p>In Foundry you can turn off Global Illumination to activate this, normal light sources such as Flashlights &amp; the Glow Capability still function, and so would things like Darkvision.</p></blockquote><ul><li><p>When a Ghost, Dark, or Fairy-Type creature inflicts a Persistent or Volatile Status Affliction on a target, that target is also Cursed. <strong>The target is also @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>When used by a creature with the Ghost, Dark, or Fairy-Type, Moves with the “Hazard” Keyword increase their Range by +2, and the number of Hazards they create is increased by 50% (minimum 1). <strong>Additionally, any @CompSearch[moves keywords=Blessing]{Blessings} created by the Moves or Abilities of a Ghost, Dark, and Fairy-Type creature receive an additional activation.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>When a creature comes into contact with or is affected by a @CompSearch[moves keywords=Hazard]{Hazard} created by Ghost, Dark, and Fairy-Type creature, that creature loses a Tick of Hit Points <strong>and becomes @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}</strong>, alongside the Hazard’s normal effects. <strong>The creator of the Hazard can choose to make the Hazard deal damage as though it were Ghost, Dark, or Fairy-Type, depending on which of these Types the creator of the Hazards is (so a Grimmsnarl can choose for the Tick to be either Fairy or Dark-Typed). When given a Type, apply Weakness and Resistance for the Hazard's damage dealt and do not apply stats.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>"
+        "content": "<ul><li><p>Ghost, Dark, and Fairy-Type Attacks <strong>gain +3 DB</strong>.</p></li><li><p>The Light Level is treated as @UUID[Compendium.ptu.journals.JournalEntry.NuifZmyV41EwsMns.JournalEntryPage.rzEXd4hoGRL4V2AS]{Darkness} for all non-Ghost, Dark, and Fairy-Type creatures. <strong>Additionally, all Ghost, Dark, and Fairy-Type creatures gain +1 Evasion and have the Effect Range of their Moves increased by +2.</strong></p></li></ul><blockquote><p>In Foundry you can turn off Global Illumination to activate this, normal light sources such as Flashlights &amp; the Glow Capability still function, and so would things like Darkvision.</p></blockquote><ul><li><p>When a Ghost, Dark, or Fairy-Type creature inflicts a Persistent or Volatile Status Affliction on a target, that target is also Cursed. <strong>The target is also @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>When used by a creature with the Ghost, Dark, or Fairy-Type, Moves with the “Hazard” Keyword increase their Range by +2, and the number of Hazards they create is increased by 50% (minimum 1). <strong>Additionally, any @CompSearch[moves keywords=Blessing]{Blessings} created by the Moves or Abilities of a Ghost, Dark, and Fairy-Type creature receive an additional activation.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>When a creature comes into contact with or is affected by a @CompSearch[moves keywords=Hazard]{Hazard} created by Ghost, Dark, and Fairy-Type creature, that creature loses a Tick of Hit Points <strong>and becomes @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}</strong>, alongside the Hazard’s normal effects. <strong>The creator of the Hazard can choose to make the Hazard deal damage as though it were Ghost, Dark, or Fairy-Type, depending on which of these Types the creator of the Hazards is (so a Grimmsnarl can choose for the Tick to be either Fairy or Dark-Typed). When given a Type, apply Weakness and Resistance for the Hazard's damage dealt and do not apply stats.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.i8425lVaQaZt2U1H]{Effect: Eclipse}</p>"
       },
       "video": {
         "controls": true,
@@ -1091,8 +1063,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.JO37oFyHv5GBPjbE"
+      "category": null
     },
     {
       "sort": 3000000,
@@ -1129,8 +1100,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.HbRNv8tVlPEqWEIc"
+      "category": null
     },
     {
       "sort": 3100000,
@@ -1144,7 +1114,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><strong>Poison-Type Attacks gain +2 DB, and gain +1 to their Effect Range.</strong></p></li><li><p><strong>All non-Poison and Steel-Type creatures receive a -2 Penalty to their Save Rolls.</strong></p></li></ul>"
+        "content": "<ul><li><p><strong>Poison-Type Attacks gain +2 DB, and gain +1 to their Effect Range.</strong></p></li><li><p><strong>All non-Poison and Steel-Type creatures receive a -2 Penalty to their Save Rolls.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.WGGiQ8Oay55WeEjz]{Effect: Smoggy}</p>"
       },
       "video": {
         "controls": true,
@@ -1166,8 +1136,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.IAEQNRN3dhavHlYn"
+      "category": null
     },
     {
       "sort": 3200000,
@@ -1181,7 +1150,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Poison-Type Attacks gain +2 DB, and gain +1 to their Effect Range.</p></li><li><p>All non-Poison and Steel-Type creatures receive a -2 Penalty to their Save Rolls.</p></li><li><p><strong>All non-Poison and Steel-Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>Drag @UUID[Compendium.ptu.effects.XbtFo6c8W2cEt7U8]{Condition: Choking Cloud} on any non-Poison and Steel type to automate this effect. Adding to global weather does not work.</p></blockquote><ul><li><p><strong>While a creature is afflicted with @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poisoned} or @UUID[Compendium.ptu.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}, they are @UUID[Compendium.ptu.effects.wqzPWKMbwvOWLVoI]{Vulnerable}.</strong></p></li></ul><blockquote><p>Drag @UUID[Compendium.ptu.effects.XbtFo6c8W2cEt7U8]{Condition: Choking Cloud} on any non-Poison and Steel type to automate this effect. Adding to global weather does not work.</p></blockquote><ul><li><p><strong>When a creature takes a Critical Hit from a @CompSearch[moves keywords=Slice]{Move with the “Slice” Keyword}, they are @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poisoned}.</strong></p></li></ul><blockquote><p>This effect is only partially Automated!</p></blockquote>",
+        "content": "<ul><li><p>Poison-Type Attacks gain +2 DB, and gain +1 to their Effect Range.</p></li><li><p>All non-Poison and Steel-Type creatures receive a -2 Penalty to their Save Rolls.</p></li><li><p><strong>All non-Poison and Steel-Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>Drag @UUID[Compendium.ptu.effects.XbtFo6c8W2cEt7U8]{Condition: Choking Cloud} on any non-Poison and Steel type to automate this effect. Adding to global weather does not work.</p></blockquote><ul><li><p><strong>While a creature is afflicted with @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poisoned} or @UUID[Compendium.ptu.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}, they are @UUID[Compendium.ptu.effects.wqzPWKMbwvOWLVoI]{Vulnerable}.</strong></p></li></ul><blockquote><p>Drag @UUID[Compendium.ptu.effects.XbtFo6c8W2cEt7U8]{Condition: Choking Cloud} on any non-Poison and Steel type to automate this effect. Adding to global weather does not work.</p></blockquote><ul><li><p><strong>When a creature takes a Critical Hit from a @CompSearch[moves keywords=Slice]{Move with the “Slice” Keyword}, they are @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poisoned}.</strong></p></li></ul><blockquote><p>This effect is only partially Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.DrzQrsJTYAVYfae3]{Effect: Choking Cloud}</p>",
         "markdown": ""
       },
       "video": {
@@ -1204,8 +1173,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.gkgZ3BYSGis8Uhxi"
+      "category": null
     },
     {
       "sort": 3300000,
@@ -1219,7 +1187,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Poison-Type Attacks <strong>gain +3 DB</strong>, and <strong>gain +2 to their Effect Range</strong>.</p></li><li><p><strong>All non-Poison Type creatures receive a -4 Penalty to their Save Rolls</strong>.</p></li><li><p><strong>All non-Poison Type creatures lose a Tick of Hit Points, and Poison-Type creatures gain a Tick of Temporary Hit Points, at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>While a creature is afflicted with @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poisoned} or @UUID[Compendium.ptu.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}, they are @UUID[Compendium.ptu.effects.wqzPWKMbwvOWLVoI]{Vulnerable} <strong>and have a -5 penalty to both Physical and Special Damage Reduction.</strong></p></li></ul><blockquote><p>Only the Damage Reduction part of this effect is automated!</p></blockquote><ul><li><p>When a creature takes a Critical Hit from a @CompSearch[moves keywords=Slice]{Move with the “Slice” Keyword}, they are <strong>@UUID[Compendium.ptu.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>"
+        "content": "<ul><li><p>Poison-Type Attacks <strong>gain +3 DB</strong>, and <strong>gain +2 to their Effect Range</strong>.</p></li><li><p><strong>All non-Poison Type creatures receive a -4 Penalty to their Save Rolls</strong>.</p></li><li><p><strong>All non-Poison Type creatures lose a Tick of Hit Points, and Poison-Type creatures gain a Tick of Temporary Hit Points, at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>While a creature is afflicted with @UUID[Compendium.ptu.effects.Item.299X6pActAV8ITz7]{Poisoned} or @UUID[Compendium.ptu.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}, they are @UUID[Compendium.ptu.effects.wqzPWKMbwvOWLVoI]{Vulnerable} <strong>and have a -5 penalty to both Physical and Special Damage Reduction.</strong></p></li></ul><blockquote><p>Only the Damage Reduction part of this effect is automated!</p></blockquote><ul><li><p>When a creature takes a Critical Hit from a @CompSearch[moves keywords=Slice]{Move with the “Slice” Keyword}, they are <strong>@UUID[Compendium.ptu.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.XLGCJDfkKi1nHPLr]{Effect: Acid Storm}</p>"
       },
       "video": {
         "controls": true,
@@ -1241,8 +1209,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.Ituwb8YlUkp5boxz"
+      "category": null
     },
     {
       "sort": 3400000,
@@ -1279,8 +1246,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.ax9LfhLrEu4lmlew"
+      "category": null
     },
     {
       "sort": 3500000,
@@ -1294,7 +1260,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><strong>Shadow-Type Attacks gain +2 DB.</strong></p></li><li><p><strong>The DC for all Hyper Mode Saves increases by +2.</strong></p></li></ul>"
+        "content": "<ul><li><p><strong>Shadow-Type Attacks gain +2 DB.</strong></p></li><li><p><strong>The DC for all Hyper Mode Saves increases by +2.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.ri69iVYZA3joXmI1]{Effect: Shady}</p>"
       },
       "video": {
         "controls": true,
@@ -1316,8 +1282,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.57kFkOqy9xY60WP8"
+      "category": null
     },
     {
       "sort": 3600000,
@@ -1331,7 +1296,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Shadow-Type Attacks gain +2 DB.</p></li><li><p>The DC for all Hyper Mode Saves increases by +2.</p></li><li><p><strong>All non-Shadow-Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Shadow-Type creatures gain +5 Damage Reduction against Super Effective damage.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Once per Scene, when a Shadow-Type creature gains at least one Combat Stage, they may add +1 Combat Stage to any one of the Stats affected.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>"
+        "content": "<ul><li><p>Shadow-Type Attacks gain +2 DB.</p></li><li><p>The DC for all Hyper Mode Saves increases by +2.</p></li><li><p><strong>All non-Shadow-Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Shadow-Type creatures gain +5 Damage Reduction against Super Effective damage.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Once per Scene, when a Shadow-Type creature gains at least one Combat Stage, they may add +1 Combat Stage to any one of the Stats affected.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.F8rAIOXaWcw9uDDv]{Effect: Enshrouded}</p>"
       },
       "video": {
         "controls": true,
@@ -1353,8 +1318,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.o2sGLH6NV9dXHcfT"
+      "category": null
     },
     {
       "sort": 3700000,
@@ -1368,7 +1332,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Shadow-Type Attacks gain +2 DB.</p></li><li><p><strong>Shadow-Type creatures cannot exit Hyper Mode.</strong></p></li><li><p>All non-Shadow-Type creatures lose a Tick of Hit Points at the end of their turn, and all creatures are Vulnerable.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Shadow-Type creatures gain +5 Damage Reduction against Super Effective damage, <strong>and non-Shadow-Type creatures take +5 bonus damage when they take Super Effective damage and +5 bonus damage when damaged by a Critical Hit.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Twice per Scene</strong>, when a Shadow-Type creature gains at least one Combat Stage, they may add +1 Combat Stage to any one of the Stats affected. <strong>XD-Series Shadow Pokemon may instead do this At-Will.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>",
+        "content": "<ul><li><p>Shadow-Type Attacks gain +2 DB.</p></li><li><p><strong>Shadow-Type creatures cannot exit Hyper Mode.</strong></p></li><li><p>All non-Shadow-Type creatures lose a Tick of Hit Points at the end of their turn, and all creatures are Vulnerable.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Shadow-Type creatures gain +5 Damage Reduction against Super Effective damage, <strong>and non-Shadow-Type creatures take +5 bonus damage when they take Super Effective damage and +5 bonus damage when damaged by a Critical Hit.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Twice per Scene</strong>, when a Shadow-Type creature gains at least one Combat Stage, they may add +1 Combat Stage to any one of the Stats affected. <strong>XD-Series Shadow Pokemon may instead do this At-Will.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><p>@UUID[Compendium.ptu.effects.Item.QkotgyK9W5G6BlZM]{Effect: Baleful Brume}</p>",
         "markdown": ""
       },
       "video": {
@@ -1391,8 +1355,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.6ykh6wKs7S5DJlXw"
+      "category": null
     },
     {
       "sort": 3800000,
@@ -1428,8 +1391,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.SakJWjickDMWB80r"
+      "category": null
     },
     {
       "sort": 3900000,
@@ -1443,7 +1405,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p><strong>Nuclear-Types gain +1 to their Movement Capabilities, and their Initiative is increased by +5.</strong></p></li><li><p><strong>Non-Nuclear-Type creatures have one of their Abilities randomly disabled.</strong></p></li></ul>"
+        "content": "<ul><li><p><strong>Nuclear-Types gain +1 to their Movement Capabilities, and their Initiative is increased by +5.</strong></p></li><li><p><strong>Non-Nuclear-Type creatures have one of their Abilities randomly disabled.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.Ea9xpePsg9JDCrZF]{Effect: Glowy}</p>"
       },
       "video": {
         "controls": true,
@@ -1465,8 +1427,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.2sJWuEyR9S47v7bf"
+      "category": null
     },
     {
       "sort": 4000000,
@@ -1480,7 +1441,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Nuclear-Types gain <strong>+2</strong> to their Movement Capabilities, and their Initiative is increased by <strong>+10</strong>.</p></li><li><p>Non-Nuclear-Type creatures have one of their Abilities randomly disabled.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All non-Nuclear- and Steel-Type creatures lose a Tick of Hit Points at the end of their turn</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All non-Nuclear- and Steel-Type creatures take +10 bonus damage from all attacks.</strong></p></li><li><p><strong>Nuclear-Type Moves and Physical Steel-Type Moves now inflict @UUID[Compendium.ptu.effects.xE6uIFWZoYXAZQxA]{Flinch} on 19+. If the Move already Flinches, the Effect Range for Flinches increases by 2.</strong></p></li></ul>"
+        "content": "<ul><li><p>Nuclear-Types gain <strong>+2</strong> to their Movement Capabilities, and their Initiative is increased by <strong>+10</strong>.</p></li><li><p>Non-Nuclear-Type creatures have one of their Abilities randomly disabled.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All non-Nuclear- and Steel-Type creatures lose a Tick of Hit Points at the end of their turn</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All non-Nuclear- and Steel-Type creatures take +10 bonus damage from all attacks.</strong></p></li><li><p><strong>Nuclear-Type Moves and Physical Steel-Type Moves now inflict @UUID[Compendium.ptu.effects.xE6uIFWZoYXAZQxA]{Flinch} on 19+. If the Move already Flinches, the Effect Range for Flinches increases by 2.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.K3TwnRkMysI9iP29]{Effect: Radshower}</p>"
       },
       "video": {
         "controls": true,
@@ -1502,8 +1463,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.KPTl4Ok92yhWblt7"
+      "category": null
     },
     {
       "sort": 4100000,
@@ -1517,7 +1477,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<ul><li><p>Nuclear-Types gain <strong>+3</strong> to their Movement Capabilities, and their Initiative is increased by <strong>+15</strong>.</p></li><li><p>Non-Nuclear-Type creatures have <strong>two</strong> of their Abilities randomly disabled.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>All non-Nuclear- and Steel-Type creatures lose one Tick of Hit Points at the end of their turn.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>All <strong>non-Nuclear-Type</strong> creatures take <strong>+15</strong> bonus damage from all attacks.</p></li><li><p>Nuclear-Type Moves and Physical Steel-Type Moves now<strong> </strong>inflict @UUID[Compendium.ptu.effects.xE6uIFWZoYXAZQxA]{Flinch} on <strong>17+</strong>. If the Move already Flinches, the Effect Range for Flinches increases by <strong>4.</strong></p></li></ul>"
+        "content": "<ul><li><p>Nuclear-Types gain <strong>+3</strong> to their Movement Capabilities, and their Initiative is increased by <strong>+15</strong>.</p></li><li><p>Non-Nuclear-Type creatures have <strong>two</strong> of their Abilities randomly disabled.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>All non-Nuclear- and Steel-Type creatures lose one Tick of Hit Points at the end of their turn.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>All <strong>non-Nuclear-Type</strong> creatures take <strong>+15</strong> bonus damage from all attacks.</p></li><li><p>Nuclear-Type Moves and Physical Steel-Type Moves now<strong> </strong>inflict @UUID[Compendium.ptu.effects.xE6uIFWZoYXAZQxA]{Flinch} on <strong>17+</strong>. If the Move already Flinches, the Effect Range for Flinches increases by <strong>4.</strong></p></li></ul><p>@UUID[Compendium.ptu.effects.Item.UqeBPxezR8kKEmdD]{Effect: Neutrino Superabundance}</p>"
       },
       "video": {
         "controls": true,
@@ -1539,8 +1499,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "category": null,
-      "_key": "!journal.pages!XaqlAbknAD3Tpx5E.km9RudFAY1778m0q"
+      "category": null
     }
   ],
   "folder": null,
@@ -1563,10 +1522,5 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "categories": [],
-  "system": {
-    "slug": "ptr-weathers-playtest",
-    "contentSet": "",
-    "replacesSlug": ""
-  }
+  "categories": []
 }
