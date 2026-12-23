@@ -45,6 +45,15 @@ export function registerTemplates() {
     "systems/ptu/static/templates/item-v2/details/reference.hbs",
     "systems/ptu/static/templates/item-v2/details/dexentry.hbs",
 
+    // Species Sheet V2 Templates
+    "systems/ptu/static/templates/species-v2/header.hbs",
+    "systems/ptu/static/templates/species-v2/overview.hbs",
+    "systems/ptu/static/templates/species-v2/capabilities.hbs",
+    "systems/ptu/static/templates/species-v2/evolutions.hbs",
+    "systems/ptu/static/templates/species-v2/moves.hbs",
+    "systems/ptu/static/templates/species-v2/abilities.hbs",
+    "systems/ptu/static/templates/species-v2/held-items.hbs",
+
     // Token Panel partials
     "systems/ptu/static/templates/partials/token-panel/tab-strip-tabs-partial.hbs",
     "systems/ptu/static/templates/partials/token-panel/items-body-partial.hbs",

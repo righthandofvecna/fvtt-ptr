@@ -1,0 +1,56 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="moves">
+  <div class="ptu-form-grid">
+    {{#each moveSections as |section|}}
+      <fieldset class="species-drop-zone" data-zone="move" data-sub-zone="{{section.subtype}}">
+        <legend>{{section.title}} <span class="species-count-badge">{{section.items.length}}</span></legend>
+        <div class="species-entry-list{{#unless section.isLevel}} species-entry-grid{{#unless @root.editing}} species-move-grid-play{{/unless}}{{/unless}}">
+          {{#each section.items as |move|}}
+            <div
+              class="species-entry-card{{#if @root.editing}} draggable{{/if}}"
+              {{#if @root.editing}}draggable="true"{{/if}}
+              data-type="move"
+              data-uuid="{{move.uuid}}"
+              data-item-subtype="{{section.subtype}}"
+              data-item-slug="{{move.slug}}"
+              data-item-index="{{@index}}"
+              {{#if move.level}}data-item-level="{{move.level}}"{{/if}}
+            >
+              {{#if section.isLevel}}
+                {{#if @root.editing}}
+                  <input class="species-move-level-input" type="text" name="system.moves.level.{{@index}}.level" value="{{move.level}}" />
+                  <input type="hidden" name="system.moves.level.{{@index}}.uuid" value="{{move.uuid}}" />
+                  <input type="hidden" name="system.moves.level.{{@index}}.slug" value="{{move.slug}}" />
+                {{else}}
+                  <span class="species-move-level-badge">{{move.level}}</span>
+                {{/if}}
+              {{/if}}
+              {{#unless @root.editing}}
+                {{#if move.typeIconImg}}
+                  <img class="species-move-icon" src="{{move.typeIconImg}}" alt="{{move.type}}" title="{{move.type}}" />
+                {{/if}}
+                {{#if move.categoryIconImg}}
+                  <img class="species-move-icon" src="{{move.categoryIconImg}}" alt="{{move.category}}" title="{{move.category}}" />
+                {{/if}}
+              {{/unless}}
+              <a class="species-entry-name" data-action="openLinkedItem" data-uuid="{{move.uuid}}">{{formatSlug move.slug}}</a>
+              {{#if @root.editing}}
+                <div class="species-entry-controls">
+                  <a data-action="deleteMove" data-uuid="{{move.uuid}}" data-subtype="{{section.subtype}}" title="Delete move"><i class="fas fa-trash"></i></a>
+                </div>
+              {{else}}
+                {{#if (or move.ac move.db)}}
+                  <div class="species-move-stats">
+                    {{#if move.ac}}<span class="species-move-stat" title="Accuracy Check">AC {{move.ac}}</span>{{/if}}
+                    {{#if move.db}}<span class="species-move-stat" title="Damage Base">DB {{move.db}}</span>{{/if}}
+                  </div>
+                {{/if}}
+              {{/if}}
+            </div>
+          {{else}}
+            <p class="hint species-empty-hint">{{#if @root.editing}}Drop moves here{{else}}None{{/if}}</p>
+          {{/each}}
+        </div>
+      </fieldset>
+    {{/each}}
+  </div>
+</section>

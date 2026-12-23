@@ -1,0 +1,31 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="abilities">
+  <div class="ptu-form-grid">
+    {{#each abilitySections as |section|}}
+      <fieldset class="species-drop-zone" data-zone="ability" data-sub-zone="{{section.subtype}}">
+        <legend>{{section.title}} <span class="species-count-badge">{{section.items.length}}</span></legend>
+        <div class="species-entry-list species-entry-grid">
+          {{#each section.items as |ability|}}
+            <div
+              class="species-entry-card{{#if @root.editing}} draggable{{/if}}"
+              {{#if @root.editing}}draggable="true"{{/if}}
+              data-type="ability"
+              data-uuid="{{ability.uuid}}"
+              data-item-subtype="{{section.subtype}}"
+              data-item-slug="{{ability.slug}}"
+              data-item-index="{{@index}}"
+            >
+              <a class="species-entry-name" data-action="openLinkedItem" data-uuid="{{ability.uuid}}">{{formatSlug ability.slug}}</a>
+              {{#if @root.editing}}
+                <div class="species-entry-controls">
+                  <a data-action="deleteAbility" data-uuid="{{ability.uuid}}" data-subtype="{{section.subtype}}" title="Delete ability"><i class="fas fa-trash"></i></a>
+                </div>
+              {{/if}}
+            </div>
+          {{else}}
+            <p class="hint species-empty-hint">{{#if @root.editing}}Drop abilities here{{else}}None{{/if}}</p>
+          {{/each}}
+        </div>
+      </fieldset>
+    {{/each}}
+  </div>
+</section>
