@@ -4,7 +4,42 @@
     "origin": "",
     "effect": "Target: Your Pokémon with at least 1 Tutor Slot remaining\nEffect: The target loses 1 Tutor Slot and learns the @UUID[Compendium.ptu.abilities.Item.tuaJtCHjty7eb5l4]{Pure Blooded} or @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist (Dragon)} Ability. You may target a Pokémon only once with Type Ace.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-pure-blooded-apply-effects",
+        "uuid": "Compendium.ptu.abilities.Item.tuaJtCHjty7eb5l4",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "modifications": [
+          {
+            "key": "system.tutorSlotCost",
+            "operation": "override",
+            "value": "1"
+          }
+        ],
+        "value": ""
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-type-strategist-apply-effects",
+        "uuid": "Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "modifications": [
+          {
+            "key": "system.tutorSlotCost",
+            "operation": "override",
+            "value": "1"
+          }
+        ],
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "type-ace-dragon-cr",
     "contentSet": "class-rework",
@@ -77,7 +112,7 @@
       "ptuactivity00000": {
         "_id": "ptuactivity00000",
         "type": "utility",
-        "name": "",
+        "name": "Pure Blooded",
         "slug": "",
         "sort": 0,
         "consumption": {
@@ -86,7 +121,48 @@
         "img": null,
         "description": {
           "chatFlavor": "",
-          "value": ""
+          "value": "The target loses 1 Tutor Slot and learns @UUID[Compendium.ptu.abilities.Item.tuaJtCHjty7eb5l4]{Pure Blooded}."
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        }
+      },
+      "WxHCuE1PYGRNYvPn": {
+        "_id": "WxHCuE1PYGRNYvPn",
+        "type": "utility",
+        "name": "Type Strategist",
+        "slug": "",
+        "sort": 10,
+        "consumption": {
+          "targets": []
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": "The target loses 1 Tutor Slot and learns @UUID[Compendium.ptu.abilities.Item.Rp2iYtEMxDsbRm0g]{Type Strategist (Dragon)}."
         },
         "visibility": [],
         "frequency": {
@@ -124,7 +200,7 @@
     "ptu": {
       "prereqBackup": "2 Different Pokémon of the chosen Type, Type-Linked Skill* at Novice\nOR\nElemental Connection (of the chosen Type), 1 Pokémon of the chosen Type, Type-Linked Skill* at Novice\n*See Extras - Class Mechanics for details.",
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },

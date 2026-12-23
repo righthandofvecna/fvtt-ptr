@@ -11,7 +11,7 @@
         "key": "FlatModifier",
         "predicate": [],
         "hideIfDisabled": false,
-        "selectors": "normal-damage-roll",
+        "selectors": "normal-damage",
         "value": {
           "brackets": [
             {
@@ -92,7 +92,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },

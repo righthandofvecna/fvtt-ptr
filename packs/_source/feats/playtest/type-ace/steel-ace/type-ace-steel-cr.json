@@ -121,7 +121,7 @@
         "img": null,
         "description": {
           "chatFlavor": "",
-          "value": "The target loses 1 Tutor Slot and learns @UUID[Compendium.ptu.abilities.Item.jhOa5RNWvY7t958b]{Unbreakable}."
+          "value": "The target loses 1 Tutor Slot and learns @UUID[Compendium.ptu.abilities.Item.yQYZnDccCOVMYFPA]{Unbreakable}."
         },
         "visibility": [],
         "frequency": {
@@ -200,7 +200,7 @@
     "ptu": {
       "prereqBackup": "2 Different Pokémon of the chosen Type, Type-Linked Skill* at Novice\nOR\nElemental Connection (of the chosen Type), 1 Pokémon of the chosen Type, Type-Linked Skill* at Novice\n*See Extras - Class Mechanics for details.",
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },

@@ -6,7 +6,29 @@
     "origin": "",
     "effect": "The user gains a +5 bonus to Damage Rolls when using Steel-Type attacks. This bonus increases to +10 when the user is under 1/3rd of their Maximum Hit Points.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "predicate": [],
+        "hideIfDisabled": false,
+        "selectors": "steel-damage",
+        "value": {
+          "brackets": [
+            {
+              "start": 34,
+              "end": 100,
+              "value": 5
+            },
+            {
+              "start": -100,
+              "end": 33,
+              "value": 10
+            }
+          ],
+          "field": "actor|system.health.percent"
+        }
+      }
+    ],
     "enabled": true,
     "slug": "unbreakable",
     "contentSet": "",
@@ -70,7 +92,7 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
