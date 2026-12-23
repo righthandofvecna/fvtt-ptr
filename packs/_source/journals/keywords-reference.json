@@ -245,7 +245,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<p>Whenever a Move with Double Strike is used, make two Attack Rolls. If one Attack Roll hits, the Move does damage as indicated by its Damage Base value; if both Attack Rolls hit however, the Damage Base value is doubled. Each hit may Critically Hit separately; when adding damage from Critical Hit, add the Damage Base before it’s doubled. For example, if one @UUID[Compendium.ptu.moves.Item.24gRKtjHojSS9Vb0]{Double Kick} attack is a Critical Hit, add +1d8+5 to the damage roll. If both are Critical Hits, add +2d8+10.</p>"
+        "content": "<p>Whenever a Move with Double Strike is used, make two Attack Rolls. If one Attack Roll hits, the Move does damage as indicated by its Damage Base value; if both Attack Rolls hit however, the Damage Base value is doubled. Each hit may Critically Hit separately; when adding damage from Critical Hit, add the Damage Base before it’s doubled. For example, if one @UUID[Compendium.ptu.moves.Item.24gRKtjHojSS9Vb0]{Double Kick} attack is a Critical Hit, add +1d8+5 to the damage roll. If both are Critical Hits, add +2d8+10.</p><p><strong>This effect is wholly automated by Foundry.</strong></p>"
       },
       "video": {
         "controls": true,
@@ -264,7 +264,7 @@
         "systemId": "ptu",
         "systemVersion": "4.5.0.1",
         "createdTime": 1798017207023,
-        "modifiedTime": 1798017207023,
+        "modifiedTime": 1798017771456,
         "lastModifiedBy": "ptubuilder000000"
       }
     },
@@ -1609,6 +1609,82 @@
         "systemVersion": "4.5.0.1",
         "createdTime": 1798017207025,
         "modifiedTime": 1798017207025,
+        "lastModifiedBy": "ptubuilder000000"
+      }
+    },
+    {
+      "sort": 600000,
+      "name": "Triple Strike",
+      "type": "keyword",
+      "system": {
+        "rules": []
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>Whenever a Move with Triple Strike is used, make three Attack Rolls. If one Attack Roll hits, the Move does damage as indicated by its Damage Base value; if two Attack Rolls hit however, the Damage Base value is doubled; if three Attack Rolls hit, the Damage Base is tripled. Each hit may Critically Hit separately; when adding damage from Critical Hit, add the Damage Base before it’s doubled or tripled. For example, if one @UUID[Compendium.ptu.moves.Item.24gRKtjHojSS9Vb0]{Double Kick} attack is a Critical Hit, add +1d8+5 to the damage roll. If both are Critical Hits, add +2d8+10.</p><p><strong>This effect is wholly automated by Foundry.</strong></p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "category": null,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "duplicateSource": "Compendium.ptu.journals.JournalEntry.keywordsReferenc.JournalEntryPage.kwDoubleStrike00",
+        "exportSource": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017679192,
+        "modifiedTime": 1798017778938,
+        "lastModifiedBy": "ptubuilder000000"
+      },
+      "_id": "kwTripleStrike00"
+    },
+    {
+      "sort": 2950000,
+      "name": "Ten Strike",
+      "type": "keyword",
+      "_id": "kwTenStrike00000",
+      "system": {
+        "rules": []
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>Whenever a Move with Ten Strike is used, roll 1d20. On a result of 1, the attack hits one time. On a result of 2, the attack hits two times. On a result of 3, the attack hits three times. On a result of 4 or 5, the attack hits four times. On a result of 6, 7, or 8, the attack hits five times. On a result of 9, 10, or 11, the attack hits six times. On a result of 12, 13, or 14, the attack hits seven times. On a result of 15, 16, or 17, the attack hits eight times. On a result of 18 or 19, the attack hits nine times. On a result of 20, the attack hits ten times. Multiply the Move’s Damage Base by the number of times hit; that becomes its new Damage Base. Apply STAB and all other effects that raise Damage Base only after the Move’s final Damage Base has been calculated.</p><p><strong>This effect is wholly automated by Foundry.</strong></p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "category": null,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.371",
+        "systemId": "ptu",
+        "systemVersion": "4.5.0.1",
+        "createdTime": 1798017778938,
+        "modifiedTime": 1798017778938,
         "lastModifiedBy": "ptubuilder000000"
       }
     }
