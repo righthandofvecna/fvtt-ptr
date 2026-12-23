@@ -1,56 +1,30 @@
-import { copyToClipboard, getAvailableTypes, sluggify } from "../../../util/misc.js";
-import { normalizeEmptyTagify, tagify } from "../../../util/tags.js";
-import { GithubSyncManager } from "../../apps/github-sync/manager.js";
-import { PTURuleElementDialog, prepareRulesListContext } from "../../apps/rule-element-dialog.js";
+import { getAvailableTypes, sluggify } from "../../../util/misc.js";
+import { parseTagList } from "../../../util/tags.js";
+import { prepareRulesListContext } from "../../apps/rule-element-dialog.js";
+import { PTUItemSheetBaseV2 } from "./base-v2.js";
 import { PTUActivitySheet } from "../../activity/sheet.js";
 import { buildActionCostIcons } from "../../activity/choice-dialog.js";
 import { ACTIVITY_TYPES } from "../../activity/index.js";
 import { ACTIVATABLE_ITEM_TYPES } from "../../data/item/index.js";
 import { processConditionalsHTML } from "../../../scripts/hooks/conditional-enricher.js";
 
-const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
-const { ItemSheetV2 } = foundry.applications.sheets;
+const { DialogV2 } = foundry.applications.api;
 
 const RULES_TYPES = new Set([
   "move", "feat", "edge", "pokeedge", "ability", "capability",
   "contestmove", "spiritaction", "item", "pokeball", "effect", "condition",
 ]);
 
-export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
+export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
   static DEFAULT_OPTIONS = {
-    tag: "form",
-    classes: ["ptu", "ptu-item-sheet-v2"],
     position: { width: 660, height: 560 },
-    window: {
-      resizable: true,
-      controls: [
-        {
-          icon: "fas fa-comment",
-          label: "Send to Chat",
-          action: "sendToChat",
-        },
-        {
-          icon: "fa-solid fa-upload",
-          label: "Commit to GitHub",
-          action: "commitToGithub",
-          visible: PTUItemSheetV2.#canCommitToGithub,
-        },
-      ],
-    },
     form: {
       handler: PTUItemSheetV2.#onSubmitForm,
-      submitOnChange: true,
-      closeOnSubmit: false,
     },
     actions: {
       useItem: PTUItemSheetV2.#onUseItem,
-      pickImage: PTUItemSheetV2.#onPickImage,
-      sendToChat: PTUItemSheetV2.#onSendToChat,
-      commitToGithub: PTUItemSheetV2.#onCommitToGithub,
       resetEOT: PTUItemSheetV2.#onResetEOT,
       clearReferenceEffect: PTUItemSheetV2.#onClearReferenceEffect,
-      copyClipboard: PTUItemSheetV2.#onCopyClipboard,
-      regenerateSlug: PTUItemSheetV2.#onRegenerateSlug,
       addActivity: PTUItemSheetV2.#onAddActivity,
       editActivity: PTUItemSheetV2.#onEditActivity,
       useActivity: PTUItemSheetV2.#onUseActivity,
@@ -58,9 +32,6 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
       deleteActivity: PTUItemSheetV2.#onDeleteActivity,
       moveActivityUp: PTUItemSheetV2.#onMoveActivityUp,
       moveActivityDown: PTUItemSheetV2.#onMoveActivityDown,
-      addRule: PTUItemSheetV2.#onAddRule,
-      editRule: PTUItemSheetV2.#onEditRule,
-      removeRule: PTUItemSheetV2.#onRemoveRule,
       addIngredient: PTUItemSheetV2.#onAddIngredient,
       removeIngredient: PTUItemSheetV2.#onRemoveIngredient,
     },
@@ -93,8 +64,6 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   constructor(options = {}) {
     super(options);
-    this._editing = false;
-    this.selectedRuleElementType = "ActiveEffectLike";
     this._onDropBound = this._onDropItemData.bind(this);
   }
 
@@ -351,20 +320,9 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
     return badges;
   }
 
-  async _preparePartContext(partId, context, options) {
-    const partContext = await super._preparePartContext(partId, context, options);
-    if (partContext.tabs?.[partId]) {
-      partContext.tab = partContext.tabs[partId];
-    }
-    return partContext;
-  }
-
   _onRender(context, options) {
     super._onRender(context, options);
 
-    this._renderModeToggle();
-    this.element.classList.toggle("editable", this.isEditing);
-    this.element.classList.toggle("locked", !this.isEditing);
     if (this.item.type === "move" && this.item.system.type) {
       const typeKey = this.item.system.type.toLowerCase();
       this.element.style.setProperty("--ptu-type-color", `var(--type-color-${typeKey})`);
@@ -372,19 +330,6 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
     } else {
       this.element.style.removeProperty("--ptu-type-color");
       delete this.element.dataset.moveType;
-    }
-
-    if (this.isEditing) {
-      for (const input of this.element.querySelectorAll(".ptu-tagify")) {
-        tagify(input);
-      }
-    }
-
-    const ruleSelect = this.element.querySelector('select[data-action="selectRuleType"]');
-    if (ruleSelect) {
-      ruleSelect.addEventListener("change", (event) => {
-        this.selectedRuleElementType = event.target.value;
-      });
     }
 
     this.element.removeEventListener("drop", this._onDropBound);
@@ -423,7 +368,7 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
     for (const field of ["prerequisites", "keywords"]) {
       const value = expanded.system?.[field];
       if (typeof value === "string") {
-        expanded.system[field] = PTUItemSheetV2.#parseTagList(value);
+        expanded.system[field] = parseTagList(value);
       } else if (Array.isArray(value)) {
         expanded.system[field] = value.map(s => s?.value ?? s).filter(Boolean);
       }
@@ -446,68 +391,8 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
     await this.item.update(expanded);
   }
 
-  static #parseTagList(raw) {
-    const trimmed = raw.trim();
-    if (!trimmed) return [];
-    if (trimmed.startsWith("[")) {
-      try {
-        const parsed = JSON.parse(trimmed);
-        return Array.isArray(parsed) ? parsed.map(s => s?.value ?? s).filter(Boolean) : [];
-      } catch {
-        return [];
-      }
-    }
-    return trimmed.split(",").map(s => s.trim()).filter(Boolean);
-  }
-
-  _renderModeToggle() {
-    const header = this.element.querySelector(".window-header");
-    if (!header) return;
-    let toggle = header.querySelector(".mode-slider");
-    if (!this.isEditable) {
-      toggle?.remove();
-      return;
-    }
-    const label = game.i18n.localize(this._editing ? "PTU.SheetModePlay" : "PTU.SheetModeEdit");
-    if (!toggle) {
-      toggle = document.createElement("slide-toggle");
-      toggle.classList.add("mode-slider");
-      toggle.addEventListener("change", this._onChangeSheetMode.bind(this));
-      toggle.addEventListener("dblclick", event => event.stopPropagation());
-      toggle.addEventListener("pointerdown", event => event.stopPropagation());
-      header.prepend(toggle);
-    }
-    toggle.checked = this._editing;
-    toggle.dataset.tooltip = label;
-    toggle.setAttribute("aria-label", label);
-  }
-
-  async _onChangeSheetMode(event) {
-    if (!this.isEditable) return;
-    this._editing = event.currentTarget.checked;
-    this.element.querySelector(".window-content")?.replaceChildren();
-    await this.render({ force: true });
-  }
-
   static async #onUseItem(event, _target) {
     await this.item.use?.({ event });
-  }
-
-  static #onPickImage(_event, _target) {
-    if (!this.isEditing) return;
-    new foundry.applications.apps.FilePicker.implementation({
-      type: "image",
-      current: this.item.img,
-      callback: (path) => this.item.update({ img: path }),
-    }).render({ force: true });
-  }
-
-  static #onSendToChat(_event, _target) {
-    this.item.sendToChat?.();
-  }
-
-  static #onCommitToGithub(event, _target) {
-    GithubSyncManager.commitItemToGithub(this.item, event.currentTarget);
   }
 
   static async #onResetEOT(_event, _target) {
@@ -519,17 +404,6 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async #onClearReferenceEffect(_event, _target) {
     if (!this.isEditing) return;
     await this.item.update({ "system.referenceEffect": "" });
-  }
-
-  static #onCopyClipboard(_event, target) {
-    copyToClipboard(target.dataset.clipboard);
-  }
-
-  static async #onRegenerateSlug(_event, _target) {
-    const baseName = this.item.name.replace(/\s*\[[^\]]*\]\s*$/, "").trim();
-    const contentSet = this.item.system.contentSet;
-    const suffix = contentSet ? (CONFIG.PTU.contentSets?.[contentSet]?.suffix ?? "") : "";
-    await this.item.update({ "system.slug": sluggify(baseName) + suffix });
   }
 
   static async #onAddActivity(_event, _target) {
@@ -622,27 +496,6 @@ export class PTUItemSheetV2 extends HandlebarsApplicationMixin(ItemSheetV2) {
       updates[`system.activities.${a.id}.sort`] = idx * 100;
     });
     await this.item.update(updates);
-  }
-
-  static async #onAddRule(_event, _target) {
-    const rulesData = this.item.toObject().system.rules ?? [];
-    const key = this.selectedRuleElementType ?? "ActiveEffectLike";
-    await this.item.update({ "system.rules": rulesData.concat({ key }) });
-    new PTURuleElementDialog(this.item, rulesData.length).render({ force: true });
-  }
-
-  static #onEditRule(_event, target) {
-    const index = Number(target.dataset.ruleIndex ?? NaN);
-    if (!Number.isInteger(index)) return;
-    new PTURuleElementDialog(this.item, index).render({ force: true });
-  }
-
-  static async #onRemoveRule(_event, target) {
-    const index = Number(target.dataset.ruleIndex ?? NaN);
-    const rulesData = this.item.toObject().system.rules ?? [];
-    if (!Number.isInteger(index) || index >= rulesData.length) return;
-    rulesData.splice(index, 1);
-    await this.item.update({ "system.rules": rulesData });
   }
 
   static async #onAddIngredient(_event, _target) {
