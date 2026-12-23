@@ -25,7 +25,10 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Obsolete",
+      "Legacy"
+    ],
     "frequency": {
       "type": "static",
       "max": 0,
@@ -71,16 +74,16 @@
     "ptu": {
       "prereqBackup": "An Ability with the Connection Keyword",
       "automationStatus": "no-automation-needed",
-      "devNote": "Since the system does not currently enforce the number of moves a Pokémon can have, there's no automation needed",
+      "devNote": "Since the system does not currently enforce the number of moves a Pokémon can have, there's no automation needed.\nAs of the Tutoring Rework, Connection moves already don't use slots. -Dylan",
       "showInTokenPanel": false
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017205985,
-    "modifiedTime": 1798017205985,
+    "modifiedTime": 1798055721406,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
