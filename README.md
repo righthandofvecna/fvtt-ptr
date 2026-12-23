@@ -38,6 +38,14 @@ Please note that this branch is no longer receiving updates and is only compatib
 
 
 ## 🚨 Changes From Stable 🚨
+- Quick Insert integration bugfix (don't lose content set suffix on update)
+- Added `self:location:sky` and `self:location:underground` Roll Option automation
+- Added Damage Base modifier display to the damage dialog
+- Expanded Rule Elements (Ephemeral Effects, Apply Effects, Reminders)
+- Added Condition and Keyword Immunity automation
+- Added Guide to Contributing automation
+- Added "Activity" system for Items (ported from D&D5e Foundry system)
+- AppV2 Item sheets
 - Friendship and Spirit level cap calculation now accounts for trainer advancement track
 - Combined Token rule elements to a single TokenAlteration rule element
 - Added Party Breakdown section to the Party sheet
