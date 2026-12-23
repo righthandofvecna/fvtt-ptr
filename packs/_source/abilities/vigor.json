@@ -34,7 +34,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "daily",
       "max": 1,
@@ -66,10 +68,12 @@
     "automation": []
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "used": null
     },
     "LocknKey": {
       "IDKeysFlag": "",
