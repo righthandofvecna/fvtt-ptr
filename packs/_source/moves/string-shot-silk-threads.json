@@ -42,9 +42,9 @@
     "schema": {
       "version": 0.125,
       "lastMigration": {
-        "datetime": "2026-12-22T21:11:09.952Z",
+        "datetime": "2026-12-23T09:13:27.041Z",
         "version": {
-          "schema": 0.122,
+          "schema": 0.125,
           "foundry": "14.371",
           "system": "4.5.0.1"
         }
@@ -174,10 +174,11 @@
     "coreVersion": "14.371",
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
-    "createdTime": 1797973871598,
-    "modifiedTime": 1797973871598,
+    "createdTime": 1798017208461,
+    "modifiedTime": 1798017208461,
     "lastModifiedBy": "ptubuilder000000"
   },
   "_id": "1exun56GiRIRLVLj",
-  "sort": 0
+  "sort": 0,
+  "folder": null
 }
