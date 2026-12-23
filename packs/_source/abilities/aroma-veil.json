@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "The user and all adjacent Pokémon and Trainers cannot be Confused, Enraged, or Suppressed. Defensive.",
+    "effect": "The user and all adjacent Pokémon and Trainers cannot be @UUID[Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH]{Confused}, @UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Enraged}, or @UUID[Compendium.ptu.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}. Defensive.",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -27,7 +27,9 @@
       "value": "PTR Compendiums"
     },
     "stackSlugs": false,
-    "keywords": [],
+    "keywords": [
+      "Defensive"
+    ],
     "frequency": {
       "type": "static",
       "max": null,
@@ -80,6 +82,5 @@
       "devNote": "",
       "showInTokenPanel": false
     }
-  },
-  "folder": null
+  }
 }

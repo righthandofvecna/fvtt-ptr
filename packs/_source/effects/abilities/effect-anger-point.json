@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "The user becomes @UUID[Compendium.ptu.effects.Item.XWqLLq9Vb9h0eZwh]{Enraged} and gains +6 Attack Combat Stages.",
     "snippet": "",
     "rules": [
       {
@@ -50,7 +50,7 @@
     },
     "duration": {
       "value": -1,
-      "unit": "unlimited",
+      "unit": "encounter",
       "expiry": null
     },
     "start": {
@@ -67,7 +67,9 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

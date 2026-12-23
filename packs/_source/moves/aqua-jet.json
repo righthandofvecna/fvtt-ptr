@@ -67,8 +67,8 @@
     "leagueLegal": false,
     "type": "Water",
     "category": "Physical",
-    "damageBase": 4,
-    "ac": 2,
+    "damageBase": "4",
+    "ac": "2",
     "range": "Melee",
     "contestType": "Beauty - Saving Grace",
     "stab": false,
@@ -85,7 +85,9 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "no-automation-needed"
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": true
     }
   },
   "_stats": {
@@ -97,6 +99,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }
