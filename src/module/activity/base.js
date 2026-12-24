@@ -122,6 +122,7 @@ export class BaseActivity extends foundry.abstract.DataModel {
       ...(this.actor.getRollOptions?.() ?? []),
       ...(this.item?.getRollOptions?.() ?? []),
       ...(target?.getSelfRollOptions?.("target") ?? []),
+      ...(target?.getFilteredRollOptions?.("condition").map(o => `target:${o}`) ?? []),
     ]);
     const predicate = new PTUPredicate(
       resolveInjectedProperties(this.visibility.toObject(), {

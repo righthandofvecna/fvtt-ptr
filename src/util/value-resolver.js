@@ -26,10 +26,9 @@ function resolveInjectedProperties(source, injectionData) {
 
   // If the source is an object, resolve each value
   if (typeof source === "object") {
-    for (const [key, value] of Object.entries(source)) {
-      source[key] = resolveInjectedProperties(value, injectionData);
-    }
-    return source;
+    return Object.fromEntries(
+      Object.entries(source).map(([key, value]) => [key, resolveInjectedProperties(value, injectionData)])
+    );
   }
 
   // If the source is a string, parse it for injected properties
