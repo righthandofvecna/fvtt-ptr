@@ -593,6 +593,10 @@ class PTUPokemonActor extends PTUActor {
   _calcCapabilities() {
     const speciesCapabilities = foundry.utils.duplicate(this.species?.system?.capabilities ?? {});
     if (!speciesCapabilities) return {};
+    const baseWeightClass = this.species?.system?.size?.weightClass;
+    if (Number.isFinite(baseWeightClass)) {
+      speciesCapabilities.weightClass ??= baseWeightClass;
+    }
 
     const finalCapabilities = {}
     // Anything that is not a part of CONFIG.PTU.Capabilities.numericNonMovement or CONFIG.PTU.Capabilities.stringArray is considered movement, without explicitly listing them hardcoded.

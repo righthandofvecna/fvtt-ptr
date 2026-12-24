@@ -606,6 +606,14 @@ class PTUActor extends Actor {
       this.flags.ptu.rollOptions.all[`self:${statName}:stage:${this.system.stats[statName]?.stage?.total ?? 0}`] = true;
     }
 
+    for (const key of Object.keys(this.flags.ptu.rollOptions.all)) {
+      if (key.startsWith("self:weight-class:")) delete this.flags.ptu.rollOptions.all[key];
+    }
+    const weightClass = this.system.capabilities?.weightClass;
+    if (Number.isFinite(weightClass)) {
+      this.flags.ptu.rollOptions.all[`self:weight-class:${weightClass}`] = true;
+    }
+
     this.initiative = this.prepareInitiative();//new ActorInitiative(this);
 
     // Set origins
