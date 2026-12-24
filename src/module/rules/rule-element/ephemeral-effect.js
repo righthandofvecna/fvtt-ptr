@@ -6,7 +6,7 @@ class EphemeralEffectRuleElement extends RuleElementPTU {
   /** @override */
   static async description(source) {
     const name = (await resolveUuidName(source.uuid)) || (source?.label ?? "");
-    const affects = formatAffects(source.affects ?? "target");
+    const affects = formatAffects(source.affects ?? "target", source.selectors);
     const selector = formatSelectors(source.selectors);
     const base = [name, affects].filter(Boolean).join(" ");
     return selector ? `${base} (${selector})` : base;

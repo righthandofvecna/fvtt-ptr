@@ -90,6 +90,11 @@ const AFFECTS_LABELS = {
   all: "to everyone (weather)",
 };
 
+const RECEIVED_AFFECTS_LABELS = {
+  target: "to self",
+  origin: "to attacker",
+};
+
 const TRIGGER_LABELS = {
   onCreate: "on create",
   onDelete: "on remove",
@@ -234,7 +239,11 @@ export function formatModeValue(mode, value) {
   }
 }
 
-export function formatAffects(affects) {
+export function formatAffects(affects, selectors) {
+  const list = Array.isArray(selectors) ? selectors : (selectors ? [selectors] : []);
+  if (list.some((s) => typeof s === "string" && s.endsWith("-received")) && RECEIVED_AFFECTS_LABELS[affects]) {
+    return RECEIVED_AFFECTS_LABELS[affects];
+  }
   return AFFECTS_LABELS[affects] ?? "";
 }
 

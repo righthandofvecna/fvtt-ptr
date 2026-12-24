@@ -1,5 +1,5 @@
 import { getAvailableTypes, sluggify } from "../../../util/misc.js";
-import { parseTagList } from "../../../util/tags.js";
+import { normalizeEmptyTagify, parseTagList } from "../../../util/tags.js";
 import { prepareRulesListContext } from "../../apps/rule-element-dialog.js";
 import { PTUItemSheetBaseV2 } from "./base-v2.js";
 import { PTUActivitySheet } from "../../activity/sheet.js";
