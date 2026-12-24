@@ -1,0 +1,139 @@
+// main: ../main.less
+
+ptu-stat-chart {
+  --ptu-chart-grid: rgba(0, 0, 0, 0.2);
+  --ptu-chart-label: currentColor;
+  --ptu-chart-base: #7c8798;
+  --ptu-chart-allocated: #3b82f6;
+  --ptu-chart-total: var(--ptu-ball-accent, #c42835);
+  --ptu-chart-up: #15803d;
+  --ptu-chart-down: #b91c1c;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  .stat-chart-svg {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .grid-ring {
+    fill: none;
+    stroke: var(--ptu-chart-grid);
+    stroke-width: 1;
+  }
+
+  .grid-spoke {
+    stroke: var(--ptu-chart-grid);
+    stroke-width: 1;
+  }
+
+  .series-polygon {
+    stroke-linejoin: round;
+    transition: all 180ms ease;
+  }
+
+  .series-base {
+    fill: var(--ptu-chart-base);
+    fill-opacity: 0.22;
+    stroke: var(--ptu-chart-base);
+    stroke-width: 1.5;
+  }
+
+  .series-allocated {
+    fill: var(--ptu-chart-allocated);
+    fill-opacity: 0.14;
+    stroke: var(--ptu-chart-allocated);
+    stroke-width: 1.75;
+    stroke-dasharray: 4 3;
+  }
+
+  .series-total {
+    fill: var(--ptu-chart-total);
+    fill-opacity: 0.28;
+    stroke: var(--ptu-chart-total);
+    stroke-width: 2;
+  }
+
+  .series-total-dot {
+    fill: var(--ptu-chart-total);
+    stroke: var(--ptu-surface, #fff);
+    stroke-width: 1.25;
+  }
+
+  .axis-label {
+    cursor: default;
+  }
+
+  .axis-name {
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--ptu-chart-label);
+    letter-spacing: 0.03em;
+  }
+
+  .axis-value {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--ptu-chart-label);
+    opacity: 0.85;
+  }
+
+  .axis-label.nature-up .axis-name {
+    fill: var(--ptu-chart-up);
+  }
+
+  .axis-label.nature-down .axis-name {
+    fill: var(--ptu-chart-down);
+  }
+
+  .stat-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 0.2rem;
+    font-size: 0.72rem;
+    color: var(--ptu-chart-label);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .legend-swatch {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+  }
+
+  .legend-item.series-base .legend-swatch {
+    background: var(--ptu-chart-base);
+    opacity: 0.75;
+  }
+
+  .legend-item.series-allocated .legend-swatch {
+    border: 1.5px dashed var(--ptu-chart-allocated);
+    background: color-mix(in srgb, var(--ptu-chart-allocated) 22%, transparent);
+  }
+
+  .legend-item.series-total .legend-swatch {
+    background: var(--ptu-chart-total);
+    opacity: 0.8;
+  }
+}
+
+.theme-dark ptu-stat-chart {
+  --ptu-chart-grid: rgba(255, 255, 255, 0.22);
+  --ptu-chart-base: #94a3b8;
+  --ptu-chart-allocated: #60a5fa;
+  --ptu-chart-up: #4ade80;
+  --ptu-chart-down: #f87171;
+}
