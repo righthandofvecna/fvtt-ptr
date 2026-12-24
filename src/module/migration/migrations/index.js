@@ -22,3 +22,4 @@ export { Migration122APCostType } from './122-ap-cost-type.js';
 export { Migration123TypeSvgIcons } from './123-type-svg-icons.js';
 export { Migration124TokenAlteration } from './124-token-alteration.js';
 export { Migration125Activities } from './125-activities.js';
+export { Migration126DisambiguateGrants } from './126-disambiguate-grants.js';
