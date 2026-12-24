@@ -312,6 +312,7 @@ class PTUActor extends Actor {
 
       // apply stages
       for (const [key, stat] of Object.entries(stats)) {
+        stat.preStageTotal = stat.total;
         const stage = Math.clamp(Math.round(stat?.stage?.total), -6, 6);
         if (stage > 0) {
           stat.total = Math.floor(stat.total * (1 + Math.clamp(stage / 5)));
@@ -336,6 +337,7 @@ class PTUActor extends Actor {
 
       // apply stages
       for (const [key, stat] of Object.entries(stats)) {
+        stat.preStageTotal = stat.total;
         if (key === "hp") continue;
         stat.stage ??= {};
         stat.stage.total = Math.clamp(Math.round((stat.stage?.value ?? 0) + (stat.stage?.mod ?? 0)), -6, 6);
@@ -399,8 +401,12 @@ class PTUActor extends Actor {
 
       //apply mods and stages last
       for (const [key, value] of Object.entries(stats)) {
-        if (key == "hp") continue;
+        if (key == "hp") {
+          value.preStageTotal = value.total;
+          continue;
+        }
         const sub = value.total + (value?.mod?.value ?? 0) + (value?.mod?.mod ?? 0);
+        value.preStageTotal = sub;
         value.stage ??= {};
         value.stage.total = Math.clamp((value.stage?.value ?? 0) + (value.stage?.mod ?? 0), -6, 6);
         if (value.stage?.total > 0) {
