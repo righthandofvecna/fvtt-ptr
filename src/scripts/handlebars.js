@@ -1,5 +1,5 @@
 import { pokeballStyles, pokeballShapes } from "./config/data/pokeball-themes.js";
-import { capitalize, formatSlug } from "../util/misc.js";
+import { capitalize, formatSlug, sluggify } from "../util/misc.js";
 
 export function registerHandlebarsHelpers() {
   _registerBasicHelpers();
@@ -13,6 +13,7 @@ function _registerPTUHelpers() {
   Handlebars.registerHelper("getProperty", foundry.utils.getProperty); // native foundry function
 
   Handlebars.registerHelper("json", function (context) { return JSON.stringify(context); });
+  Handlebars.registerHelper("slugify", function (value) { return sluggify(String(value ?? "")); });
 
   Handlebars.registerHelper("combinedFrequency", function (item) {
     const frequency = item.system?.frequency ?? item?.frequency;
