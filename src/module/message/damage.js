@@ -1,5 +1,5 @@
-import { dispatchReminders, dispatchRuleHookAsync, extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
-import { applyPostAttackEffects, buildItemDomains } from "../rules/pipeline.js";
+import { dispatchReminders, dispatchRuleHookAsync, extractApplyEffects, extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
+import { applyPostAttackEffects, buildItemDomains, createEffectsAndNotify, stampLinkedGroup } from "../rules/pipeline.js";
 import { DamageRoll } from "../system/damage/roll.js";
 import {
   combineStrikeOutcomes,
@@ -372,6 +372,24 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
       rollOptions: fainted.rollOptions,
     };
     await dispatchRuleHookAsync(fainted.actor.rules, "onFaint", { ...context, role: "target" });
+    if (message.actor) {
+      const faintTargetEffects = await extractApplyEffects({
+        affects: "target",
+        origin: message.actor,
+        target: fainted.actor,
+        item: message.item,
+        activity,
+        domains: ["faint"],
+        options: fainted.rollOptions,
+      });
+      for (const e of faintTargetEffects) {
+        foundry.utils.setProperty(e, "flags.ptu.originActorUUID", message.actor.uuid);
+      }
+      stampLinkedGroup(faintTargetEffects, linkedGroupId);
+      if (faintTargetEffects.length > 0) {
+        await createEffectsAndNotify(fainted.actor, faintTargetEffects);
+      }
+    }
     await dispatchReminders({
       affects: "target",
       origin: message.actor,
@@ -383,6 +401,22 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
     });
     if (message.actor && message.actor.uuid !== fainted.actor.uuid) {
       await dispatchRuleHookAsync(message.actor.rules, "onFaint", { ...context, role: "origin" });
+      const faintOriginEffects = await extractApplyEffects({
+        affects: "origin",
+        origin: message.actor,
+        target: fainted.actor,
+        item: message.item,
+        activity,
+        domains: ["faint"],
+        options: fainted.rollOptions,
+      });
+      for (const e of faintOriginEffects) {
+        foundry.utils.setProperty(e, "flags.ptu.originActorUUID", fainted.actor.uuid);
+      }
+      stampLinkedGroup(faintOriginEffects, linkedGroupId);
+      if (faintOriginEffects.length > 0) {
+        await createEffectsAndNotify(message.actor, faintOriginEffects);
+      }
       await dispatchReminders({
         affects: "origin",
         origin: message.actor,
