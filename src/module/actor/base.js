@@ -909,10 +909,14 @@ class PTUActor extends Actor {
 
   getContextualClone(rollOptions, ephemeralEffects = []) {
     const rollOptionsAll = rollOptions.reduce((options, option) => ({ ...options, [option]: true }), {});
+    const sourceItems = foundry.utils.deepClone(this._source.items);
+    const items = rollOptionsAll["origin:ignores:defensive"]
+      ? sourceItems.filter((item) => !item.system?.keywords?.includes("Defensive"))
+      : sourceItems;
 
     return this.clone(
       {
-        items: [foundry.utils.deepClone(this._source.items), ephemeralEffects].flat(),
+        items: [items, ephemeralEffects].flat(),
         flags: { ptu: { rollOptions: { all: rollOptionsAll } } },
       },
       { keepId: true }
