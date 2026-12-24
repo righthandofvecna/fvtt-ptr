@@ -1,4 +1,4 @@
-import { dispatchRuleHookAsync, extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
+import { dispatchReminders, dispatchRuleHookAsync, extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
 import { applyPostAttackEffects, buildItemDomains } from "../rules/pipeline.js";
 import { DamageRoll } from "../system/damage/roll.js";
 import {
@@ -372,8 +372,26 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
       rollOptions: fainted.rollOptions,
     };
     await dispatchRuleHookAsync(fainted.actor.rules, "onFaint", { ...context, role: "target" });
+    await dispatchReminders({
+      affects: "target",
+      origin: message.actor,
+      target: fainted.actor,
+      item: message.item,
+      activity,
+      domains: ["faint"],
+      options: fainted.rollOptions,
+    });
     if (message.actor && message.actor.uuid !== fainted.actor.uuid) {
       await dispatchRuleHookAsync(message.actor.rules, "onFaint", { ...context, role: "origin" });
+      await dispatchReminders({
+        affects: "origin",
+        origin: message.actor,
+        target: fainted.actor,
+        item: message.item,
+        activity,
+        domains: ["faint"],
+        options: fainted.rollOptions,
+      });
     }
   }
 

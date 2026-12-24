@@ -79,6 +79,7 @@ const EXACT_SELECTORS = {
   "apply-effects": "use",
   "apply-effects-received": "effect received",
   "attack-roll-received": "attack received",
+  "faint": "faint",
 };
 
 const AFFECTS_LABELS = {
