@@ -1,4 +1,6 @@
 import { sluggify } from "../../util/misc.js";
+import { resolveInjectedProperties } from "../../util/value-resolver.js";
+import { PTUPredicate } from "../system/predication.js";
 import { PredicateField } from "../system/schema-data-fields.js";
 import { ActionCostField, ConsumptionTargetsField, FrequencyField } from "../data/fields.js";
 import { RuleElements } from "../rules/index.js";
@@ -115,11 +117,20 @@ export class BaseActivity extends foundry.abstract.DataModel {
   get isVisible() {
     if (!this.visibility?.length) return true;
     if (!this.actor) return true;
+    const target = game.user?.targets?.first()?.actor ?? null;
     const options = new Set([
       ...(this.actor.getRollOptions?.() ?? []),
       ...(this.item?.getRollOptions?.() ?? []),
+      ...(target?.getSelfRollOptions?.("target") ?? []),
     ]);
-    return this.visibility.test(options);
+    const predicate = new PTUPredicate(
+      resolveInjectedProperties(this.visibility.toObject(), {
+        actor: this.actor,
+        item: this.item,
+        target,
+      })
+    );
+    return predicate.test(options);
   }
 
   get onCooldown() {

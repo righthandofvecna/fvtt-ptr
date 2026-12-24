@@ -27,16 +27,17 @@ function resolveInjectedProperties(source, injectionData) {
   // If the source is an object, resolve each value
   if (typeof source === "object") {
     for (const [key, value] of Object.entries(source)) {
-      source[key] = resolveInjectedProperties(value);
+      source[key] = resolveInjectedProperties(value, injectionData);
     }
+    return source;
   }
 
   // If the source is a string, parse it for injected properties
   if (typeof source === "string") {
-    const regex = /{(actor|item|rule)\|(.*)}/g;
-    const {actor,item,rule} = injectionData;
+    const regex = /{(actor|item|rule|target)\|(.*)}/g;
+    const { actor, item, rule, target } = injectionData ?? {};
     function replaceFunc(_match, key, prop) {
-      const data = key === "rule" ? rule.data : key === "actor" ? actor : item;
+      const data = key === "rule" ? rule?.data : key === "actor" ? actor : key === "target" ? target : item;
 
       const property = prop.replace(regex, replaceFunc);
 
