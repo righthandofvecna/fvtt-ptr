@@ -53,7 +53,7 @@ class FlatModifierRuleElement extends RuleElementPTU {
           actor: this.actor,
         }
         const finalValue = (() => {
-          if (selector.includes("damage-dice")) {
+          if (selector.endsWith("-dice")) {
             options.evaluate = false;
             return this.resolveValue(this.value, "", options);
           }
