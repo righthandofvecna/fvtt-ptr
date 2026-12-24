@@ -14,10 +14,10 @@
         "predicate": {
           "and": [
             {
-              "not": "self:type:poison"
+              "not": "self:types:poison"
             },
             {
-              "not": "self:type:steel"
+              "not": "self:types:steel"
             }
           ]
         },

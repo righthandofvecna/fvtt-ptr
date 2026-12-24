@@ -14,14 +14,14 @@
         "predicate": {
           "and": [
             {
-              "not": "self:type:ice"
+              "not": "self:types:ice"
             }
           ]
         },
         "trigger": "onTurnStart",
         "mode": "subtract",
         "path": "system.health.value",
-        "value": "",
+        "value": "{actor|system.health.tick}",
         "priority": null
       }
     ],
