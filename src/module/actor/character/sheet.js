@@ -456,30 +456,31 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
     const dropTarget = event.target?.closest("[data-item-id]");
     if (item.category === "feat" && dropTarget) {
-      const target = this.actor.items.get(dropTarget.dataset.itemId);
+      const rawTarget = this.actor.items.get(dropTarget.dataset.itemId);
+      const targetClass = rawTarget?.isClass ? rawTarget : rawTarget?.classItem;
       const source = this.actor.items.get(itemData._id);
-      if (!source?.isGranted && target?.isClass && itemData.system.class != target.name) {
-        await source?.update({ "system.class": target.name })
+      if (source && !source.isClass && targetClass && source.system.class !== targetClass.name) {
+        await source.update({ "system.class": targetClass.name });
       }
-      else if (!source?.isGranted && !target?.isClass && itemData.system.class) {
-        await source?.update({ "system.class": null })
+      else if (source && !source.isClass && !targetClass && source.system.class) {
+        await source.update({ "system.class": null });
       }
     }
-    if (item.type === "item" && dropTarget) {
+    if ((item.type === "item" || item.type === "pokeball") && dropTarget) {
       let target = this.actor.items.get(dropTarget.dataset.itemId);
-      if (target?.isContainer === false && target.grantedBy?.id) {
-        const parent = this.actor.items.get(target.grantedBy.id);
+      if (target?.isContainer === false && target.container?.id) {
+        const parent = this.actor.items.get(target.container.id);
         if (parent?.isContainer) {
           target = parent;
         }
       }
 
       const source = this.actor.items.get(itemData._id);
-      if (!source?.isGranted && target?.isContainer && source?.flags?.ptu?.grantedBy?.id != target.id) {
-        await source?.update({ "flags.ptu.grantedBy": { id: target.id, onDelete: "detach" } })
+      if (source && target?.isContainer && target.id !== source.id && source.flags?.ptu?.containerId !== target.id) {
+        await source.update({ "flags.ptu.containerId": target.id });
       }
-      else if (source?.flags?.ptu?.grantedBy?.id && !target?.isContainer) {
-        await source?.update({ "flags.ptu.-=grantedBy": null })
+      else if (source?.flags?.ptu?.containerId && !target?.isContainer) {
+        await source.update({ "flags.ptu.-=containerId": null });
       }
     }
 

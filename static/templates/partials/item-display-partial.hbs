@@ -169,7 +169,7 @@
 {{else}}
     <ol class="item-list pl-1" {{#if category}}data-category="{{category}}"{{/if}}>
         {{#each items as | item |}}
-        {{#unless (and item.grantedBySameType (notEqual type "condition"))}}
+        {{#unless item.isNestedInParent}}
         <li class="item {{item.type}}-item {{#if (is item.active false)}}disabled{{/if}} {{#if item.onCooldown}}on-cooldown{{/if}} {{#if item.flags.ptu.phantom}}phantom-item{{/if}}" data-item-id="{{item._id}}">
             <div class="item-icon rollable">
                 <img class="icon" src="{{item.img}}" title="{{item.name}} ({{item.type}})"/>
@@ -230,7 +230,7 @@
                     </div>
                 {{/if}}
                 <div class="item-controls">
-                    {{#if item.grants}}
+                    {{#if item.nestedItems.length}}
                         <a class="item-control collapse-sub-items" title="Collapse sub-items"><i class="fas fa-minus-square"></i></a>
                     {{/if}}
                     {{#unless item.flags.ptu.phantom}}
@@ -274,9 +274,9 @@
 {{/if}}
 
 {{#*inline "grantedFeats"}}
-    {{#if parent.grants}}
+    {{#if parent.nestedItems.length}}
     <ol class="nested-items show">
-        {{#each parent.grants as |item|}}
+        {{#each parent.nestedItems as |item|}}
             <li class="item {{item.type}}-item {{#if item.onCooldown}}on-cooldown{{/if}}" data-item-id="{{item._id}}">
                 {{#if (and system.frequency (notEqual system.frequency "Static"))}}
                     <div class="item-icon rollable">
