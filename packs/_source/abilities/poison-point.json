@@ -4,9 +4,27 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger - The user is hit by a Melee Move\nThe attacking foe is Poisoned.",
+    "effect": "<p><strong>Trigger:</strong> The user is hit by a Melee Move</p><p><strong>Effect:</strong> The attacking foe is Poisoned.</p>",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.299X6pActAV8ITz7",
+        "predicate": [
+          "move:range:melee",
+          {
+            "nor": [
+              "origin:types:poison",
+              "origin:types:steel"
+            ]
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "poison-point",
     "contentSet": "",
@@ -115,14 +133,21 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017211571,
-    "modifiedTime": 1798017211571,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "folder": null,
-  "flags": {}
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  }
 }

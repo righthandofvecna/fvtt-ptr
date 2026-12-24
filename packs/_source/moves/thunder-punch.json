@@ -6,7 +6,23 @@
     "origin": "",
     "effect": "Thunder Punch Paralyzes the target on 19+.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [
+          {
+            "not": "target:types:electric"
+          }
+        ],
+        "selectors": [
+          "{item|id}-damage-received"
+        ],
+        "uuid": "Compendium.ptu.effects.Item.bzZaLfYxVyKbJOCo",
+        "range": "19",
+        "value": "",
+        "affects": "target"
+      }
+    ],
     "enabled": true,
     "slug": "thunder-punch",
     "contentSet": "",
@@ -145,7 +161,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },
@@ -154,7 +170,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017208460,
-    "modifiedTime": 1798017208460,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

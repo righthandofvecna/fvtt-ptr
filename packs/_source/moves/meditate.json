@@ -6,7 +6,17 @@
     "origin": "",
     "effect": "Raise the user's Attack 1 Combat Stage.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.70qQ6LhZkhnZvIty",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "meditate",
     "contentSet": "",
@@ -132,7 +142,8 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "_stats": {
@@ -140,7 +151,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017214657,
-    "modifiedTime": 1798017214657,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

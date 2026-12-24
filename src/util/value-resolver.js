@@ -148,6 +148,7 @@ function resolveValue(valueData, injectionData, defaultValue = 0, { evaluate = t
  * @param {{ target?: object|null }} [options]
  * @returns {number|null} The evaluated number, or null if the formula cannot be evaluated.
  */
+// TODO: Remove resolveDbFormula and formula damage-base handling now that Low Kick uses rule elements (and nothing else uses this).
 function resolveDbFormula(formula, { target = null } = {}) {
   if (typeof formula !== "string") return null;
 

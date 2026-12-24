@@ -24,8 +24,10 @@
           "move:arcane"
         ],
         "hideIfDisabled": false,
-        "selectors": "damage-base",
-        "value": "floor(@actor.system.skills.occultEd.value.total / 2)"
+        "selectors": [
+          "damage-base"
+        ],
+        "value": "ceil(@actor.system.skills.occultEd.value.total / 2)"
       },
       {
         "key": "ActiveEffectLike",
@@ -35,13 +37,13 @@
         "mode": "add",
         "path": "system.modifiers.effectRange.mod",
         "phase": "afterDerived",
-        "value": "floor(@actor.system.skills.occultEd.value.total / 2)",
+        "value": "ceil(@actor.system.skills.occultEd.value.total / 2)",
         "priority": null
       }
     ],
     "enabled": true,
     "slug": "arcanist-cr",
-    "contentSet": "",
+    "contentSet": "class-rework",
     "replacesSlug": "",
     "schema": {
       "version": 0.125,
@@ -106,7 +108,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     },
     "LocknKey": {
@@ -122,9 +124,9 @@
   "_stats": {
     "coreVersion": "14.371",
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "createdTime": 1798017216655,
-    "modifiedTime": 1798017216655,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

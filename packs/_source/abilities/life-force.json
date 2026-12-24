@@ -6,7 +6,19 @@
     "origin": "",
     "effect": "The user gains a Tick of Hit Points.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "InstantChange",
+        "trigger": "onRoll",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "mode": "add",
+        "path": "system.health.value",
+        "value": "{actor|system.health.tick}",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "life-force",
     "contentSet": "",
@@ -116,17 +128,17 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "used": null
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017210783,
-    "modifiedTime": 1798017210783,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

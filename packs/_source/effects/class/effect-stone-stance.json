@@ -1,0 +1,184 @@
+{
+  "name": "Effect: Stone Stance",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "From @UUID[Compendium.ptu.feats.Item.J2h70bqRIHR8ZGdy]",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActionPoint",
+        "drainedValue": 0,
+        "boundValue": 2
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "stoneStance",
+        "rollOption": "stone-stance",
+        "adjustName": true,
+        "choices": [
+          {
+            "value": "falling-boulder",
+            "label": "Falling Boulder Stance"
+          },
+          {
+            "value": "moon-mountain",
+            "label": "Moon Mountain Stance"
+          },
+          {
+            "value": "roiling-earth",
+            "label": "Roiling Earth Stance"
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "rock-attack"
+        ],
+        "value": 1,
+        "predicate": [
+          "stone-stance:falling-boulder"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "damage-roll"
+        ],
+        "value": 5,
+        "predicate": [
+          "stone-stance:falling-boulder"
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "attack-roll"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Falling Boulder Stance): Lose 5 HP from Recoil whenever you hit with an attack.",
+        "predicate": [
+          "stone-stance:falling-boulder"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.initiative.mod",
+        "value": -5,
+        "priority": 20,
+        "phase": "applyAEs",
+        "predicate": [
+          "stone-stance:moon-mountain"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.damageReduction.physical.mod",
+        "value": 5,
+        "priority": 20,
+        "phase": "applyAEs",
+        "predicate": [
+          "stone-stance:moon-mountain"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.damageReduction.special.mod",
+        "value": 5,
+        "priority": 20,
+        "phase": "applyAEs",
+        "predicate": [
+          "stone-stance:moon-mountain"
+        ]
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:push-pull",
+        "value": true,
+        "predicate": [
+          "stone-stance:moon-mountain"
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "target",
+        "message": "{actor|name} (Roiling Earth Stance): After a successful Intercept, you may make a Struggle Attack against a foe within range.",
+        "predicate": [
+          "stone-stance:roiling-earth"
+        ]
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-stone-stance",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-23T09:13:33.770Z",
+        "version": {
+          "schema": 0.125,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "EocPVDSzmfxadVPq",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "requires-system-changes",
+      "devNote": "self:immune:push-pull is not checked by the system yet."
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1798017214023,
+    "modifiedTime": 1798095955878,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "IwOHt4kTWPND7iDk",
+  "sort": 0
+}

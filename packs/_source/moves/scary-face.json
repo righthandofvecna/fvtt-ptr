@@ -7,7 +7,19 @@
     "origin": "",
     "effect": "Lower the target's Speed by 2 Combat Stages.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.957u1b71wlKj4DGQ",
+        "predicate": [
+          "attack:outcome:hit"
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "scary-face",
     "contentSet": "",
@@ -141,7 +153,8 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "_stats": {
@@ -149,7 +162,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017212311,
-    "modifiedTime": 1798017212311,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

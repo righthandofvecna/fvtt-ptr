@@ -6,7 +6,19 @@
     "origin": "",
     "effect": "Trigger - The user is hit by a damaging Dark Type Move or an Attack of Opportunity\n\nThe user may raise its Attack by +1 Combat Stage. The user always gains a +4 bonus to Skill Checks made to Intercept.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.oWoo3iPRRLEUYkZU",
+        "predicate": [
+          "move:type:dark"
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "justified",
     "contentSet": "",
@@ -110,15 +122,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "requires-system-changes",
+      "devNote": "Opportunity Attack trigger and Intercept bonus are manual currently. -Dylan"
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017210584,
-    "modifiedTime": 1798017210584,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

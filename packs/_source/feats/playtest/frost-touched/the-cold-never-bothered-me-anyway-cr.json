@@ -33,6 +33,18 @@
         "predicate": [],
         "allowDuplicate": false,
         "uuid": "Compendium.ptu.capabilities.Item.JxfnaqlVTjGaXTmF"
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:effect:frozen",
+        "value": true
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:weather:hail",
+        "value": true
       }
     ],
     "enabled": true,
@@ -108,16 +120,16 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017217601,
-    "modifiedTime": 1798017217601,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -6,7 +6,14 @@
     "origin": "",
     "effect": "Earthquake can hit targets that are underground, including those using the Move Dig. *Grants Groundshaper",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "move:target:underground",
+        "value": true
+      }
+    ],
     "enabled": true,
     "slug": "earthquake",
     "contentSet": "",
@@ -146,11 +153,15 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017218726,
-    "modifiedTime": 1798017218726,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed"
+    }
+  },
   "folder": null
 }

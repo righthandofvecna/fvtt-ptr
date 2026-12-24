@@ -22,7 +22,7 @@
         "trigger": "onTurnStart",
         "mode": "add",
         "path": "system.health.value",
-        "value": "ceil({{actor|system.health.maximum}}/10)",
+        "value": "ceil({actor|system.health.max}/10)",
         "priority": "",
         "predicate": {
           "not": "self:location:sky"
@@ -84,7 +84,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017212139,
-    "modifiedTime": 1798017212139,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

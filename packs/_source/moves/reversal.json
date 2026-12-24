@@ -7,7 +7,16 @@
     "origin": "",
     "effect": "For each Injury the user has, Reversal's Damage Base is increased by 1.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "{item|id}-damage-base"
+        ],
+        "value": "@actor.system.health.injuries",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "reversal",
     "contentSet": "",
@@ -142,13 +151,17 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed"
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017216687,
-    "modifiedTime": 1798017216687,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

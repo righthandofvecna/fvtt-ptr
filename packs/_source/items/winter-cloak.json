@@ -4,7 +4,14 @@
     "origin": "",
     "effect": "The user does not take damage from Hail. Accessory Item for Trainers.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:weather:hail",
+        "value": true
+      }
+    ],
     "enabled": true,
     "slug": "winter-cloak",
     "contentSet": "",
@@ -76,7 +83,7 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
@@ -86,7 +93,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017214690,
-    "modifiedTime": 1798017214690,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

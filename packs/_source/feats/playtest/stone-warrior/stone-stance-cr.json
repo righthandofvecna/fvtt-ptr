@@ -30,7 +30,7 @@
         }
       }
     },
-    "referenceEffect": "",
+    "referenceEffect": "Compendium.ptu.effects.Item.IwOHt4kTWPND7iDk",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -135,8 +135,8 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
-      "devNote": "",
+      "automationStatus": "completed",
+      "devNote": "Stances automated via Effect: Stone Stance (AP bind, ChoiceSet, modifiers, and reminders for flat recoil / Intercept).",
       "showInTokenPanel": true
     }
   },
@@ -145,7 +145,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017214023,
-    "modifiedTime": 1798017214023,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

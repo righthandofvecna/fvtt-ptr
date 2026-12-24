@@ -15,6 +15,9 @@
           "and": [
             {
               "not": "self:types:ice"
+            },
+            {
+              "not": "self:immune:weather:hail"
             }
           ]
         },
@@ -84,7 +87,7 @@
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "createdTime": 1798017212407,
-    "modifiedTime": 1798017212407,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

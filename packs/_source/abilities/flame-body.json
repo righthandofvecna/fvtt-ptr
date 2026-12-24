@@ -6,7 +6,22 @@
     "origin": "",
     "effect": "Trigger - The user is hit by a Melee Attack\nThe attacking foe becomes Burned.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.NA1Vn8A2h6JIIUhj",
+        "predicate": [
+          "move:range:melee",
+          {
+            "not": "origin:types:fire"
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "flame-body",
     "contentSet": "",
@@ -115,7 +130,8 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "_stats": {
@@ -123,7 +139,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017211919,
-    "modifiedTime": 1798017211919,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

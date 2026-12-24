@@ -6,7 +6,20 @@
     "origin": "",
     "effect": "The user cannot be Suppressed (except by Choice Items) Flinched, and their initiative cannot be unwillingly lowered by any effects. Defensive.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:effect:suppressed",
+        "value": true
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:effect:flinch",
+        "value": true
+      }
+    ],
     "enabled": true,
     "slug": "inner-focus",
     "contentSet": "",
@@ -70,16 +83,16 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
-      "devNote": ""
+      "automationStatus": "requires-system-changes",
+      "devNote": "Allowing Choice Item suppression is not currently possible. Initiative being lowered can't be automated either. -Dylan"
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017211918,
-    "modifiedTime": 1798017211918,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

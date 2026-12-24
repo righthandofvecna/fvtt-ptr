@@ -6,7 +6,19 @@
     "origin": "",
     "effect": "All legal targets are Confused.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH",
+        "predicate": [
+          "attack:outcome:hit"
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "teeter-dance",
     "contentSet": "",
@@ -139,7 +151,8 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "_stats": {
@@ -147,7 +160,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017216261,
-    "modifiedTime": 1798017216261,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

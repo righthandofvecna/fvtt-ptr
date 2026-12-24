@@ -6,7 +6,22 @@
     "origin": "",
     "effect": "Trigger - The user is hit by a Melee Attack\nThe attacking foe becomes Paralyzed.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.bzZaLfYxVyKbJOCo",
+        "predicate": [
+          "move:range:melee",
+          {
+            "not": "origin:types:electric"
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "static",
     "contentSet": "",
@@ -115,14 +130,21 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017212214,
-    "modifiedTime": 1798017212214,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "folder": null,
-  "flags": {}
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  }
 }

@@ -6,7 +6,14 @@
     "origin": "",
     "effect": "The user is immune to the Sleep condition, and cannot use the move Rest. Defensive.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:effect:sleep",
+        "value": true
+      }
+    ],
     "enabled": true,
     "slug": "insomnia",
     "contentSet": "",
@@ -69,17 +76,17 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017209522,
-    "modifiedTime": 1798017209522,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
