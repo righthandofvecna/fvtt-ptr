@@ -48,7 +48,9 @@ class PTUPartySheet extends FormApplication {
     ).toFixed(1);
 
     data.trainer = this.trainer;
-    data.partyBreakdown = this.#computePartyBreakdown();
+    data.partyBreakdown = game.settings.get("ptu", "showPartyBreakdown")
+      ? this.#computePartyBreakdown()
+      : null;
     data.boxes = {
       party: {
         contents: this.party,
