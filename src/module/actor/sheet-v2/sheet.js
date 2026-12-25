@@ -297,10 +297,29 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     const health = actor.system.health ?? {};
     const hpPercent = Math.clamp(Number(health.percent ?? 0), 0, 100);
+    const hpValue = Number(health.value ?? 0);
     const total = Number(health.total ?? 0);
     const max = Number(health.max ?? total);
+    const hpBarPercent = total > 0 ? Math.clamp(Math.round((hpValue / total) * 100), 0, 100) : 0;
     const injuryPercent = total > 0 ? Math.clamp(Math.round(((total - max) / total) * 100), 0, 100) : 0;
     const hpState = hpPercent <= 25 ? "hp-low" : hpPercent <= 50 ? "hp-mid" : "hp-high";
+
+    const ap = actor.system.ap ?? {};
+    const apValue = Number(ap.value ?? 0);
+    const apMax = Number(ap.max ?? 0);
+    const apBound = Number(ap.bound ?? 0);
+    const apDrained = Number(ap.drained ?? 0);
+    const apBaseMax = Number(actor.baseMaxAp ?? (apMax + apBound + apDrained));
+    const apPercent = apBaseMax > 0 ? Math.clamp(Math.round((apValue / apBaseMax) * 100), 0, 100) : 0;
+    const apDepletedPercent = apBaseMax > 0 ? Math.clamp(Math.round(((apBaseMax - apMax) / apBaseMax) * 100), 0, 100) : 0;
+    const apTooltipParts = [];
+    const apOriginTooltip = formatOriginTooltip(foundry.utils.getProperty(actor.origins, "system.maxAp"));
+    if (apOriginTooltip) apTooltipParts.push(apOriginTooltip);
+    if (apBound || apDrained) {
+      apTooltipParts.push(`Max: ${apMax} / ${apBaseMax}`);
+      if (apBound) apTooltipParts.push(`Bound: ${apBound}`);
+      if (apDrained) apTooltipParts.push(`Drained: ${apDrained}`);
+    }
 
     const hpTooltipParts = [
       `${game.i18n.localize("PTU.ActorSheetV2.HealthTick")}: ${health.tick ?? 0}`,
@@ -426,15 +445,17 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       hp: {
         ...health,
         percent: hpPercent,
+        barPercent: hpBarPercent,
         injuryPercent,
         state: hpState,
         tooltip: hpTooltipParts.join(" | "),
         injuryPenalty: Math.round((actor.system.modifiers?.hardened ? Math.min(health.injuries ?? 0, 5) : (health.injuries ?? 0)) * 10),
         hardened: Boolean(actor.system.modifiers?.hardened),
       },
-      apPercent: actor.system.ap?.max ? Math.clamp(Math.round((actor.system.ap.value / actor.system.ap.max) * 100), 0, 100) : 0,
+      apPercent,
+      apDepletedPercent,
       ppPercent: actor.system.pp?.max ? Math.clamp(Math.round((actor.system.pp.value / actor.system.pp.max) * 100), 0, 100) : 0,
-      apTooltip: formatOriginTooltip(foundry.utils.getProperty(actor.origins, "system.maxAp")),
+      apTooltip: apTooltipParts.join(" | "),
       xp: buildXpContext(actor),
       loafingWarning,
       natureTooltip,

@@ -321,7 +321,7 @@
         content: "";
         position: absolute;
         inset: 0 0 0 auto;
-        width: clamp(0%, var(--injury-percentage, 0%), 100%);
+        width: clamp(0%, var(--depleted-percentage, 0%), 100%);
         background: repeating-linear-gradient(
           -45deg,
           rgba(220, 38, 38, 0.25),
@@ -1025,6 +1025,7 @@
     height: 24px;
     flex: 0 0 24px;
     object-fit: contain;
+    border-radius: 4px;
     border: none;
   }
 

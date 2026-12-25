@@ -307,11 +307,13 @@ export class PTUSpeciesSheet extends PTUItemSheetBaseV2 {
     if (item.system.breeding?.eggGroups?.length) {
       summaryBadges.push({ label: "Egg Group", value: item.system.breeding.eggGroups.join(", ") });
     }
-    if (item.system.habitats?.length) {
-      summaryBadges.push({ label: "Habitat", value: item.system.habitats.join(", ") });
+    const habitatsValue = parseTagList(item.system.habitats).join(", ");
+    const dietValue = parseTagList(item.system.diet).join(", ");
+    if (habitatsValue) {
+      summaryBadges.push({ label: "Habitat", value: habitatsValue });
     }
-    if (item.system.diet?.length) {
-      summaryBadges.push({ label: "Diet", value: item.system.diet.join(", ") });
+    if (dietValue) {
+      summaryBadges.push({ label: "Diet", value: dietValue });
     }
 
     return {
@@ -333,10 +335,10 @@ export class PTUSpeciesSheet extends PTUItemSheetBaseV2 {
       baseStatTotal,
       skills,
       capabilityFields,
-      habitatsValue: item.system.habitats?.join(", ") ?? "",
-      dietValue: item.system.diet?.join(", ") ?? "",
-      eggGroupsValue: item.system.breeding?.eggGroups?.join(", ") ?? "",
-      naturewalkValue: item.system.capabilities?.naturewalk?.join(", ") ?? "",
+      habitatsValue,
+      dietValue,
+      eggGroupsValue: parseTagList(item.system.breeding?.eggGroups).join(", "),
+      naturewalkValue: parseTagList(item.system.capabilities?.naturewalk).join(", "),
       evolutions,
       moveSections,
       abilitySections,

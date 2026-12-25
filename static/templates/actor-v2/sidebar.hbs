@@ -63,7 +63,7 @@
   <div class="meter-group">
     <div class="meter sectioned hit-points {{hp.state}}" data-tooltip="{{hp.tooltip}}">
       <div class="progress hit-points" role="meter" aria-valuemin="0" aria-valuenow="{{hp.value}}" aria-valuemax="{{hp.max}}"
-           style="--bar-percentage: {{hp.percent}}%; --injury-percentage: {{hp.injuryPercent}}%;">
+           style="--bar-percentage: {{hp.barPercent}}%; --depleted-percentage: {{hp.injuryPercent}}%;">
         <div class="label">
           <span class="value">{{hp.value}}</span>
           <span class="separator">/</span>
@@ -93,7 +93,7 @@
     <div class="meter-group">
       <div class="meter action-points" data-tooltip="{{apTooltip}}">
         <div class="progress action-points" role="meter" aria-valuemin="0" aria-valuenow="{{actor.system.ap.value}}"
-             aria-valuemax="{{actor.system.ap.max}}" style="--bar-percentage: {{apPercent}}%;">
+             aria-valuemax="{{actor.system.ap.max}}" style="--bar-percentage: {{apPercent}}%; --depleted-percentage: {{apDepletedPercent}}%;">
           <div class="label">
             <span class="value">{{actor.system.ap.value}}</span>
             <span class="separator">/</span>
