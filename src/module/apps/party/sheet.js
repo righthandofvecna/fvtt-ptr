@@ -48,6 +48,14 @@ class PTUPartySheet extends FormApplication {
     ).toFixed(1);
 
     data.trainer = this.trainer;
+    const sharedTrainers = this.#getSharedFolderTrainers();
+    data.sharedFolderWarning = sharedTrainers.length > 0
+      ? {
+        folderName: this.trainer.folder.name,
+        otherTrainerNames: sharedTrainers.map(a => a.name).join(", "),
+        isGM: game.user.isGM
+      }
+      : null;
     data.partyBreakdown = game.settings.get("ptu", "showPartyBreakdown")
       ? this.#computePartyBreakdown()
       : null;
@@ -453,6 +461,50 @@ class PTUPartySheet extends FormApplication {
       const actor = await fromUuid(event.currentTarget.dataset.actorUuid);
       actor?.sheet?.render(true);
     })
+
+    html.find(".split-trainer-folder").on("click", async (event) => {
+      event.preventDefault();
+      event.currentTarget.disabled = true;
+      try {
+        await this.#moveTrainerToNewFolder();
+      } catch (err) {
+        event.currentTarget.disabled = false;
+        throw err;
+      }
+    });
+  }
+
+  #getSharedFolderTrainers() {
+    const trainerFolder = this.trainer?.folder;
+    if (!trainerFolder) return [];
+    return trainerFolder.contents.filter(
+      actor => actor.type === "character" && actor.id !== this.trainer.id
+    );
+  }
+
+  async #moveTrainerToNewFolder() {
+    if (!game.user.isGM || !this.trainer?.folder) return;
+
+    const trainerFolder = this.trainer.folder;
+    const partyFolder = this.folders.party
+      ?? trainerFolder.children.find(c => c.folder.name === "Party")?.folder;
+    const boxFolder = this.folders.box
+      ?? trainerFolder.children.find(c => c.folder.name === "Box")?.folder;
+
+    const newFolder = await Folder.create({
+      name: this.trainer.name,
+      type: "Actor",
+      folder: trainerFolder.folder?.id ?? null
+    });
+
+    await this.trainer.update({ folder: newFolder.id });
+    if (partyFolder) await partyFolder.update({ folder: newFolder.id });
+    if (boxFolder) await boxFolder.update({ folder: newFolder.id });
+
+    ui.notifications.info(`Moved ${this.trainer.name} to a new "${newFolder.name}" folder.`);
+
+    this._prepare(this.trainer, false);
+    this.render(true);
   }
 
   /** @override */

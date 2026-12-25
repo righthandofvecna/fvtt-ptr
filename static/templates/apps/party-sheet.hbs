@@ -1,5 +1,21 @@
 <form class="{{cssClass}} container-fluid" autocomplete="off">
     <div class="d-flex flex-column w-100 h-100">
+        {{#if sharedFolderWarning}}
+            <div class="shared-folder-warning mb-2">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span class="flex-grow-1">
+                    Folder <strong>{{sharedFolderWarning.folderName}}</strong> is shared with other trainer(s):
+                    <strong>{{sharedFolderWarning.otherTrainerNames}}</strong>.
+                    Each trainer needs their own folder so Pokémon are assigned to the right party.
+                </span>
+                {{#if sharedFolderWarning.isGM}}
+                    <button type="button" class="split-trainer-folder">
+                        <i class="fas fa-folder-plus"></i>
+                        Move to New Folder
+                    </button>
+                {{/if}}
+            </div>
+        {{/if}}
         {{#if trainer}}
             <div class="d-flex flex-column mb-2 trainer">
                 <h3>Trainer</h3>
