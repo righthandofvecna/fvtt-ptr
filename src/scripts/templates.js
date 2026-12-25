@@ -54,6 +54,21 @@ export function registerTemplates() {
     "systems/ptu/static/templates/species-v2/abilities.hbs",
     "systems/ptu/static/templates/species-v2/held-items.hbs",
 
+    // Actor Sheet V2 Templates
+    "systems/ptu/static/templates/actor-v2/sidebar.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs.hbs",
+    "systems/ptu/static/templates/actor-v2/partials/_activities.hbs",
+    "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs",
+    "systems/ptu/static/templates/actor-v2/partials/_type-pills.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/stats.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/moves.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/features.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/inventory.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/spirit.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/contests.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/effects.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/details.hbs",
+
     // Token Panel partials
     "systems/ptu/static/templates/partials/token-panel/tab-strip-tabs-partial.hbs",
     "systems/ptu/static/templates/partials/token-panel/items-body-partial.hbs",

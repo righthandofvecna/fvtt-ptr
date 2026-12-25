@@ -1,0 +1,145 @@
+<section class="tab ptu-tab {{tab.cssClass}}" data-group="primary" data-tab="stats">
+  <div class="stats-top-grid">
+    <section class="ptu-card stats-table-card">
+      <header class="card-header">
+        <h3>{{localize "PTU.StatsLabel"}}</h3>
+        {{#if actor.system.levelUpPoints}}
+          <span class="points-badge">{{localize "PTU.StatsRemainingLevelupPoints"}}: <strong>{{actor.system.levelUpPoints}}</strong></span>
+        {{/if}}
+      </header>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>{{localize "PTU.StatsLabel"}}</th>
+            <th>{{localize "PTU.StatsBase"}}</th>
+            <th>{{localize "PTU.StatsLevelup"}}</th>
+            <th>{{localize "PTU.StatsMod"}}</th>
+            <th>{{localize "PTU.StatsStage"}}</th>
+            <th>{{localize "PTU.StatsTotal"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each statsList as |stat|}}
+            <tr class="{{#if stat.nature}}nature-{{stat.nature}}{{/if}}">
+              <td class="stat-label">{{stat.label}}</td>
+              <td>{{stat.value}}</td>
+              <td>
+                <input type="number" name="system.stats.{{stat.key}}.levelUp" value="{{stat.levelUp}}"
+                       data-tooltip="{{stat.levelUpTooltip}}">
+              </td>
+              <td>
+                {{#if editing}}
+                  <input type="number" name="system.stats.{{stat.key}}.mod.value" value="{{stat.mod.value}}"
+                         data-tooltip="{{stat.modTooltip}}">
+                {{else}}
+                  <span data-tooltip="{{stat.modTooltip}}">{{stat.mod.value}}{{#if stat.mod.mod}} ({{stat.mod.mod}}){{/if}}</span>
+                {{/if}}
+              </td>
+              <td>
+                {{#if stat.isHp}}
+                  <span class="muted">—</span>
+                {{else}}
+                  <div class="mini-stepper always-interactive" data-tooltip="{{stat.stageTooltip}}">
+                    <button type="button" data-action="adjustStage" data-stat="{{stat.key}}" data-delta="-1">−</button>
+                    <span>{{stat.stage.total}}</span>
+                    <button type="button" data-action="adjustStage" data-stat="{{stat.key}}" data-delta="1">+</button>
+                  </div>
+                {{/if}}
+              </td>
+              <td class="stat-total">{{stat.total}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ptu-card stat-chart-card">
+      <header class="card-header">
+        <h3>{{localize "PTU.ActorSheetV2.StatSpread"}}</h3>
+      </header>
+      <ptu-stat-chart show-legend data-chart="{{statChartData}}"></ptu-stat-chart>
+    </section>
+  </div>
+
+  <div class="stats-mid-grid">
+    <section class="ptu-card effectiveness-card">
+      <header class="card-header">
+        <h3>{{localize "PTU.ActorSheetV2.TypeEffectiveness"}}</h3>
+      </header>
+      {{#if effectiveness.weaknesses.length}}
+        <div class="eff-group">
+          <span class="eff-label">{{localize "PTU.ActorSheetV2.Weaknesses"}}</span>
+          {{> "systems/ptu/static/templates/actor-v2/partials/_type-pills.hbs" types=effectiveness.weaknesses}}
+        </div>
+      {{/if}}
+      {{#if effectiveness.resistances.length}}
+        <div class="eff-group">
+          <span class="eff-label">{{localize "PTU.ActorSheetV2.Resistances"}}</span>
+          {{> "systems/ptu/static/templates/actor-v2/partials/_type-pills.hbs" types=effectiveness.resistances}}
+        </div>
+      {{/if}}
+      {{#if effectiveness.immunities.length}}
+        <div class="eff-group">
+          <span class="eff-label">{{localize "PTU.ActorSheetV2.Immunities"}}</span>
+          {{> "systems/ptu/static/templates/actor-v2/partials/_type-pills.hbs" types=effectiveness.immunities}}
+        </div>
+      {{/if}}
+    </section>
+
+    <section class="ptu-card capabilities-card">
+      <header class="card-header">
+        <h3>{{localize "ITEM.TypeCapabilityPlural"}}</h3>
+        {{#if editing}}
+          <button type="button" class="mini-btn" data-action="itemCreate" data-type="capability">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        {{/if}}
+      </header>
+      <div class="cap-grid">
+        {{#each coreCapabilities as |cap|}}
+          <div class="cap-chip"><span>{{cap.label}}</span><strong>{{cap.value}}</strong></div>
+        {{/each}}
+        {{#if weightClass}}
+          <div class="cap-chip"><span>{{localize "weightClass"}}</span><strong>{{weightClass}}</strong></div>
+        {{/if}}
+      </div>
+      {{#if naturewalk}}
+        <div class="naturewalk-line"><span class="muted">{{localize "naturewalk"}}:</span> {{naturewalk}}</div>
+      {{/if}}
+      {{#if capabilities.length}}
+        <ul class="item-rows compact-rows">
+          {{#each capabilities as |item|}}
+            {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
+          {{/each}}
+        </ul>
+      {{/if}}
+    </section>
+  </div>
+
+  <section class="ptu-card skills-card">
+    <header class="card-header">
+      <h3>{{localize "PTU.SkillLabel"}}</h3>
+    </header>
+    <div class="skills-grid">
+      {{#each skillsList as |skill|}}
+        <div class="skill-row">
+          <button type="button" class="skill-roll always-interactive" data-action="rollSkill" data-skill="{{skill.key}}">
+            <i class="fa-solid fa-dice-d20"></i>
+            <span class="skill-name">{{localize skill.labelKey}}</span>
+          </button>
+          <span class="skill-rank rank-{{skill.rank}}">{{localize skill.rankLabelKey}}</span>
+          <input class="skill-val" type="number" name="system.skills.{{skill.key}}.value.value" value="{{skill.value.value}}"
+                 data-tooltip="{{skill.valueTooltip}}">
+          <span class="skill-mod" data-tooltip="{{skill.modTooltip}}">
+            {{#if editing}}
+              <input type="number" name="system.skills.{{skill.key}}.modifier.value" value="{{skill.modifier.value}}">
+            {{else}}
+              {{#if skill.modifier.total}}{{skill.modifier.total}}{{else}}0{{/if}}
+            {{/if}}
+          </span>
+          <span class="skill-formula">{{skill.formula}}</span>
+        </div>
+      {{/each}}
+    </div>
+  </section>
+</section>

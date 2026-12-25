@@ -1,0 +1,35 @@
+<div class="item-activities">
+  {{#each activities as |activity|}}
+    <button
+      type="button"
+      class="item-activity-btn always-interactive{{#if activity.onCooldown}} on-cooldown{{/if}}"
+      data-action="useActivity"
+      data-activity-id="{{activity.id}}"
+      {{#if activity.onCooldown}}disabled{{/if}}
+    >
+      <img class="activity-img" src="{{activity.img}}" alt="{{activity.name}}" />
+      <span class="activity-label">
+        <strong>{{activity.name}}</strong>
+        {{#if activity.chatFlavor}}
+          <span class="activity-flavor muted">{{activity.chatFlavor}}</span>
+        {{/if}}
+      </span>
+      <span class="activity-meta">
+        {{#each activity.costIcons as |cost|}}
+          <ptu-icon class="action-svg" src="{{cost.src}}" data-tooltip="{{cost.label}}"></ptu-icon>
+        {{/each}}
+        {{#if activity.freqText}}
+          <span class="freq-pill">{{activity.freqText}}</span>
+        {{/if}}
+        {{#if activity.showEot}}
+          <span class="meta-tag tag-cooldown">EOT</span>
+        {{/if}}
+        {{#if activity.onCooldown}}
+          <span class="meta-tag tag-cooldown" data-tooltip="{{localize 'PTU.Activity.OnCooldown'}}">
+            <i class="fa-solid fa-clock"></i>
+          </span>
+        {{/if}}
+      </span>
+    </button>
+  {{/each}}
+</div>

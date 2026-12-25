@@ -1,0 +1,9 @@
+<div class="type-pills">
+  {{#each types as |type|}}
+    <span class="type-pill type-{{type.slug}}" style="--pill-color: var(--type-color-{{type.slug}}, #888);">
+      {{#if type.icon}}<img class="type-icon" src="{{type.icon}}" alt="{{type.name}}">{{/if}}
+      <span class="type-label">{{type.name}}</span>
+      {{#if type.multiplier}}<span class="type-mult">×{{type.multiplier}}</span>{{/if}}
+    </span>
+  {{/each}}
+</div>

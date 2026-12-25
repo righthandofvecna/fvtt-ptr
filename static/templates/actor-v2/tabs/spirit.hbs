@@ -1,0 +1,44 @@
+<section class="tab ptu-tab {{tab.cssClass}}" data-group="primary" data-tab="spirit">
+  <ptu-item-list-controls for="spirit" label="{{localize 'PTU.ActorSheetV2.SearchSpirit'}}">
+    <datalist data-list="filters">
+      <option value="timing:onturn" data-group="timing" data-group-label="Timing">On Turn</option>
+      <option value="timing:reaction" data-group="timing" data-group-label="Timing">Reaction</option>
+      <option value="timing:extended" data-group="timing" data-group-label="Timing">Extended</option>
+      <option value="own:owned" data-group="ownership" data-group-label="Ownership">Owned</option>
+      <option value="own:phantom" data-group="ownership" data-group-label="Ownership">Phantom</option>
+    </datalist>
+    <datalist data-list="sort">
+      <option value="m" data-icon="fa-solid fa-arrow-down-short-wide">Default</option>
+      <option value="a" data-icon="fa-solid fa-arrow-down-a-z">Alphabetical</option>
+    </datalist>
+  </ptu-item-list-controls>
+
+  <div data-item-list="spirit" class="item-list-container">
+    <section class="ptu-card item-section">
+      <header class="card-header"><h3>{{localize "PTU.ActorSheetV2.OnTurn"}}</h3></header>
+      <ul class="item-rows">
+        {{#each spiritActions.onTurn as |item|}}
+          {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
+        {{/each}}
+      </ul>
+    </section>
+
+    <section class="ptu-card item-section">
+      <header class="card-header"><h3>{{localize "PTU.ActorSheetV2.Reaction"}}</h3></header>
+      <ul class="item-rows">
+        {{#each spiritActions.reaction as |item|}}
+          {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
+        {{/each}}
+      </ul>
+    </section>
+
+    <section class="ptu-card item-section">
+      <header class="card-header"><h3>{{localize "PTU.ActorSheetV2.Extended"}}</h3></header>
+      <ul class="item-rows">
+        {{#each spiritActions.extended as |item|}}
+          {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
+        {{/each}}
+      </ul>
+    </section>
+  </div>
+</section>

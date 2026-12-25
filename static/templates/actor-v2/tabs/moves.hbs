@@ -1,0 +1,84 @@
+<section class="tab ptu-tab {{tab.cssClass}}" data-group="primary" data-tab="moves">
+  <ptu-item-list-controls for="moves" label="{{localize 'PTU.ActorSheetV2.SearchMoves'}}">
+    <datalist data-list="filters">
+      <option value="cat:physical" data-group="category" data-group-label="Category">Physical</option>
+      <option value="cat:special" data-group="category" data-group-label="Category">Special</option>
+      <option value="cat:status" data-group="category" data-group-label="Category">Status</option>
+      <option value="freq:at-will" data-group="frequency" data-group-label="Frequency">At-Will</option>
+      <option value="freq:eot" data-group="frequency" data-group-label="Frequency">EOT</option>
+      <option value="freq:scene" data-group="frequency" data-group-label="Frequency">Scene</option>
+      <option value="freq:daily" data-group="frequency" data-group-label="Frequency">Daily</option>
+      <option value="freq:static" data-group="frequency" data-group-label="Frequency">Static</option>
+      <option value="action:standard" data-group="action" data-group-label="Action Cost">Standard</option>
+      <option value="action:rapid" data-group="action" data-group-label="Action Cost">Rapid</option>
+      <option value="action:shift" data-group="action" data-group-label="Action Cost">Shift</option>
+      <option value="action:free" data-group="action" data-group-label="Action Cost">Free</option>
+      <option value="action:extended" data-group="action" data-group-label="Action Cost">Extended</option>
+      <option value="action:reaction" data-group="action" data-group-label="Action Cost">Reaction</option>
+      <option value="state:ready" data-group="state" data-group-label="Availability">Ready</option>
+      <option value="state:cooldown" data-group="state" data-group-label="Availability">On Cooldown</option>
+      <option value="type:stab" data-group="type" data-group-label="Type">STAB</option>
+      {{#each moveTypes as |t|}}
+        <option value="type:{{t.key}}" data-group="type" data-group-label="Type">{{t.label}}</option>
+      {{/each}}
+      {{#each moveKeywords as |kw|}}
+        <option value="kw:{{kw.key}}" data-group="keywords" data-group-label="Keywords">{{kw.label}}</option>
+      {{/each}}
+    </datalist>
+    <datalist data-list="sort">
+      <option value="m" data-icon="fa-solid fa-arrow-down-short-wide">Manual</option>
+      <option value="a" data-icon="fa-solid fa-arrow-down-a-z">Alphabetical</option>
+      <option value="type" data-icon="fa-solid fa-fire">Type</option>
+      <option value="category" data-icon="fa-solid fa-tags">Category</option>
+    </datalist>
+  </ptu-item-list-controls>
+
+  <div data-item-list="moves" class="item-list-container">
+    <section class="ptu-card item-section">
+      <header class="card-header">
+        <h3>
+          {{localize "ITEM.TypeMovePlural"}}
+          {{#if movePool}}
+            <span class="count-pill">{{movePool.total}} / {{movePool.max}}</span>
+          {{/if}}
+        </h3>
+        {{#if editing}}
+          <button type="button" class="mini-btn" data-action="itemCreate" data-type="move">
+            <i class="fa-solid fa-plus"></i> {{localize "PTU.ActorSheetV2.Add"}}
+          </button>
+        {{/if}}
+      </header>
+      <ul class="item-rows">
+        {{#each moves as |item|}}
+          {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
+        {{/each}}
+      </ul>
+    </section>
+
+    {{#if struggles.length}}
+      <section class="ptu-card item-section">
+        <header class="card-header">
+          <h3>{{localize "ITEM.TypeStrugglePlural"}}</h3>
+        </header>
+        <ul class="item-rows">
+          {{#each struggles as |item|}}
+            {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
+          {{/each}}
+        </ul>
+      </section>
+    {{/if}}
+
+    {{#if maneuvers.length}}
+      <section class="ptu-card item-section">
+        <header class="card-header">
+          <h3>{{localize "PTU.ActorSheetV2.Maneuvers"}}</h3>
+        </header>
+        <ul class="item-rows">
+          {{#each maneuvers as |item|}}
+            {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
+          {{/each}}
+        </ul>
+      </section>
+    {{/if}}
+  </div>
+</section>
