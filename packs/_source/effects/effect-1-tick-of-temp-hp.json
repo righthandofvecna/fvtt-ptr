@@ -55,7 +55,7 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "complete",
       "devNote": "",
       "showInTokenPanel": false
     }
