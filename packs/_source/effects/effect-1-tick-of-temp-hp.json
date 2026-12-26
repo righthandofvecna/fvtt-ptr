@@ -1,0 +1,63 @@
+{
+  "folder": null,
+  "name": "Effect: +1 Tick of Temp HP",
+  "type": "effect",
+  "_id": "0514HExXg3LsS5BK",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "InstantChange",
+        "trigger": "onCreate",
+        "mode": "add",
+        "path": "system.tempHp.value",
+        "value": "floor(@actor.system.health.total / 10)",
+        "priority": "",
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-1-tick-of-temp-hp",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 0,
+      "unit": "turns",
+      "expiry": "turn-start"
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  }
+}
