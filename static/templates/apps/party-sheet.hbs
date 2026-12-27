@@ -1,136 +1,152 @@
-<form class="{{cssClass}} container-fluid" autocomplete="off">
-    <div class="d-flex flex-column w-100 h-100">
-        {{#if sharedFolderWarning}}
-            <div class="shared-folder-warning mb-2">
-                <i class="fas fa-exclamation-triangle"></i>
-                <span class="flex-grow-1">
-                    Folder <strong>{{sharedFolderWarning.folderName}}</strong> is shared with other trainer(s):
-                    <strong>{{sharedFolderWarning.otherTrainerNames}}</strong>.
-                    Each trainer needs their own folder so Pokémon are assigned to the right party.
-                </span>
-                {{#if sharedFolderWarning.isGM}}
-                    <button type="button" class="split-trainer-folder">
-                        <i class="fas fa-folder-plus"></i>
-                        Move to New Folder
-                    </button>
-                {{/if}}
-            </div>
-        {{/if}}
-        {{#if trainer}}
-            <div class="d-flex flex-column mb-2 trainer">
-                <h3>Trainer</h3>
-                <div class="d-flex flex-row party-list">
-                    <div class="party-item" data-actor-uuid="{{trainer.uuid}}">
-                        <img src="{{trainer.img}}" alt="{{trainer.name}}" title="{{trainer.name}}" />
+<div class="party-sheet-body">
+    {{#if sharedFolderWarning}}
+        <div class="shared-folder-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="flex-grow-1">
+                Folder <strong>{{sharedFolderWarning.folderName}}</strong> is shared with other trainer(s):
+                <strong>{{sharedFolderWarning.otherTrainerNames}}</strong>.
+                Each trainer needs their own folder so Pokémon are assigned to the right party.
+            </span>
+            {{#if sharedFolderWarning.isGM}}
+                <button type="button" class="split-trainer-folder" data-action="splitTrainerFolder">
+                    <i class="fas fa-folder-plus"></i>
+                    Move to New Folder
+                </button>
+            {{/if}}
+        </div>
+    {{/if}}
+    {{#if trainer}}
+        <section class="ptu-card trainer">
+            <header class="ptu-card-header">
+                <h3><i class="fas fa-user"></i> Trainer</h3>
+            </header>
+            <div class="ptu-card-body">
+                <div class="party-list">
+                    <div class="party-item trainer-card" data-actor-uuid="{{trainer.uuid}}">
+                        <div class="avatar-frame">
+                            <img src="{{trainer.img}}" alt="{{trainer.name}}" title="{{trainer.name}}" />
+                        </div>
                         <div class="labels">
-                            <label>{{trainer.name}}</label>
-                            <small>Level: {{trainer.system.level.current}}</small>
+                            <span class="actor-name">{{trainer.name}}</span>
+                            <span class="meta-chip">Lv. {{trainer.system.level.current}}</span>
                         </div>
                     </div>
                 </div>
             </div>
-        {{/if}}
-        {{#each boxes as |box name|}}
-            <div class="d-flex flex-column mb-2">
-                <h3>{{formatSlug name}}<span style="float:right;">{{#if box.apl}}Average Level: {{box.apl}}{{/if}}</span></h3>
-                <div class="d-flex flex-row party-list droppable" data-party-status="{{name}}">
+        </section>
+    {{/if}}
+    {{#each boxes as |box name|}}
+        <section class="ptu-card">
+            <header class="ptu-card-header">
+                <h3>{{formatSlug name}}</h3>
+                {{#if box.apl}}
+                    <span class="meta-chip">Avg Lv. {{box.apl}}</span>
+                {{/if}}
+            </header>
+            <div class="ptu-card-body">
+                <div class="party-list droppable" data-party-status="{{name}}">
                     {{#each box.contents as |actor|}}
-                        <div class="party-item draggable" data-actor-uuid="{{actor.uuid}}" data-party-status="{{#if (is name "party")}}party{{else}}{{#if (is name "available")}}available{{else}}boxed{{/if}}{{/if}}" data-actor-index="{{@index}}">
-                            <img src="{{actor.img}}" alt="{{actor.name}}" title="{{actor.name}}" />
+                        <div class="party-item draggable" draggable="true" data-actor-uuid="{{actor.uuid}}" data-party-status="{{#if (is name "party")}}party{{else}}{{#if (is name "available")}}available{{else}}boxed{{/if}}{{/if}}" data-actor-index="{{@index}}">
+                            <div class="avatar-frame">
+                                <img src="{{actor.img}}" alt="{{actor.name}}" title="{{actor.name}}" />
+                            </div>
                             <div class="labels">
-                                <label>{{actor.name}}</label>
-                                <small>Level: {{actor.system.level.current}}</small>
+                                <span class="actor-name">{{actor.name}}</span>
+                                <span class="meta-chip">Lv. {{actor.system.level.current}}</span>
                             </div>
                         </div>
                     {{/each}}
                     {{#unless box.contents}}
                         <div class="party-item empty">
                             <div class="item-name">
-                                <small><i>Drop actors here</i></small>
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Drop actors here</span>
                             </div>
                         </div>
                     {{/unless}}
                 </div>
             </div>
-            {{#if (and (is name "party") @root.partyBreakdown)}}
-                <section class="party-breakdown mb-2">
-                    <h3>Party Breakdown</h3>
-                    {{#if @root.partyBreakdown.hasIssues}}
-                        <div class="breakdown-body">
-                            {{#if (or @root.partyBreakdown.attackSkew @root.partyBreakdown.defenseSkew)}}
-                                <div class="breakdown-row">
-                                    <span class="breakdown-label">Team Skew</span>
-                                    <div class="breakdown-chips">
-                                        {{#if @root.partyBreakdown.attackSkew}}
-                                            <span class="breakdown-pill skew {{@root.partyBreakdown.attackSkew.kind}}" title="{{@root.partyBreakdown.attackSkew.detail}}">
-                                                <img src="{{@root.partyBreakdown.attackSkew.icon}}" alt="" />
-                                                {{@root.partyBreakdown.attackSkew.label}}
-                                            </span>
-                                        {{/if}}
-                                        {{#if @root.partyBreakdown.defenseSkew}}
-                                            <span class="breakdown-pill skew {{@root.partyBreakdown.defenseSkew.kind}}" title="{{@root.partyBreakdown.defenseSkew.detail}}">
-                                                <img src="{{@root.partyBreakdown.defenseSkew.icon}}" alt="" />
-                                                {{@root.partyBreakdown.defenseSkew.label}}
-                                            </span>
-                                        {{/if}}
-                                    </div>
+        </section>
+        {{#if (and (is name "party") @root.partyBreakdown)}}
+            <section class="ptu-card party-breakdown">
+                <header class="ptu-card-header">
+                    <h3><i class="fas fa-chart-pie"></i> Party Breakdown</h3>
+                </header>
+                {{#if @root.partyBreakdown.hasIssues}}
+                    <div class="ptu-card-body breakdown-body">
+                        {{#if (or @root.partyBreakdown.attackSkew @root.partyBreakdown.defenseSkew)}}
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">Team Skew</span>
+                                <div class="breakdown-chips">
+                                    {{#if @root.partyBreakdown.attackSkew}}
+                                        <span class="breakdown-pill skew {{@root.partyBreakdown.attackSkew.kind}}" title="{{@root.partyBreakdown.attackSkew.detail}}">
+                                            <img src="{{@root.partyBreakdown.attackSkew.icon}}" alt="" />
+                                            {{@root.partyBreakdown.attackSkew.label}}
+                                        </span>
+                                    {{/if}}
+                                    {{#if @root.partyBreakdown.defenseSkew}}
+                                        <span class="breakdown-pill skew {{@root.partyBreakdown.defenseSkew.kind}}" title="{{@root.partyBreakdown.defenseSkew.detail}}">
+                                            <img src="{{@root.partyBreakdown.defenseSkew.icon}}" alt="" />
+                                            {{@root.partyBreakdown.defenseSkew.label}}
+                                        </span>
+                                    {{/if}}
                                 </div>
-                            {{/if}}
-                            {{#if @root.partyBreakdown.defensiveGaps.length}}
-                                <div class="breakdown-row">
-                                    <span class="breakdown-label">No Resistances</span>
-                                    <div class="breakdown-chips">
-                                        {{#each @root.partyBreakdown.defensiveGaps as |type|}}
-                                            <span class="type-pill type-{{type.slug}}{{#if type.allWeak}} all-weak{{/if}}" title="{{type.tooltip}}">
-                                                <img src="{{type.icon}}" alt="{{type.name}}" />
-                                                {{type.name}}
-                                                {{#if type.weakCount}}
-                                                    <span class="pill-count">{{type.weakCount}}w</span>
-                                                {{/if}}
+                            </div>
+                        {{/if}}
+                        {{#if @root.partyBreakdown.defensiveGaps.length}}
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">No Resistances</span>
+                                <div class="breakdown-chips">
+                                    {{#each @root.partyBreakdown.defensiveGaps as |type|}}
+                                        <span class="type-pill type-{{type.slug}}{{#if type.allWeak}} all-weak{{/if}}" title="{{type.tooltip}}">
+                                            <img src="{{type.icon}}" alt="{{type.name}}" />
+                                            {{type.name}}
+                                            {{#if type.weakCount}}
+                                                <span class="pill-count">{{type.weakCount}}w</span>
+                                            {{/if}}
+                                        </span>
+                                    {{/each}}
+                                </div>
+                            </div>
+                        {{/if}}
+                        {{#if @root.partyBreakdown.offensiveGaps.length}}
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">No SE Coverage</span>
+                                <div class="breakdown-chips">
+                                    {{#each @root.partyBreakdown.offensiveGaps as |type|}}
+                                        <span class="type-pill type-{{type.slug}}" title="{{type.tooltip}}">
+                                            <img src="{{type.icon}}" alt="{{type.name}}" />
+                                            {{type.name}}
+                                        </span>
+                                    {{/each}}
+                                </div>
+                            </div>
+                        {{/if}}
+                        {{#if @root.partyBreakdown.statMoveCallouts.length}}
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">Missing Primary Moves</span>
+                                <div class="breakdown-chips">
+                                    {{#each @root.partyBreakdown.statMoveCallouts as |callout|}}
+                                        <div class="breakdown-callout" data-actor-uuid="{{callout.uuid}}" title="{{callout.detail}}">
+                                            <img class="callout-mon" src="{{callout.img}}" alt="{{callout.name}}" />
+                                            <span class="callout-name">{{callout.name}}</span>
+                                            <span class="callout-missing">
+                                                <img src="{{callout.missingIcon}}" alt="" />
+                                                No {{callout.missingCategory}}
                                             </span>
-                                        {{/each}}
-                                    </div>
+                                        </div>
+                                    {{/each}}
                                 </div>
-                            {{/if}}
-                            {{#if @root.partyBreakdown.offensiveGaps.length}}
-                                <div class="breakdown-row">
-                                    <span class="breakdown-label">No SE Coverage</span>
-                                    <div class="breakdown-chips">
-                                        {{#each @root.partyBreakdown.offensiveGaps as |type|}}
-                                            <span class="type-pill type-{{type.slug}}" title="{{type.tooltip}}">
-                                                <img src="{{type.icon}}" alt="{{type.name}}" />
-                                                {{type.name}}
-                                            </span>
-                                        {{/each}}
-                                    </div>
-                                </div>
-                            {{/if}}
-                            {{#if @root.partyBreakdown.statMoveCallouts.length}}
-                                <div class="breakdown-row">
-                                    <span class="breakdown-label">Missing Primary Moves</span>
-                                    <div class="breakdown-chips">
-                                        {{#each @root.partyBreakdown.statMoveCallouts as |callout|}}
-                                            <div class="breakdown-callout" data-actor-uuid="{{callout.uuid}}" title="{{callout.detail}}">
-                                                <img class="callout-mon" src="{{callout.img}}" alt="{{callout.name}}" />
-                                                <span class="callout-name">{{callout.name}}</span>
-                                                <span class="callout-missing">
-                                                    <img src="{{callout.missingIcon}}" alt="" />
-                                                    No {{callout.missingCategory}}
-                                                </span>
-                                            </div>
-                                        {{/each}}
-                                    </div>
-                                </div>
-                            {{/if}}
-                        </div>
-                    {{else}}
-                        <div class="breakdown-body breakdown-clear">
-                            <i class="fas fa-check-circle"></i>
-                            No defensive, coverage, or role gaps detected.
-                        </div>
-                    {{/if}}
-                </section>
-            {{/if}}
-        {{/each}}
-    </div>
-</form>
+                            </div>
+                        {{/if}}
+                    </div>
+                {{else}}
+                    <div class="ptu-card-body breakdown-body breakdown-clear">
+                        <i class="fas fa-check-circle"></i>
+                        No defensive, coverage, or role gaps detected.
+                    </div>
+                {{/if}}
+            </section>
+        {{/if}}
+    {{/each}}
+</div>
