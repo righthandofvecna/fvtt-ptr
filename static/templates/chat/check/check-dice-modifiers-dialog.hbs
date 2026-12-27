@@ -41,7 +41,7 @@
         <div class="add-modifier-panel d-flex flex-row justify-content-between align-items-center">
             <input type="text" class="add-modifier-name fb-45" placeholder={{localize "PTU.ModifierTitle"}}>
             <input type="text" class="add-modifier-value fb-25" placeholder="1d6">
-            <button type="button" class="add-modifier fb-20">+{{localize "PTU.Roll.Add"}}</button>
+            <button type="button" class="add-modifier fb-20" data-action="addModifier">+{{localize "PTU.Roll.Add"}}</button>
         </div>
         <hr/>
 
@@ -70,5 +70,5 @@
         <hr/>
     </div>
 
-    <button type="button" class="roll mt-auto">{{localize "PTU.Roll.Roll"}} ({{numberFormat totalModifier decimals=0 sign=true}})</button>
+    <button type="button" class="roll mt-auto" data-action="roll">{{localize "PTU.Roll.Roll"}} ({{numberFormat totalModifier decimals=0 sign=true}})</button>
 </form>

@@ -616,23 +616,42 @@ img.icon-svg {
 	}
 }
 .dice-checks.dialog {
+	--ptu-accent: #5d8734;
+	--ptu-accent-soft: color-mix(in srgb, var(--ptu-accent) 12%, var(--ptu-surface));
+
+	.window-content,
 	section {
 		padding: 0;
-		background: linear-gradient(45deg, #ecdbeb, #dffffe);
-		.check-modifiers-content {
-			padding: 8px;
+		background: var(--ptu-sheet-bg);
+	}
+	.check-modifiers-content {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 0.65rem;
+		background: var(--ptu-sheet-bg);
+		border-top: 3px solid var(--ptu-accent);
+		&.check {
+			--ptu-accent: #c98a00;
 		}
-		.check-modifiers-content.check {
-			background: linear-gradient(45deg, #fcffd9, #f9ffa1);
+		&.attack {
+			--ptu-accent: #3b6fd8;
 		}
-		.check-modifiers-content.attack {
-			background: linear-gradient(45deg, #d8d8f1, #c2cdff);
+		&.damage {
+			--ptu-accent: #c42835;
 		}
-		.check-modifiers-content.damage {
-			background: linear-gradient(45deg, #ecdbdb, #ffdfdf);
+		&.skill {
+			--ptu-accent: #2a8f6f;
 		}
-		.check-modifiers-content.skill {
-			background: linear-gradient(45deg, #c3eaec, #b7ffdb);
+		.block {
+			display: flex;
+			flex-direction: column;
+			gap: 0.45rem;
+		}
+		hr {
+			margin: 0.1rem 0;
+			border: none;
+			border-top: 1px solid var(--ptu-surface-border);
 		}
 	}
 	.dialog-row {
@@ -640,26 +659,101 @@ img.icon-svg {
 		flex-direction: row;
 		justify-content: space-between;
 		align-items: center;
-		margin: 0.5rem 0;
+		gap: 0.5rem;
+		padding: 0.3rem 0.55rem;
+		margin: 0;
+		border-radius: 6px;
+		background: var(--ptu-surface);
+		border: 1px solid var(--ptu-surface-border);
+		font-size: 0.84rem;
 		.exclude {
 			text-align: center;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.value {
+			font-weight: 700;
 		}
 	}
 	.dialog-row.hidden {
 		display: none;
 	}
 	.dialog-row.header {
-		font-weight: bold;
-		margin-bottom: unset;
-		font-size: 16px;
+		font-weight: 700;
+		font-size: 0.78rem;
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+		padding: 0.32rem 0.55rem;
+		background: var(--ptu-accent-soft);
+		border-left: 4px solid var(--ptu-accent);
 	}
 	.dialog-row.disabled {
+		opacity: 0.6;
 		.modifier-checkbox {
 			pointer-events: auto !important;
 			opacity: 1 !important;
 			&:not(:disabled) {
 				cursor: pointer !important;
 			}
+		}
+	}
+	.add-modifier-panel,
+	.roll-mode-panel {
+		gap: 0.45rem;
+		padding: 0.4rem 0.55rem;
+		border-radius: 6px;
+		background: var(--ptu-surface);
+		border: 1px solid var(--ptu-surface-border);
+		.label {
+			font-size: 0.82rem;
+			font-weight: 600;
+		}
+	}
+	.add-modifier {
+		padding: 0.25rem 0.5rem;
+		border-radius: 5px;
+		font-size: 0.78rem;
+		font-weight: 600;
+		background: var(--ptu-accent-soft);
+		border: 1px solid color-mix(in srgb, var(--ptu-accent) 45%, var(--ptu-surface-border));
+		cursor: pointer;
+		&:hover {
+			background: var(--ptu-accent);
+			border-color: var(--ptu-accent);
+			color: #ffffff;
+		}
+	}
+	button.roll {
+		width: 100%;
+		padding: 0.45rem 1rem;
+		border-radius: 6px;
+		font-size: 0.9rem;
+		font-weight: 700;
+		background: var(--ptu-accent);
+		border: 1px solid color-mix(in srgb, var(--ptu-accent) 75%, black);
+		color: #ffffff;
+		cursor: pointer;
+		&:hover {
+			filter: brightness(1.08);
+		}
+	}
+}
+.theme-dark .dice-checks.dialog:not(.theme-light),
+.dice-checks.dialog.theme-dark {
+	--ptu-accent-soft: color-mix(in srgb, var(--ptu-accent) 22%, var(--ptu-surface));
+	.check-modifiers-content {
+		&.check {
+			--ptu-accent: #e5a935;
+		}
+		&.attack {
+			--ptu-accent: #5b8ff0;
+		}
+		&.damage {
+			--ptu-accent: #e04653;
+		}
+		&.skill {
+			--ptu-accent: #42b891;
 		}
 	}
 }
