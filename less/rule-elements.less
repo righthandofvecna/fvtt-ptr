@@ -194,6 +194,20 @@
         flex: 0 0 100%;
         padding-left: calc(var(--ptu-rule-label-w) + 0.5rem);
       }
+
+      > .rule-warnings {
+        flex: 0 0 100%;
+        padding-left: calc(var(--ptu-rule-label-w) + 0.5rem);
+
+        .rule-warning {
+          margin: 0.15rem 0 0;
+          color: #b45309;
+
+          code {
+            font-size: 0.85em;
+          }
+        }
+      }
     }
 
     > .d-flex.flex-row {
@@ -553,5 +567,9 @@
 
   .rule-body .choices-list > .flex-column {
     background: rgba(255, 255, 255, 0.03);
+  }
+
+  .rule-body .rule-warning {
+    color: #fbbf24;
   }
 }

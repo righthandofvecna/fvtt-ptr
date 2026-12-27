@@ -183,6 +183,7 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
       const form = this.ruleElementForms[idx];
       if(form) {
         form.activateListeners(ruleSection);
+        form.bindValidation(ruleSection);
       }
     }
 

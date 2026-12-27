@@ -9,6 +9,7 @@ export function registerTemplates() {
     // Item Sheet Partials
     "systems/ptu/static/templates/partials/rules/rule-partial.hbs",
     "systems/ptu/static/templates/partials/rules/rules-list.hbs",
+    "systems/ptu/static/templates/partials/rules/rule-warnings.hbs",
     "systems/ptu/static/templates/partials/species-item-partial.hbs",
     "systems/ptu/static/templates/partials/item-frequency-partial.hbs",
     "systems/ptu/static/templates/partials/dev-automation.hbs",
