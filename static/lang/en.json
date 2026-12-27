@@ -246,6 +246,7 @@
       "SkillBackground": "Skill Background",
       "Modifiers": "Modifiers",
       "BossSettings": "Boss Settings",
+      "Configuration": "Configuration",
       "CannotDelete": "Cannot Delete Item",
       "DeleteRestrictedByParent": "{item} cannot be deleted because it is required by {parent}.",
       "DeleteRestrictedByChild": "{item} cannot be deleted because {child} depends on it.",

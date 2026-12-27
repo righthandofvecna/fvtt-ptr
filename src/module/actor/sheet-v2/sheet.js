@@ -1,4 +1,3 @@
-import { ActorConfig } from "../sheet/actor-config.js";
 import { ItemSummaryRenderer } from "../sheet/item-summary.js";
 import { PTUPartySheet } from "../../apps/party/sheet.js";
 import { PTUDexSheet } from "../../apps/dex/sheet.js";
@@ -61,7 +60,6 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
         { icon: "fa-solid fa-users", label: "Party", action: "openParty" },
         { icon: "fa-solid fa-dumbbell", label: "Training", action: "openTraining" },
         { icon: "fa-solid fa-tablet-alt", label: "Dex", action: "openDex", visible: PTUActorSheetV2.#isCharacterControl },
-        { icon: "fa-solid fa-cog", label: "Configure", action: "configureActor" },
       ],
     },
     form: {
@@ -75,7 +73,6 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       openParty: PTUActorSheetV2.#onOpenParty,
       openTraining: PTUActorSheetV2.#onOpenTraining,
       openDex: PTUActorSheetV2.#onOpenDex,
-      configureActor: PTUActorSheetV2.#onConfigureActor,
       pickImage: PTUActorSheetV2.#onPickImage,
       toggleSidebar: PTUActorSheetV2.#onToggleSidebar,
       switchTab: PTUActorSheetV2.#onSwitchTab,
@@ -508,6 +505,15 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       recipes,
       bioFields,
       modifiersList: this.#prepareModifiersList(),
+      alliance: actor._source.system?.alliance === null ? "neutral" : actor._source.system?.alliance ?? "default",
+      allianceOptions: {
+        default: game.i18n.format("PTU.Alliance.Default", {
+          alliance: game.i18n.localize("PTU.Alliance." + (actor.hasPlayerOwner ? "Party" : "Opposition")),
+        }),
+        party: game.i18n.localize("PTU.Alliance.Party"),
+        opposition: game.i18n.localize("PTU.Alliance.Opposition"),
+        neutral: game.i18n.localize("PTU.Alliance.Neutral"),
+      },
       expandedItems: this._expandedItems,
       sidebarCollapsed: Boolean(foundry.utils.getProperty(game.user.flags?.ptu, `sheetV2Prefs.${actor.type}.sidebarCollapsed`)),
     };
@@ -1097,8 +1103,21 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     new PTUDexSheet(this.actor, this.ballStyle).render(true);
   }
 
-  static #onConfigureActor() {
-    new ActorConfig(this.actor).render(true);
+  _prepareSubmitData(event, form, formData, updateData) {
+    const submitData = super._prepareSubmitData(event, form, formData, updateData);
+    if (submitData.flags?.ptu?.theme) {
+      submitData.flags.ptu.theme = submitData.flags.ptu.theme.toLowerCase().replace("ball", "").trim();
+    }
+    const alliance = submitData.system?.alliance;
+    if (alliance === "default") {
+      delete submitData.system.alliance;
+      submitData.system["-=alliance"] = null;
+    } else if (alliance === "neutral") {
+      submitData.system.alliance = null;
+    } else if (alliance !== undefined && !["party", "opposition"].includes(alliance)) {
+      throw new Error("Invalid Alliance");
+    }
+    return submitData;
   }
 
   static #onPickImage() {
