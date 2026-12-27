@@ -36,7 +36,7 @@ class PTUItem extends Item {
   }
 
   get schemaVersion() {
-    return Number(this.system.schema?.version) || null;
+    return Number(this.system.schemaInfo?.version ?? this.system.schema?.version) || null;
   }
 
   get slug() {
@@ -244,6 +244,7 @@ class PTUItem extends Item {
       "_stats.",
       "ownership.",
       "system.schema.",
+      "system.schemaInfo.",
       "system.source."
     ]
     for (const copy of [thisCopy, otherCopy]) {

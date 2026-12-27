@@ -1,3 +1,4 @@
+import { normalizeSchemaInfo } from "../../../util/misc.js";
 import {
   APField,
   ActionCostField,
@@ -25,7 +26,8 @@ export class BaseItemData extends foundry.abstract.TypeDataModel {
       slug: new StringField({ initial: null, nullable: true, blank: true }),
       contentSet: new StringField({ initial: "homebrew", blank: true }),
       replacesSlug: new StringField({ initial: "", blank: true }),
-      schema: new SchemaField({
+      // Avoid colliding with DataModel.prototype.schema getter in Foundry v13.
+      schemaInfo: new SchemaField({
         version: new NumberField({ initial: null, nullable: true }),
         lastMigration: new ObjectField({ initial: null, nullable: true }),
       }),
@@ -43,6 +45,7 @@ export class BaseItemData extends foundry.abstract.TypeDataModel {
     if (source.rules === null) source.rules = [];
     if (source.keywords === null) source.keywords = [];
     if (typeof source.source === "string") source.source = { value: source.source };
+    normalizeSchemaInfo(source);
     return super.migrateData(source);
   }
 }

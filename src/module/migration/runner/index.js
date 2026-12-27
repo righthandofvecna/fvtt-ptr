@@ -43,11 +43,11 @@ class MigrationRunner extends MigrationRunnerBase {
       if (updated) document.updateSource(updated);
     }
 
-    document.updateSource({ "system.schema.version": currentVersion });
+    document.updateSource({ "system.schemaInfo.version": currentVersion });
     if ("items" in document && "prototypeToken" in document) {
       for (const item of document.items) {
         if (!item.schemaVersion) {
-          item.updateSource({ "system.schema.version": currentVersion });
+          item.updateSource({ "system.schemaInfo.version": currentVersion });
         }
       }
     }
@@ -292,7 +292,7 @@ class MigrationRunner extends MigrationRunnerBase {
     const documents = await compendium.getDocuments();
     const lowestSchemaVersion = Math.min(
       MigrationRunner.LATEST_SCHEMA_VERSION,
-      ...documents.map((d) => d.system.schema.version === null ? MigrationRunner.MINIMUM_SAFE_VERSION : d.system.schema.version ).filter((d) => !!d)
+      ...documents.map((d) => d.schemaVersion ?? MigrationRunner.MINIMUM_SAFE_VERSION).filter((d) => !!d)
     );
 
     const migrations = this.migrations.filter((migration) => migration.version > lowestSchemaVersion);

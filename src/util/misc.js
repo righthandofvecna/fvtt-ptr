@@ -250,3 +250,10 @@ export function getAvailableTypes() {
     return true;
   });
 }
+
+export function normalizeSchemaInfo(system) {
+  if (system.schema && typeof system.schema === "object") {
+    system.schemaInfo ??= system.schema;
+    delete system.schema;
+  }
+}

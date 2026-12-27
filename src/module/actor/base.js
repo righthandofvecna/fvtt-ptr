@@ -35,7 +35,7 @@ class PTUActor extends Actor {
   }
 
   get schemaVersion() {
-    return Number(this.system.schema?.version) || null;
+    return Number(this.system.schemaInfo?.version ?? this.system.schema?.version) || null;
   }
 
   get allowedItemTypes() {
