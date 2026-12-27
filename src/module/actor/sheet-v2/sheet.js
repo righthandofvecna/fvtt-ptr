@@ -782,7 +782,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
         condition: (el) => Boolean(this.actor.items.get(el.dataset.itemId)),
         callback: (el) => this.#deleteItemWithRestrictCheck(el.dataset.itemId, false),
       },
-    ], { jQuery: false });
+    ], { jQuery: false, fixed: true });
   }
 
   _filterListItems(listName, properties) {

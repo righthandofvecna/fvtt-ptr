@@ -184,7 +184,7 @@
     <div class="detail-body">
       <div class="modifiers-grid">
         {{#each modifiersList as |mod|}}
-          <div class="modifier-row" data-tooltip="{{mod.tooltip}}">
+          <div class="modifier-row" {{#if mod.tooltip}}data-tooltip="{{mod.tooltip}}"{{/if}}>
             <span class="modifier-label">{{localize mod.label}}</span>
             <input type="number" name="{{mod.path}}" value="{{mod.value}}">
             <span class="modifier-total" data-tooltip="{{localize 'PTU.StatsTotal'}}">{{mod.total}}</span>

@@ -24,7 +24,7 @@
             <span class="meta-chip">{{actor.system.gender}}</span>
           {{/if}}
           {{#if actor.system.nature.value}}
-            <span class="meta-chip nature-chip" data-tooltip="{{natureTooltip}}">{{actor.system.nature.value}}</span>
+            <span class="meta-chip nature-chip" {{#if natureTooltip}}data-tooltip="{{natureTooltip}}"{{/if}}>{{actor.system.nature.value}}</span>
           {{/if}}
         </div>
         {{#if actor.species}}
@@ -91,7 +91,7 @@
 
   {{#if isCharacter}}
     <div class="meter-group">
-      <div class="meter action-points" data-tooltip="{{apTooltip}}">
+      <div class="meter action-points" {{#if apTooltip}}data-tooltip="{{apTooltip}}"{{/if}}>
         <div class="progress action-points" role="meter" aria-valuemin="0" aria-valuenow="{{actor.system.ap.value}}"
              aria-valuemax="{{actor.system.ap.max}}" style="--bar-percentage: {{apPercent}}%; --depleted-percentage: {{apDepletedPercent}}%;">
           <div class="label">

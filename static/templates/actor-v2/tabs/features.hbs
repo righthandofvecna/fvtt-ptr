@@ -1,4 +1,17 @@
 <section class="tab ptu-tab {{tab.cssClass}}" data-group="primary" data-tab="features">
+  {{#if isCharacter}}
+    <div class="features-toolbar ptu-card">
+      <div class="slot-summary">
+        <span class="slot-label">{{localize "ITEM.TypeFeatPlural"}}</span>
+        <span class="count-pill">{{actor.system.feats.total}} / {{actor.system.feats.max}}</span>
+      </div>
+      <div class="slot-summary">
+        <span class="slot-label">{{localize "ITEM.TypeEdgePlural"}}</span>
+        <span class="count-pill">{{actor.system.edges.total}} / {{actor.system.edges.max}}</span>
+      </div>
+    </div>
+  {{/if}}
+
   <ptu-item-list-controls for="features" label="{{localize 'PTU.ActorSheetV2.SearchFeatures'}}">
     <datalist data-list="filters">
       <option value="action:standard" data-group="action" data-group-label="Action Cost">Standard</option>
@@ -65,7 +78,7 @@
         <header class="card-header">
           <h3>
             {{localize "ITEM.TypeEdgePlural"}}
-            <span class="count-pill">{{edges.length}}</span>
+            <span class="count-pill">{{actor.system.edges.total}} / {{actor.system.edges.max}}</span>
           </h3>
           {{#if editing}}
             <button type="button" class="mini-btn" data-action="itemCreate" data-type="edge">

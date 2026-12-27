@@ -1,3 +1,5 @@
+import { sluggify } from "../../util/misc.js";
+
 const ACTION_COST_ICONS = {
   standard: "systems/ptu/static/images/icons/StandardAction.svg",
   rapid:    "systems/ptu/static/images/icons/RapidAction.svg",
@@ -10,6 +12,39 @@ function buildActionCostIcons(actionCost) {
   return Object.entries(ACTION_COST_ICONS)
     .filter(([key]) => actionCost[key])
     .map(([key, src]) => ({ src, label: key.charAt(0).toUpperCase() + key.slice(1) + " Action" }));
+}
+
+async function enrichEffect(item, text) {
+  if (!text) return "";
+  return foundry.applications.ux.TextEditor.implementation.enrichHTML(
+    foundry.utils.duplicate(text),
+    { async: true, relativeTo: item }
+  );
+}
+
+function getBallStyle(actor) {
+  if (actor.flags?.ptu?.theme) return actor.flags.ptu.theme;
+  if (actor.type === "pokemon" && actor.system?.pokeball) {
+    const ball = actor.system.pokeball.toLowerCase().replace("ball", "").trim();
+    if (ball === "basic" || ball === "poke") return "default";
+    return ball;
+  }
+  return "default";
+}
+
+function getUsageDisplay(item) {
+  const freq = item.system.frequency?.type ? CONFIG.PTU.data.frequencies[item.system.frequency.type] : null;
+  if (!freq) return null;
+  const ud = {};
+  if (freq.limited) {
+    ud.limited = true;
+    ud.remaining = Math.max(0, (item.system.frequency?.max ?? 1) - (item.flags?.ptu?.used ?? 0));
+    ud.max = item.system.frequency?.max ?? 1;
+  }
+  if (freq.eot && item.flags?.ptu?.eot > 0) {
+    ud.eot = true;
+  }
+  return Object.keys(ud).length > 0 ? ud : null;
 }
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
@@ -49,35 +84,21 @@ export class TokenPanel extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   refresh = foundry.utils.debounce(this.render, 100);
 
-  async _getItemData(item) {
+  async _getItemData(item, { enrich = false } = {}) {
     const effectText = item.system.snippet || item.system.effect || "";
-    const freq = item.system.frequency?.type ? CONFIG.PTU.data.frequencies[item.system.frequency.type] : null;
-    const usageDisplay = (() => {
-      if (!freq) return null;
-      const ud = {};
-      if (freq.limited) {
-        ud.limited = true;
-        ud.remaining = Math.max(0, (item.system.frequency?.max ?? 1) - (item.flags?.ptu?.used ?? 0));
-        ud.max = item.system.frequency?.max ?? 1;
-      }
-      if (freq.eot && item.flags?.ptu?.eot > 0) {
-        ud.eot = true;
-      }
-      return Object.keys(ud).length > 0 ? ud : null;
-    })();
     return {
       name: item.name,
       img: item.img,
       id: item.id,
-      effect: effectText ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(foundry.utils.duplicate(effectText), {async: true, relativeTo: item}) : "",
+      effect: enrich ? await enrichEffect(item, effectText) : "",
       frequency: item.system.frequency ?? null,
       actionCost: item.system.actionCost ?? null,
       ap: item.system.ap ?? null,
       rollable: !!item.roll,
       onCooldown: item.onCooldown ?? false,
-      usageDisplay,
+      usageDisplay: getUsageDisplay(item),
       actionCostIcons: buildActionCostIcons(item.system.actionCost ?? null),
-    }
+    };
   }
 
   /** @override */
@@ -89,6 +110,12 @@ export class TokenPanel extends HandlebarsApplicationMixin(ApplicationV2) {
       user: { isGM: false },
       actor: null,
     };
+
+    const show = {
+      party: true, // Default to expanded
+      ...game.user.getFlag("ptu", "TokenPanel.show") ?? {}
+    };
+    const undocked = game.user.getFlag("ptu", "settings.tokenPanelUndocked") ?? false;
 
     const showEffectiveness = game.settings.get("ptu", "metagame.showTypeEffectiveness");
     const targetActors = showEffectiveness
@@ -112,8 +139,11 @@ export class TokenPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     const attacks = [];
     const struggles = [];
     const maneuvers = [];
+    const moveEnrichTasks = [];
     for (const [id, move] of actor.attacks.entries()) {
       if (!move.showInTokenPanel) continue;
+      const isStruggle = Boolean(move.system.isStruggle);
+      const isManeuver = !isStruggle && Boolean(move.system.keywords?.includes("Maneuver"));
       const data = {
         name: move.name,
         img: move.img,
@@ -131,33 +161,26 @@ export class TokenPanel extends HandlebarsApplicationMixin(ApplicationV2) {
         id,
         rollable: move.rollable,
         onCooldown: move.onCooldown ?? false,
-        effect: move.system.effect ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(foundry.utils.duplicate(move.system.effect), {async: true, relativeTo: move}) : "",
+        effect: "",
         range: move.system.range ?? "",
         keywords: move.system.keywords ?? [],
         hasAllyKeyword: (move.system.keywords ?? []).some(k => typeof k === "string" && k.toLowerCase() === "ally"),
         sort: move.sort ?? 0,
         effectiveness: getEffectivenessData(move.system.type),
-        usageDisplay: (() => {
-          const freq = move.system.frequency?.type ? CONFIG.PTU.data.frequencies[move.system.frequency.type] : null;
-          if (!freq) return null;
-          const ud = {};
-          if (freq.limited) {
-            ud.limited = true;
-            ud.remaining = Math.max(0, (move.system.frequency?.max ?? 1) - (move.flags?.ptu?.used ?? 0));
-            ud.max = move.system.frequency?.max ?? 1;
-          }
-          if (freq.eot && move.flags?.ptu?.eot > 0) {
-            ud.eot = true;
-          }
-          return Object.keys(ud).length > 0 ? ud : null;
-        })(),
+        usageDisplay: getUsageDisplay(move),
         typeClass: move.system.type ? `type-${move.system.type.toLowerCase()}` : "",
       };
       if (move.system.category) data.category = `/systems/ptu/static/images/svg/types/${move.system.category.toLowerCase()}_bkg.svg`;
       if (move.system.type) data.type = { icon: CONFIG.PTU.data.typeEffectiveness[move.system.type]?.images.icon ?? CONFIG.PTU.data.typeEffectiveness["Untyped"].images.icon, name: move.system.type };
       data.actionCostIcons = buildActionCostIcons(move.system.actionCost ?? null);
-      if (move.system.isStruggle) struggles.push(data);
-      else if (move.system.keywords?.includes("Maneuver")) maneuvers.push(data);
+
+      const shouldEnrichMove = !isStruggle && (isManeuver ? show.maneuvers : show.actions);
+      if (shouldEnrichMove && move.system.effect) {
+        moveEnrichTasks.push(enrichEffect(move, move.system.effect).then(html => { data.effect = html; }));
+      }
+
+      if (isStruggle) struggles.push(data);
+      else if (isManeuver) maneuvers.push(data);
       else attacks.push(data);
     }
 
@@ -168,45 +191,62 @@ export class TokenPanel extends HandlebarsApplicationMixin(ApplicationV2) {
       return acc;
     }, { balls: [], other: [] });
 
-    const feats = [];
-    for (const feat of actor.itemTypes.feat?.sort((a, b) => a.sort - b.sort) ?? []) {
-      if (!feat.showInTokenPanel) continue;
-      feats.push(await this._getItemData(feat));
-    }
+    const isCharacter = actor.type === "character";
+    const visibleItems = (type) => (actor.itemTypes[type] ?? []).filter(i => i.showInTokenPanel).sort((a, b) => a.sort - b.sort);
 
-    const abilities = [];
-    for (const ability of actor.itemTypes.ability?.sort((a, b) => a.sort - b.sort) ?? []) {
-      if (!ability.showInTokenPanel) continue;
-      abilities.push(await this._getItemData(ability));
-    }
-
-    const edges = [];
-    for (const edge of actor.itemTypes.edge?.sort((a, b) => a.sort - b.sort) ?? []) {
-      if (!edge.showInTokenPanel) continue;
-      edges.push(await this._getItemData(edge));
-    }
-        
-    for (const pokeedge of actor.itemTypes.pokeedge?.sort((a, b) => a.sort - b.sort) ?? []) {
-      if (!pokeedge.showInTokenPanel) continue;
-      const edgeData = await this._getItemData(pokeedge);
-      edgeData.pokeedge = true;
-      edges.push(edgeData);
-    }
-
-    const capabilities = [];
-    for (const capability of actor.itemTypes.capability?.sort((a, b) => a.sort - b.sort) ?? []) {
-      if (!capability.showInTokenPanel) continue;
-      capabilities.push(await this._getItemData(capability));
-    }
-
-    const effects = [];
-    for (const effect of actor.itemTypes.effect?.sort((a, b) => a.sort - b.sort) ?? []) {
-      if (!effect.showInTokenPanel) continue;
-      effects.push({
+    const featsPromise = Promise.all(
+      visibleItems("feat").map(feat => this._getItemData(feat, { enrich: isCharacter && show.feats }))
+    );
+    const abilitiesPromise = Promise.all(
+      visibleItems("ability").map(ability => this._getItemData(ability, { enrich: show.abilities }))
+    );
+    const edgesPromise = Promise.all([
+      ...visibleItems("edge").map(edge => this._getItemData(edge, { enrich: show.edges })),
+      ...visibleItems("pokeedge").map(async pokeedge => {
+        const edgeData = await this._getItemData(pokeedge, { enrich: show.edges });
+        edgeData.pokeedge = true;
+        return edgeData;
+      }),
+    ]);
+    const capabilitiesPromise = Promise.all(
+      visibleItems("capability").map(capability => this._getItemData(capability, { enrich: show.capabilities }))
+    );
+    const effectsPromise = Promise.all(
+      visibleItems("effect").map(async effect => ({
         parent: effect.parent.id,
-        ...await this._getItemData(effect),
-      });
-    }
+        ...await this._getItemData(effect, { enrich: show.party }),
+      }))
+    );
+
+    const heldItemPromise = (async () => {
+      if (!undocked || !actor.system.heldItem || actor.system.heldItem === "None") return null;
+      const heldName = actor.system.heldItem;
+      const pack = game.packs.get("ptu.items");
+      if (pack) {
+        const slug = sluggify(heldName);
+        const loaded = pack.contents.find(i => i.slug === slug || i.name === heldName);
+        if (loaded) return { name: loaded.name, img: loaded.img || "icons/svg/item-bag.svg" };
+        if (pack.indexed) {
+          const entry = pack.index.find(i => i.name === heldName || sluggify(i.name) === slug);
+          return { name: entry?.name || heldName, img: entry?.img || "icons/svg/item-bag.svg" };
+        }
+      }
+      const item = await game.ptu.item.get(heldName, "item");
+      return {
+        name: item?.name || heldName,
+        img: item?.img || "icons/svg/item-bag.svg",
+      };
+    })();
+
+    const [, feats, abilities, edges, capabilities, effects, heldItem] = await Promise.all([
+      Promise.all(moveEnrichTasks),
+      featsPromise,
+      abilitiesPromise,
+      edgesPromise,
+      capabilitiesPromise,
+      effectsPromise,
+      heldItemPromise,
+    ]);
 
     let movement = [];
     movement.push(
@@ -221,25 +261,11 @@ export class TokenPanel extends HandlebarsApplicationMixin(ApplicationV2) {
 
     movement = movement.filter(item => item.value !== 0);
 
-    let heldItem = null;
-    if(this.actor.system.heldItem && this.actor.system.heldItem != "None") {
-      const item = await game.ptu.item.get(this.actor.system.heldItem, "item");
-      heldItem = {
-        name: item?.name || this.actor.system.heldItem,
-        img: item?.img || "icons/svg/item-bag.svg",
-      }
-    }
-
-    const show = {
-      party: true, // Default to expanded
-      ...game.user.getFlag("ptu", "TokenPanel.show") ?? {}
-    };
-
     return {
       ...context,
       user: { isGM: game.user.isGM },
       actor,
-      ballStyle: actor.sheet?.ballStyle ?? "default",
+      ballStyle: getBallStyle(actor),
       attacks: attacks.sort((a, b) => a.sort - b.sort),
       struggles,
       maneuvers: maneuvers.sort((a, b) => a.sort - b.sort),
@@ -497,15 +523,15 @@ export class TokenPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     const undocked = game.user.getFlag("ptu", "settings.tokenPanelUndocked") ?? false;
     if (undocked && this.shouldShow) {
       // Remove the docked element from the DOM if it is currently rendered
-      if (this.rendered) await super.close({ force: true });
+      if (this.rendered) await super.close({ force: true, animate: false });
       document.querySelector("body").classList.remove("token-panel-open");
       document.querySelector("body").classList.remove("token-panel-minimized");
       // Create window lazily once; keep the instance alive so its position survives close/re-open cycles
       if (!this._window) this._window = new TokenPanelWindow();
-      return this._window.render(true, {focus: false});
+      return this._window.render({ force: true, focus: false });
     }
     // Docked mode: close floating window if rendered, but keep the instance for position memory
-    if (this._window?.rendered) this._window.close({ force: true });
+    if (this._window?.rendered) this._window.close({ force: true, animate: false });
     if (!this.shouldShow) {
       document.querySelector("body").classList.remove("token-panel-open");
       document.querySelector("body").classList.remove("token-panel-minimized");

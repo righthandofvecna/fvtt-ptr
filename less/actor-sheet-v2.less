@@ -1259,11 +1259,29 @@
     }
   }
 
-  .inventory-toolbar {
+  .inventory-toolbar,
+  .features-toolbar {
     display: flex;
     align-items: center;
     gap: 0.6rem;
     padding: 0.4rem 0.65rem;
+  }
+
+  .features-toolbar {
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    .slot-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .slot-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ptu-text-muted);
+    }
   }
 
   .money-field {

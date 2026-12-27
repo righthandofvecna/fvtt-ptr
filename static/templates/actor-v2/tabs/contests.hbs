@@ -20,7 +20,7 @@
           </strong>
         {{/if}}
       </div>
-      <div class="contest-summary-box" {{#if isPokemon}}data-tooltip="Inherited from Trainer"{{else}}data-tooltip="{{contestAppealTooltip}}"{{/if}}>
+      <div class="contest-summary-box" {{#if isPokemon}}data-tooltip="Inherited from Trainer"{{else if contestAppealTooltip}}data-tooltip="{{contestAppealTooltip}}"{{/if}}>
         <span class="contest-box-label">{{localize "PTU.Contests.Appeal"}}</span>
         {{#if isCharacter}}
           <div class="contest-mod-input">
@@ -58,12 +58,12 @@
         {{#each contestStats as |stat|}}
           <tr>
             <td class="stat-label">{{stat.label}}</td>
-            <td data-tooltip="{{stat.statsTooltip}}">
+            <td {{#if stat.statsTooltip}}data-tooltip="{{stat.statsTooltip}}"{{/if}}>
               {{stat.statsTotal}}{{#if stat.statsMod}} <span class="muted">({{stat.statsValue}}+{{stat.statsMod}})</span>{{/if}}
             </td>
             <td>
               {{#if ../isPokemon}}
-                <div class="contest-mod-input" data-tooltip="{{stat.poffinsTooltip}}">
+                <div class="contest-mod-input" {{#if stat.poffinsTooltip}}data-tooltip="{{stat.poffinsTooltip}}"{{/if}}>
                   <input type="number" class="always-interactive"
                          name="system.contests.stats.{{stat.key}}.poffins.value"
                          value="{{stat.poffinsValue}}">

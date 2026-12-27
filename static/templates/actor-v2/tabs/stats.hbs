@@ -25,21 +25,21 @@
               <td>{{stat.value}}</td>
               <td>
                 <input type="number" name="system.stats.{{stat.key}}.levelUp" value="{{stat.levelUp}}"
-                       data-tooltip="{{stat.levelUpTooltip}}">
+                       {{#if stat.levelUpTooltip}}data-tooltip="{{stat.levelUpTooltip}}"{{/if}}>
               </td>
               <td>
                 {{#if editing}}
                   <input type="number" name="system.stats.{{stat.key}}.mod.value" value="{{stat.mod.value}}"
-                         data-tooltip="{{stat.modTooltip}}">
+                         {{#if stat.modTooltip}}data-tooltip="{{stat.modTooltip}}"{{/if}}>
                 {{else}}
-                  <span data-tooltip="{{stat.modTooltip}}">{{stat.mod.value}}{{#if stat.mod.mod}} ({{stat.mod.mod}}){{/if}}</span>
+                  <span {{#if stat.modTooltip}}data-tooltip="{{stat.modTooltip}}"{{/if}}>{{stat.mod.value}}{{#if stat.mod.mod}} ({{stat.mod.mod}}){{/if}}</span>
                 {{/if}}
               </td>
               <td>
                 {{#if stat.isHp}}
                   <span class="muted">—</span>
                 {{else}}
-                  <div class="mini-stepper always-interactive" data-tooltip="{{stat.stageTooltip}}">
+                  <div class="mini-stepper always-interactive" {{#if stat.stageTooltip}}data-tooltip="{{stat.stageTooltip}}"{{/if}}>
                     <button type="button" data-action="adjustStage" data-stat="{{stat.key}}" data-delta="-1">−</button>
                     <span>{{stat.stage.total}}</span>
                     <button type="button" data-action="adjustStage" data-stat="{{stat.key}}" data-delta="1">+</button>
@@ -129,8 +129,8 @@
           </button>
           <span class="skill-rank rank-{{skill.rank}}">{{localize skill.rankLabelKey}}</span>
           <input class="skill-val" type="number" name="system.skills.{{skill.key}}.value.value" value="{{skill.value.value}}"
-                 data-tooltip="{{skill.valueTooltip}}">
-          <span class="skill-mod" data-tooltip="{{skill.modTooltip}}">
+                 {{#if skill.valueTooltip}}data-tooltip="{{skill.valueTooltip}}"{{/if}}>
+          <span class="skill-mod" {{#if skill.modTooltip}}data-tooltip="{{skill.modTooltip}}"{{/if}}>
             {{#if editing}}
               <input type="number" name="system.skills.{{skill.key}}.modifier.value" value="{{skill.modifier.value}}">
             {{else}}
