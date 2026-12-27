@@ -1,27 +1,41 @@
-class PTUSettingsMenu extends FormApplication {
-  constructor(object, options) {
-    super(object, options);
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+class PTUSettingsMenu extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["ptu-settings-menu"],
+    position: {
+      width: 550,
+      height: "auto",
+    },
+    window: {
+      resizable: false,
+    },
+    form: {
+      handler: PTUSettingsMenu.#onSubmitForm,
+      submitOnChange: true,
+      closeOnSubmit: false,
+    },
+    actions: {
+      reset: PTUSettingsMenu.#onResetAction,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/config/settings/menu.hbs",
+    },
+  };
+
+  constructor(options = {}) {
+    const id = `${new.target.namespace}-settings`;
+    const title = `PTU.Settings.${new.target.namespace.titleCase()}.Name`;
+    super({ ...options, id, window: { ...options.window, title } });
     this.cache = {};
   }
 
   static get namespace() {
     return "";
-  }
-
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    options.classes.push("ptu-settings-menu");
-
-    return foundry.utils.mergeObject(options, {
-      title: `PTU.Settings.${this.namespace.titleCase()}.Name`,
-      id: `${this.namespace}-settings`,
-      template: `systems/ptu/static/templates/config/settings/menu.hbs`,
-      width: 550,
-      height: "auto",
-      tabs: [{ navSelector: ".sheet-tabs", contentSelector: "form" }],
-      closeOnSubmit: false,
-      submitOnChange: true,
-    });
   }
 
   static get prefix() {
@@ -37,11 +51,11 @@ class PTUSettingsMenu extends FormApplication {
   }
 
   static get SETTINGS() {
-    return []
+    return [];
   }
 
   static get settings() {
-    return {}
+    return {};
   }
 
   static registerSettings() {
@@ -50,23 +64,30 @@ class PTUSettingsMenu extends FormApplication {
       game.settings.register("ptu", `${this.prefix}${setting}`, {
         ...settings[setting],
         scope: settings[setting].scope ?? "world",
-        config: false
-      })
+        config: false,
+      });
     }
   }
 
-  async getData() {
+  /** @override */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     const settings = this.constructor.settings;
-    const templateData = settingsToSheetData(settings, this.cache, this.prefix)
-    return foundry.utils.mergeObject(await super.getData(), {
-      settings: templateData,
-      instructions: `PTU.Settings.${this.namespace.titleCase()}.Hint`
-    })
+    return {
+      ...context,
+      settings: settingsToSheetData(settings, this.cache, this.prefix),
+      instructions: `PTU.Settings.${this.namespace.titleCase()}.Hint`,
+    };
   }
 
-  activateListeners($html) {
-    super.activateListeners($html);
-    $html.find("button[name='reset']").on("click", this._onReset.bind(this));
+  /** @override */
+  _onRender(context, options) {
+    super._onRender(context, options);
+    wireFilePickers(this.element);
+  }
+
+  static #onResetAction(event) {
+    return this._onReset(event);
   }
 
   async _onReset(event) {
@@ -76,6 +97,10 @@ class PTUSettingsMenu extends FormApplication {
       this.cache[key] = settings[key].default;
     }
     return this.render();
+  }
+
+  static async #onSubmitForm(event, form, formData) {
+    return this._updateObject(event, formData.object);
   }
 
   async _updateObject(event, data) {
@@ -89,14 +114,16 @@ class PTUSettingsMenu extends FormApplication {
       this.cache[key] = value;
       if (event.type === "submit") {
         const current = game.settings.get("ptu", settingKey);
-        if(current === value) continue;
+        if (current === value) continue;
 
-        requiresClientReload ||= settings[key].scope === "client" && !!settings[key].requiresReload;
-        requiresWorldReload ||= settings[key].scope !== "client" && !!settings[key].requiresReload;
+        requiresClientReload ||= settings[key].scope === "client" && Boolean(settings[key].requiresReload);
+        requiresWorldReload ||= settings[key].scope !== "client" && Boolean(settings[key].requiresReload);
         await game.settings.set("ptu", settingKey, value);
       }
     }
-    if(requiresClientReload || requiresWorldReload) SettingsConfig.reloadConfirm({world: requiresWorldReload});
+    if (requiresClientReload || requiresWorldReload) {
+      foundry.applications.settings.SettingsConfig.reloadConfirm({ world: requiresWorldReload });
+    }
 
     if (event.type === "submit") {
       this.close();
@@ -104,19 +131,10 @@ class PTUSettingsMenu extends FormApplication {
       this.render();
     }
   }
-
-  _injectHTML($html) {
-    super._injectHTML($html);
-
-    // Initialize cache
-    for (const key of this.constructor.SETTINGS) {
-      const settingKey = `${this.prefix}${key}`;
-      this.cache[key] = game.settings.get("ptu", settingKey);
-    }
-  }
 }
+
 function settingsToSheetData(settings, cache, prefix = "") {
-  return Object.entries(settings).filter(([key, setting]) => !setting.hidden).reduce((result, [key, setting]) => {
+  return Object.entries(settings).filter(([, setting]) => !setting.hidden).reduce((result, [key, setting]) => {
     const lookupKey = `${prefix}${key}`;
     const value = key in cache ? cache[key] : game.settings.get("ptu", lookupKey);
     cache[key] = value;
@@ -124,15 +142,33 @@ function settingsToSheetData(settings, cache, prefix = "") {
       ...setting,
       key,
       value,
-      isSelect: !!setting.choices,
+      isSelect: Boolean(setting.choices),
       isCheckbox: setting.type === Boolean,
       isText: setting.type === String,
       isNumber: setting.type === Number,
       filepicker: setting.type === String && setting.filePicker,
-    }
+    };
 
     return result;
   }, {});
 }
 
-export { PTUSettingsMenu, settingsToSheetData }
+function wireFilePickers(root) {
+  for (const button of root.querySelectorAll("button.file-picker")) {
+    const target = button.dataset.target;
+    const input = target ? root.querySelector(`input[name="${target}"]`) : null;
+    button.addEventListener("click", () => {
+      new foundry.applications.apps.FilePicker.implementation({
+        type: button.dataset.type ?? "image",
+        current: input?.value ?? "",
+        callback: (path) => {
+          if (!input) return;
+          input.value = path;
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        },
+      }).render({ force: true });
+    });
+  }
+}
+
+export { PTUSettingsMenu, settingsToSheetData, wireFilePickers };

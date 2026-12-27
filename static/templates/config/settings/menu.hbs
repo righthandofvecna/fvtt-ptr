@@ -1,4 +1,4 @@
-<form autocomplete="off" onsubmit="event.preventDefault();">
+<div>
     <p class="instructions">{{localize instructions}}</p>
     {{#each settings as |setting|}}
         {{#unless setting.hide}}
@@ -29,8 +29,8 @@
         <button type="submit">
             <i class="far fa-save"></i> {{localize "SETTINGS.Save"}}
         </button>
-        <button type="reset" name="reset">
+        <button type="reset" name="reset" data-action="reset">
             <i class="fas fa-undo"></i> {{localize "PTU.Settings.ResetChanges"}}
         </button>
     </div>
-</form>
+</div>
