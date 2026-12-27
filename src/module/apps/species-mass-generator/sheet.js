@@ -1,138 +1,139 @@
+import { bindDropZone, getDropData } from "../../../util/misc.js";
 import { PokemonGenerator } from "../../actor/pokemon/generator.js";
 import { SpeciesGeneratorData } from "./document.js";
 
-export class PTUSpeciesMassGenerator extends FormApplication {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["ptu", "pokemon", "generator"],
-      template: "systems/ptu/static/templates/apps/species-mass-generator-sheet.hbs",
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+export class PTUSpeciesMassGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["ptu", "pokemon", "generator"],
+    position: {
       width: 350,
       height: "auto",
+    },
+    window: {
       title: "Species Mass-Generator",
+    },
+    form: {
+      handler: PTUSpeciesMassGenerator.#onSubmitForm,
       submitOnChange: true,
-      submitOnClose: true,
       closeOnSubmit: false,
-      dragDrop: [{ dragSelector: undefined, dropSelector: undefined }]
-    });
-  }
+    },
+    actions: {
+      switchTab: PTUSpeciesMassGenerator.#onSwitchTab,
+      generate: PTUSpeciesMassGenerator.#onGenerate,
+    },
+  };
 
-  constructor(options) {
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/species-mass-generator-sheet.hbs",
+    },
+  };
+
+  constructor(options = {}) {
     super(options);
-
     this.data = new SpeciesGeneratorData();
   }
 
   /** @override */
-  getData() {
-    const data = super.getData();
-
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    await this.data.refresh();
     return {
-      ...data,
+      ...context,
       data: this.data,
-    }
+    };
   }
 
   /** @override */
-  activateListeners($html) {
-    super.activateListeners($html);
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    bindDropZone(this.element, (event) => this._onDrop(event));
+  }
 
-    $html.find('.tab-button').on('click', (event) => {
-      event.preventDefault();
+  /** @override */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    const html = this.element;
 
-      this.data.speciesTab = event.currentTarget.dataset.tab;
-      this.render(true);
-    });
+    await Promise.all(
+      Array.from(html.querySelectorAll(".linked-item"), (element) =>
+        CONFIG.PTU.util.Enricher.enrichContentLinks(element)
+      )
+    );
 
-    $html.find("#tableSelect").on("change", (event) => {
+    const tableSelect = html.querySelector("#tableSelect");
+    tableSelect?.addEventListener("change", (event) => {
       this.data.tableSelect.value = event.currentTarget.value;
       this.data.tableSelect.updated = true;
-
-      this.render(true);
-    });
-
-    $html.find("input[type='submit']").on("click", (event) => {
-      event.preventDefault();
-      this.close({ properClose: true });
+      this.render();
     });
   }
 
-  /** @override */
-  async _updateObject(event, formData) {
+  static #onSwitchTab(event, target) {
     event.preventDefault();
+    this.data.speciesTab = target.dataset.tab;
+    this.render();
+  }
 
-    if (formData["amount"]) {
-      this.data.amount = Number(formData["amount"]);
+  static async #onGenerate(event) {
+    event.preventDefault();
+    await this.close({ properClose: true });
+  }
+
+  static async #onSubmitForm(event, form, formData) {
+    const data = formData.object;
+
+    if (data.amount) {
+      this.data.amount = Number(data.amount);
     }
-
-    if (formData["species"] && formData["species"] != this.data.speciesField.value) {
-      this.data.speciesField.value = formData["species"];
+    if (data.species && data.species != this.data.speciesField.value) {
+      this.data.speciesField.value = data.species;
       this.data.speciesField.updated = true;
     }
-
-    if (formData["folder"] && formData["folder"] != this.data.folderField.value) {
-      this.data.folderField.value = formData["folder"];
+    if (data.folder && data.folder != this.data.folderField.value) {
+      this.data.folderField.value = data.folder;
       this.data.folderField.updated = true;
     }
 
-    this.data.level.min = formData["level.min"];
-    this.data.level.max = formData["level.max"];
-    this.data.preventEvolution = formData["preventEvolution"] || false;
-    this.data.shinyChance = Number(formData["shiny-chance"]) || 0;
-    this.data.alphaChance = Number(formData["alpha-chance"]) || 0;
-    this.data.generateHeldItem = formData["generateHeldItem"] || false;
+    this.data.level.min = data["level.min"];
+    this.data.level.max = data["level.max"];
+    this.data.preventEvolution = data.preventEvolution || false;
+    this.data.shinyChance = Number(data["shiny-chance"]) || 0;
+    this.data.alphaChance = Number(data["alpha-chance"]) || 0;
+    this.data.generateHeldItem = data.generateHeldItem || false;
 
-    return this.render(true);
+    this.render();
   }
 
   async _onDrop(event) {
-    const data = JSON.parse(event.dataTransfer.getData('text/plain'));
+    event.preventDefault();
+    const data = getDropData(event);
+    if (!data) return;
 
-    if (data.type == "Item") {
+    if (data.type === "Item") {
       const item = await fromUuid(data.uuid);
-      if (item.type != "species") return;
-
+      if (item?.type !== "species") return;
       this.data.speciesField.value = data.uuid;
       this.data.speciesField.updated = true;
-    }
-    else if (data.type == "RollTable") {
-      this.data.tableSelect.value = data.uuid
+    } else if (data.type === "RollTable") {
+      this.data.tableSelect.value = data.uuid;
       this.data.tableSelect.updated = true;
-    }
-    else if (data.type == "Folder") {
+    } else if (data.type === "Folder") {
       this.data.folderField.value = data.uuid;
       this.data.folderField.updated = true;
+    } else {
+      return;
     }
 
-    return this.render(true);
+    this.render();
   }
 
   /** @override */
-  render(force = false, options = {}) {
-    const localthis = this;
-    this.data.refresh().then(() => localthis._render(force, options)).catch(err => {
-      this._state = Application.RENDER_STATES.ERROR;
-      Hooks.onError("Application#render", err, {
-        msg: `An error occurred while rendering ${this.constructor.name} ${this.appId}`,
-        log: "error",
-        ...options
-      });
-    });
-    return this;
-  }
-
-  /** @override */
-  async _renderInner(data) {
-    const $html = await super._renderInner(data);
-    for (const element of $html.find('.linked-item')) {
-      await CONFIG.PTU.util.Enricher.enrichContentLinks(element);
-    }
-    return $html;
-  }
-
-  /** @override */
-  async close(options) {
-    if (options?.properClose) {
+  async close(options = {}) {
+    if (options.properClose) {
       await Promise.all([
         game.settings.set("ptu", "generation.defaultMassGeneratorLevelMin", this.data.level.min),
         game.settings.set("ptu", "generation.defaultMassGeneratorLevelMax", this.data.level.max),
@@ -149,91 +150,61 @@ export class PTUSpeciesMassGenerator extends FormApplication {
       await this.generate(await this.data.finalize());
     }
 
-    return super.close({ ...options, force: true });
+    return super.close(options);
   }
 
   async generate(data) {
     const { species, table, amount, level, shinyChance: rawShinyChance, alphaChance: rawAlphaChance } = data;
-    let folder = data.folder;
+    const folder = data.folder;
     const monsToGenerate = [];
 
     const preventEvolution = data.preventEvolution ?? false;
     const shinyChance = (rawShinyChance ?? 0) / 100;
     const alphaChance = (rawAlphaChance ?? 0) / 100;
+    const buildMon = (monSpecies) => ({
+      species: monSpecies,
+      level: level.min == level.max ? level.min : Math.floor(Math.random() * (level.max - level.min + 1)) + level.min,
+      shiny: Math.random() < shinyChance,
+      alpha: Math.random() < alphaChance,
+      folder,
+    });
 
     if (species) {
       for (let i = 0; i < amount; i++) {
-        const mon = {
-          species: species,
-          level: level.min == level.max ? level.min : Math.floor(Math.random() * (level.max - level.min + 1)) + level.min,
-          shiny: Math.random() < shinyChance,
-          alpha: Math.random() < alphaChance,
-          folder
-        }
-        monsToGenerate.push(mon);
+        monsToGenerate.push(buildMon(species));
       }
-    }
-    else if (table) {
+    } else if (table) {
       const { results } = await table.drawMany(amount, { displayChat: false });
       for (const result of results) {
-        let species = null;
-                
-        // Handle Foundry VTT v13 table result structure
-        if (result.type === "document" || result.type === "compendium") {
-          // Use documentUuid for both document and compendium types in v13
-          if (result.documentUuid) {
-            species = await fromUuid(result.documentUuid);
-          }
-        }
-                
-        // Fallback for older table result structures
-        if (!species) {
-          switch (result.type) {
-            case CONST.TABLE_RESULT_TYPES?.DOCUMENT: {
-              species = game.items.get(result.documentId);
-              break;
-            }
-            case CONST.TABLE_RESULT_TYPES?.COMPENDIUM: {
-              species = await game.packs.get(result.documentCollection).getDocument(result.documentId);
-              break;
-            }
-          }
-        }
-                
-        // Check if species was found
-        if (!species) {
+        const drawnSpecies = (result.type === "document" || result.type === "compendium") && result.documentUuid
+          ? await fromUuid(result.documentUuid)
+          : null;
+
+        if (!drawnSpecies) {
           console.error("Species not found for result:", result);
           continue;
         }
-                
-        const mon = {
-          species,
-          level: level.min == level.max ? level.min : Math.floor(Math.random() * (level.max - level.min + 1)) + level.min,
-          shiny: Math.random() < shinyChance,
-          alpha: Math.random() < alphaChance,
-          folder
-        }
-        monsToGenerate.push(mon);
+
+        monsToGenerate.push(buildMon(drawnSpecies));
       }
     }
 
     const actorsToGenerate = [];
-    for(const mon of monsToGenerate) {
+    for (const mon of monsToGenerate) {
       const generator = new PokemonGenerator(mon.species);
       generator.level = mon.level;
       generator.shiny = mon.shiny;
       generator.alpha = mon.alpha;
       await generator.prepare({
-        preventEvolution: preventEvolution,
+        preventEvolution,
         generateHeldItem: data.generateHeldItem ?? false,
       });
-      const generatorData = await generator.create({ folder: mon.folder , generate: false});
+      const generatorData = await generator.create({ folder: mon.folder, generate: false });
 
-      const actorData = {
+      actorsToGenerate.push({
         ...generatorData.actor,
-        items: generatorData.items
-      }
-      actorsToGenerate.push(actorData);
+        items: generatorData.items,
+      });
     }
 
     await CONFIG.PTU.Actor.documentClasses.pokemon.createDocuments(actorsToGenerate);
