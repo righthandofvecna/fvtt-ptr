@@ -1,4 +1,29 @@
-class PTUXpPoolSheet extends FormApplication {
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+class PTUXpPoolSheet extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["ptu", "sheet", "party", "xp-pool"],
+    position: {
+      width: 580,
+      height: 600,
+    },
+    window: {
+      title: "PTU.XPPoolSheet.Title",
+      resizable: true,
+    },
+    actions: {
+      levelUp: PTUXpPoolSheet.#onLevelUp,
+      openActor: PTUXpPoolSheet.#onOpenActor,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/xp-pool-sheet.hbs",
+      scrollable: [""],
+    },
+  };
+
   constructor({ actor, ...options } = {}) {
     if (!actor) throw new Error("PTUXpPoolSheet requires an actor");
     super(options);
@@ -6,27 +31,9 @@ class PTUXpPoolSheet extends FormApplication {
     if (!this.trainer) throw new Error("PTUXpPoolSheet: could not resolve trainer");
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      title: "PTU.XPPoolSheet.Title",
-      classes: ["ptu", "sheet", "party", "xp-pool"],
-      width: 580,
-      height: 600,
-      template: "systems/ptu/static/templates/apps/xp-pool-sheet.hbs",
-      resizable: true,
-      submitOnChange: false,
-      submitOnClose: false,
-      closeOnSubmit: false,
-    });
-  }
-
   /** @override */
-  get title() {
-    return game.i18n.format("PTU.XPPoolSheet.Title");
-  }
-
-  /** @override */
-  async getData() {
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     const trainer = this.trainer;
     const pool = trainer.system.level.xpPool ?? 0;
     const levelProgression = CONFIG.PTU.data.levelProgression;
@@ -65,21 +72,16 @@ class PTUXpPoolSheet extends FormApplication {
       };
     });
 
-    // Load party pokemon (active team, not boxed)
-    const party = game.actors.filter(a =>
-      a.type === "pokemon" &&
-            a.flags?.ptu?.party?.trainer === trainer.id &&
-            !a.flags?.ptu?.party?.boxed
-    );
-
-    // Load boxed pokemon
-    const boxed = game.actors.filter(a =>
-      a.type === "pokemon" &&
-            a.flags?.ptu?.party?.trainer === trainer.id &&
-            a.flags?.ptu?.party?.boxed
-    );
+    const party = [];
+    const boxed = [];
+    for (const actor of game.actors) {
+      if (actor.type !== "pokemon" || actor.flags?.ptu?.party?.trainer !== trainer.id) continue;
+      if (actor.flags?.ptu?.party?.boxed) boxed.push(actor);
+      else party.push(actor);
+    }
 
     return {
+      ...context,
       trainer,
       pool,
       party: buildRows(party),
@@ -87,43 +89,34 @@ class PTUXpPoolSheet extends FormApplication {
     };
   }
 
-  /** @override */
-  _updateObject() {
-    // All actions are handled via button clicks; nothing to submit.
+  static async #onLevelUp(event, target) {
+    event.preventDefault();
+    const actorId = target.dataset.actorId;
+    const cost = parseInt(target.dataset.cost);
+    if (!actorId || isNaN(cost) || cost <= 0) return;
+
+    const pokemon = game.actors.get(actorId);
+    if (!pokemon) return;
+
+    const currentPool = this.trainer.system.level.xpPool ?? 0;
+    if (currentPool < cost) {
+      ui.notifications.warn(game.i18n.localize("PTU.XPPoolSheet.InsufficientPool"));
+      return;
+    }
+
+    await Promise.all([
+      this.trainer.update({ "system.level.xpPool": currentPool - cost }),
+      pokemon.update({ "system.level.pendingExp": (pokemon.system.level.pendingExp ?? 0) + cost }),
+    ]);
+
+    this.render();
   }
 
-  /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    html.find(".xp-level-up").click(async (event) => {
-      event.preventDefault();
-      const actorId = event.currentTarget.dataset.actorId;
-      const cost = parseInt(event.currentTarget.dataset.cost);
-      if (!actorId || isNaN(cost) || cost <= 0) return;
-
-      const pokemon = game.actors.get(actorId);
-      if (!pokemon) return;
-
-      const currentPool = this.trainer.system.level.xpPool ?? 0;
-      if (currentPool < cost) {
-        return ui.notifications.warn(game.i18n.localize("PTU.XPPoolSheet.InsufficientPool"));
-      }
-
-      await Promise.all([
-        this.trainer.update({ "system.level.xpPool": currentPool - cost }),
-        pokemon.update({ "system.level.pendingExp": (pokemon.system.level.pendingExp ?? 0) + cost }),
-      ]);
-
-      this.render(false);
-    });
-
-    html.find(".xp-pool-actor-open").click(async (event) => {
-      event.preventDefault();
-      const uuid = event.currentTarget.dataset.actorUuid;
-      const actor = await fromUuid(uuid);
-      actor?.sheet?.render(true);
-    });
+  static async #onOpenActor(event, target) {
+    event.preventDefault();
+    const uuid = target.dataset.actorUuid;
+    const actor = await fromUuid(uuid);
+    actor?.sheet?.render(true);
   }
 }
 

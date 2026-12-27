@@ -1,195 +1,174 @@
+import { bindDropZone, getDropData } from "../../../util/misc.js";
 import { LevelUpData } from "./document.js";
 
-class LevelUpForm extends FormApplication {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["ptu", "pokemon", "level-up"],
-      template: "systems/ptu/static/templates/apps/level-up-form.hbs",
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["ptu", "pokemon", "level-up"],
+    position: {
       width: 560,
       height: "auto",
+    },
+    window: {
       title: "Level-Up Menu!",
-      submitOnChange: true,
-      submitOnClose : true,
-      closeOnSubmit: false,
-      dragDrop: [{ dropSelector: ".moves-dropzone"}, { dragSelector: ".ability .content-link", dropSelector: ".ability-header:has(.border.select)"}],
       resizable: true,
-    });
-  }
+    },
+    form: {
+      handler: LevelUpForm.#onSubmitForm,
+      submitOnChange: true,
+      closeOnSubmit: false,
+    },
+    actions: {
+      finalize: LevelUpForm.#onFinalize,
+    },
+  };
 
-  constructor(pokemon, options) {
-    super(pokemon, options);
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/level-up-form.hbs",
+    },
+  };
 
-    if(pokemon instanceof LevelUpData) {
-      this.data = pokemon;
-    }
-    else {
-      this.data = new LevelUpData(pokemon, options);
-    }
+  #resolved = false;
 
+  constructor(pokemon, options = {}) {
+    super(options);
+
+    this.data = pokemon instanceof LevelUpData ? pokemon : new LevelUpData(pokemon, options);
     this.resolve = options.resolve;
-    ui.windows[pokemon.sheet.appId]?.element?.css({"filter": "saturate(0.1) opacity(0.95)", "pointer-events": "none"})
+    this.#setParentSheetDisabled(true);
+  }
+
+  #setParentSheetDisabled(disabled) {
+    const el = this.data?.pokemon?.sheet?.element;
+    const node = el instanceof HTMLElement ? el : el?.[0];
+    if (!node) return;
+    node.style.filter = disabled ? "saturate(0.1) opacity(0.95)" : "";
+    node.style.pointerEvents = disabled ? "none" : "";
   }
 
   /** @override */
-  _canDragStart(selector) {
-    return this.isEditable;
-  }
-  /** @override */
-  _canDragDrop(selector) {
-    return this.isEditable;
-  }
-
-  /** @override */
-  getData() {
-    const data = super.getData();
-        
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    await this.data.refresh();
     return {
-      ...data,
+      ...context,
       data: this.data,
-      cssClass: ``,
+      cssClass: "",
     };
   }
 
   /** @override */
-  activateListeners($html) {
-    super.activateListeners($html);
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    const html = this.element;
 
-    $html.find('.stats .tooltip').tooltipster({
-      theme: `tooltipster-shadow ball-themes ball-theme-${this.ballStyle}`,
-      position: 'top'
-    });
+    await Promise.all(
+      Array.from(html.querySelectorAll(".linked-item"), async (element) => {
+        const parent = element.parentElement;
+        await CONFIG.PTU.util.Enricher.enrichContentLinks(element);
+        if (parent?.classList.contains("locked")) {
+          for (const child of parent.children) child.setAttribute("draggable", "false");
+        }
+      })
+    );
 
-    $html.find('.moves-dropzone').on('dragover', (event) => {
+    for (const zone of html.querySelectorAll(".moves-dropzone")) {
+      bindDropZone(zone, (event) => this.#onDrop(event), { dragoverClass: "dragover" });
+    }
+
+    for (const header of html.querySelectorAll(".ability-header")) {
+      if (!header.querySelector(".border.select")) continue;
+      bindDropZone(header, (event) => this.#onDrop(event));
+    }
+
+    for (const link of html.querySelectorAll(".ability .content-link")) {
+      link.addEventListener("dragstart", (event) => this.#onDragStart(event));
+    }
+
+    const evolveSelect = html.querySelector("#evolve-select");
+    evolveSelect?.addEventListener("change", (event) => {
       event.preventDefault();
-      event.currentTarget.classList.add("dragover");
-    });
-
-    $html.find('.moves-dropzone').on('dragleave', (event) => {
-      event.preventDefault();
-      if($(event.relatedTarget).closest(".moves-dropzone")[0] == event.currentTarget) return;
-      event.currentTarget.classList.remove("dragover");
-    });
-
-    $html.find('#evolve-select').on('change', (event) => {
-      event.preventDefault();
-      if(event.currentTarget.value === this.data.evolutions.current.slug) return;
+      if (event.currentTarget.value === this.data.evolutions.current.slug) return;
       const evolution = this.data.evolutions.available.find(e => e.slug == event.currentTarget.value);
-
       this.data.evolutions.current = evolution;
-      this.render(true);
+      this.render();
     });
-
-    $html.find("button[type='submit']").on("click", () => this.close({properClose: true}));
   }
 
-  /** @override */
-  _onDragStart(event) {
-    const li = event.currentTarget;
-    const { category, type, uuid, slug} = li.parentElement.dataset;
-
-    event.dataTransfer.setData('text/plain', JSON.stringify({
-      uuid,
-      slug,
-      type,
-      category
-    }));
+  #onDragStart(event) {
+    const { category, type, uuid, slug } = event.currentTarget.parentElement.dataset;
+    event.dataTransfer.setData("text/plain", JSON.stringify({ uuid, slug, type, category }));
   }
 
-  /** @override */
-  async _onDrop(event) {
-    const data = JSON.parse(event.dataTransfer.getData('text/plain'));
-    $(event.currentTarget).removeClass("dragover");
-
-    if(data.type == "Item" && data.uuid) {
-      const zone = event.currentTarget?.dataset?.zone;
-      if(!zone) return;
-
-      if(zone == "known") {
-        if(this.data.moves.known.find(m => m.uuid == data.uuid)) return;
-        if(!this.data.moves.available.find(m => m.uuid == data.uuid)) return;
-        this.data.moves.available.splice(this.data.moves.available.findIndex(m => m.uuid == data.uuid), 1);
-        this.data.moves.known.push({uuid: data.uuid});
-      }
-      else if(zone == "available") {
-        if(this.data.moves.available.find(m => m.uuid == data.uuid)) return;
-        if(!this.data.moves.known.find(m => m.uuid == data.uuid)) return;
-        this.data.moves.known.splice(this.data.moves.known.findIndex(m => m.uuid == data.uuid), 1);
-        this.data.moves.available.push({uuid: data.uuid});
-      }
-      return this.render(true);
-    }
-
-    if(data.type == "ability" && data.uuid && data.category) {
-      const zone = event.currentTarget?.dataset?.zone;
-      if(!zone || event.currentTarget?.classList?.contains("locked")) return;
-
-      let current;
-      if(this.data.abilities.current[zone]?.uuid) {
-        current = foundry.utils.duplicate(this.data.abilities.current[zone]);
-      }
-
-      this.data.abilities.current[zone] = {uuid: data.uuid, category: data.category, slug: data.slug};
-
-      this.data.abilities[data.category] = this.data.abilities[data.category].filter(a => a.uuid != data.uuid);
-      if(current) this.data.abilities[current.category].push(current);
-    }
-
-    return this.render(true);
-  }
-
-  /** @override */
-  async _updateObject(event, formData) {
+  async #onDrop(event) {
     event.preventDefault();
+    const data = getDropData(event);
+    if (!data) return;
 
-    const data = foundry.utils.expandObject(formData);
+    if (data.type === "Item" && data.uuid) {
+      const zone = event.currentTarget?.dataset?.zone;
+      if (zone !== "known" && zone !== "available") return;
 
-    for(const [stat, value] of Object.entries(data.stats)) {
-      this.data.stats[stat].newLevelUp = value.newLevelUp;
+      const targetList = this.data.moves[zone];
+      const sourceList = this.data.moves[zone === "known" ? "available" : "known"];
+      if (targetList.some(m => m.uuid == data.uuid)) return;
+      const idx = sourceList.findIndex(m => m.uuid == data.uuid);
+      if (idx === -1) return;
+      sourceList.splice(idx, 1);
+      targetList.push({ uuid: data.uuid });
+      this.render();
+      return;
     }
 
-    return this.render(true);
+    if (data.type === "ability" && data.uuid && data.category) {
+      const zone = event.currentTarget?.dataset?.zone;
+      if (!zone || event.currentTarget?.classList?.contains("locked")) return;
+
+      const current = this.data.abilities.current[zone]?.uuid
+        ? foundry.utils.duplicate(this.data.abilities.current[zone])
+        : null;
+
+      this.data.abilities.current[zone] = { uuid: data.uuid, category: data.category, slug: data.slug };
+      this.data.abilities[data.category] = this.data.abilities[data.category].filter(a => a.uuid != data.uuid);
+      if (current) this.data.abilities[current.category].push(current);
+      this.render();
+    }
+  }
+
+  static async #onSubmitForm(event, form, formData) {
+    const data = foundry.utils.expandObject(formData.object);
+    if (data.stats) {
+      for (const [stat, value] of Object.entries(data.stats)) {
+        this.data.stats[stat].newLevelUp = value.newLevelUp;
+      }
+    }
+    this.render();
+  }
+
+  static async #onFinalize(event) {
+    event.preventDefault();
+    await this.close({ properClose: true });
   }
 
   /** @override */
-  render(force = false, options = {}) {
-    const localthis = this;
-    this.data.refresh().then(() => localthis._render(force, options)).catch(err => {
-      this._state = Application.RENDER_STATES.ERROR;
-      Hooks.onError("Application#render", err, {
-        msg: `An error occurred while rendering ${this.constructor.name} ${this.appId}`,
-        log: "error",
-        ...options
-      });
-      ui.windows[this.data.pokemon.sheet.appId]?.element?.css({"filter": "", "pointer-events": ""})
-    });
-    return this;
-  }
-
-  /** @override */
-  async _renderInner(data) {
-    const $html = await super._renderInner(data);
-    for(const element of $html.find('.linked-item')) {
-      const parent = element.parentElement;
-      await CONFIG.PTU.util.Enricher.enrichContentLinks(element);
-
-      if(parent.classList.contains("locked")) {
-        $(parent).children().attr("draggable", false)
-      } 
+  async close(options = {}) {
+    try {
+      if (!this.#resolved) {
+        this.#resolved = true;
+        if (options.properClose) {
+          this.resolve?.(await this.data.finalize());
+        } else {
+          this.resolve?.();
+        }
+      }
+    } finally {
+      this.#setParentSheetDisabled(false);
     }
-    return $html;
-  }
-
-  /** @override */
-  async close(options) {
-    if(options?.properClose) {
-      this.resolve(await this.data.finalize());
-    }
-    this.resolve();
-
-    ui.windows[this.data.pokemon.sheet.appId]?.element?.css({"filter": "", "pointer-events": ""})
-    return super.close({...options, force: true});
+    return super.close(options);
   }
 }
 
-export { LevelUpForm }
+export { LevelUpForm };

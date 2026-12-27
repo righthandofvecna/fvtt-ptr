@@ -1,4 +1,4 @@
-<form class="{{cssClass}} ball-themes ball-theme-{{data.ballStyle}} gradient container-fluid" autocomplete="off">
+<div class="ball-themes ball-theme-{{data.ballStyle}} gradient container-fluid">
     <div class="d-flex flex-column h-100">
         <div class="d-flex flex-row justify-content-center header-bar ball-themes ball-theme-{{data.ballStyle}} highlight">
             <h3 class="fb-100 center-text">{{data.pokemon.name}}'s Level Up. {{data.level.current}}   ▶   {{data.level.new}}</h3>
@@ -52,7 +52,7 @@
                 {{/if}}
                 {{#with (lookup ../data.stats key) as | dataStats |}}
                     <span class="fb-20"><input type="number" name="stats.{{key}}.newLevelUp" value="{{dataStats.newLevelUp}}"/></span>
-                    <span class="fb-20{{#if dataStats.tapped}} tapped-stat{{/if}}">{{dataStats.newTotal}}{{#if dataStats.tapped}}<i class="fas fa-exclamation-triangle tapped-warning" title="{{localize "PTU.LevelUpForm.TappedStat"}}"></i>{{/if}}{{#if dataStats.altered}}<span class="tooltip" title="{{dataStats.altered}}">*</span>{{/if}}</span>
+                    <span class="fb-20{{#if dataStats.tapped}} tapped-stat{{/if}}">{{dataStats.newTotal}}{{#if dataStats.tapped}}<i class="fas fa-exclamation-triangle tapped-warning" data-tooltip="{{localize "PTU.LevelUpForm.TappedStat"}}"></i>{{/if}}{{#if dataStats.altered}}<span data-tooltip="{{dataStats.altered}}" data-tooltip-direction="UP">*</span>{{/if}}</span>
                 {{/with}}
             </div>
         {{/each}}
@@ -169,7 +169,7 @@
         </div>
         
         <div class="d-flex flex-row mt-auto">
-            <button type="submit">{{localize "PTU.Submit"}}</button>
+            <button type="button" data-action="finalize">{{localize "PTU.Submit"}}</button>
         </div>
     </div>
-</form>
+</div>
