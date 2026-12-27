@@ -856,11 +856,23 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
           freqText = freqLabel;
         }
       }
+      const ac = Number(activity.effectiveAc) > 0 ? activity.effectiveAc : null;
+      const damageBase = activity.damageBase;
+      let db = null;
+      if (damageBase) {
+        if (!damageBase.isFormula) db = damageBase.postStab;
+        else {
+          const preview = activity.dbPreviewNumber;
+          db = preview !== null ? `${preview}*` : "?*";
+        }
+      }
       return {
         id: activity.id,
         img: activity.displayImg,
         name: activity.displayName,
         chatFlavor: activity.description?.chatFlavor ?? "",
+        ac,
+        db,
         costIcons: buildActionCostIcons(activity.effectiveActionCost),
         freqText,
         showEot: Boolean(freq?.eot && (activity.runtimeFlags?.eot ?? 0) > 0),

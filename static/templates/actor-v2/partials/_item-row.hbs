@@ -65,6 +65,21 @@
     </div>
 
     <div class="item-meta-right">
+      {{#if (eq item.type "move")}}
+        <div class="stat-chips">
+          {{#if item.acDisplay}}
+            <span class="stat-chip ac" data-tooltip="Accuracy Check">AC {{item.acDisplay}}</span>
+          {{else}}
+            <span class="stat-chip-empty" aria-hidden="true"></span>
+          {{/if}}
+          {{#if item.dbDisplay}}
+            <span class="stat-chip db" data-tooltip="Damage Base">DB {{item.dbDisplay}}</span>
+          {{else}}
+            <span class="stat-chip-empty" aria-hidden="true"></span>
+          {{/if}}
+        </div>
+      {{/if}}
+
       {{#if item.spiritCost}}
         <span class="freq-pill">{{item.spiritCost}} SP</span>
       {{else if item.system.frequency.type}}

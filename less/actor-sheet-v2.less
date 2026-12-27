@@ -1124,6 +1124,42 @@
     flex: 0 0 auto;
   }
 
+  .stat-chips {
+    display: grid;
+    grid-template-columns: 3.1rem 3.3rem;
+    gap: 0.2rem;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .stat-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.14rem 0.28rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    color: #222224;
+
+    &.ac {
+      background: #55e9b8cc;
+      border: 1px solid #2c7a60aa;
+    }
+
+    &.db {
+      background: #cf81d6cc;
+      border: 1px solid #563558aa;
+    }
+  }
+
+  .move-item .freq-pill {
+    min-width: 4.5rem;
+    text-align: center;
+  }
+
   .freq-pill {
     padding: 0.08rem 0.4rem;
     border-radius: 999px;

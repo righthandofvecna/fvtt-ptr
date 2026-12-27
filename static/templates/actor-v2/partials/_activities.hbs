@@ -18,6 +18,20 @@
         {{#each activity.costIcons as |cost|}}
           <ptu-icon class="action-svg" src="{{cost.src}}" data-tooltip="{{cost.label}}"></ptu-icon>
         {{/each}}
+        {{#if (or activity.ac activity.db)}}
+          <span class="stat-chips">
+            {{#if activity.ac}}
+              <span class="stat-chip ac" data-tooltip="Accuracy Check">AC {{activity.ac}}</span>
+            {{else}}
+              <span class="stat-chip-empty" aria-hidden="true"></span>
+            {{/if}}
+            {{#if activity.db}}
+              <span class="stat-chip db" data-tooltip="Damage Base">DB {{activity.db}}</span>
+            {{else}}
+              <span class="stat-chip-empty" aria-hidden="true"></span>
+            {{/if}}
+          </span>
+        {{/if}}
         {{#if activity.freqText}}
           <span class="freq-pill">{{activity.freqText}}</span>
         {{/if}}
