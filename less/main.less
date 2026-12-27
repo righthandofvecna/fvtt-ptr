@@ -181,6 +181,52 @@ img.icon-svg {
 .tagify__dropdown__item {
 	color: black;
 }
+.ptu-theme-tokens-light() {
+	--ptu-sheet-bg: #f6f7f9;
+	--ptu-surface: #ffffff;
+	--ptu-surface-muted: #eef0f4;
+	--ptu-surface-border: rgba(0, 0, 0, 0.14);
+	--ptu-text-muted: rgba(0, 0, 0, 0.58);
+}
+
+.ptu-theme-tokens-dark() {
+	--ptu-sheet-bg: #17191d;
+	--ptu-surface: #202329;
+	--ptu-surface-muted: #282c34;
+	--ptu-surface-border: rgba(255, 255, 255, 0.14);
+	--ptu-text-muted: rgba(255, 255, 255, 0.58);
+}
+
+#compendium-browser,
+.dice-checks.dialog,
+.ptu-settings-menu,
+.ptu.pokemon.drag-in,
+.ptu.pokemon.generator,
+.sheet.party,
+.ptu.sheet.combat-xp,
+.ptu.sheet.actor.gen8.inventory.config {
+	.ptu-theme-tokens-light();
+}
+
+.theme-dark #compendium-browser:not(.theme-light),
+#compendium-browser.theme-dark,
+.theme-dark .dice-checks.dialog:not(.theme-light),
+.dice-checks.dialog.theme-dark,
+.theme-dark .ptu-settings-menu:not(.theme-light),
+.ptu-settings-menu.theme-dark,
+.theme-dark .ptu.pokemon.drag-in:not(.theme-light),
+.ptu.pokemon.drag-in.theme-dark,
+.theme-dark .ptu.pokemon.generator:not(.theme-light),
+.ptu.pokemon.generator.theme-dark,
+.theme-dark .sheet.party:not(.theme-light),
+.sheet.party.theme-dark,
+.theme-dark .ptu.sheet.combat-xp:not(.theme-light),
+.ptu.sheet.combat-xp.theme-dark,
+.theme-dark .ptu.sheet.actor.gen8.inventory.config:not(.theme-light),
+.ptu.sheet.actor.gen8.inventory.config.theme-dark {
+	.ptu-theme-tokens-dark();
+}
+
 #compendium-browser {
 	section.window-content {
 		background: linear-gradient(45deg, #ecdbeb, #dffffe);
