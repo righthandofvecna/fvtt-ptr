@@ -12,7 +12,25 @@ function buildActionCostIcons(actionCost) {
     .map(([key, src]) => ({ src, label: key.charAt(0).toUpperCase() + key.slice(1) + " Action" }));
 }
 
-export class TokenPanel extends Application {
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+export class TokenPanel extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "ptu-token-panel",
+    window: {
+      frame: false,
+      positioned: false,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/token-panel.hbs",
+    },
+  };
+
+  #scrollPositions = new Map();
+
   get token() {
     return canvas.tokens.controlled.at(0)?.document ?? null;
   }
@@ -22,23 +40,14 @@ export class TokenPanel extends Application {
   }
 
   get shouldShow() {
-    return !!this.actor && game.user.settings.showTokenPanel;
+    return Boolean(this.actor) && game.user.settings.showTokenPanel;
   }
 
   /**
-     * Debounce and slightly delayed request to re-render this panel. Necessary for situations where it is not possible
-     * to properly wait for promises to resolve before refreshing the UI.
-     */
+   * Debounce and slightly delayed request to re-render this panel. Necessary for situations where it is not possible
+   * to properly wait for promises to resolve before refreshing the UI.
+   */
   refresh = foundry.utils.debounce(this.render, 100);
-
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "ptu-token-panel",
-      template: "systems/ptu/static/templates/apps/token-panel.hbs",
-      popOut: false,
-    });
-  }
 
   async _getItemData(item) {
     const effectText = item.system.snippet || item.system.effect || "";
@@ -72,9 +81,11 @@ export class TokenPanel extends Application {
   }
 
   /** @override */
-  async getData(options = {}) {
+  async _prepareContext(options = {}) {
+    const context = await super._prepareContext(options);
     const { actor } = this;
     if (!actor || !game.user.settings.showTokenPanel) return {
+      ...context,
       user: { isGM: false },
       actor: null,
     };
@@ -225,9 +236,10 @@ export class TokenPanel extends Application {
     };
 
     return {
-      ...(await super.getData(options)),
+      ...context,
       user: { isGM: game.user.isGM },
       actor,
+      ballStyle: actor.sheet?.ballStyle ?? "default",
       attacks: attacks.sort((a, b) => a.sort - b.sort),
       struggles,
       maneuvers: maneuvers.sort((a, b) => a.sort - b.sort),
@@ -247,30 +259,28 @@ export class TokenPanel extends Application {
   }
 
   /** @override */
-  async _render(force, options) {
-    const scrollPositions = new Map();
-    if (this.element?.length) {
-      for (const el of this.element[0].querySelectorAll("[data-scroll-key]")) {
-        scrollPositions.set(el.dataset.scrollKey, el.scrollTop);
+  async _preRender(context, options) {
+    this.#scrollPositions.clear();
+    if (this.element) {
+      for (const el of this.element.querySelectorAll("[data-scroll-key]")) {
+        this.#scrollPositions.set(el.dataset.scrollKey, el.scrollTop);
       }
     }
-    await super._render(force, options);
-    if (this.element?.length) {
-      for (const el of this.element[0].querySelectorAll("[data-scroll-key]")) {
-        const saved = scrollPositions.get(el.dataset.scrollKey);
-        if (saved !== undefined) el.scrollTop = saved;
-      }
-    }
+    return super._preRender(context, options);
   }
 
   /** @override */
-  activateListeners($html) {
-    super.activateListeners($html);
-    this._activateContentListeners($html);
+  _onRender(context, options) {
+    super._onRender(context, options);
+    for (const el of this.element.querySelectorAll("[data-scroll-key]")) {
+      const saved = this.#scrollPositions.get(el.dataset.scrollKey);
+      if (saved !== undefined) el.scrollTop = saved;
+    }
+    this._activateContentListeners(this.element);
   }
 
-  _activateContentListeners($html) {
-    for (const toggle of $html.find(".tab-strip-tab, .top-panel-toggle")) {
+  _activateContentListeners(html) {
+    for (const toggle of html.querySelectorAll(".tab-strip-tab, .top-panel-toggle")) {
       toggle.addEventListener("click", (event) => {
         const target = event.currentTarget.dataset.target;
         const isShown = game.user.getFlag("ptu", `TokenPanel.show.${target}`);
@@ -279,7 +289,7 @@ export class TokenPanel extends Application {
       });
     }
 
-    const minimizeBtn = $html.find(".tab-strip-minimize")[0];
+    const minimizeBtn = html.querySelector(".tab-strip-minimize");
     if (minimizeBtn) {
       minimizeBtn.addEventListener("click", () => {
         const isMinimized = game.user.settings.tokenPanelMinimized ?? false;
@@ -287,7 +297,7 @@ export class TokenPanel extends Application {
       });
     }
 
-    for (const action of $html.find(".action")) {
+    for (const action of html.querySelectorAll(".action")) {
       action.addEventListener("click", (event) => {
         const itemId = event.currentTarget.dataset.id;
         const item = this.actor.items.get(itemId) ?? this.actor.phantomItems?.get(itemId) ?? this.actor.attacks?.get(itemId);
@@ -301,19 +311,19 @@ export class TokenPanel extends Application {
       });
     }
 
-    const dexBtn = $html.find(".tab-strip-dex")[0];
+    const dexBtn = html.querySelector(".tab-strip-dex");
     if (dexBtn) {
       dexBtn.addEventListener("click", () => game.ptu.macros.pokedex());
     }
 
-    const undockBtn = $html.find(".tab-strip-undock")[0];
+    const undockBtn = html.querySelector(".tab-strip-undock");
     if (undockBtn) {
       undockBtn.addEventListener("click", () => {
         game.user.setFlag("ptu", "settings.tokenPanelUndocked", true);
       });
     }
 
-    for (const actor of $html.find(".trainer, .pokemon")) {
+    for (const actor of html.querySelectorAll(".trainer, .pokemon")) {
       actor.addEventListener("click", (event) => {
         const target = event.currentTarget;
         clearTimeout(this._clickActorTimeout);
@@ -374,7 +384,7 @@ export class TokenPanel extends Application {
       });
     }
 
-    for (const item of $html.find(".condition, .effect")) {
+    for (const item of html.querySelectorAll(".condition, .effect")) {
       item.addEventListener("click", (event) => {
         const target = event.currentTarget;
         clearTimeout(this._clickEffectTimeout);
@@ -421,14 +431,6 @@ export class TokenPanel extends Application {
         })
       });
     }
-
-    $html.find(".action[title], .condition[title], .effect[title]").tooltipster({
-      theme: `tooltipster-shadow ball-themes ball-theme-${this.actor?.sheet?.ballStyle}`,
-      position: 'top',
-      maxWidth: 500,
-      contentAsHTML: true,
-      interactive: true,
-    });
   }
 
   #getPartyInfo() {
@@ -519,42 +521,51 @@ export class TokenPanel extends Application {
   }
 }
 
-class TokenPanelWindow extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "ptu-token-panel-window",
-      title: "Token Panel",
-      template: "systems/ptu/static/templates/apps/token-panel-window.hbs",
-      popOut: true,
-      resizable: true,
+class TokenPanelWindow extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "ptu-token-panel-window",
+    classes: ["ptu", "token-panel-window"],
+    position: {
       width: 560,
       height: 520,
-      classes: ["ptu", "token-panel-window"],
-    });
+    },
+    window: {
+      title: "Token Panel",
+      resizable: true,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/token-panel-window.hbs",
+    },
+  };
+
+  /** @override */
+  async _prepareContext(options = {}) {
+    return game.ptu.tokenPanel._prepareContext(options);
   }
 
-  async getData(options = {}) {
-    return game.ptu.tokenPanel.getData(options);
-  }
-
-  activateListeners($html) {
-    super.activateListeners($html);
-    game.ptu.tokenPanel._activateContentListeners($html);
-    const dockBtn = $html.find(".tab-strip-dock")[0];
+  /** @override */
+  _onRender(context, options) {
+    super._onRender(context, options);
+    game.ptu.tokenPanel._activateContentListeners(this.element);
+    const dockBtn = this.element.querySelector(".tab-strip-dock");
     if (dockBtn) {
       dockBtn.addEventListener("click", async () => {
         await game.user.setFlag("ptu", "settings.tokenPanelUndocked", false);
-        game.ptu.tokenPanel.render(true);
+        game.ptu.tokenPanel.render({ force: true });
       });
     }
   }
 
+  /** @override */
   async close(options = {}) {
     await super.close(options);
     // When user closes the window manually (not a forced close from docking), revert to docked
     if (!options.force) {
       await game.user.setFlag("ptu", "settings.tokenPanelUndocked", false);
-      game.ptu.tokenPanel.render(true);
+      game.ptu.tokenPanel.render({ force: true });
     }
   }
 }
