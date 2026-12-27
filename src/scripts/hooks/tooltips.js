@@ -73,6 +73,23 @@ class TooltipsPTU {
     const loading = this.tooltip.querySelector(".loading");
     const isSheetTooltip = loading?.dataset.uuid !== undefined;
 
+    const themed = element.closest("[data-ball-theme], [class*='ball-theme-']");
+    let ballTheme = null;
+    if (themed?.dataset?.ballTheme) {
+      ballTheme = `ball-theme-${themed.dataset.ballTheme}`;
+    } else if (themed) {
+      ballTheme = [...themed.classList].find(cls => cls.startsWith("ball-theme-")) ?? null;
+    }
+
+    for (const cls of [...this.tooltip.classList]) {
+      if (cls === "ball-themes" || cls.startsWith("ball-theme-")) {
+        this.tooltip.classList.remove(cls);
+      }
+    }
+    if (ballTheme) {
+      this.tooltip.classList.add("ball-themes", ballTheme);
+    }
+
     if ( isContentLink || isSheetTooltip ) {
       this.tooltip.classList.remove("theme-dark");
       this.tooltip.classList.add(theme ? theme : "theme-light");
