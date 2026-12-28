@@ -1,12 +1,11 @@
 {
-  "folder": null,
   "name": "Effect: Frustration",
   "type": "effect",
   "_id": "XOHYuI4aWEd74yaK",
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "<p>Every time the Frustration-user is hit, add one stack of this effect. Frustration gets +2 DB per stack.</p>",
     "snippet": "",
     "rules": [
       {
@@ -16,7 +15,7 @@
         "path": "flags.ptu.frustration",
         "phase": "applyAEs",
         "value": 1,
-        "priority": null
+        "priority": ""
       }
     ],
     "enabled": true,
@@ -57,12 +56,18 @@
       "show": true
     },
     "badge": null,
-    "context": null
+    "context": null,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

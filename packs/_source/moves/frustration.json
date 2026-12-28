@@ -2,10 +2,9 @@
   "name": "Frustration",
   "type": "move",
   "img": "systems/ptu/static/images/svg/types/normal_bkg.svg",
-  "folder": null,
   "system": {
     "origin": "",
-    "effect": "Frustration’s Damage Base is equal to 6 plus two times the number of times this Pokémon has been hit since the end of this Pokémon’s last turn (to a maximum of DB 12).",
+    "effect": "<p>Frustration’s Damage Base is equal to 6 plus two times the number of times this Pokémon has been hit since the end of this Pokémon’s last turn (to a maximum of DB 12).</p>",
     "snippet": "",
     "rules": [
       {
@@ -14,6 +13,15 @@
         "hideIfDisabled": false,
         "selectors": "{item|id}-damage-base",
         "value": "min(max(@actor.flags.ptu.frustration,0), 3) * 2"
+      },
+      {
+        "key": "Reminder",
+        "affects": "target",
+        "selectors": "damage-received",
+        "message": "Add one stack: @UUID[Compendium.ptu.effects.Item.XOHYuI4aWEd74yaK]{Effect: Frustration}",
+        "frequency": "always",
+        "ignoreCooldown": false,
+        "predicate": []
       }
     ],
     "enabled": true,
@@ -142,13 +150,19 @@
         }
       }
     },
-    "isRangedStruggle": false
+    "isRangedStruggle": false,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "_id": "sMByqeVz0Wq8Ybby",
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": "Added a reminder to fire to add a stack of the Effect: Frustration\nIf a stack can be automatically added upon taking damage, that would be better. -WW"
     }
   },
   "_stats": {

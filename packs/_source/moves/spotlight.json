@@ -14,6 +14,59 @@
         },
         "allowDuplicate": false,
         "uuid": "Compendium.ptu.capabilities.Item.v4OOr4KlIO0DKw5r"
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "target",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.g2QutQJutABxFIw6",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": "",
+        "modifications": [
+          {
+            "key": "system.duration.unit",
+            "operation": "override",
+            "value": "rounds"
+          },
+          {
+            "key": "system.duration.expiry",
+            "operation": "override",
+            "value": "turn-end"
+          },
+          {
+            "key": "system.duration.value",
+            "operation": "override",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "key": "ApplyEffect",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.wqzPWKMbwvOWLVoI",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": "",
+        "modifications": [
+          {
+            "key": "system.duration.unit",
+            "operation": "override",
+            "value": "rounds"
+          },
+          {
+            "key": "system.duration.expiry",
+            "operation": "override",
+            "value": "turn-end"
+          },
+          {
+            "key": "system.duration.value",
+            "operation": "override",
+            "value": "1"
+          }
+        ]
       }
     ],
     "enabled": true,
@@ -31,7 +84,7 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.g2QutQJutABxFIw6",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -135,7 +188,11 @@
         }
       }
     },
-    "isRangedStruggle": false
+    "isRangedStruggle": false,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "_id": "UgOwcDdiuKk9EL0w",
   "effects": [],
@@ -146,7 +203,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "used": null
     }
@@ -160,6 +217,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }
