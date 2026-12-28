@@ -1,0 +1,78 @@
+{
+  "name": "Loaded Dice",
+  "type": "item",
+  "_id": "7IC4n2yL3JT82ho6",
+  "img": "assets/Bag_Loaded_Dice_SV_Sprite.webp",
+  "system": {
+    "origin": "",
+    "effect": "<p>Grants the holder the @UUID[Compendium.ptu.abilities.Item.1eHAkLt91Wb7wU6u]{Skill Link} ability. Accessory Item for Trainers.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.1eHAkLt91Wb7wU6u",
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "loaded-dice",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Held Item",
+      "Accessory"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "quantity": 1,
+    "category": "Pokemon Items",
+    "cost": 0,
+    "consumable": 0,
+    "subtype": "",
+    "container": false,
+    "activities": {},
+    "modifier": 0
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  }
+}

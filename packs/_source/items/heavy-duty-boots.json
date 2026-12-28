@@ -1,0 +1,72 @@
+{
+  "name": "Heavy-Duty Boots",
+  "type": "item",
+  "_id": "e4lFYTOdk1vXGAK5",
+  "img": "assets/Bag_Heavy-Duty_Boots_SV_Sprite.webp",
+  "system": {
+    "origin": "",
+    "effect": "<p>The holder does not trigger Hazards. Equipment for Trainers.</p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "heavy-duty-boots",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Held Items",
+      "Equipment",
+      "Feet"
+    ],
+    "frequency": {
+      "type": "static",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "quantity": 1,
+    "category": "Pokemon Items",
+    "cost": 0,
+    "consumable": 0,
+    "subtype": "",
+    "container": false,
+    "activities": {},
+    "modifier": 0
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  }
+}
