@@ -38,6 +38,13 @@ Please note that this branch is no longer receiving updates and is only compatib
 
 
 ## 🚨 Changes From Stable 🚨
+- Fixed throwing range for Capture activities
+- Added validation against trainers sharing a folder
+- Added "show party breakdown" setting to disable the party breakdown
+- Added new "faint" hook/selector
+- Added new `self:weight-class:*` roll option
+- Added AppV2 version of Character sheets, migrated the rest of AppV1 sheets to AppV2
+- Type Overwrite rule: allow subtracting types
 - Quick Insert integration bugfix (don't lose content set suffix on update)
 - Added `self:location:sky` and `self:location:underground` Roll Option automation
 - Added Damage Base modifier display to the damage dialog
