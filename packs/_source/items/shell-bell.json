@@ -4,7 +4,18 @@
     "origin": "",
     "effect": "Whenever the user damages a foe, they gain a Tick of Temporary Hit Points. Accessory Item for Trainers.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "affects": "origin",
+        "selectors": "damage-dealt",
+        "uuid": "Compendium.ptu.effects.Item.0514HExXg3LsS5BK",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "shell-bell",
     "contentSet": "",
@@ -76,7 +87,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": false,
-      "automationStatus": "needs-automation",
+      "automationStatus": "complete",
       "devNote": ""
     }
   },
@@ -91,6 +102,5 @@
     "exportSource": null
   },
   "sort": 32400000,
-  "_id": "REwUCdGpH2Wkv1FZ",
-  "folder": null
+  "_id": "REwUCdGpH2Wkv1FZ"
 }
