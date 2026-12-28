@@ -7,7 +7,7 @@ class PokeballItem extends PTUItemItem {
 
   get range() {
     return this.captureActivity?.effectiveThrowingRange
-      ?? this.actor?.system?.capabilities?.["Throwing Range"]
+      ?? this.actor?.system?.capabilities?.throwingRange
       ?? -1;
   }
 

@@ -1,0 +1,51 @@
+{
+  "folder": "5Z9vCwxtGYaiHNS7",
+  "name": "Vitamins",
+  "type": "recipe",
+  "_id": "HQjm2lpyyIJfjhFd",
+  "img": "/systems/ptu/static/css/images/icons/recipe_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You create an @UUID[Compendium.ptu.items.Item.3O9twpEcMY8OqAUf], @UUID[Compendium.ptu.items.Item.baTiBtfxkBDEfu7j], @UUID[Compendium.ptu.items.Item.dXAbrFgm65yJOY2n], @UUID[Compendium.ptu.items.Item.DGYE7zqdeMKxh2Ua], @UUID[Compendium.ptu.items.Item.5pniXj3tb23NxPlr], or @UUID[Compendium.ptu.items.Item.LJHODTRraeg7ykcr] for @Poke[2450], or @UUID[Compendium.ptu.items.Item.kUFVOSh0pjgRQil3] for @Poke[200].",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "vitamins-r2",
+    "contentSet": "rework-2",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-23T17:48:40.100Z",
+        "version": {
+          "schema": null,
+          "foundry": "14.371",
+          "system": "4.5.0.2"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Chef"
+    ],
+    "category": "Pokémon Items",
+    "cost": "2450, 200",
+    "craftingCheck": "",
+    "result": "HP Up, Protien, Iron, Calcium, Zinc, Carbos, or Stat Suppressant",
+    "ingredients": [],
+    "prerequisites": [
+      "Dietician"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
+}

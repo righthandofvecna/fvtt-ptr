@@ -93,6 +93,18 @@ class PTUMove extends PTUItem {
     return resolved + (db.isStab ? 2 : 0);
   }
 
+  get acDisplay() {
+    return this.system.ac > 0 ? this.system.ac : null;
+  }
+
+  get dbDisplay() {
+    const db = this.damageBase;
+    if (!db) return null;
+    if (!db.isFormula) return db.postStab;
+    const preview = this.dbPreviewNumber;
+    return preview !== null ? `${preview}*` : "?*";
+  }
+
   get damageBase() {
     if (!this.isDamaging) return null;
     const raw = String(this.system.damageBase).trim();

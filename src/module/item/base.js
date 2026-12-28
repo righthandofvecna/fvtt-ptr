@@ -36,7 +36,7 @@ class PTUItem extends Item {
   }
 
   get schemaVersion() {
-    return Number(this.system.schema?.version) || null;
+    return Number(this.system.schemaInfo?.version ?? this.system.schema?.version) || null;
   }
 
   get slug() {
@@ -58,7 +58,41 @@ class PTUItem extends Item {
   }
 
   get isGranted() {
-    return this.flags.ptu.grantedBy ? this.flags.ptu.grantedBy.onDelete != "detach" : false;
+    return Boolean(this.grantedBy);
+  }
+
+  get nestedItems() {
+    return (this.grants ?? []).filter((g) => g.type === this.type);
+  }
+
+  _mergeNestedItems(primary) {
+    const seen = new Set();
+    const combined = [];
+    for (const item of [...primary, ...(this.grants ?? []).filter((g) => g.type === this.type)]) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      combined.push(item);
+    }
+    return combined.sort((a, b) => (a.sort || 0) - (b.sort || 0));
+  }
+
+  get isNestedInParent() {
+    return this.grantedBySameType && this.type !== "condition";
+  }
+
+  prepareSiblingData() {
+    const itemGrants = this.flags?.ptu?.itemGrants;
+    if (!itemGrants || !this.actor) {
+      this.grants = [];
+      return;
+    }
+    this.grants = Object.values(itemGrants)
+      .flatMap((grant) => {
+        if (!grant?.id || grant.id === this.id) return [];
+        const granted = this.actor.items.get(grant.id);
+        return granted ? [granted] : [];
+      })
+      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
   }
 
   get isWeatherEffect() {
@@ -210,6 +244,7 @@ class PTUItem extends Item {
       "_stats.",
       "ownership.",
       "system.schema.",
+      "system.schemaInfo.",
       "system.source."
     ]
     for (const copy of [thisCopy, otherCopy]) {

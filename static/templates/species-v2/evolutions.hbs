@@ -1,0 +1,46 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="evolutions">
+  <div class="ptu-form-grid">
+    <fieldset class="species-drop-zone" data-zone="evolution">
+      <legend>{{localize "SPECIES.Evolutions"}}</legend>
+      <div class="species-entry-list">
+        {{#each evolutions as |evo|}}
+          <div class="species-entry-card species-evo-card" data-type="evolution" data-uuid="{{evo.uuid}}" data-item-slug="{{evo.slug}}" data-item-index="{{evo.index}}">
+            <div class="species-evo-header">
+              <a class="species-entry-name" data-action="openLinkedItem" data-uuid="{{evo.uuid}}">{{formatSlug evo.slug}}</a>
+              {{#if @root.editing}}
+                <div class="species-entry-controls">
+                  <a data-action="deleteEvolution" data-uuid="{{evo.uuid}}" title="Delete evolution"><i class="fas fa-trash"></i></a>
+                </div>
+              {{/if}}
+            </div>
+            {{#if @root.editing}}
+              <input type="hidden" name="system.evolutions.{{evo.index}}.uuid" value="{{evo.uuid}}" />
+              <input type="hidden" name="system.evolutions.{{evo.index}}.slug" value="{{evo.slug}}" />
+              <div class="form-group">
+                <label>Requirements</label>
+                <input type="text" name="system.evolutions.{{evo.index}}.requirementsDescription" value="{{evo.requirementsDescription}}" placeholder="e.g. Level 30 with Water Stone" />
+              </div>
+              <div class="form-group">
+                <label>Predicate</label>
+                <div class="attached-input">
+                  <button type="button" class="attachment" data-action="toggleEvoPredicate" data-idx="{{evo.index}}">
+                    {{#if evo.isComplex}}Complex{{else}}Multiple{{/if}}
+                  </button>
+                  {{#if evo.isComplex}}
+                    <input type="text" name="system.evolutions.{{evo.index}}.predicate" value="{{json evo.predicate}}" data-dtype="String" />
+                  {{else}}
+                    <input type="text" class="ptu-tagify predicate-list" name="system.evolutions.{{evo.index}}.predicate" value="{{json evo.predicate}}" data-dtype="JSON" />
+                  {{/if}}
+                </div>
+              </div>
+            {{else if evo.requirementsDescription}}
+              <div class="species-evo-reqs">{{evo.requirementsDescription}}</div>
+            {{/if}}
+          </div>
+        {{else}}
+          <p class="hint species-empty-hint">{{#if editing}}Drop species here to add evolutions{{else}}No evolutions{{/if}}</p>
+        {{/each}}
+      </div>
+    </fieldset>
+  </div>
+</section>

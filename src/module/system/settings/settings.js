@@ -157,6 +157,15 @@ export function registerSettings() {
     config: true,
   })
 
+  game.settings.register("ptu", "showPartyBreakdown", {
+    name: "Show Party Breakdown",
+    hint: "Display the Party Breakdown section on the Party sheet.",
+    type: Boolean,
+    default: true,
+    scope: "user",
+    config: true,
+  });
+
   // Session tracking: which player-owned Pokemon were interacted with this session
   game.settings.register("ptu", "session.interactedPokemon", {
     scope: "world",

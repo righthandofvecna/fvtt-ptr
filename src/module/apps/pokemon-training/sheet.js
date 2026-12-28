@@ -1,6 +1,34 @@
-import { Progress } from "../../../util/progress.js";
+import { getDropData } from "../../../util/misc.js";
+import { averageLevelOfMons, bindOpenActorDblClick, bindOuterPartyDrop, bindPartyDragDrop } from "../party/sheet.js";
 
-class PTUPokemonTrainingSheet extends FormApplication {
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+class PTUPokemonTrainingSheet extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["ptu", "sheet", "party", "training"],
+    position: {
+      width: 637,
+      height: 600,
+    },
+    window: {
+      title: "PTU.PokemonTrainingSheet.Title",
+      resizable: true,
+    },
+    form: {
+      handler: PTUPokemonTrainingSheet.#onSubmitForm,
+      submitOnChange: false,
+      closeOnSubmit: false,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/pokemon-training-sheet.hbs",
+      scrollable: [""],
+    },
+  };
+
   constructor({ actor, ...options } = {}) {
     if (!actor) throw new Error("PTU.PokemonTrainingSheet.NoActor");
     super(options);
@@ -15,69 +43,30 @@ class PTUPokemonTrainingSheet extends FormApplication {
     this._prepare(actor, options.strict);
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      title: "PTU.PokemonTrainingSheet.Title",
-      classes: ["ptu", "sheet", "party", "training"],
-      width: 637,
-      height: 600,
-      template: 'systems/ptu/static/templates/apps/pokemon-training-sheet.hbs',
-      dragDrop: [
-        { dragSelector: ".party-list .party-item.draggable", dropSelector: ".party-list.droppable" },
-        { dragSelector: undefined, dropSelector: '.party-list.droppable' },
-        { dragSelector: undefined, dropSelector: undefined }
-      ],
-      resizable: true,
-      submitOnChange: false,
-      submitOnClose: false,
-      closeOnSubmit: false,
-    });
-  };
-
-  /** @override */
-  _updateObject(event, formData) {
-    // This is the method called back from the training call via the form
-    console.log(formData);
-    let trainingType = formData["training"];
-    console.log(trainingType);
-    delete formData["training"];
-    this.completeTraining(trainingType, formData);
+  get isEditable() {
+    return Boolean(this.trainer?.isOwner);
   }
 
-  /** @override */
-  _canDragStart(selector) {
-    return this.isEditable;
-  }
-  /** @override */
-  _canDragDrop(selector) {
-    return this.isEditable;
+  static async #onSubmitForm(event, form, formData) {
+    const data = { ...formData.object };
+    const trainingType = data.training;
+    delete data.training;
+    await this.completeTraining(trainingType, data);
   }
 
-  getData() {
-    const data = super.getData();
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
-    const averageLevelOfMons = monArray => (
-      monArray.reduce(
-        (a, b) => a + (b.attributes.level.current ?? 0),
-        0
-      ) / monArray.length
-    ).toFixed(1);
-
-    data.trainer = this.trainer;
-    data.selectedToTrain = {};
-    data.xpToDistribute = this.xpToDistribute;
-    data.lastTrainingOption = this.lastTrainingOption;
-
-    // Determine which training options the trainer has feats for
     const trainerSlugs = new Set(this.trainer.items.filter(i => i.type === "feat").map(i => i.system.slug));
-    data.availableTrainingOptions = {
-      agility:  trainerSlugs.has("agility-training"),
-      brutal:   trainerSlugs.has("brutal-training"),
-      focused:  trainerSlugs.has("focused-training"),
+    const availableTrainingOptions = {
+      agility: trainerSlugs.has("agility-training"),
+      brutal: trainerSlugs.has("brutal-training"),
+      focused: trainerSlugs.has("focused-training"),
       inspired: trainerSlugs.has("inspired-training"),
     };
 
     // Compute per-pokemon placeholder counts: even split, leftovers to lowest total XP pokemon
+    const trainingPlaceholders = {};
     if (this.training.length > 0) {
       const count = this.training.length;
       const base = Math.floor(this.instancesOfTraining / count);
@@ -87,53 +76,57 @@ class PTUPokemonTrainingSheet extends FormApplication {
         const bXp = (b.system.level.exp ?? 0) + (b.system.level.pendingExp ?? 0);
         return aXp - bXp;
       });
-      data.trainingPlaceholders = {};
       for (const actor of this.training) {
         const rank = sorted.indexOf(actor);
-        data.trainingPlaceholders[actor.id] = base + (rank < remainder ? 1 : 0);
+        trainingPlaceholders[actor.id] = base + (rank < remainder ? 1 : 0);
       }
-      this.trainingPlaceholders = data.trainingPlaceholders;
-    } else {
-      data.trainingPlaceholders = {};
-      this.trainingPlaceholders = {};
     }
+    this.trainingPlaceholders = trainingPlaceholders;
 
-    data.trainingInstances = this.trainingInstances;
-
-    data.boxes = {
+    const boxes = {
       training: {
         contents: this.training,
         metric: this.instancesOfTraining * this.xpToDistribute,
         xpinstance: this.xpToDistribute,
-        instances: this.instancesOfTraining
+        instances: this.instancesOfTraining,
       },
       party: {
         contents: this.party,
-        metric: this.party?.length > 0 ? averageLevelOfMons(this.party) : undefined
+        metric: this.party?.length > 0 ? averageLevelOfMons(this.party) : undefined,
       },
       boxed: {
         contents: this.boxed,
-        metric: this.boxed?.length > 0 ? averageLevelOfMons(this.boxed) : undefined
+        metric: this.boxed?.length > 0 ? averageLevelOfMons(this.boxed) : undefined,
       },
-    }
-    if(this.available?.length > 0) {
-      data.boxes.available = {
+    };
+    if (this.available?.length > 0) {
+      boxes.available = {
         contents: this.available,
-        metric: averageLevelOfMons(this.available)
-      }
+        metric: averageLevelOfMons(this.available),
+      };
     }
 
     for (const child of this.trainer.folder.children) {
       if ([this.folders.party?.id, this.folders.box?.id].includes(child.folder.id)) continue;
       const slug = CONFIG.PTU.util.sluggify(child.folder.name);
-      data.boxes[slug] = {
+      boxes[slug] = {
         contents: child.entries.filter(actor => actor.type == "pokemon"),
-      }
-      data.boxes[slug].metric = data.boxes[slug].contents?.length > 0 ? averageLevelOfMons(data.boxes[slug].contents) : undefined;
+      };
+      boxes[slug].metric = boxes[slug].contents?.length > 0 ? averageLevelOfMons(boxes[slug].contents) : undefined;
       this.folders[slug] = child.folder;
     }
 
-    return data;
+    return {
+      ...context,
+      trainer: this.trainer,
+      selectedToTrain: {},
+      xpToDistribute: this.xpToDistribute,
+      lastTrainingOption: this.lastTrainingOption,
+      availableTrainingOptions,
+      trainingPlaceholders,
+      trainingInstances: this.trainingInstances,
+      boxes,
+    };
   }
 
   _prepare(actor, strict = true) {
@@ -349,35 +342,30 @@ class PTUPokemonTrainingSheet extends FormApplication {
   }
 
   /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    bindOuterPartyDrop(this);
+  }
 
-    html.find('.party-list.droppable').on('dragover', (event) => {
-      event.preventDefault();
-      event.currentTarget.classList.add("dragover");
-    });
-
-    html.find('.party-list.droppable').on('dragleave', (event) => {
-      event.preventDefault();
-      event.currentTarget.classList.remove("dragover");
-    });
-
-    html.find(".party-item[data-actor-uuid]").on('dblclick', async (event) => {
-      event.preventDefault();
-      const actor = await fromUuid(event.currentTarget.dataset.actorUuid);
-      actor?.sheet?.render(true);
-    })
+  /** @override */
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const html = this.element;
+    bindPartyDragDrop(this, html);
+    bindOpenActorDblClick(html, ".party-item[data-actor-uuid]");
 
     // Persist user-entered instance counts across re-renders
-    html.find('input[id^="xp-for-"]').on('change', (event) => {
-      const actorId = event.target.name;
-      const val = event.target.value;
-      if (val === "" || val === null) {
-        delete this.trainingInstances[actorId];
-      } else {
-        this.trainingInstances[actorId] = val;
-      }
-    });
+    for (const input of html.querySelectorAll('input[id^="xp-for-"]')) {
+      input.addEventListener("change", (event) => {
+        const actorId = event.target.name;
+        const val = event.target.value;
+        if (val === "" || val === null) {
+          delete this.trainingInstances[actorId];
+        } else {
+          this.trainingInstances[actorId] = val;
+        }
+      });
+    }
   }
 
   /** @override */
@@ -392,10 +380,10 @@ class PTUPokemonTrainingSheet extends FormApplication {
     }));
   }
 
-  /** @override */
   async _onDrop(event) {
-    const data = JSON.parse(event.dataTransfer.getData('text/plain'));
-    $(event.currentTarget)?.find('.item-list')?.removeClass("dragover");
+    event.preventDefault();
+    const data = getDropData(event);
+    if (!data) return;
 
     if (data.type == "Actor" && data.uuid) { 
       if (this.handledDrop) return;

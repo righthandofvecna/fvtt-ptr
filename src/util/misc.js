@@ -250,3 +250,38 @@ export function getAvailableTypes() {
     return true;
   });
 }
+
+export function normalizeSchemaInfo(system) {
+  if (system.schema && typeof system.schema === "object") {
+    system.schemaInfo ??= system.schema;
+    delete system.schema;
+  }
+}
+
+export function getDropData(event) {
+  const raw = event.dataTransfer?.getData("text/plain");
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+export function bindDropZone(el, onDrop, { dragoverClass } = {}) {
+  el.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    if (dragoverClass) el.classList.add(dragoverClass);
+  });
+  if (dragoverClass) {
+    el.addEventListener("dragleave", (event) => {
+      event.preventDefault();
+      if (el.contains(event.relatedTarget)) return;
+      el.classList.remove(dragoverClass);
+    });
+  }
+  el.addEventListener("drop", (event) => {
+    if (dragoverClass) el.classList.remove(dragoverClass);
+    onDrop(event);
+  });
+}

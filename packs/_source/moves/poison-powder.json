@@ -6,7 +6,25 @@
     "origin": "",
     "effect": "The target is Poisoned.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.299X6pActAV8ITz7",
+        "predicate": [
+          "attack:outcome:hit",
+          {
+            "nor": [
+              "target:types:poison",
+              "target:types:steel"
+            ]
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "poison-powder",
     "contentSet": "",
@@ -141,7 +159,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },
@@ -150,7 +168,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017213135,
-    "modifiedTime": 1798017213135,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

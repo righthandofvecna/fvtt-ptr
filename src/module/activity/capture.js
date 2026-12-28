@@ -42,7 +42,7 @@ export class CaptureActivity extends BaseActivity {
       const parsed = Number(this.range.value);
       if (!Number.isNaN(parsed)) return parsed;
     }
-    return this.actor?.system?.capabilities?.["Throwing Range"] ?? -1;
+    return this.actor?.system?.capabilities?.throwingRange ?? -1;
   }
 
   _buildCaptureSelectors(suffix) {

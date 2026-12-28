@@ -67,6 +67,7 @@ class InstantChangeRuleElement extends RuleElementPTU {
         initial: undefined,
       }),
       value: new ResolvableValueField({ required: true, nullable: true, initial: undefined }),
+      allowNegative: new fields.BooleanField({ required: false, nullable: false, initial: false }),
     };
   }
 
@@ -188,8 +189,10 @@ class InstantChangeRuleElement extends RuleElementPTU {
 
     const { actor } = this;
     switch (path) {
-      case "system.health.value":
-        return Math.clamp(value, 0, actor.system.health.max ?? actor.system.health.total ?? value);
+      case "system.health.value": {
+        const max = actor.system.health.max ?? actor.system.health.total ?? value;
+        return this.allowNegative ? Math.min(value, max) : Math.clamp(value, 0, max);
+      }
       case "system.spirit.value":
         // Spirit can legitimately go below 0 (weary state); only cap at max
         return Math.min(value, actor.system.spirit.max ?? value);

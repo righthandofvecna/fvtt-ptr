@@ -6,7 +6,19 @@
     "origin": "",
     "effect": "Trigger - The user takes Physical Damage\nThe user may lower its Defense Combat Stage by 1 Combat Stage, and gain +1 Speed Combat Stage. This is done after the triggering damage is resolved.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.vlfKLeLLszd38Z4e",
+        "predicate": [
+          "move:category:physical"
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "weak-armor",
     "contentSet": "",
@@ -22,7 +34,7 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.vlfKLeLLszd38Z4e",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -106,7 +118,9 @@
   "flags": {
     "ptu": {
       "abilityChosen": "basic",
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     },
     "LocknKey": {
       "IDKeysFlag": "",
@@ -120,10 +134,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017209521,
-    "modifiedTime": 1798017209521,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -4,9 +4,27 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger - The user is hit by a Bug, Dark, or Ghost Type Move\nThe user’s Speed is raised by +1 Combat Stage, and may immediately Disengage as a Free Action.",
+    "effect": "<p><strong>Trigger:</strong> The user is hit by a Bug, Dark, or Ghost Type Move</p><p><strong>Effect:</strong> The user’s Speed is raised by +1 Combat Stage, and may immediately Disengage as a Free Action.</p>",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.qxuFA6LTsY9SltMO",
+        "predicate": [
+          {
+            "or": [
+              "move:type:bug",
+              "move:type:dark",
+              "move:type:ghost"
+            ]
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "rattled",
     "contentSet": "",
@@ -22,7 +40,7 @@
         }
       }
     },
-    "referenceEffect": "Compendium.ptu.effects.Item.qxuFA6LTsY9SltMO",
+    "referenceEffect": "",
     "source": {
       "value": "PTR Compendiums"
     },
@@ -110,15 +128,17 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017210584,
-    "modifiedTime": 1798017210584,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

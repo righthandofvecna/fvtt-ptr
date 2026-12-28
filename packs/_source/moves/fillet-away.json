@@ -7,7 +7,28 @@
     "origin": "",
     "effect": "The user increases Attack, Sp. Attack, and Speed Combat Stages by 2 and loses 50% of its Maximum HP.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.lJCquXHCivdCMsZp",
+        "predicate": []
+      },
+      {
+        "key": "InstantChange",
+        "trigger": "onRoll",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "mode": "subtract",
+        "path": "system.health.value",
+        "value": "floor({actor|system.health.max} / 2)",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "fillet-away",
     "contentSet": "",
@@ -135,7 +156,8 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "_stats": {
@@ -143,7 +165,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017217057,
-    "modifiedTime": 1798017217057,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

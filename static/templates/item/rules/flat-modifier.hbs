@@ -21,6 +21,7 @@
             <input type="text" name="system.rules.{{index}}.selectors" value="{{rule.selectors}}" />
         {{/if}}
     </div>
+    {{> "systems/ptu/static/templates/partials/rules/rule-warnings.hbs" warnings=selectorWarnings labelKey="PTU.RuleEditor.General.SelectorWarning"}}
 </div>
 
 <div class="form-group">
@@ -78,4 +79,5 @@
             <input type="text" name="system.rules.{{index}}.predicate" value="{{json rule.predicate}}" />
         {{/if}}
     </div>
+    {{> "systems/ptu/static/templates/partials/rules/rule-warnings.hbs" field="predicate" warnings=predicateWarnings labelKey="PTU.RuleEditor.General.PredicateWarning"}}
 </div>

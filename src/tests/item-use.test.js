@@ -332,7 +332,7 @@ TestRegistry.register(CATEGORY, "Token Panel | usageDisplay decrements after Wis
         await game.user.setFlag("ptu", "settings.showTokenPanel", true);
       }
 
-      const dataBefore = await game.ptu.tokenPanel.getData();
+      const dataBefore = await game.ptu.tokenPanel._prepareContext();
       const wishBefore = dataBefore.attacks.find(a => a.id === wish.id);
       assertDefined(wishBefore, "Wish should appear in Token Panel attacks");
       assertEqual(wishBefore.usageDisplay?.remaining, 2, "Wish should start with 2 remaining uses");
@@ -340,7 +340,7 @@ TestRegistry.register(CATEGORY, "Token Panel | usageDisplay decrements after Wis
       const msg = await wish.use();
       if (msg) createdMessages.push(msg);
 
-      const dataAfter = await game.ptu.tokenPanel.getData();
+      const dataAfter = await game.ptu.tokenPanel._prepareContext();
       const wishAfter = dataAfter.attacks.find(a => a.id === wish.id);
       assertDefined(wishAfter, "Wish should still appear in Token Panel attacks after use");
       assertEqual(wishAfter.usageDisplay?.remaining, 1, "Wish should show 1 remaining use after use()");

@@ -1,0 +1,146 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="overview">
+  {{#if isFullView}}
+    {{#if editing}}
+      <div class="ptu-form-grid">
+        <fieldset>
+          <legend>Types</legend>
+          <div class="species-types-edit">
+            {{#each typeSlots as |slot|}}
+              <div class="ptu-select-preview">
+                <select name="system.type.{{slot.index}}">
+                  {{#each @root.types}}
+                    <option value="{{this}}" {{#if (eq slot.value this)}}selected{{/if}}>{{this}}</option>
+                  {{/each}}
+                </select>
+                {{#if slot.barImg}}
+                  <img class="ptu-move-bar-preview" src="{{slot.barImg}}" alt="{{slot.value}}" />
+                {{/if}}
+              </div>
+            {{/each}}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Base Stats <span class="species-bst-label">BST: {{baseStatTotal}}</span></legend>
+          <div class="species-stats-edit">
+            {{#each baseStats as |stat|}}
+              <div class="form-group">
+                <label>{{stat.label}}</label>
+                <input type="number" name="system.stats.{{stat.key}}" value="{{stat.value}}" min="1" />
+              </div>
+            {{/each}}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Skills</legend>
+          <div class="species-skills-grid editable">
+            <div class="species-skill-header">
+              <span>Skill</span>
+              <span>Dice</span>
+              <span>Mod</span>
+            </div>
+            <div class="species-skill-header">
+              <span>Skill</span>
+              <span>Dice</span>
+              <span>Mod</span>
+            </div>
+            {{#each skills as |skill|}}
+              <div class="species-skill-row">
+                <span class="skill-label">{{skill.label}}</span>
+                <input type="number" name="system.skills.{{skill.key}}.value" value="{{skill.value}}" min="1" />
+                <input type="number" name="system.skills.{{skill.key}}.modifier" value="{{skill.modifier}}" min="0" />
+              </div>
+            {{/each}}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pokédex Entry</legend>
+          <div class="form-group stacked">
+            <textarea name="system.dexentry" rows="4" placeholder="Pokédex entry...">{{item.system.dexentry}}</textarea>
+          </div>
+        </fieldset>
+      </div>
+    {{else}}
+      {{#if typeVisuals.length}}
+        <div class="ptu-move-bars">
+          {{#each typeVisuals}}
+            {{#if barImg}}
+              <img class="ptu-move-bar" src="{{barImg}}" alt="{{label}}" title="{{label}}" />
+            {{/if}}
+          {{/each}}
+        </div>
+      {{/if}}
+
+      {{#if summaryBadges.length}}
+        <div class="ptu-summary-badges">
+          {{#each summaryBadges}}
+            <span class="ptu-summary-badge">
+              <span class="badge-label">{{label}}</span>
+              <span class="badge-value">{{value}}</span>
+            </span>
+          {{/each}}
+        </div>
+      {{/if}}
+
+      {{#if item.system.keywords.length}}
+        <div class="ptu-keyword-chips">
+          {{#each item.system.keywords}}
+            <span class="keyword-chip">{{this}}</span>
+          {{/each}}
+        </div>
+      {{/if}}
+
+      <div class="ptu-item-effect">
+        {{#if item.system.dexentry}}
+          <p class="species-dexentry">{{item.system.dexentry}}</p>
+        {{else}}
+          <p class="hint">No Pokédex entry.</p>
+        {{/if}}
+      </div>
+
+      <div class="ptu-overview-section">
+        <h3>Base Stats <span class="species-bst-label">BST: {{baseStatTotal}}</span></h3>
+        <div class="species-stats-bars">
+          {{#each baseStats as |stat|}}
+            <div class="species-stat-row">
+              <span class="stat-label">{{stat.label}}</span>
+              <span class="stat-value">{{stat.value}}</span>
+              <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width: {{stat.percent}}%;"></div>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      </div>
+
+      <div class="ptu-overview-section">
+        <h3>Skills</h3>
+        <div class="species-skills-grid readonly">
+          {{#each skills as |skill|}}
+            <div class="species-skill-chip">
+              <span class="skill-label">{{skill.label}}</span>
+              <span class="skill-rank">{{skill.rankText}}</span>
+            </div>
+          {{/each}}
+        </div>
+      </div>
+
+      {{#if rules.cards.length}}
+        <div class="ptu-overview-section">
+          <h3>Rules</h3>
+          {{> systems/ptu/static/templates/partials/rules/rules-list.hbs rules=rules editable=false}}
+        </div>
+      {{/if}}
+    {{/if}}
+  {{else}}
+    <div class="ptu-item-effect">
+      {{#if item.system.dexentry}}
+        <p class="species-dexentry">{{item.system.dexentry}}</p>
+      {{else}}
+        <p class="hint">No Pokédex entry.</p>
+      {{/if}}
+    </div>
+  {{/if}}
+</section>

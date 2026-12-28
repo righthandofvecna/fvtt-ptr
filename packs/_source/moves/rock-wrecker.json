@@ -149,11 +149,15 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017219097,
-    "modifiedTime": 1798017219097,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed"
+    }
+  },
   "folder": null
 }

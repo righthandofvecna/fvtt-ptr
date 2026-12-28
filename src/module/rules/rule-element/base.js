@@ -215,6 +215,13 @@ class RuleElementPTU extends foundry.abstract.DataModel {
   onSceneEnd(actorUpdates, itemUpdates, ruleUpdates) {};
 
   /**
+     * Run when an actor drops from above 0 HP to 0 or below during damage application.
+     * Dispatched on both the fainted actor and the attacker.
+     * @param {object} context { role, origin, target, item, activity, rollOptions }
+     */
+  onFaint(context) {};
+
+  /**
      * Run at the end of each day.
      * @param actorUpdates A record containing update data for the actor
      * @param itemUpdates A record containing update data for the item

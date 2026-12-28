@@ -7,7 +7,17 @@
     "origin": "Class Rework",
     "effect": "Effect: The user gains +1 Defense and Special Defense Combat Stages. The user also gains +2 Evasion.\nLimitation: None",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.2hOqQJ1n8z6UPYwa",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "arcane-enforcement-cr",
     "contentSet": "class-rework",
@@ -144,7 +154,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "used": null
     }
@@ -154,7 +164,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017213134,
-    "modifiedTime": 1798017213134,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

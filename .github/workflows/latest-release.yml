@@ -13,6 +13,9 @@ on:
 jobs:
     release:
         runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: read
 
         steps:
             - uses: actions/checkout@v4
@@ -51,6 +54,13 @@ jobs:
               run: |
                   7z a -tzip system.zip ./* -x!packs/_source -x!.github -x!.vscode -x!node_modules -x!package.json -x!less -x!package-lock.json -x!scripts -x!utils
 
+            - name: Get merged PR description
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  PR_BODY=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '.[0].body // ""')
+                  printf '%s' "$PR_BODY" > "${RUNNER_TEMP}/release_notes.md"
+
             - name: Create Version Release
               id: create_version_release
               uses: ncipollo/release-action@v1
@@ -62,6 +72,43 @@ jobs:
                   token: ${{ secrets.GITHUB_TOKEN }}
                   artifacts: "./system.json,./system.zip"
                   tag: ${{ env.systemVersion }}
+                  bodyFile: ${{ runner.temp }}/release_notes.md
+
+            - name: Post release notification to Discord
+              env:
+                  DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+                  VERSION: ${{ env.systemVersion }}
+                  MENTION: "<@&1557792261708841020>"
+              run: |
+                  if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+                    echo "DISCORD_WEBHOOK_URL secret is not set; skipping Discord notification."
+                    exit 0
+                  fi
+
+                  SYSTEM_NAME=$(jq -r '.id' system.json)
+                  RELEASE_DESCRIPTION=$(cat "${RUNNER_TEMP}/release_notes.md")
+
+                  if [ -n "$RELEASE_DESCRIPTION" ]; then
+                    CONTENT=$(printf 'Released `%s` of `%s`!\n%s\n\n%s' "$VERSION" "$SYSTEM_NAME" "$RELEASE_DESCRIPTION" "$MENTION")
+                  else
+                    CONTENT=$(printf 'Released `%s` of `%s`!\n\n%s' "$VERSION" "$SYSTEM_NAME" "$MENTION")
+                  fi
+
+                  if [ "${#CONTENT}" -gt 2000 ]; then
+                    CONTENT="${CONTENT:0:1997}..."
+                  fi
+
+                  PAYLOAD=$(jq -n --arg content "$CONTENT" '{content: $content}')
+
+                  RESPONSE=$(curl -sS -w "\n%{http_code}" -X POST \
+                    "$DISCORD_WEBHOOK_URL" \
+                    -H "Content-Type: application/json" \
+                    -d "$PAYLOAD")
+
+                  HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+                  BODY=$(echo "$RESPONSE" | sed '$d')
+                  echo "HTTP $HTTP_CODE: $BODY"
+                  test "$HTTP_CODE" -ge 200 -a "$HTTP_CODE" -lt 300
 
             - name: Sync content-sync branch from release
               run: |

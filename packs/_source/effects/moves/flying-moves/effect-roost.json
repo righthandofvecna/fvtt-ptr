@@ -1,0 +1,84 @@
+{
+  "folder": "q64q6wk7FQwHJpEO",
+  "name": "Effect: Roost",
+  "type": "effect",
+  "_id": "r2mHRVNPLL1MoonX",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>The user regains HP equal to half of its full HP. If the user is a Flying Type, it loses the Flying Type until the start of their next turn.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "InstantChange",
+        "trigger": "onCreate",
+        "mode": "add",
+        "path": "system.health.value",
+        "value": "ceil({actor|system.health.max} / 2)",
+        "priority": "",
+        "predicate": []
+      },
+      {
+        "key": "TypeOverwrite",
+        "value": "Flying",
+        "mode": "subtract"
+      }
+    ],
+    "enabled": true,
+    "slug": "",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Healing"
+    ],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-start"
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "showInTokenPanel": false
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "ptu",
+    "systemVersion": "4.5.0.2",
+    "createdTime": 1798057115813,
+    "modifiedTime": 1798057519356,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

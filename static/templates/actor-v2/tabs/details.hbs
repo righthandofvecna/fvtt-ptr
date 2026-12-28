@@ -1,0 +1,236 @@
+<section class="tab ptu-tab {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <details class="ptu-card detail-card" open>
+    <summary class="card-header"><h3>{{localize "PTU.ActorSheetV2.IdentityBio"}}</h3></summary>
+    <div class="detail-body">
+      {{#if isPokemon}}
+        <div class="detail-form-grid">
+          <div class="detail-row">
+            <span class="detail-label">{{localize "TYPES.Item.species"}}</span>
+            <div class="detail-value">
+              {{#if actor.species}}
+                <a class="content-link" data-action="openSpecies" data-tooltip="{{actor.species.name}}">
+                  <i class="fa-solid fa-suitcase"></i> {{actor.species.name}}
+                </a>
+              {{else if actor.system.species}}
+                <span class="muted">{{actor.system.species}}</span>
+              {{else}}
+                <span class="muted">—</span>
+              {{/if}}
+            </div>
+          </div>
+          <label class="detail-row">
+            <span class="detail-label">{{localize "PTU.Gender"}}</span>
+            <input type="text" name="system.gender" value="{{actor.system.gender}}">
+          </label>
+          <label class="detail-row">
+            <span class="detail-label">{{localize "PTU.Nature"}}</span>
+            <select name="system.nature.value">
+              {{#each natures as |vals name|}}
+                <option value="{{name}}" {{#if (eq name ../actor.system.nature.value)}}selected{{/if}}>{{name}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label class="detail-row">
+            <span class="detail-label">{{localize "PTU.EggGroup"}}</span>
+            <input type="text" value="{{actor.system.egggroup}}" disabled>
+          </label>
+          <label class="detail-row">
+            <span class="detail-label">{{localize "PTU.Pokeball"}}</span>
+            <input type="text" name="system.pokeball" value="{{actor.system.pokeball}}">
+          </label>
+          <label class="detail-row checkbox-row">
+            <span class="detail-label">{{localize "PTU.Shiny"}}</span>
+            <input type="checkbox" name="system.shiny" {{#if actor.system.shiny}}checked{{/if}}>
+          </label>
+          {{#if isGM}}
+            <label class="detail-row">
+              <span class="detail-label">{{localize "PTU.Spirit.Friendship"}}</span>
+              <input type="number" name="system.friendship" value="{{actor.system.friendship}}">
+            </label>
+            <label class="detail-row">
+              <span class="detail-label">{{localize "PTU.Loyalty"}}</span>
+              <input type="number" name="system.loyalty" value="{{actor.system.loyalty}}">
+            </label>
+          {{/if}}
+        </div>
+      {{else}}
+        <div class="detail-form-grid cols-4">
+          <label class="detail-row compact"><span class="detail-label">{{localize "PTU.Age"}}</span><input type="text" name="system.age" value="{{actor.system.age}}"></label>
+          <label class="detail-row compact"><span class="detail-label">{{localize "PTU.Sex"}}</span><input type="text" name="system.sex" value="{{actor.system.sex}}"></label>
+          <label class="detail-row compact"><span class="detail-label">{{localize "PTU.Height"}}</span><input type="text" name="system.height" value="{{actor.system.height}}"></label>
+          <label class="detail-row compact"><span class="detail-label">{{localize "PTU.Weight"}}</span><input type="text" name="system.weight" value="{{actor.system.weight}}"></label>
+        </div>
+        <div class="bio-grid">
+          {{#each bioFields as |field|}}
+            <div class="bio-field">
+              <label>{{localize field.label}}</label>
+              {{#if ../editing}}
+                <prose-mirror name="{{field.name}}" value="{{field.value}}" document-uuid="{{../actor.uuid}}" toggled compact>
+                  {{{field.enriched}}}
+                </prose-mirror>
+              {{else}}
+                <div class="bio-content">{{{field.enriched}}}</div>
+              {{/if}}
+            </div>
+          {{/each}}
+        </div>
+      {{/if}}
+    </div>
+  </details>
+
+  <details class="ptu-card detail-card" open>
+    <summary class="card-header"><h3>{{localize "PTU.ActorSheetV2.SkillBackground"}}</h3></summary>
+    <div class="detail-body">
+      {{#if isPokemon}}
+        <div class="skill-bg-group bg-up">
+          <span class="skill-bg-title"><i class="fa-solid fa-arrow-up"></i> Increased (+1)</span>
+          <div class="skill-bg-selects cols-3">
+            <select name="system.background.increased.one">
+              <option value="">—</option>
+              {{#each skillOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.increased.one)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+            <select name="system.background.increased.two">
+              <option value="">—</option>
+              {{#each skillOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.increased.two)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+            <select name="system.background.increased.three">
+              <option value="">—</option>
+              {{#each skillOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.increased.three)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+        <div class="skill-bg-group bg-down">
+          <span class="skill-bg-title"><i class="fa-solid fa-arrow-down"></i> Decreased (−1)</span>
+          <div class="skill-bg-selects cols-3">
+            <select name="system.background.decreased.one">
+              <option value="">—</option>
+              {{#each skillOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.decreased.one)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+            <select name="system.background.decreased.two">
+              <option value="">—</option>
+              {{#each skillOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.decreased.two)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+            <select name="system.background.decreased.three">
+              <option value="">—</option>
+              {{#each skillOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.decreased.three)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+      {{else}}
+        <div class="skill-bg-group bg-up">
+          <span class="skill-bg-title">{{localize "PTU.SkillAdept"}} / {{localize "PTU.SkillNovice"}}</span>
+          <div class="skill-bg-selects cols-2">
+            <label class="detail-row">
+              <span class="detail-label">{{localize "PTU.SkillAdept"}}</span>
+              <select name="system.background.adept">
+                <option value="">—</option>
+                {{#each skillOptions as |opt|}}
+                  <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.adept)}}selected{{/if}}>{{opt.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+            <label class="detail-row">
+              <span class="detail-label">{{localize "PTU.SkillNovice"}}</span>
+              <select name="system.background.novice">
+                <option value="">—</option>
+                {{#each skillOptions as |opt|}}
+                  <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.novice)}}selected{{/if}}>{{opt.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="skill-bg-group bg-down">
+          <span class="skill-bg-title">{{localize "PTU.SkillPathetic"}}</span>
+          <div class="skill-bg-selects cols-3">
+            <select name="system.background.pathetic.one">
+              <option value="">—</option>
+              {{#each skillOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.pathetic.one)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+            <select name="system.background.pathetic.two">
+              <option value="">—</option>
+              {{#each skillOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.pathetic.two)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+            <select name="system.background.pathetic.three">
+              <option value="">—</option>
+              {{#each skillOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq opt.value ../actor.system.background.pathetic.three)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+      {{/if}}
+    </div>
+  </details>
+
+  <details class="ptu-card detail-card" open>
+    <summary class="card-header"><h3>{{localize "PTU.ActorSheetV2.Modifiers"}}</h3></summary>
+    <div class="detail-body">
+      <div class="modifiers-grid">
+        {{#each modifiersList as |mod|}}
+          <div class="modifier-row" {{#if mod.tooltip}}data-tooltip="{{mod.tooltip}}"{{/if}}>
+            <span class="modifier-label">{{localize mod.label}}</span>
+            <input type="number" name="{{mod.path}}" value="{{mod.value}}">
+            <span class="modifier-total" data-tooltip="{{localize 'PTU.StatsTotal'}}">{{mod.total}}</span>
+          </div>
+        {{/each}}
+      </div>
+    </div>
+  </details>
+
+  <details class="ptu-card detail-card" open>
+    <summary class="card-header"><h3>{{localize "PTU.ActorSheetV2.Configuration"}}</h3></summary>
+    <div class="detail-body">
+      <div class="detail-form-grid cols-2">
+        <label class="detail-row" data-tooltip="{{localize 'PTU.Actor.Config.Theme.Hint'}}">
+          <span class="detail-label">{{localize "PTU.Actor.Config.Theme.Label"}}</span>
+          <input type="text" name="flags.ptu.theme" value="{{actor.flags.ptu.theme}}">
+        </label>
+        <label class="detail-row" data-tooltip="{{localize 'PTU.Actor.Config.Alliance.Hint'}}">
+          <span class="detail-label">{{localize "PTU.Actor.Config.Alliance.Label"}}</span>
+          <select name="system.alliance">
+            {{selectOptions allianceOptions selected=alliance}}
+          </select>
+        </label>
+      </div>
+    </div>
+  </details>
+
+  {{#if isGM}}
+    <details class="ptu-card detail-card" open>
+      <summary class="card-header"><h3>{{localize "PTU.ActorSheetV2.BossSettings"}}</h3></summary>
+      <div class="detail-body">
+        <div class="detail-form-grid cols-3">
+          <label class="detail-row checkbox-row">
+            <span class="detail-label">Is Boss</span>
+            <input type="checkbox" name="system.boss.is" {{#if actor.system.boss.is}}checked{{/if}}>
+          </label>
+          <label class="detail-row compact">
+            <span class="detail-label">Turns</span>
+            <input type="number" name="system.boss.turns" value="{{actor.system.boss.turns}}" min="1">
+          </label>
+          <label class="detail-row compact">
+            <span class="detail-label">HP Bars</span>
+            <input type="number" name="system.boss.bars" value="{{actor.system.boss.bars}}" min="1">
+          </label>
+        </div>
+      </div>
+    </details>
+  {{/if}}
+</section>

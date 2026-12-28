@@ -1,75 +1,177 @@
-import { PTUModifier, StatisticModifier } from "../../../actor/modifiers.js";
-import { PTUDiceCheck } from "../check.js";
+import { PTUModifier } from "../../../actor/modifiers.js";
 
-export class CheckDialog extends Application {
-  /**
-     * Display the dialog and await it's resolution
-     * @param {PTUDiceCheck} check 
-     * @param {Object} context
-     * @param {String} context.title
-     * @param {String} context.rollMode
-     * @param {String} context.fortuneType
-     * @param {StatisticModifier} context.statistic
-     * @returns {Promise<{fortuneType: String, rollMode: String, statistic: StatisticModifier}>}
-     */
-  static async DisplayDialog({title, fortuneType, rollMode, statistic, type, damageBaseModifiers = []}) {
-    return new Promise((resolve) => {
-      const dialog = new CheckDialog({
-        resolve,
-        title,
-        fortuneType, 
-        rollMode,
-        statistic,
-        type,
-        damageBaseModifiers
-      });
-      dialog.render(true);
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+const CHECK_TYPE_CLASSES = {
+  "attack-roll": ["attack"],
+  "damage-roll": ["damage"],
+  check: ["check"],
+  skill: ["skill"],
+};
+
+export function prepareCheckRollContext(dialog, context, fortuneType, rawRollMode) {
+  const fortune = fortuneType === "keep-higher";
+  const misfortune = fortuneType === "keep-lower";
+  const rollMode = rawRollMode === "roll" ? game.settings.get("core", "rollMode") : rawRollMode;
+
+  return {
+    ...context,
+    appId: dialog.id,
+    modifiers: dialog.check.modifiers,
+    totalModifier: dialog.check.totalModifier,
+    rollModes: CONFIG.Dice.rollModes,
+    rollMode,
+    showRollDialogs: true,
+    substitutions: dialog.substitutions,
+    fortune,
+    none: fortune === misfortune,
+    misfortune,
+  };
+}
+
+export function bindCheckToggleListeners(dialog, html, getRollOptions, modifierSelector) {
+  for (const checkbox of html.querySelectorAll(".substitutions input[type=checkbox]")) {
+    checkbox.addEventListener("click", () => {
+      const index = Number(checkbox.dataset.subIndex);
+      const substitution = dialog.substitutions.at(index);
+      if (!substitution) return;
+
+      substitution.ignored = !checkbox.checked;
+      const rollOptions = getRollOptions();
+      const option = `substitute:${substitution.slug}`;
+      if (substitution.ignored) rollOptions.delete(option);
+      else rollOptions.add(option);
+
+      dialog.check.calculateTotal(rollOptions);
+      dialog.render();
     });
   }
 
-  constructor({resolve, title, fortuneType, rollMode, statistic, type, damageBaseModifiers = []}) {
-    super({title});
+  for (const checkbox of html.querySelectorAll(modifierSelector)) {
+    checkbox.addEventListener("click", (event) => {
+      const index = Number(event.currentTarget.dataset.modifierIndex);
+      const modifier = dialog.check.modifiers[index];
+      if (!modifier) return;
+      modifier.ignored = !event.currentTarget.checked;
+      dialog.check.calculateTotal();
+      dialog.render();
+    });
+  }
+}
+
+export function bindRollControls(html, onFortuneChange, onRollModeChange) {
+  for (const rollTwice of html.querySelectorAll(".fate input[type=radio]")) {
+    rollTwice.addEventListener("click", () => {
+      onFortuneChange(rollTwice.value || false);
+    });
+  }
+
+  const rollModeInput = html.querySelector("select[name=rollmode]");
+  rollModeInput?.addEventListener("change", () => {
+    const rollMode = rollModeInput.value;
+    if (!Object.values(CONST.DICE_ROLL_MODES).includes(rollMode)) {
+      throw Error("Unexpected roll mode");
+    }
+    onRollModeChange(rollMode);
+  });
+}
+
+export class BaseCheckDialog extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["dice-checks", "dialog"],
+    position: {
+      width: 380,
+      height: "auto",
+    },
+    window: {
+      resizable: false,
+    },
+    actions: {
+      roll: BaseCheckDialog.#onRoll,
+      addModifier: BaseCheckDialog.#onAddModifier,
+    },
+  };
+
+  static async DisplayDialog(options) {
+    return new Promise((resolve) => {
+      new this({ ...options, resolve }).render({ force: true });
+    });
+  }
+
+  _createModifier(label, modifier) {
+    return new PTUModifier({ label, modifier });
+  }
+
+  _getRollResult() {
+    return true;
+  }
+
+  static #onRoll() {
+    this.resolve(this._getRollResult());
+    this.isResolved = true;
+    this.close();
+  }
+
+  static #onAddModifier(_event, target) {
+    this._addModifierFromForm(target);
+  }
+
+  _addModifierFromForm(target) {
+    const parent = target.parentElement;
+    const value = Number(parent.querySelector(".add-modifier-value")?.value || 1);
+    const rawName = String(parent.querySelector(".add-modifier-name")?.value ?? "");
+    const name = rawName.trim() ? rawName : "Unnamed Modifier";
+    if (Number.isNaN(value)) {
+      ui.notifications.error("Modifier value must be a number.");
+      return;
+    }
+    if (value === 0) {
+      ui.notifications.error("Modifier value must not be zero.");
+      return;
+    }
+    this.check.push(this._createModifier(name, value));
+    this.render();
+  }
+
+  /** @override */
+  _onRender(context, options) {
+    super._onRender(context, options);
+    this.element.querySelector("button.roll")?.focus();
+  }
+
+  /** @override */
+  async close(options) {
+    if (!this.isResolved) this.resolve(false);
+    return super.close(options);
+  }
+}
+
+export class CheckDialog extends BaseCheckDialog {
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/chat/check/check-modifiers-dialog.hbs",
+    },
+  };
+
+  constructor({ resolve, title, fortuneType, rollMode, statistic, type, damageBaseModifiers = [] }) {
+    super({ window: { title } });
 
     this.resolve = resolve;
     this.fortuneType = fortuneType;
     this.rollMode = rollMode;
     this.check = statistic;
+    this.rollOptions = new Set();
     this.damageBaseModifiers = damageBaseModifiers;
     for (const modifier of this.damageBaseModifiers) {
       modifier.enabled = !modifier.ignored;
     }
     this.substitutions = [];
-
-    this.extraClasses = (() => {
-      switch(type) {
-        case "attack-roll": return ["attack"];
-        case "damage-roll": return ["damage"];
-        case "check": return ["check"];
-        case "skill": return ["skill"];
-        default: return [];
-      }
-    })();
-  }
-    
-  static get defaultOptions() {
-    return {
-      ...super.defaultOptions,
-      template: "systems/ptu/static/templates/chat/check/check-modifiers-dialog.hbs",
-      classes: ["dice-checks", "dialog"],
-      popOut: true,
-      width: 380,
-      height: "auto",
-    };
+    this.extraClasses = CHECK_TYPE_CLASSES[type] ?? [];
   }
 
   /** @override */
-  getData() {
-    const fortune = this.fortuneType === "keep-higher";
-    const misfortune = this.fortuneType === "keep-lower";
-    const none = fortune === misfortune;
-    const rollMode =
-            this.rollMode === "roll" ? game.settings.get("core", "rollMode") : this.rollMode;
-
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     const hasDamageBase = this.damageBaseModifiers.length > 0;
     const totalDamageBase = hasDamageBase
       ? Math.max(
@@ -82,59 +184,30 @@ export class CheckDialog extends Application {
       : null;
 
     return {
-      appId: this.id,
-      modifiers: this.check.modifiers,
-      totalModifier: this.check.totalModifier,
+      ...prepareCheckRollContext(this, context, this.fortuneType, this.rollMode),
       damageBaseModifiers: this.damageBaseModifiers,
       totalDamageBase,
       damageBaseFormula: hasDamageBase ? (CONFIG.PTU.data.dbData?.[totalDamageBase] ?? null) : null,
-      rollModes: CONFIG.Dice.rollModes,
-      rollMode,
-      showRollDialogs: true,
-      substitutions: this.substitutions,
-      fortune,
-      none,
-      misfortune,
-      extraClasses: this.extraClasses.join(" ")
+      extraClasses: this.extraClasses.join(" "),
+    };
+  }
+
+  _getRollResult() {
+    return {
+      fortuneType: this.fortuneType,
+      rollMode: this.rollMode,
+      statistic: this.check,
     };
   }
 
   /** @override */
-  activateListeners($html) {
-    const thisref = this;
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const html = this.element;
 
-    $html.find("button.roll").on("click", () => {
-      thisref.resolve({
-        fortuneType: thisref.fortuneType,
-        rollMode: thisref.rollMode,
-        statistic: thisref.check,
-      });
-      thisref.isResolved = true;
-      thisref.close();
-    });
+    bindCheckToggleListeners(this, html, () => this.rollOptions, ".dialog-row input[data-modifier-index]");
 
-    for (const checkbox of $html.find(".substitutions input[type=checkbox]")) {
-      checkbox.addEventListener("click", () => {
-        const index = Number(checkbox.dataset.subIndex);
-        const substitution = this.substitutions.at(index);
-        if (!substitution) return;
-
-        substitution.ignored = !checkbox.checked;
-        const options = (this.options ??= new Set());
-        const option = `substitute:${substitution.slug}`;
-
-        if (substitution.ignored) {
-          options.delete(option);
-        } else {
-          options.add(option);
-        }
-
-        this.check.calculateTotal(this.options);
-        this.render();
-      });
-    }
-
-    for (const checkbox of $html.find(".dialog-row input[data-db-modifier-index]")) {
+    for (const checkbox of html.querySelectorAll(".dialog-row input[data-db-modifier-index]")) {
       checkbox.addEventListener("click", (event) => {
         const index = Number(event.currentTarget.dataset.dbModifierIndex);
         const modifier = this.damageBaseModifiers[index];
@@ -145,71 +218,23 @@ export class CheckDialog extends Application {
       });
     }
 
-    for (const checkbox of $html.find(".dialog-row input[data-modifier-index]")) {
-      checkbox.addEventListener("click", (event) => {
-        const checkbox = event.currentTarget;
-        const index = Number(checkbox.dataset.modifierIndex);
-        this.check.modifiers[index].ignored = !checkbox.checked;
-        this.check.calculateTotal();
-        this.render();
-      });
-    }
-
-    const addModifierButton = $html.find("button.add-modifier")[0];
-    addModifierButton?.addEventListener("click", () => {
-      const parent = addModifierButton.parentElement;
-      const value = Number(parent.querySelector(".add-modifier-value")?.value || 1);
-      let name = String(parent.querySelector(".add-modifier-name")?.value);
-      const errors = [];
-      if (Number.isNaN(value)) {
-        errors.push("Modifier value must be a number.");
-      } else if (value === 0) {
-        errors.push("Modifier value must not be zero.");
-      }
-      if (!name || !name.trim()) {
-        name = "Unnamed Modifier"
-      }
-      if (errors.length > 0) {
-        ui.notifications.error(errors.join(" "));
-      } else {
-        this.check.push(new PTUModifier({label: name, modifier: value}));
-        this.render();
-      }
-    });
-
-    for (const rollTwice of $html.find(".fate input[type=radio]")) {
-      rollTwice.addEventListener("click", () => {
-        this.fortuneType = (rollTwice.value || false);
-      });
-    }
-
-    const rollModeInput = $html.find("select[name=rollmode]")[0];
-    rollModeInput?.addEventListener("change", () => {
-      const rollMode = rollModeInput.value;
-      if (!Object.values(CONST.DICE_ROLL_MODES).includes(rollMode)) {
-        throw Error("Unexpected roll mode");
-      }
-      this.rollMode = rollMode;
-    });
-  }
-
-  /** @override */
-  async close(options) {
-    if (!this.isResolved) this.resolve(false);
-    return super.close(options);
-  }
-
-  /** @override */
-  _injectHTML($html) {
-    super._injectHTML($html);
-
-    $html[0]?.querySelector("button.roll")?.focus();
+    bindRollControls(
+      html,
+      (value) => { this.fortuneType = value; },
+      (value) => { this.rollMode = value; },
+    );
   }
 }
 
-export class CheckModifiersDialog extends Application {
+export class CheckModifiersDialog extends BaseCheckDialog {
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/chat/check/check-modifiers-dialog.hbs",
+    },
+  };
+
   constructor(check, resolve, context) {
-    super({ title: context?.title || check.slug })
+    super({ window: { title: context?.title || check.slug } });
 
     this.check = check;
     this.resolve = resolve;
@@ -217,128 +242,23 @@ export class CheckModifiersDialog extends Application {
     this.context = context;
   }
 
-  static get defaultOptions() {
-    return {
-      ...super.defaultOptions,
-      template: "systems/ptu/static/templates/chat/check/check-modifiers-dialog.hbs",
-      classes: ["dice-checks", "dialog"],
-      popOut: true,
-      width: 380,
-      height: "auto",
-    };
+  /** @override */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    return prepareCheckRollContext(this, context, this.context.rollTwice, this.context.rollMode);
   }
 
   /** @override */
-  getData() {
-    const fortune = this.context.rollTwice === "keep-higher";
-    const misfortune = this.context.rollTwice === "keep-lower";
-    const none = fortune === misfortune;
-    const rollMode =
-            this.context.rollMode === "roll" ? game.settings.get("core", "rollMode") : this.context.rollMode;
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const html = this.element;
 
-    return {
-      appId: this.id,
-      modifiers: this.check.modifiers,
-      totalModifier: this.check.totalModifier,
-      rollModes: CONFIG.Dice.rollModes,
-      rollMode,
-      showRollDialogs: true,
-      substitutions: this.substitutions,
-      fortune,
-      none,
-      misfortune,
-    };
-  }
+    bindCheckToggleListeners(this, html, () => (this.context.options ??= new Set()), ".dialog-row input[data-modifier-index]");
 
-  /** @override */
-  activateListeners($html) {
-    const thisref = this;
-
-    $html.find("button.roll").on("click", () => {
-      thisref.resolve(true);
-      thisref.isResolved = true;
-      thisref.close();
-    });
-
-    for (const checkbox of $html.find(".substitutions input[type=checkbox]")) {
-      checkbox.addEventListener("click", () => {
-        const index = Number(checkbox.dataset.subIndex);
-        const substitution = this.substitutions.at(index);
-        if (!substitution) return;
-
-        substitution.ignored = !checkbox.checked;
-        const options = (this.context.options ??= new Set());
-        const option = `substitute:${substitution.slug}`;
-
-        if (substitution.ignored) {
-          options.delete(option);
-        } else {
-          options.add(option);
-        }
-
-        this.check.calculateTotal(this.context.options);
-        this.render();
-      });
-    }
-
-    for (const checkbox of $html.find(".dialog-row input[data-modifier-index]")) {
-      checkbox.addEventListener("click", (event) => {
-        const checkbox = event.currentTarget;
-        const index = Number(checkbox.dataset.modifierIndex);
-        this.check.modifiers[index].ignored = !checkbox.checked;
-        this.check.calculateTotal();
-        this.render();
-      });
-    }
-
-    const addModifierButton = $html.find("button.add-modifier")[0];
-    addModifierButton?.addEventListener("click", () => {
-      const parent = addModifierButton.parentElement;
-      const value = Number(parent.querySelector(".add-modifier-value")?.value || 1);
-      let name = String(parent.querySelector(".add-modifier-name")?.value);
-      const errors = [];
-      if (Number.isNaN(value)) {
-        errors.push("Modifier value must be a number.");
-      } else if (value === 0) {
-        errors.push("Modifier value must not be zero.");
-      }
-      if (!name || !name.trim()) {
-        name = "Unnamed Modifier"
-      }
-      if (errors.length > 0) {
-        ui.notifications.error(errors.join(" "));
-      } else {
-        this.check.push(new PTUModifier({label: name, modifier: value}));
-        this.render();
-      }
-    });
-
-    for (const rollTwice of $html.find(".fate input[type=radio]")) {
-      rollTwice.addEventListener("click", () => {
-        this.context.rollTwice = (rollTwice.value || false);
-      });
-    }
-
-    const rollModeInput = $html.find("select[name=rollmode]")[0];
-    rollModeInput?.addEventListener("change", () => {
-      const rollMode = rollModeInput.value;
-      if (!Object.values(CONST.DICE_ROLL_MODES).includes(rollMode)) {
-        throw Error("Unexpected roll mode");
-      }
-      this.context.rollMode = rollMode;
-    });
-  }
-
-  /** @override */
-  async close(options) {
-    if (!this.isResolved) this.resolve(false);
-    return super.close(options);
-  }
-
-  /** @override */
-  _injectHTML($html) {
-    super._injectHTML($html);
-
-    $html[0]?.querySelector("button.roll")?.focus();
+    bindRollControls(
+      html,
+      (value) => { this.context.rollTwice = value; },
+      (value) => { this.context.rollMode = value; },
+    );
   }
 }

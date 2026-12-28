@@ -454,7 +454,7 @@
           "value": 0,
           "max": 3
         },
-        "schema": {
+        "schemaInfo": {
           "version": null,
           "lastMigration": null
         }
@@ -620,7 +620,7 @@
         "slug": null,
         "contentSet": "homebrew",
         "replacesSlug": "",
-        "schema": {
+        "schemaInfo": {
           "version": null,
           "lastMigration": null
         },
@@ -796,7 +796,7 @@
       "container": false
     },
     "species": {
-      "schema": {
+      "schemaInfo": {
         "version": null,
         "lastMigration": null
       },
@@ -993,7 +993,7 @@
         "slug": null,
         "contentSet": "homebrew",
         "replacesSlug": "",
-        "schema": {
+        "schemaInfo": {
           "version": null,
           "lastMigration": null
         },
@@ -1150,7 +1150,7 @@
       "container": false
     },
     "species": {
-      "schema": {
+      "schemaInfo": {
         "version": null,
         "lastMigration": null
       },

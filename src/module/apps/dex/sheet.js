@@ -1,141 +1,166 @@
-import { Progress } from "../../../util/progress.js";
 import { PokemonGenerator } from "../../actor/pokemon/generator.js";
 
-class PTUDexSheet extends FormApplication {
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+class PTUDexSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   static speciesArtCache = new Map();
   static speciesMap = new Map();
+  #searchTimeoutId = null;
+
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["ptu", "sheet", "gen8", "dex"],
+    position: {
+      width: 625,
+      height: 775,
+    },
+    window: {
+      title: "PTU.DexSheet.Title",
+      resizable: false,
+    },
+    form: {
+      handler: PTUDexSheet.#onSubmitForm,
+      submitOnChange: true,
+      closeOnSubmit: false,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/dex-sheet.hbs",
+      scrollable: [".dex-grid"],
+    },
+  };
 
   constructor(actor, ballStyle, options = {}) {
-    super(actor, options);
+    super(options);
+    this.actor = actor;
     this.ballStyle = ballStyle;
 
-    /** @type {PTUActor} */
-    this.actor = this.object;
-    if (!this.allowedTypes.includes(this.actor.type)) throw Error(`Actor type ${this.actor.type} is not allowed for this sheet.`);
+    if (!this.allowedTypes.includes(this.actor.type)) {
+      throw Error(`Actor type ${this.actor.type} is not allowed for this sheet.`);
+    }
 
     this.hideSeen = false;
     this.hideOwned = false;
     this.hideUnknown = false;
     this.filter = "";
+    this.speciesDocs = [];
 
-    if (PTUDexSheet.speciesArtCache.size === 0) PTUDexSheet.speciesArtCache = new Map();
     if (PTUDexSheet.speciesMap.size === 0) {
-      new Promise(
-        async (resolve, reject) => {
-          const packs = Object.entries(game.settings.get("ptu", "compendiumBrowserPacks")["species"]).reduce((acc, [id, value]) => {
-            if(id === "ptu.species") {
-              if(value.load === false) acc = acc.filter(id => id !== "ptu.species")
-              return acc;
-            }
-            if(value?.load) acc.push(id);
-            return acc;
-          }, ["ptu.species"]) 
-          if (packs.length === 0) return ui.notifications.error("Please enable at least one species compendium from the Compendium Browser settings.");
-          const docs = [];
-          for(const packId of packs) {
-            const pack = game.packs.get(packId);
-            if(!pack) continue;
-            docs.push(...(await pack.getDocuments()));
-          };
-          resolve(docs);
-        }
-      ).then(docs => this.speciesDocs = docs)
-        .then(docs => docs.reduce((map, s) => {
-          map.set(s.slug, s);
-          return map;
-        }, new Map()))
-        .then(map => PTUDexSheet.speciesMap = map)
-        .then(() => this.render(true));
+      this.#loadSpeciesDocs();
     } else {
       this.speciesDocs = Array.from(PTUDexSheet.speciesMap.values());
     }
   }
 
   get allowedTypes() {
-    return ["character"]
+    return ["character"];
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      title: "PTU.DexSheet.Title",
-      classes: ["ptu", "sheet", "gen8", "dex"],
-      width: 625,
-      height: 775,
-      template: 'systems/ptu/static/templates/apps/dex-sheet.hbs',
-      resizable: false,
-      submitOnChange: true,
-      submitOnClose: true,
-      closeOnSubmit: false,
-      //tabs: [{ navSelector: ".tabs", contentSelector: ".sheet-body", initial: "description" }]
-    });
-  };
+  async #loadSpeciesDocs() {
+    const packs = Object.entries(game.settings.get("ptu", "compendiumBrowserPacks").species).reduce((acc, [id, value]) => {
+      if (id === "ptu.species") {
+        if (value.load === false) return acc.filter(packId => packId !== "ptu.species");
+        return acc;
+      }
+      if (value?.load) acc.push(id);
+      return acc;
+    }, ["ptu.species"]);
+
+    if (packs.length === 0) {
+      ui.notifications.error("Please enable at least one species compendium from the Compendium Browser settings.");
+      return;
+    }
+
+    const docs = [];
+    for (const packId of packs) {
+      const pack = game.packs.get(packId);
+      if (!pack) continue;
+      docs.push(...(await pack.getDocuments()));
+    }
+
+    this.speciesDocs = docs;
+    PTUDexSheet.speciesMap = docs.reduce((map, s) => {
+      map.set(s.slug, s);
+      return map;
+    }, new Map());
+
+    this.render();
+  }
 
   /** @override */
-  _canDragStart(selector) {
-    return this.isEditable;
-  }
-  /** @override */
-  _canDragDrop(selector) {
-    return this.isEditable;
-  }
-
-  async getData() {
-    const data = super.getData();
-
-    data.ballStyle = this.ballStyle;
-
-    const dex = foundry.utils.duplicate(this.object.system.dex);
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const dex = foundry.utils.duplicate(this.actor.system.dex);
     const seen = new Set(dex.seen);
     const owned = new Set(dex.owned);
 
-    data.dex = {
-      seen: [],
-      owned: [],
-      total: []
-    }
-
-    data.dex.total = (this.speciesDocs ?? [])
+    const total = (this.speciesDocs ?? [])
       .map((species) => ({
         img: PTUDexSheet.speciesArtCache.get(species.slug) ?? "/systems/ptu/static/css/images/icons/dex_icon.png",
         id: species.slug,
         name: Handlebars.helpers.formatSlug(species.slug),
         number: species.system.number,
         seen: seen.has(species.slug),
-        owned: owned.has(species.slug)
+        owned: owned.has(species.slug),
       }))
       .sort((a, b) => a.number - b.number);
 
-    data.dex.selected = data.dex.total;
-    if (this.hideSeen) data.dex.selected = data.dex.selected.filter(s => !s.seen);
-    if (this.hideOwned) data.dex.selected = data.dex.selected.filter(s => !s.owned);
-    if (this.hideUnknown) data.dex.selected = data.dex.selected.filter(s => s.seen || s.owned);
-    if (this.filter) data.dex.selected = data.dex.selected.filter(s => s.name.toLowerCase().includes(this.filter.toLowerCase()));
+    let selected = total;
+    if (this.hideSeen) selected = selected.filter(s => !s.seen);
+    if (this.hideOwned) selected = selected.filter(s => !s.owned);
+    if (this.hideUnknown) selected = selected.filter(s => s.seen || s.owned);
+    if (this.filter) {
+      const query = this.filter.toLowerCase();
+      selected = selected.filter(s => s.name.toLowerCase().includes(query));
+    }
 
     return {
-      ...data,
+      ...context,
+      ballStyle: this.ballStyle,
+      dex: {
+        total,
+        selected,
+      },
       hideSeen: this.hideSeen,
       hideOwned: this.hideOwned,
       hideUnknown: this.hideUnknown,
-      search: this.filter
+      search: this.filter,
     };
   }
 
   /** @override */
-  activateListeners($html) {
-    super.activateListeners($html);
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const html = this.element;
 
-    $html.find(".dex-item").on("click contextmenu", this._onClickDexItem.bind(this));
+    for (const item of html.querySelectorAll(".dex-item")) {
+      item.addEventListener("click", (event) => this._onClickDexItem(event));
+      item.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+        this._onClickDexItem(event);
+      });
+    }
 
-    let timeoutId;
-    $html.find("input[name='search']").on("keyup", () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(this.submit.bind(this), 300);
-    });
+    const search = html.querySelector("input[name='search']");
+    if (search) {
+      search.addEventListener("keyup", () => {
+        clearTimeout(this.#searchTimeoutId);
+        this.#searchTimeoutId = setTimeout(() => {
+          this.#searchTimeoutId = null;
+          this.submit();
+        }, 300);
+      });
+      search.focus();
+      // Resetting value moves the caret to the end after re-render.
+      search.value = "";
+      search.value = this.filter;
+    }
 
-    const search = $html.find("input[name='search']")[0];
-    search.focus(); search.value = ""; search.value = this.filter;
-
-    if (PTUDexSheet.speciesMap?.size > 0 && PTUDexSheet.speciesArtCache.size == 0) this._lazyLoadImages();
+    if (PTUDexSheet.speciesMap.size > 0 && PTUDexSheet.speciesArtCache.size === 0) {
+      this._lazyLoadImages();
+    }
   }
 
   _onClickDexItem(event) {
@@ -143,43 +168,29 @@ class PTUDexSheet extends FormApplication {
     const id = target.dataset.id;
     if (!id) return;
 
-    const isSeen = target.classList.contains("seen");
-    const isOwned = target.classList.contains("owned");
+    const current = target.classList.contains("owned") ? "owned"
+      : target.classList.contains("seen") ? "seen"
+        : "unknown";
+    const states = ["unknown", "seen", "owned"];
+    const nextIndex = states.indexOf(current) + (event.button === 0 ? 1 : -1);
+    const next = states[nextIndex];
+    if (!next) return;
 
-    const positive = event.which === 1;
-    if (isOwned && positive) return;
-    if (isOwned && !positive) {
-      this.actor.update({
-        [`system.dex.owned`]: this.actor.system.dex.owned.filter(s => s !== id),
-        [`system.dex.seen`]: this.actor.system.dex.seen.concat(id)
-      });
-      target.classList.remove("owned");
-      target.classList.add("seen");
-      return;
+    const update = {};
+    if (current !== "unknown") {
+      update[`system.dex.${current}`] = this.actor.system.dex[current].filter(s => s !== id);
     }
-    if (isSeen && positive) {
-      this.actor.update({
-        [`system.dex.seen`]: this.actor.system.dex.seen.filter(s => s !== id),
-        [`system.dex.owned`]: this.actor.system.dex.owned.concat(id)
-      });
-      target.classList.remove("seen");
-      target.classList.add("owned");
-      return;
+    if (next !== "unknown") {
+      update[`system.dex.${next}`] = this.actor.system.dex[next].concat(id);
     }
-    if (isSeen && !positive) {
-      this.actor.update({
-        [`system.dex.seen`]: this.actor.system.dex.seen.filter(s => s !== id)
-      });
-      target.classList.remove("seen");
-      $(target).find(".dex-item-name").text("???");
-      return;
-    }
-    if (!isSeen && !isOwned && positive) {
-      this.actor.update({
-        [`system.dex.seen`]: this.actor.system.dex.seen.concat(id)
-      });
-      target.classList.add("seen");
-      $(target).find(".dex-item-name").text(Handlebars.helpers.formatSlug(id));
+    this.actor.update(update);
+
+    target.classList.remove("seen", "owned");
+    if (next !== "unknown") target.classList.add(next);
+
+    const nameEl = target.querySelector(".dex-item-name");
+    if (nameEl && (current === "unknown" || next === "unknown")) {
+      nameEl.textContent = next === "unknown" ? "???" : Handlebars.helpers.formatSlug(id);
     }
   }
 
@@ -187,7 +198,7 @@ class PTUDexSheet extends FormApplication {
     if (!PTUDexSheet.speciesMap) return;
 
     const promises = [];
-    const elements = this.element.find(".dex-item-img");
+    const elements = this.element.querySelectorAll(".dex-item-img");
 
     for (let i = 0; i < elements.length; i++) {
       const element = elements[i];
@@ -199,7 +210,10 @@ class PTUDexSheet extends FormApplication {
 
       const imgPromise = PokemonGenerator.getImage(species)
         .then(img => PTUDexSheet.speciesArtCache.set(slug, img ?? "/systems/ptu/static/css/images/icons/dex_icon.png"))
-        .then(() => this.element.find(`.dex-item[data-id="${slug}"] .dex-item-img img`).attr("src", PTUDexSheet.speciesArtCache.get(slug)))
+        .then(() => {
+          const imgEl = this.element?.querySelector(`.dex-item[data-id="${slug}"] .dex-item-img img`);
+          if (imgEl) imgEl.src = PTUDexSheet.speciesArtCache.get(slug);
+        });
 
       promises.push(imgPromise);
 
@@ -210,13 +224,21 @@ class PTUDexSheet extends FormApplication {
     }
   }
 
-  async _updateObject(event, formData) {
-    this.hideUnknown = formData.hideUnknown;
-    this.hideSeen = formData.hideSeen;
-    this.hideOwned = formData.hideOwned;
-    this.filter = formData.search;
-    this.render(true);
+  /** @override */
+  async close(options = {}) {
+    clearTimeout(this.#searchTimeoutId);
+    this.#searchTimeoutId = null;
+    return super.close(options);
+  }
+
+  static async #onSubmitForm(event, form, formData) {
+    const data = formData.object;
+    this.hideUnknown = Boolean(data.hideUnknown);
+    this.hideSeen = Boolean(data.hideSeen);
+    this.hideOwned = Boolean(data.hideOwned);
+    this.filter = data.search ?? "";
+    this.render();
   }
 }
 
-export { PTUDexSheet }
+export { PTUDexSheet };

@@ -13,6 +13,86 @@
         "priority": 20,
         "predicate": [],
         "phase": "applyAEs"
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "attack-roll"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Training Regime - Attack): +2 Bonus on Accuracy Checks to hit with Combat Maneuvers.",
+        "predicate": [
+          {
+            "or": [
+              "athlete-training:selection1:atk",
+              "athlete-training:selection2:atk"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "target",
+        "message": "{actor|name} (Training Regime - Defense): 5 Damage Reduction when Intercepting attacks.",
+        "predicate": [
+          {
+            "or": [
+              "athlete-training:selection1:def",
+              "athlete-training:selection2:def"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "damage-roll"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Training Regime - Special Attack): Damaging Athlete Moves may be Physical or Special, adding the appropriate Attack stat.",
+        "predicate": [
+          {
+            "or": [
+              "athlete-training:selection1:spatk",
+              "athlete-training:selection2:spatk"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "skill-check"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Training Regime - Special Defense): +2 Bonus to Opposed Checks to resist Combat Maneuvers.",
+        "predicate": [
+          {
+            "or": [
+              "athlete-training:selection1:spdef",
+              "athlete-training:selection2:spdef"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "turn-start"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Training Regime - Speed): When you Sprint, double your Movement Capability instead of increasing by 50%.",
+        "predicate": [
+          {
+            "or": [
+              "athlete-training:selection1:spd",
+              "athlete-training:selection2:spd"
+            ]
+          }
+        ]
       }
     ],
     "enabled": true,
@@ -88,8 +168,8 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
-      "devNote": ""
+      "automationStatus": "requires-system-changes",
+      "devNote": "Reminders added for each Trained Stat. Automatic application needs roll options/selectors for Combat Maneuvers, Intercept, Athlete Moves, and Sprinting."
     }
   },
   "_stats": {
@@ -97,7 +177,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017220667,
-    "modifiedTime": 1798017220667,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

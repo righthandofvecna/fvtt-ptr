@@ -1,60 +1,91 @@
-<form onsubmit="_updateObject()" class="{{cssClass}} container-fluid" autocomplete="off">
-    <div class="d-flex flex-column w-100 h-100">
-        {{#if trainer}}
-            <div class="d-flex flex-column mb-2 trainer">
-                <h3>Trainer</h3>
-                <div class="d-flex flex-row party-list">
-                    <div class="party-item" data-actor-uuid="{{trainer.uuid}}">
-                        <img src="{{trainer.img}}" alt="{{trainer.name}}" title="{{trainer.name}}" />
+<div class="party-sheet-body">
+    {{#if trainer}}
+        <section class="ptu-card trainer">
+            <header class="ptu-card-header">
+                <h3><i class="fas fa-user"></i> Trainer</h3>
+            </header>
+            <div class="ptu-card-body">
+                <div class="party-list">
+                    <div class="party-item trainer-card" data-actor-uuid="{{trainer.uuid}}">
+                        <div class="avatar-frame">
+                            <img src="{{trainer.img}}" alt="{{trainer.name}}" title="{{trainer.name}}" />
+                        </div>
                         <div class="labels">
-                            <label>{{trainer.name}}</label>
-                            <small>Level: {{trainer.system.level.current}}</small>
+                            <span class="actor-name">{{trainer.name}}</span>
+                            <span class="meta-chip">Lv. {{trainer.system.level.current}}</span>
                         </div>
                     </div>
                 </div>
             </div>
-        {{/if}}
-        {{#each boxes as |box name|}}
-            <div class="d-flex flex-column mb-2">
+        </section>
+    {{/if}}
+    {{#each boxes as |box name|}}
+        <section class="ptu-card">
+            <header class="ptu-card-header">
+                <h3>{{formatSlug name}}</h3>
                 {{#if (eq (getGameSetting "variant.pokemonAdvancement") "exp")}}
-                <h3>{{formatSlug name}}<span style="float:right;">{{#if (is name "training")}}{{box.instances}} instances of {{box.xpinstance}} EXP for a Total EXP of: {{else}}Average Level: {{/if}}{{#if box.metric}}{{box.metric}}{{/if}}</span></h3>
+                    <span class="meta-chip">
+                        {{#if (is name "training")}}
+                            {{box.instances}} × {{box.xpinstance}} EXP{{#if box.metric}} ({{box.metric}} Total){{/if}}
+                        {{else}}
+                            {{#if box.metric}}Avg Lv. {{box.metric}}{{/if}}
+                        {{/if}}
+                    </span>
                 {{else}}
-                <h3>{{formatSlug name}}<span style="float:right;">{{#if (not (is name "training"))}}Average Level: {{#if box.metric}}{{box.metric}}{{/if}}{{/if}}</span></h3>
+                    {{#if (and (not (is name "training")) box.metric)}}
+                        <span class="meta-chip">Avg Lv. {{box.metric}}</span>
+                    {{/if}}
                 {{/if}}
+            </header>
+            <div class="ptu-card-body">
                 {{#if (is name "training")}}
-                    <div style="text-align: center; margin-bottom: 10px;">
-                        <input type="radio" id="none" value="none" name="training" {{#if (or (is ../lastTrainingOption "none") (not ../lastTrainingOption))}}checked="checked"{{/if}}>
-                        <label for="none">None</label>
-                        {{#if ../availableTrainingOptions.agility}}
-                        <input type="radio" id="agility-training" name="training" value="agility-training" {{#if (is ../lastTrainingOption "agility-training")}}checked="checked"{{/if}}>
-                        <label for="agility-training">Agility Training</label>
-                        {{/if}}
-                        {{#if ../availableTrainingOptions.brutal}}
-                        <input type="radio" id="brutal-training" name="training" value="brutal-training" {{#if (is ../lastTrainingOption "brutal-training")}}checked="checked"{{/if}}>
-                        <label for="brutal-training">Brutal Training</label>
-                        {{/if}}
-                        {{#if ../availableTrainingOptions.focused}}
-                        <input type="radio" id="focused-training" name="training" value="focused-training" {{#if (is ../lastTrainingOption "focused-training")}}checked="checked"{{/if}}>
-                        <label for="focused-training">Focused Training</label>
-                        {{/if}}
-                        {{#if ../availableTrainingOptions.inspired}}
-                        <input type="radio" id="inspired-training" name="training" value="inspired-training" {{#if (is ../lastTrainingOption "inspired-training")}}checked="checked"{{/if}}>
-                        <label for="inspired-training">Inspired Training</label>
-                        {{/if}}
-                    </div>
-                    <div style="text-align: center; margin-bottom: 10px;">
-                        <button type="submit">Train!</button>
+                    <div class="training-controls">
+                        <div class="training-options">
+                            <label class="training-option">
+                                <input type="radio" id="none" value="none" name="training" {{#if (or (is ../lastTrainingOption "none") (not ../lastTrainingOption))}}checked="checked"{{/if}}>
+                                <span>None</span>
+                            </label>
+                            {{#if ../availableTrainingOptions.agility}}
+                                <label class="training-option">
+                                    <input type="radio" id="agility-training" name="training" value="agility-training" {{#if (is ../lastTrainingOption "agility-training")}}checked="checked"{{/if}}>
+                                    <span>Agility Training</span>
+                                </label>
+                            {{/if}}
+                            {{#if ../availableTrainingOptions.brutal}}
+                                <label class="training-option">
+                                    <input type="radio" id="brutal-training" name="training" value="brutal-training" {{#if (is ../lastTrainingOption "brutal-training")}}checked="checked"{{/if}}>
+                                    <span>Brutal Training</span>
+                                </label>
+                            {{/if}}
+                            {{#if ../availableTrainingOptions.focused}}
+                                <label class="training-option">
+                                    <input type="radio" id="focused-training" name="training" value="focused-training" {{#if (is ../lastTrainingOption "focused-training")}}checked="checked"{{/if}}>
+                                    <span>Focused Training</span>
+                                </label>
+                            {{/if}}
+                            {{#if ../availableTrainingOptions.inspired}}
+                                <label class="training-option">
+                                    <input type="radio" id="inspired-training" name="training" value="inspired-training" {{#if (is ../lastTrainingOption "inspired-training")}}checked="checked"{{/if}}>
+                                    <span>Inspired Training</span>
+                                </label>
+                            {{/if}}
+                        </div>
+                        <button type="submit" class="train-submit">
+                            <i class="fas fa-dumbbell"></i> Train!
+                        </button>
                     </div>
                 {{/if}}
-                <div class="d-flex flex-row party-list droppable" data-party-status="{{name}}">
+                <div class="party-list droppable" data-party-status="{{name}}">
                     {{#each box.contents as |actor|}}
-                        <div class="party-item draggable" data-actor-uuid="{{actor.uuid}}" data-party-status="{{#if (is name "training")}}training{{else}}{{#if (is name "party")}}party{{else}}{{#if (is name "available")}}available{{else}}boxed{{/if}}{{/if}}{{/if}}" data-actor-index="{{@index}}">
-                            <img src="{{actor.img}}" alt="{{actor.name}}" title="{{actor.name}}" />
+                        <div class="party-item draggable" draggable="true" data-actor-uuid="{{actor.uuid}}" data-party-status="{{#if (is name "training")}}training{{else}}{{#if (is name "party")}}party{{else}}{{#if (is name "available")}}available{{else}}boxed{{/if}}{{/if}}{{/if}}" data-actor-index="{{@index}}">
+                            <div class="avatar-frame">
+                                <img src="{{actor.img}}" alt="{{actor.name}}" title="{{actor.name}}" />
+                            </div>
                             <div class="labels">
-                                <label>{{actor.name}}</label>
-                                <small>Level: {{actor.system.level.current}}</small>
+                                <span class="actor-name">{{actor.name}}</span>
+                                <span class="meta-chip">Lv. {{actor.system.level.current}}</span>
                                 {{#if (is name "training")}}
-                                    <input id="xp-for-{{actor.id}}" name="{{actor.id}}" type="number" style="width: 80px; margin-top: 5px;" placeholder="{{lookup @root/trainingPlaceholders actor.id}}" value="{{lookup @root/trainingInstances actor.id}}" min="0">
+                                    <input id="xp-for-{{actor.id}}" name="{{actor.id}}" type="number" class="training-xp-input" placeholder="{{lookup @root/trainingPlaceholders actor.id}}" value="{{lookup @root/trainingInstances actor.id}}" min="0">
                                 {{/if}}
                             </div>
                         </div>
@@ -62,12 +93,13 @@
                     {{#unless box.contents}}
                         <div class="party-item empty">
                             <div class="item-name">
-                                <small><i>Drop actor here</i></small>
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Drop actor here</span>
                             </div>
                         </div>
                     {{/unless}}
                 </div>
             </div>
-        {{/each}}
-    </div>
-</form>
+        </section>
+    {{/each}}
+</div>

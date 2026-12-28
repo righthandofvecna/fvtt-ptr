@@ -122,20 +122,20 @@ TestRegistry.register(
         await game.user.setFlag("ptu", "settings.showTokenPanel", true);
       }
 
-      const data = await game.ptu.tokenPanel.getData();
-      assertDefined(data.actor, "getData() should return an actor after selecting a token");
+      const data = await game.ptu.tokenPanel._prepareContext();
+      assertDefined(data.actor, "_prepareContext() should return an actor after selecting a token");
 
       const { attacks, maneuvers } = data;
-      assertDefined(attacks, "getData() should return an attacks array");
-      assertDefined(maneuvers, "getData() should return a maneuvers array");
+      assertDefined(attacks, "_prepareContext() should return an attacks array");
+      assertDefined(maneuvers, "_prepareContext() should return a maneuvers array");
 
       // No Maneuver move should appear in attacks[].
       const maneuverInAttacks = attacks.some(a => a.keywords?.includes("Maneuver"));
-      assert(!maneuverInAttacks, "Maneuver-tagged moves should not appear in getData().attacks");
+      assert(!maneuverInAttacks, "Maneuver-tagged moves should not appear in _prepareContext().attacks");
 
       // No regular move should appear in maneuvers[].
       const regularInManeuvers = maneuvers.some(m => !m.keywords?.includes("Maneuver"));
-      assert(!regularInManeuvers, "Regular moves should not appear in getData().maneuvers");
+      assert(!regularInManeuvers, "Regular moves should not appear in _prepareContext().maneuvers");
 
       // The Maneuver move should actually be in maneuvers[].
       const maneuverMoveFound = maneuvers.some(m => m.name === "[TEST] Maneuver Move TP");
@@ -183,7 +183,7 @@ TestRegistry.register(
       const { maneuvers: _removed, ...rest } = currentShow;
       await game.user.setFlag("ptu", "TokenPanel.show", rest);
 
-      const data = await game.ptu.tokenPanel.getData();
+      const data = await game.ptu.tokenPanel._prepareContext();
       assert(!data.show.maneuvers, "show.maneuvers should default to falsy (hidden) when flag is not set");
 
       canvasToken.release();

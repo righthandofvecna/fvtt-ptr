@@ -6,7 +6,20 @@
     "origin": "",
     "effect": "The user is immune to the Enraged and Infatuated conditions. Defensive.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:effect:rage",
+        "value": true
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:effect:infatuation",
+        "value": true
+      }
+    ],
     "enabled": true,
     "slug": "oblivious",
     "contentSet": "",
@@ -69,17 +82,17 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017210117,
-    "modifiedTime": 1798017210117,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -13,7 +13,7 @@
         "predicate": {
           "and": [
             {
-              "not": "self:type:shadow"
+              "not": "self:types:shadow"
             }
           ]
         },

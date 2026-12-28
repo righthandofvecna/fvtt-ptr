@@ -207,10 +207,32 @@ class PackLoader {
   }
 }
 
-class CompendiumBrowser extends Application {
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "compendium-browser",
+    position: {
+      width: 900,
+      height: 700,
+    },
+    window: {
+      title: "PTU.CompendiumBrowser.Title",
+      resizable: true,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/compendium-browser/compendium-browser.hbs",
+    },
+  };
+
   #renderInFlight = false;
   #pendingReplace = false;
   #searchDebounceTimer = null;
+  #dragFadeTimer = null;
+  #dragPointerTimer = null;
 
   constructor(options = {}) {
     super(options);
@@ -218,7 +240,14 @@ class CompendiumBrowser extends Application {
     this.packLoader = new PackLoader();
 
     this.settings = game.settings.get("ptu", "compendiumBrowserPacks");
-    this.navigationTab = this.hookTab();
+    this.navigationTab = new foundry.applications.ux.Tabs({
+      navSelector: "nav",
+      contentSelector: "section.content",
+      initial: "landing-page",
+      callback: async (_event, _tabs, active) => {
+        await this.loadTab(active);
+      },
+    });
     this.tabs = {
       abilities: new browserTabs.Abilities(this),
       edges: new browserTabs.Edges(this),
@@ -229,53 +258,20 @@ class CompendiumBrowser extends Application {
       capabilities: new browserTabs.Capabilities(this),
       species: new browserTabs.Species(this),
       effects: new browserTabs.Effects(this),
-    }
+    };
     this.dataTabsList = Object.keys(this.tabs);
 
     this.initCompendiumList();
   }
 
-  get title() {
-    return game.i18n.localize("PTU.CompendiumBrowser.Title");
-  }
-
-  static get defaultOptions() {
-    return {
-      ...super.defaultOptions,
-      id: "compendium-browser",
-      classes: [],
-      template: "systems/ptu/static/templates/apps/compendium-browser/compendium-browser.hbs",
-      width: 900,
-      height: 700,
-      resizable: true,
-      dragDrop: [{ dragSelector: "ul.item-list > li.item" }],
-      tabs: [
-        {
-          navSelector: "nav",
-          contentSelector: "section.content",
-          initial: "landing-page",
-        },
-      ],
-      scrollY: [".control-area", ".item-list"],
-    };
-  }
-
   /** Reset initial filtering */
   async close(options) {
+    window.clearTimeout(this.#dragFadeTimer);
+    window.clearTimeout(this.#dragPointerTimer);
     for (const tab of Object.values(this.tabs)) {
       tab.filterData.search.text = "";
     }
     await super.close(options);
-  }
-
-  hookTab() {
-    const navigationTab = this._tabs.at(0);
-    const tabCallback = navigationTab.callback;
-    navigationTab.callback = async (event, tabs, active) => {
-      tabCallback?.(event, tabs, active);
-      await this.loadTab(active);
-    }
-    return navigationTab;
   }
 
   initCompendiumList() {
@@ -412,9 +408,13 @@ class CompendiumBrowser extends Application {
     return Array.from(loadedPacks).sort();
   }
 
-  activateListeners($html) {
-    super.activateListeners($html);
-    const html = $html[0];
+  _onRender(context, options) {
+    super._onRender(context, options);
+    this.navigationTab.bind(this.element);
+    this.activateListeners(this.element);
+  }
+
+  activateListeners(html) {
     const activeTabName = this.activeTab;
 
     // Set the navigation tab. This is only needed when the browser is openend
@@ -750,10 +750,10 @@ class CompendiumBrowser extends Application {
             data.values.min = min;
             data.values.max = max;
 
-            const $minLabel = $html.find(`label.${name}-min-label`);
-            const $maxLabel = $html.find(`label.${name}-max-label`);
-            $minLabel.text(min);
-            $maxLabel.text(max);
+            const minLabel = html.querySelector(`label.${name}-min-label`);
+            const maxLabel = html.querySelector(`label.${name}-max-label`);
+            if (minLabel) minLabel.textContent = min;
+            if (maxLabel) maxLabel.textContent = max;
 
             this.#clearScrollLimit(true);
           });
@@ -802,7 +802,7 @@ class CompendiumBrowser extends Application {
     try {
       /** @type {import('./tabs/base.js').CompendiumBrowserTab} */
       const currentTab = this.activeTab !== "settings" ? this.tabs[this.activeTab] : null;
-      const html = this.element[0];
+      const html = this.element;
       if (!currentTab) return;
 
       if (!list) {
@@ -821,10 +821,6 @@ class CompendiumBrowser extends Application {
       } else {
         list.append(fragment);
       }
-
-      for (const dragDropHandler of this._dragDrop) {
-        dragDropHandler.bind(html);
-      }
     } finally {
       this.#renderInFlight = false;
       if (this.#pendingReplace) {
@@ -839,6 +835,9 @@ class CompendiumBrowser extends Application {
      */
   #activateResultListeners(liElements) {
     for (const liElement of liElements) {
+      liElement.draggable = true;
+      liElement.addEventListener("dragstart", (event) => this._onDragStart(event));
+
       const { entryUuid } = liElement.dataset;
       if (!entryUuid) continue;
 
@@ -861,9 +860,13 @@ class CompendiumBrowser extends Application {
   }
 
   _onDragStart(event) {
-    this.element.animate({ opacity: 0.125 }, 250);
+    const el = this.element;
+    window.clearTimeout(this.#dragFadeTimer);
+    window.clearTimeout(this.#dragPointerTimer);
+    el.style.transition = "opacity 250ms";
+    el.style.opacity = "0.125";
 
-    const item = $(event.currentTarget)[0];
+    const item = event.currentTarget;
     event.dataTransfer.setData(
       "text/plain",
       JSON.stringify({
@@ -871,23 +874,18 @@ class CompendiumBrowser extends Application {
         uuid: item.dataset.entryUuid,
       })
     );
-    // Disable pointer events once the drag is in motion so drops can pass
-    // through the browser to the canvas or windows underneath it.
-    // Using the first window dragover means we wait until the drag is genuinely
-    // established rather than relying on timing.
     window.addEventListener("dragover", () => {
-      this.element.css({ pointerEvents: "none" });
+      el.style.pointerEvents = "none";
     }, { once: true });
 
-    // Listen on window so dragend is always caught, even if the dragged element
-    // gets replaced by a re-render or the drag ends outside the browser.
     window.addEventListener(
       "dragend",
       () => {
-        window.setTimeout(() => {
-          this.element.animate({ opacity: 1 }, 250, () => {
-            this.element.css({ pointerEvents: "" });
-          });
+        this.#dragFadeTimer = window.setTimeout(() => {
+          el.style.opacity = "1";
+          this.#dragPointerTimer = window.setTimeout(() => {
+            el.style.pointerEvents = "";
+          }, 250);
         }, 500);
       },
       { once: true }
@@ -914,7 +912,7 @@ class CompendiumBrowser extends Application {
     const tab = this.activeTab;
     if (tab === "settings") return;
 
-    const list = this.element[0].querySelector(".tab.active ul.item-list");
+    const list = this.element.querySelector(".tab.active ul.item-list");
     if (!list) return;
     list.scrollTop = 0;
     this.tabs[tab].scrollLimit = 100;
@@ -924,7 +922,9 @@ class CompendiumBrowser extends Application {
     }
   }
 
-  getData() {
+  /** @override */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     const activeTab = this.activeTab;
     if (activeTab === "settings") {
       const contentSetsConfig = CONFIG.PTU.contentSets;
@@ -936,6 +936,7 @@ class CompendiumBrowser extends Application {
           .map(([key, cfg]) => [key, { label: cfg.label, enabled: !!enabledContentSets[key] }])
       );
       return {
+        ...context,
         tab: "settings",
         user: game.user,
         settings: {
@@ -951,6 +952,7 @@ class CompendiumBrowser extends Application {
 
     const tab = this.tabs[activeTab];
     if (tab) return {
+      ...context,
       user: game.user,
       [activeTab]: {
         filterData: tab.filterData
@@ -960,6 +962,7 @@ class CompendiumBrowser extends Application {
     }
 
     return {
+      ...context,
       user: game.user
     }
   }

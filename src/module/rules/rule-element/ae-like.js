@@ -138,6 +138,20 @@ class AELikeRuleElement extends RuleElementPTU {
       if (idx !== -1) current.splice(idx, 1);
       return;
     }
+
+    const stageMatch = path.match(/^system\.stats\.(\w+)\.stage\.mod$/);
+    if (stageMatch && typeof current === "number" && typeof result.value === "number" && result.value < current) {
+      const originUUID = this.item.flags?.ptu?.originActorUUID;
+      const actorRollOptions = actor.rollOptions?.all;
+      if (
+        originUUID &&
+        originUUID !== actor.uuid &&
+        (actorRollOptions?.["self:immune:stage-drop:all"] || actorRollOptions?.[`self:immune:stage-drop:${stageMatch[1]}`])
+      ) {
+        return;
+      }
+    }
+
     try {
       foundry.utils.setProperty(actor, path, result.value);
       this._logChange(change);

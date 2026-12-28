@@ -7,7 +7,15 @@
     "origin": "",
     "effect": "",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "HealOnDamageDealt",
+        "selectors": [
+          "{item|id}-damage-dealt"
+        ],
+        "percent": 0.5
+      }
+    ],
     "enabled": true,
     "slug": "horn-leech",
     "contentSet": "",
@@ -144,13 +152,17 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed"
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017209947,
-    "modifiedTime": 1798017209947,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

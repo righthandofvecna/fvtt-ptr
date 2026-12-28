@@ -1,11 +1,9 @@
-<form autocomplete="off" onsubmit="event.preventDefault();">
+<div>
     {{#unless readOnly}}
         <p class="instructions">Double click a type to edit its settings, left click on an effectiveness to increase it, right click an effectiveness to decrease it.</p>
     {{/unless}}
     <div class="type-grid" style="--grid-columns: {{typeLength}};">
-        <div class="type" style="background: #222224;">
-
-        </div>
+        <div class="type corner"></div>
         {{#each types as |type|}}
             {{#unless (or (and (is type "Nuclear") (notEqual (getGameSetting "homebrew.nuclearType") true)) (and (is type "Shadow") (notEqual (getGameSetting "homebrew.shadowType") true)))}}
                 <div class="type" data-defensive="{{type}}" data-type="{{type}}">
@@ -36,12 +34,12 @@
             <button type="submit">
                 <i class="far fa-save"></i> {{localize "SETTINGS.Save"}}
             </button>
-            <button type="add">
+            <button type="button" name="add" data-action="add">
                 <i class="fas fa-plus"></i> {{localize "PTU.Settings.AddType.Label"}}
             </button>
-            <button type="reset" name="reset">
+            <button type="reset" name="reset" data-action="reset">
                 <i class="fas fa-undo"></i> {{localize "PTU.Settings.ResetChanges"}}
             </button>
         </div>
     {{/unless}}
-</form>
+</div>

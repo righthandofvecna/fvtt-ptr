@@ -1,3 +1,7 @@
+import { bindDropZone, getDropData } from "../../../util/misc.js";
+
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
 const DEFAULT_COLUMNS = {
   one: ["Key", "Medical", "Misc"],
   two: ["Money", "Pokemon Items", "PokeBalls", "TMs"],
@@ -64,57 +68,72 @@ function resolveItemColumns(actor) {
   return columns;
 }
 
-class InventoryConfigSheet extends FormApplication {
-
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      title: "Inventory Configuration",
-      classes: ['ptu', 'sheet', 'actor', 'gen8', "inventory", "config"],
-      template: 'systems/ptu/static/templates/config/inventory-config-sheet.hbs',
+class InventoryConfigSheet extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["ptu", "sheet", "actor", "gen8", "inventory", "config"],
+    position: {
       width: 500,
       height: 300,
+    },
+    window: {
+      title: "Inventory Configuration",
       resizable: true,
-      dragDrop: [{dragSelector: ".item-list .item", dropSelector: ".swsh-box, .item-list .item"}]
-    });
+    },
+    actions: {
+      moveCategory: InventoryConfigSheet.#onMoveCategory,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/config/inventory-config-sheet.hbs",
+    },
+  };
+
+  constructor(sheet, options = {}) {
+    const id = `inventory-config-${sheet.actor.id}`;
+    const existing = foundry.applications.instances.get(id);
+    if (existing instanceof InventoryConfigSheet) {
+      existing.bringToFront();
+      return existing;
+    }
+    super({ ...options, id });
+    this.object = sheet;
   }
 
   /** @override */
-  getData() {
-    const data = super.getData();
-    data.columns = resolveItemColumns(this.object.actor);
-    data.ballStyle = this.object.ballStyle;
-
-    return data;
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    return {
+      ...context,
+      object: this.object,
+      columns: resolveItemColumns(this.object.actor),
+      ballStyle: this.object.ballStyle,
+    };
   }
 
   /** @override */
-  render(force = false, options = {}) {
-    if ($(`.inventory.config form#${this.object.id}`).length > 0 && options.source !== this.id) {
-      const appId = $(`.inventory.config form#${this.object.id}`).parents('[data-appid]').data('appid');
-      ui.windows[appId].bringToTop();
-      return;
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const html = this.element;
+
+    for (const li of html.querySelectorAll('li.item[draggable="true"]')) {
+      li.addEventListener("dragstart", (event) => this._dragStart(event));
+      bindDropZone(li, (event) => this._onDrop(event));
     }
 
-    super.render(force, options);
-
-    return this;
+    for (const box of html.querySelectorAll(".swsh-box")) {
+      bindDropZone(box, (event) => this._onDrop(event));
+    }
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    html.find('.move-one').click((ev) => this._moveCategory(ev, "one"));
-    html.find('.move-two').click((ev) => this._moveCategory(ev, "two"));
-
-    html.find('li.item[draggable="true"]').each((i, li) => {
-      li.addEventListener('dragstart', this._dragStart.bind(this), false);
-    });
+  static #onMoveCategory(_event, target) {
+    this._moveCategory(target, target.dataset.destination);
   }
 
-  _moveCategory(event, destination) {
+  _moveCategory(target, destination) {
     if (destination !== "one" && destination !== "two") return;
-    const item = event.currentTarget.closest("li.item");
+    const item = target.closest("li.item");
     const column = item?.dataset.column;
     const category = item?.dataset.category;
     if ((column !== "one" && column !== "two") || !category || column === destination) return;
@@ -122,26 +141,24 @@ class InventoryConfigSheet extends FormApplication {
     const columns = resolveItemColumns(this.object.actor);
     columns[column] = columns[column].filter(c => c !== category);
     columns[destination].push(category);
-    this.object.actor.setFlag("ptu", "itemColumns", columns).then(() => this.render(true, {source: this.id}));
+    this.object.actor.setFlag("ptu", "itemColumns", columns).then(() => this.render());
   }
 
   _dragStart(event) {
     const li = event.currentTarget;
-    const category = li.dataset.category;
-    const column = li.dataset.column;
-
-    event.dataTransfer.setData('text/plain', JSON.stringify({
+    event.dataTransfer.setData("text/plain", JSON.stringify({
       type: "category",
       source: this.id,
-      category,
-      column
+      category: li.dataset.category,
+      column: li.dataset.column,
     }));
   }
 
-  /** @override */
   _onDrop(event) {
-    const data = JSON.parse(event.dataTransfer.getData('text/plain'));
-    if (data.type !== "category" || this._dropBlock) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const data = getDropData(event);
+    if (!data || data.type !== "category" || this._dropBlock) return;
 
     const column = event.currentTarget.dataset.column;
     const category = event.currentTarget.dataset.category;
@@ -156,14 +173,12 @@ class InventoryConfigSheet extends FormApplication {
     else columns[column].push(data.category);
 
     this._dropBlock = true;
-    this.object.actor.setFlag("ptu", "itemColumns", columns).then(() => {
-      this.render(true, {source: this.id});
-      this._dropBlock = false;
-    });
+    this.object.actor.setFlag("ptu", "itemColumns", columns)
+      .then(() => this.render())
+      .finally(() => {
+        this._dropBlock = false;
+      });
   }
-
-  /** @override */
-  async _updateObject() { }
 }
 
-export { InventoryConfigSheet, resolveItemColumns }
+export { InventoryConfigSheet, resolveItemColumns };

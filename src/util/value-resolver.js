@@ -26,17 +26,17 @@ function resolveInjectedProperties(source, injectionData) {
 
   // If the source is an object, resolve each value
   if (typeof source === "object") {
-    for (const [key, value] of Object.entries(source)) {
-      source[key] = resolveInjectedProperties(value);
-    }
+    return Object.fromEntries(
+      Object.entries(source).map(([key, value]) => [key, resolveInjectedProperties(value, injectionData)])
+    );
   }
 
   // If the source is a string, parse it for injected properties
   if (typeof source === "string") {
-    const regex = /{(actor|item|rule)\|(.*)}/g;
-    const {actor,item,rule} = injectionData;
+    const regex = /{(actor|item|rule|target)\|(.*)}/g;
+    const { actor, item, rule, target } = injectionData ?? {};
     function replaceFunc(_match, key, prop) {
-      const data = key === "rule" ? rule.data : key === "actor" ? actor : item;
+      const data = key === "rule" ? rule?.data : key === "actor" ? actor : key === "target" ? target : item;
 
       const property = prop.replace(regex, replaceFunc);
 
@@ -148,6 +148,7 @@ function resolveValue(valueData, injectionData, defaultValue = 0, { evaluate = t
  * @param {{ target?: object|null }} [options]
  * @returns {number|null} The evaluated number, or null if the formula cannot be evaluated.
  */
+// TODO: Remove resolveDbFormula and formula damage-base handling now that Low Kick uses rule elements (and nothing else uses this).
 function resolveDbFormula(formula, { target = null } = {}) {
   if (typeof formula !== "string") return null;
 

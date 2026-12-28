@@ -1,4 +1,4 @@
-<form class="{{cssClass}} container-fluid" id="{{object.id}}" autocomplete="off">
+<div class="container-fluid" id="{{object.id}}">
     <div class="element background ball-themes ball-theme-{{ballStyle}}"></div>
     <div class="element gradient ball-themes ball-theme-{{ballStyle}}"></div>
     <!-- Highlight Shape JS insert -->
@@ -20,7 +20,7 @@
                                         <h4>{{category}}</h4>
                                     </div>
                                     <div class="item-controls" style="flex: 0 0 20px;">
-                                        <a class="item-control move-two" title="Move to Right Column"><i class="fas fa-arrow-right"></i></a>
+                                        <a class="item-control move-two" data-action="moveCategory" data-destination="two" title="Move to Right Column"><i class="fas fa-arrow-right"></i></a>
                                     </div>
                                 </li>
                             {{/each}}
@@ -39,7 +39,7 @@
                             {{#each columns.two as | category|}}
                                 <li class="item category p-1" data-column="two" data-category="{{category}}" draggable="true">
                                     <div class="item-controls" style="flex: 0 0 20px;">
-                                        <a class="item-control move-one" title="Move to Left Column"><i class="fas fa-arrow-left"></i></a>
+                                        <a class="item-control move-one" data-action="moveCategory" data-destination="one" title="Move to Left Column"><i class="fas fa-arrow-left"></i></a>
                                     </div>
                                     <div class="item-name">
                                         <h4>{{category}}</h4>
@@ -52,4 +52,4 @@
             </div>
         </div>
     </main>
-</form>
+</div>

@@ -6,7 +6,35 @@
     "origin": "",
     "effect": "Trigger - A foe of the opposite gender attacks the user with a Melee Attack\nThe foe becomes Infatuated with the user.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.ABTHN2VM50VQabZq",
+        "predicate": [
+          "move:range:melee",
+          {
+            "or": [
+              {
+                "and": [
+                  "self:gender:male",
+                  "origin:gender:female"
+                ]
+              },
+              {
+                "and": [
+                  "self:gender:female",
+                  "origin:gender:male"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "cute-charm",
     "contentSet": "",
@@ -118,11 +146,15 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017209521,
-    "modifiedTime": 1798017209521,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed"
+    }
+  },
   "folder": null
 }

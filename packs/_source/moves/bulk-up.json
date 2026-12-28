@@ -7,7 +7,17 @@
     "origin": "",
     "effect": "Raise the user's Attack and Defense by 1 Combat Stage each.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.4zkPGgxqXoCu32Jv",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "bulk-up",
     "contentSet": "",
@@ -134,7 +144,7 @@
   "flags": {
     "ptu": {
       "showInTokenPanel": true,
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": ""
     }
   },
@@ -143,7 +153,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017216684,
-    "modifiedTime": 1798017216684,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

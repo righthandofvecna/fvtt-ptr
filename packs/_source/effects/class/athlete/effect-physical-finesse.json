@@ -1,0 +1,276 @@
+{
+  "name": "Effect: Physical Finesse",
+  "type": "effect",
+  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "From @UUID[Compendium.ptu.feats.Item.zfu1PGONY1UzO7pX]",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "physicalDedication",
+        "rollOption": "physical-finesse",
+        "adjustName": true,
+        "choices": [
+          {
+            "value": "fieldsman",
+            "label": "Fieldsman",
+            "predicate": [
+              "edge:athletic-initiative"
+            ]
+          },
+          {
+            "value": "cyclist",
+            "label": "Cyclist",
+            "predicate": [
+              "edge:mounted-prowess"
+            ]
+          },
+          {
+            "value": "powerhouse",
+            "label": "Powerhouse",
+            "predicate": [
+              "edge:power-boost"
+            ]
+          },
+          {
+            "value": "marathonman",
+            "label": "Marathonman",
+            "predicate": [
+              "edge:stamina"
+            ]
+          },
+          {
+            "value": "tidemaster",
+            "label": "Tidemaster",
+            "predicate": [
+              "edge:swimmer"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.initiative.mod",
+        "value": 4,
+        "priority": 20,
+        "phase": "applyAEs",
+        "predicate": [
+          "physical-finesse:fieldsman"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.uomsKYZy3Di509MG",
+        "predicate": [
+          "physical-finesse:fieldsman"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.abilities.Item.w5xfL4tul12d4MVp",
+        "predicate": [
+          "physical-finesse:fieldsman"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.e2FzQAiHpLJio4Dm",
+        "predicate": [
+          "physical-finesse:cyclist"
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "turn-start"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Cyclist): When Shifting using a Bicycle, +2 Overland Speed and +1 Long Jump and High Jump.",
+        "predicate": [
+          "physical-finesse:cyclist"
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "damage-roll"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Cyclist): +10 Damage with Athlete Moves while on a Bicycle or another Mount.",
+        "predicate": [
+          "physical-finesse:cyclist"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.capabilities.power",
+        "value": 1,
+        "priority": 20,
+        "phase": "applyAEs",
+        "predicate": [
+          "physical-finesse:powerhouse"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.xAO18rDS7MeuEeKh",
+        "predicate": [
+          "physical-finesse:powerhouse"
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "skill-check"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Powerhouse): +2 bonus to checks related to Grappling. If you have Dominance and end the Grapple, you may Push as a Rapid Action (+1 meter, target is Tripped on success).",
+        "predicate": [
+          "physical-finesse:powerhouse"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.saveChecks.mod",
+        "value": 2,
+        "priority": 20,
+        "phase": "applyAEs",
+        "predicate": [
+          "physical-finesse:marathonman"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.5mzwk50c5ER1CUn9",
+        "predicate": [
+          "physical-finesse:marathonman"
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "turn-start"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Marathonman): Whenever you regain HP, gain Temp HP equal to your Athletics Rank (+{actor|system.skills.athletics.value.total}). Whenever you gain Temp HP, increase it by your Athletics Rank.",
+        "predicate": [
+          "physical-finesse:marathonman"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.capabilities.swim",
+        "value": 1,
+        "priority": 20,
+        "phase": "applyAEs",
+        "predicate": [
+          "physical-finesse:tidemaster"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "allowDuplicate": false,
+        "uuid": "Compendium.ptu.moves.Item.5P4ZKecoBzCd8vh5",
+        "predicate": [
+          "physical-finesse:tidemaster"
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "skill-check"
+        ],
+        "affects": "origin",
+        "message": "{actor|name} (Tidemaster): While Swimming, gain +3 to Opposed Combat Maneuver Checks.",
+        "predicate": [
+          "physical-finesse:tidemaster"
+        ]
+      },
+      {
+        "key": "Reminder",
+        "selectors": [
+          "damage-received"
+        ],
+        "affects": "target",
+        "message": "{actor|name} (Tidemaster): While Swimming, gain +2 Evasion and 5 Damage Reduction against Water-type attacks.",
+        "predicate": [
+          "physical-finesse:tidemaster"
+        ]
+      }
+    ],
+    "enabled": true,
+    "slug": "effect-physical-finesse",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schema": {
+      "version": 0.125,
+      "lastMigration": {
+        "datetime": "2026-12-23T09:13:41.831Z",
+        "version": {
+          "schema": 0.125,
+          "foundry": "14.371",
+          "system": "4.5.0.1"
+        }
+      }
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "R64IoNmDlvVPJZF1",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
+    }
+  },
+  "_stats": {
+    "systemId": "ptu",
+    "systemVersion": "4.5.0.1",
+    "coreVersion": "14.371",
+    "createdTime": 1798017222033,
+    "modifiedTime": 1798095955878,
+    "lastModifiedBy": "ptubuilder000000",
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "TDSeW5DId7OHuNa3",
+  "sort": 0
+}

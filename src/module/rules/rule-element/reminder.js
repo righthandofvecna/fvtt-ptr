@@ -10,7 +10,7 @@ import { PredicateField } from "../../system/schema-data-fields.js";
 class ReminderRuleElement extends RuleElementPTU {
   /** @override */
   static async description(source) {
-    const affects = formatAffects(source.affects ?? "origin");
+    const affects = formatAffects(source.affects ?? "origin", source.selectors);
     const selectors = formatSelectors(source.selectors);
     const header = [affects, selectors ? `on ${selectors}` : ""].filter(Boolean).join(" ");
     const msg = typeof source.message === "string" ? source.message.trim() : "";

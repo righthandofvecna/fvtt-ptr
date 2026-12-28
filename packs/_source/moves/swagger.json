@@ -7,7 +7,30 @@
     "origin": "",
     "effect": "Raise the target's Attack by 2 Combat Stages. The target is Confused.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.eKMSueJhHjN1MZMp",
+        "predicate": [
+          "attack:outcome:hit"
+        ]
+      },
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.pLKjxFPUOZQHAcXH",
+        "predicate": [
+          "attack:outcome:hit"
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "swagger",
     "contentSet": "",
@@ -141,7 +164,8 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "_stats": {
@@ -149,7 +173,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017215687,
-    "modifiedTime": 1798017215687,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

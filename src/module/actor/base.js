@@ -35,7 +35,7 @@ class PTUActor extends Actor {
   }
 
   get schemaVersion() {
-    return Number(this.system.schema?.version) || null;
+    return Number(this.system.schemaInfo?.version ?? this.system.schema?.version) || null;
   }
 
   get allowedItemTypes() {
@@ -312,6 +312,7 @@ class PTUActor extends Actor {
 
       // apply stages
       for (const [key, stat] of Object.entries(stats)) {
+        stat.preStageTotal = stat.total;
         const stage = Math.clamp(Math.round(stat?.stage?.total), -6, 6);
         if (stage > 0) {
           stat.total = Math.floor(stat.total * (1 + Math.clamp(stage / 5)));
@@ -336,6 +337,7 @@ class PTUActor extends Actor {
 
       // apply stages
       for (const [key, stat] of Object.entries(stats)) {
+        stat.preStageTotal = stat.total;
         if (key === "hp") continue;
         stat.stage ??= {};
         stat.stage.total = Math.clamp(Math.round((stat.stage?.value ?? 0) + (stat.stage?.mod ?? 0)), -6, 6);
@@ -399,8 +401,12 @@ class PTUActor extends Actor {
 
       //apply mods and stages last
       for (const [key, value] of Object.entries(stats)) {
-        if (key == "hp") continue;
+        if (key == "hp") {
+          value.preStageTotal = value.total;
+          continue;
+        }
         const sub = value.total + (value?.mod?.value ?? 0) + (value?.mod?.mod ?? 0);
+        value.preStageTotal = sub;
         value.stage ??= {};
         value.stage.total = Math.clamp((value.stage?.value ?? 0) + (value.stage?.mod ?? 0), -6, 6);
         if (value.stage?.total > 0) {
@@ -604,6 +610,14 @@ class PTUActor extends Actor {
     // combat stage roll options
     for (const statName of Object.keys(this.system.stats)) {
       this.flags.ptu.rollOptions.all[`self:${statName}:stage:${this.system.stats[statName]?.stage?.total ?? 0}`] = true;
+    }
+
+    for (const key of Object.keys(this.flags.ptu.rollOptions.all)) {
+      if (key.startsWith("self:weight-class:")) delete this.flags.ptu.rollOptions.all[key];
+    }
+    const weightClass = this.system.capabilities?.weightClass;
+    if (Number.isFinite(weightClass)) {
+      this.flags.ptu.rollOptions.all[`self:weight-class:${weightClass}`] = true;
     }
 
     this.initiative = this.prepareInitiative();//new ActorInitiative(this);
@@ -901,10 +915,14 @@ class PTUActor extends Actor {
 
   getContextualClone(rollOptions, ephemeralEffects = []) {
     const rollOptionsAll = rollOptions.reduce((options, option) => ({ ...options, [option]: true }), {});
+    const sourceItems = foundry.utils.deepClone(this._source.items);
+    const items = rollOptionsAll["origin:ignores:defensive"]
+      ? sourceItems.filter((item) => !item.system?.keywords?.includes("Defensive"))
+      : sourceItems;
 
     return this.clone(
       {
-        items: [foundry.utils.deepClone(this._source.items), ephemeralEffects].flat(),
+        items: [items, ephemeralEffects].flat(),
         flags: { ptu: { rollOptions: { all: rollOptionsAll } } },
       },
       { keepId: true }

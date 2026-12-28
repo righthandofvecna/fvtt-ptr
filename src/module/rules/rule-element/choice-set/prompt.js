@@ -1,13 +1,32 @@
-import { sluggify } from "../../../../util/misc.js";
+import { bindDropZone, getDropData, sluggify } from "../../../../util/misc.js";
 import { PTUPredicate } from "../../../system/predication.js";
 
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
-export class ChoiceSetPrompt extends Application {
+export class ChoiceSetPrompt extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["ptu", "choice-set-prompt"],
+    position: {
+      width: "auto",
+      height: "auto",
+    },
+    window: {
+      resizable: false,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/choice-set-prompt.hbs",
+    },
+  };
+
   constructor(data) {
-    super();
+    const slug = data.item.slug ?? sluggify(data.item.name);
+    super({ id: `pick-a-${slug}` });
     this.item = data.item;
     this.predicate = data.predicate ?? new PTUPredicate();
-    this.options.title = data.title ?? this.item.name;
+    this._title = data.title ?? this.item.name;
     this.allowNoSelection = data.allowNoSelection ?? false;
 
     this.prompt = data.prompt;
@@ -16,49 +35,45 @@ export class ChoiceSetPrompt extends Application {
     this.allowedDrops = this.containsUUIDs ? data.allowedDrops : null;
   }
 
+  /** @override */
+  get title() {
+    return this._title;
+  }
+
   get actor() {
     return this.item.actor;
   }
 
   /** @override */
-  static get defaultOptions() {
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     return {
-      ...super.defaultOptions,
-      classes: ["ptu", "choice-set-prompt"],
-      resizable: false,
-      height: "auto",
-      width: "auto",
-      dragDrop: [{dropSelector: ".drop-zone"}]
+      ...context,
+      selectMenu: this.choices.length > 9,
+      choices: this.choices.map((c, index) => ({ ...c, value: index })),
+      prompt: this.prompt,
+      includeDropZone: Boolean(this.allowedDrops),
+      allowNoSelection: this.allowNoSelection,
     };
   }
 
   /** @override */
-  get template() {
-    return "systems/ptu/static/templates/apps/choice-set-prompt.hbs";
-  }
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const html = this.element;
 
-  /** @override */
-  async getData(options = {}) {
-    const slug = this.item.slug ?? sluggify(this.item.name);
-    options.id = `pick-a-${slug}`;
-
-    return {
-      selectMenu: this.choices.length > 9,
-      choices: this.choices.map((c, index) => ({...c, value: index})),
-      prompt: this.prompt,
-      includeDropZone: !!this.allowedDrops,
-      allowNoSelection: this.allowNoSelection,
-    }
-  }
-
-  /** @override */
-  activateListeners($html) {
-    $html.find("button[type='button']").each((_, e) => {
-      $(e).on("click", (event) => {
+    for (const btn of html.querySelectorAll("button[type='button']")) {
+      btn.addEventListener("click", (event) => {
         this.selection = this.getSelection(event) ?? null;
         this.close();
       });
-    });
+    }
+
+    if (this.actor?.isOwner) {
+      for (const zone of html.querySelectorAll(".drop-zone")) {
+        bindDropZone(zone, (event) => this._onDrop(event));
+      }
+    }
   }
 
   getChoices() {
@@ -66,29 +81,30 @@ export class ChoiceSetPrompt extends Application {
   }
 
   getSelection(event) {
-    if(!(event.currentTarget instanceof HTMLElement)) throw new Error("Invalid event target");
+    if (!(event.currentTarget instanceof HTMLElement)) throw new Error("Invalid event target");
 
     const element = event.currentTarget.closest(".content")?.querySelector("tag") ?? event.currentTarget;
     const selectIndex = element.getAttribute("value");
 
-    if(selectIndex == "select") {
-      const select = $(element).siblings("select")[0]
-      if(!select) throw new Error("Select element not found");
-      const choice = this.choices.at(select.selectedIndex) ?? null;
-      return choice;
+    if (selectIndex === "select") {
+      const select = element.parentElement?.querySelector("select");
+      if (!select) throw new Error("Select element not found");
+      return this.choices.at(select.selectedIndex) ?? null;
     }
 
-    return ["", null].includes(selectIndex) || !Number.isInteger(Number(selectIndex)) ? null : this.choices.at(Number(selectIndex)) ?? null;
+    return ["", null].includes(selectIndex) || !Number.isInteger(Number(selectIndex))
+      ? null
+      : this.choices.at(Number(selectIndex)) ?? null;
   }
 
   async resolveSelection() {
     const firstChoice = this.choices.at(0);
-    if(firstChoice && this.choices.length === 1) {
+    if (firstChoice && this.choices.length === 1) {
       return (this.selection = firstChoice);
     }
 
-    if(this.choices.length === 0) {
-      return this.selection = null;
+    if (this.choices.length === 0) {
+      return (this.selection = null);
     }
 
     this.choices = this.getChoices();
@@ -99,21 +115,21 @@ export class ChoiceSetPrompt extends Application {
     });
   }
 
-  /** @override */
   async _onDrop(event) {
     event.preventDefault();
-    const dataString = event.dataTransfer?.getData("text/plain");
-    const dropData = JSON.parse(dataString ?? "{}");
-    if(dropData?.type !== "Item") {
+    if (this.selectMenu) return;
+    const dropData = getDropData(event);
+    if (!dropData) return;
+    if (dropData.type !== "Item") {
       ui.notifications.error("Only items can be dropped here");
       return;
     }
 
     const item = await CONFIG.PTU.Item.documentClass.fromDropData(dropData);
-    if(!item) throw new Error("Invalid drop data");
+    if (!item) throw new Error("Invalid drop data");
 
-    const isDropAllowed = !!this.allowedDrops?.predicate.test(item.getRollOptions("item"));
-    if(this.allowedDrops && !isDropAllowed) {
+    const isDropAllowed = Boolean(this.allowedDrops?.predicate.test(item.getRollOptions("item")));
+    if (this.allowedDrops && !isDropAllowed) {
       ui.notifications.error(game.i18n.format("PTU.RuleElement.Prompt.DropNotAllowed", {
         badType: item.name,
         goodType: game.i18n.localize(this.allowedDrops.label ?? ""),
@@ -124,49 +140,43 @@ export class ChoiceSetPrompt extends Application {
     const newChoice = { value: item.uuid, label: item.name };
     const choicesLength = this.choices.push(newChoice);
 
-    const prompt = $(`#${this.options.id}`);
-    if(!prompt.length) throw new Error("Unexpected error: prompt not found");
-        
-    const dropZone = prompt.find(".drop-zone");
-    prompt.css("height", "unset");
+    const dropZone = this.element?.querySelector(".drop-zone");
+    if (!dropZone) return;
+    this.element.style.height = "unset";
 
-        
-    if(this.selectMenu) {
-      //TODO: Implement Select Menu    
-    }
-    else {
-      const $newButton = $("<button>")
-        .attr({type: "button"})
-        .addClass("with-image")
-        .val(choicesLength - 1)
-        .append($("<img>").attr({src: item.img}), $("<span>").text(item.name));
+    const newButton = document.createElement("button");
+    newButton.type = "button";
+    newButton.classList.add("with-image");
+    newButton.value = String(choicesLength - 1);
 
-      $newButton.on("click", (event) => {
-        this.selection = this.getSelection(event.originalEvent) ?? null;
-        this.close();
-      });
+    const img = document.createElement("img");
+    img.src = item.img;
+    const label = document.createElement("span");
+    label.textContent = item.name;
+    newButton.append(img, label);
 
-      if(dropZone.length) dropZone.replaceWith($newButton);
-    }
+    newButton.addEventListener("click", (clickEvent) => {
+      this.selection = this.getSelection(clickEvent) ?? null;
+      this.close();
+    });
+
+    dropZone.replaceWith(newButton);
   }
 
   /** @override */
-  _canDragDrop() {
-    return this.actor.isOwner;
-  }
-
-  /** @override */
-  async close({force = false} = {}) {
-    this.element.find("button, select").css({pointerEvents: "none"});
-    if(!this.selection) {
-      if(force) {
-        ui.notifications.warn(game.i18n.format("PTU.RuleElement.Prompt.NoValidOptions", {
-          actor: this.actor.name,
-          item: this.item.name,
-        }));
+  async close(options = {}) {
+    if (this.element) {
+      for (const el of this.element.querySelectorAll("button, select")) {
+        el.style.pointerEvents = "none";
       }
     }
+    if (!this.selection && options.force) {
+      ui.notifications.warn(game.i18n.format("PTU.RuleElement.Prompt.NoValidOptions", {
+        actor: this.actor.name,
+        item: this.item.name,
+      }));
+    }
     this.resolve?.(this.selection);
-    await super.close({force});
+    return super.close(options);
   }
 }

@@ -1,0 +1,94 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="capabilities">
+  <div class="ptu-form-grid">
+    <div class="species-two-col">
+      <fieldset>
+        <legend>Biology &amp; Breeding</legend>
+        <div class="form-group">
+          <label>{{localize "SPECIES.Height"}}</label>
+          <input type="number" step="0.1" name="system.size.height" value="{{item.system.size.height}}" placeholder="{{localize 'SPECIES.Height'}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "SPECIES.Weight"}}</label>
+          <input type="number" step="0.1" name="system.size.weight" value="{{item.system.size.weight}}" placeholder="{{localize 'SPECIES.Weight'}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "SPECIES.SizeClass"}}</label>
+          <input type="text" name="system.size.sizeClass" value="{{item.system.size.sizeClass}}" placeholder="{{localize 'SPECIES.SizeClass'}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "SPECIES.WeightClass"}}</label>
+          <input type="number" name="system.size.weightClass" value="{{item.system.size.weightClass}}" placeholder="{{localize 'SPECIES.WeightClass'}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "SPECIES.Habitats"}}</label>
+          <input type="text" name="system.habitats" value="{{habitatsValue}}" placeholder="{{localize 'SPECIES.Habitats'}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "SPECIES.Diet"}}</label>
+          <input type="text" name="system.diet" value="{{dietValue}}" placeholder="{{localize 'SPECIES.Diet'}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "SPECIES.EggGroups"}}</label>
+          <input type="text" name="system.breeding.eggGroups" value="{{eggGroupsValue}}" placeholder="{{localize 'SPECIES.EggGroups'}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>{{localize "SPECIES.GenderRatio"}}</label>
+          <input type="number" step="0.1" name="system.breeding.genderRatio" value="{{item.system.breeding.genderRatio}}" placeholder="{{localize 'SPECIES.GenderRatio'}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+        <div class="form-group">
+          <label>Hatch Rate</label>
+          <input type="number" name="system.breeding.hatchRate" value="{{item.system.breeding.hatchRate}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Capabilities</legend>
+        {{#each capabilityFields as |cap|}}
+          <div class="form-group">
+            <label>{{cap.label}}</label>
+            <input type="number" name="system.capabilities.{{cap.key}}" value="{{cap.value}}" min="0" {{#unless @root.editing}}disabled{{/unless}} />
+          </div>
+        {{/each}}
+        <div class="form-group">
+          <label>{{localize "SPECIES.Naturewalk"}}</label>
+          <input type="text" name="system.capabilities.naturewalk" value="{{naturewalkValue}}" {{#unless editing}}disabled{{/unless}} />
+        </div>
+      </fieldset>
+    </div>
+
+    <fieldset>
+      <legend>{{localize "ITEM.Keywords"}}</legend>
+      <div class="form-group stacked">
+        {{#if editing}}
+          <input type="text" class="ptu-tagify system-keywords" name="system.keywords" value="{{json item.system.keywords}}" data-dtype="JSON" />
+        {{else if item.system.keywords.length}}
+          <div class="ptu-keyword-chips">
+            {{#each item.system.keywords}}
+              <span class="keyword-chip">{{this}}</span>
+            {{/each}}
+          </div>
+        {{else}}
+          <p class="hint">None</p>
+        {{/if}}
+      </div>
+    </fieldset>
+
+    <fieldset class="species-drop-zone" data-zone="capability">
+      <legend>{{localize "SPECIES.Other"}}</legend>
+      <div class="species-entry-list">
+        {{#each item.system.capabilities.other as |cap|}}
+          <div class="species-entry-card" data-type="capability" data-uuid="{{cap.uuid}}" data-item-slug="{{cap.slug}}" data-item-index="{{@index}}">
+            <a class="species-entry-name" data-action="openLinkedItem" data-uuid="{{cap.uuid}}">{{formatSlug cap.slug}}</a>
+            {{#if @root.editing}}
+              <div class="species-entry-controls">
+                <a data-action="deleteCapability" data-uuid="{{cap.uuid}}" title="Delete capability"><i class="fas fa-trash"></i></a>
+              </div>
+            {{/if}}
+          </div>
+        {{else}}
+          <p class="hint species-empty-hint">{{#if editing}}Drop capabilities here{{else}}None{{/if}}</p>
+        {{/each}}
+      </div>
+    </fieldset>
+  </div>
+</section>

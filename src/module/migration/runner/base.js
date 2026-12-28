@@ -5,6 +5,7 @@
  * @property {PTUItem[]} updated
  */
 
+import { normalizeSchemaInfo } from "../../../util/misc.js";
 import { MigrationBase } from "../base.js"
 
 class MigrationRunnerBase {
@@ -105,11 +106,9 @@ class MigrationRunnerBase {
 
     if ("game" in globalThis) {
       const latestMigration = migrations.at(-1);
-      currentActor.system.schema ??= { version: null, lastMigration: null };
-      this.updateSchemaRecord(currentActor.system.schema, latestMigration);
+      this.updateSchemaInfo(currentActor, latestMigration);
       for (const itemSource of currentActor.items) {
-        itemSource.system.schema ??= { version: null, lastMigration: null };
-        this.updateSchemaRecord(itemSource.system.schema, latestMigration);
+        this.updateSchemaInfo(itemSource, latestMigration);
       }
     }
 
@@ -143,9 +142,7 @@ class MigrationRunnerBase {
 
     if(itemSource.type === "dexentry") return current;
     if (migrations.length > 0) {
-      current.system ??= {};
-      current.system.schema ??= { version: null, lastMigration: null };
-      this.updateSchemaRecord(current.system.schema, migrations.at(-1));
+      this.updateSchemaInfo(current, migrations.at(-1));
     }
         
     return current;
@@ -246,6 +243,13 @@ class MigrationRunnerBase {
      * @param {string?} schema.lastMigration.version.foundry
      * @param {MigrationBase} latestMigration 
      */
+  updateSchemaInfo(source, latestMigration) {
+    source.system ??= {};
+    normalizeSchemaInfo(source.system);
+    source.system.schemaInfo ??= { version: null, lastMigration: null };
+    this.updateSchemaRecord(source.system.schemaInfo, latestMigration);
+  }
+
   updateSchemaRecord(schema, latestMigration) {
     if (!("game" in globalThis && latestMigration)) return;
 

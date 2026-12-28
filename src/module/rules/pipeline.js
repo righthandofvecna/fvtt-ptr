@@ -52,6 +52,11 @@ function buildItemDomains(item, suffix, activity = null) {
   const type = activity?.effectiveType ?? (item.type === "move" ? item.system.type : null);
   if (category) domains.push(`${category.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
   if (type) domains.push(`${type.toLocaleLowerCase(game.i18n.lang)}-${suffix}`);
+  if (item.type === "move") {
+    const range = item.system.range;
+    const rangeType = range?.includes("Melee") ? "melee" : range?.includes("Self") ? "self" : "ranged";
+    domains.push(`${rangeType}-${suffix}`);
+  }
   if (item.type === "move" || activity) {
     const itemFreq = item.system.frequency?.type ?? "at-will";
     domains.push(`${itemFreq}-${suffix}`);
@@ -199,6 +204,27 @@ async function applyPostAttackEffects({
         }
       }
       await createEffectsAndNotify(targetActor, effects);
+    }
+
+    // ApplyEffect (defender -> origin, e.g. contact abilities)
+    if (actor.uuid !== origin.uuid) {
+      const defenderOriginEffects = await extractApplyEffects({
+        affects: "origin",
+        origin,
+        target: createOn ?? actor,
+        item,
+        activity,
+        domains: targetDomains,
+        options: targetOptions,
+        roll,
+      });
+      for (const e of defenderOriginEffects) {
+        foundry.utils.setProperty(e, "flags.ptu.originActorUUID", actor.uuid);
+      }
+      stampLinkedGroup(defenderOriginEffects, linkedGroupId);
+      if (defenderOriginEffects.length > 0) {
+        await createEffectsAndNotify(origin, defenderOriginEffects);
+      }
     }
 
     // Reminder (target side)

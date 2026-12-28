@@ -7,7 +7,17 @@
     "origin": "",
     "effect": "Memento may be used as a Free Action that does not consume a Command action when the user becomes Fainted. Lower each of the target's stats by 2 Combat Stages.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.Tg1ey33pd5jw2FAN",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "memento",
     "contentSet": "",
@@ -137,7 +147,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": "Faint trigger reaction is manual."
     }
   },
   "_stats": {
@@ -145,7 +157,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017211754,
-    "modifiedTime": 1798017211754,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

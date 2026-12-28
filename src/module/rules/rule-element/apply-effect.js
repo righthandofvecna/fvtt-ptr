@@ -13,7 +13,7 @@ class ApplyEffectRuleElement extends RuleElementPTU {
   /** @override */
   static async description(source) {
     const name = (await resolveUuidName(source.uuid)) || (source?.label ?? "");
-    const affects = formatAffects(source.affects ?? "target");
+    const affects = formatAffects(source.affects ?? "target", source.selectors);
     const extras = [];
     if (source.range) extras.push(`${source.range}+`);
     if (source.even) extras.push("even");

@@ -3,7 +3,8 @@
   "type": "move",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "effects": [],
@@ -12,7 +13,17 @@
     "origin": "",
     "effect": "The users Attack and Special Attack each gain -1 CS. The users Defense and Special Defense each gain +1 CS. The user is immune to Critical Hits until the end of its next turn.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.Kj4jm5XQ7juZUo5t",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "brace",
     "contentSet": "",
@@ -143,7 +154,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017214181,
-    "modifiedTime": 1798017214181,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

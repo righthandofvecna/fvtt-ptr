@@ -13,13 +13,13 @@
         "predicate": {
           "and": [
             {
-              "not": "self:type:ground"
+              "not": "self:types:ground"
             },
             {
-              "not": "self:type:rock"
+              "not": "self:types:rock"
             },
             {
-              "not": "self:type:steel"
+              "not": "self:types:steel"
             }
           ]
         },

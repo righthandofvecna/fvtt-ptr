@@ -23,7 +23,7 @@
 <div class="block conditions">
     <h5 class="header">Conditions</h5>
     {{#each conditions as |condition|}}
-        <div class="condition" data-actor-id="{{condition.parent.id}}" data-item-id="{{condition.id}}" {{#if condition.system.effect}}title="{{condition.system.effect}}"{{/if}}>
+        <div class="condition" data-actor-id="{{condition.parent.id}}" data-item-id="{{condition.id}}" {{#if condition.system.effect}}data-tooltip="{{condition.system.effect}}" data-tooltip-direction="UP"{{/if}}>
             <img class="icon" src="{{condition.img}}" alt="{{condition.name}}">
             <span class="name">{{condition.name}}</span>
         </div>
@@ -34,7 +34,7 @@
 <div class="block effects">
     <h5 class="header">Effects</h5>
     {{#each effects as |effect|}}
-        <div class="effect" data-actor-id="{{effect.parent}}" data-item-id="{{effect.id}}" {{#if effect.effect}}title="{{effect.effect}}"{{/if}}>
+        <div class="effect" data-actor-id="{{effect.parent}}" data-item-id="{{effect.id}}" {{#if effect.effect}}data-tooltip="{{effect.effect}}" data-tooltip-direction="UP"{{/if}}>
             <img class="icon" src="{{effect.img}}" alt="{{effect.name}}">
             <span class="name">{{effect.name}}</span>
         </div>

@@ -18,6 +18,7 @@ const IGNORED_TOP_LEVEL_KEYS = [
 
 const IGNORED_SYSTEM_KEYS = [
   "system.schema",
+  "system.schemaInfo",
   "system.enabled",
   "system.origin",
   "system.quantity",

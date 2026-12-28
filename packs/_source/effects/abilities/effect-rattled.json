@@ -2,7 +2,7 @@
   "folder": "HTNFGIxy9zsCONjI",
   "name": "Effect: Rattled",
   "type": "effect",
-  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "img": "systems/ptu/static/css/images/icons/effect_buff_icon.png",
   "system": {
     "origin": "",
     "effect": "@Embed[Compendium.ptu.abilities.Item.TcxNWzXMpxjBZbgo]",
@@ -61,15 +61,17 @@
   "effects": [],
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017213171,
-    "modifiedTime": 1798017213171,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

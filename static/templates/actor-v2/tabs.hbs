@@ -1,0 +1,9 @@
+<nav class="sheet-tabs tabs ptu-tabs" data-group="primary">
+  {{#each tabs as |tab|}}
+    <button type="button" class="ptu-tab-btn {{tab.cssClass}} always-interactive" data-action="tab"
+            data-group="primary" data-tab="{{tab.id}}" data-tooltip="{{tab.label}}">
+      <i class="{{tab.icon}}"></i>
+      <span class="tab-label">{{tab.label}}</span>
+    </button>
+  {{/each}}
+</nav>

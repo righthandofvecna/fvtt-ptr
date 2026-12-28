@@ -7,7 +7,30 @@
     "origin": "",
     "effect": "The target is Stuck and Trapped until the beginning of your next turn.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.OzGm9ZwyLd8yEhCK",
+        "predicate": [
+          "attack:outcome:hit"
+        ]
+      },
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.uqo5H1DwUuAiaYRA",
+        "predicate": [
+          "attack:outcome:hit"
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "block",
     "contentSet": "",
@@ -143,10 +166,15 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017213705,
-    "modifiedTime": 1798017213705,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {}
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "Duration (until start of user's next turn) must be managed manually."
+    }
+  }
 }

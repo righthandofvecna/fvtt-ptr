@@ -1,0 +1,30 @@
+<section class="tab{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="held-items">
+  <div class="ptu-form-grid">
+    <fieldset {{#if (and isGM editing)}}class="species-drop-zone" data-zone="held-item"{{/if}}>
+      <legend>Held Items</legend>
+      <div class="species-entry-list">
+        {{#each heldItems as |entry|}}
+          <div class="species-entry-card" data-uuid="{{entry.uuid}}" data-slug="{{entry.slug}}">
+            <img class="species-held-img" src="{{entry.img}}" alt="{{entry.name}}" />
+            <a class="species-entry-name" data-action="openLinkedItem" data-uuid="{{entry.uuid}}">{{entry.name}}</a>
+            {{#if (and @root.isGM @root.editing)}}
+              <div class="species-held-chance-wrap">
+                <input class="held-item-chance" type="number" value="{{entry.chance}}" min="0" max="100" step="1" data-uuid="{{entry.uuid}}" data-slug="{{entry.slug}}" />
+                <span>%</span>
+              </div>
+              <div class="species-entry-controls">
+                <a data-action="deleteHeldItem" data-uuid="{{entry.uuid}}" title="Remove"><i class="fas fa-trash"></i></a>
+              </div>
+            {{else}}
+              <span class="species-held-chance-badge">{{entry.chance}}%</span>
+            {{/if}}
+          </div>
+        {{else}}
+          <p class="hint species-empty-hint">
+            {{#if (and isGM editing)}}No held items configured. Drop items here to add them.{{else}}No held items configured for this species.{{/if}}
+          </p>
+        {{/each}}
+      </div>
+    </fieldset>
+  </div>
+</section>

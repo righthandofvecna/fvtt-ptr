@@ -1,105 +1,82 @@
-<form class="{{cssClass}} container-fluid d-flex flex-column" autocomplete="off">
-    <div class="d-flex flex-column">
-        {{!-- <div class="d-flex flex-row justify-content-center mb-2 mt-2">
-            <h3>{{localize "PTU.MassGenerator.Title"}}</h3>
-        </div> --}}
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
-            <h3>{{localize "PTU.MassGenerator.Amount"}}</h3>
-        </div>
-        <div class="d-flex flex-row justify-content-center center-text mb-2">
-            <input class="fb-40" type="number" name="amount" min="1" max="100" value="{{data.amount}}"/>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
-            <h3>{{localize "PTU.MassGenerator.Level"}}</h3>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2">
-            <input class="level" type="number" name="level.min" min="1" max="100" value="{{data.level.min}}"/>
-            <span class="ml-2 mr-2" style="align-self: center;">-</span>
-            <input class="level" type="number" name="level.max" min="1" max="100" value="{{data.level.max}}"/>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
-            <h3>{{localize "PTU.ShinyChance"}}</h3>
-        </div>
-        <div class="d-flex flex-row justify-content-center center-text mb-2">
-            <input class="fb-30" type="number" name="shiny-chance" step="1" min="0" max="100" value="{{data.shinyChance}}"/>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
-            <h3>{{localize "PTU.AlphaChance"}}</h3>
-        </div>
-        <div class="d-flex flex-row justify-content-center center-text mb-2">
-            <input class="fb-30" type="number" name="alpha-chance" step="1" min="0" max="100" value="{{data.alphaChance}}"/>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
-            <h3>{{localize "PTU.PreventEvolution"}}</h3>
-        </div>
-        <div class="d-flex flex-row justify-content-center center-text mb-2">
-            <input type="checkbox" name="preventEvolution" {{#if data.preventEvolution}}checked{{/if}}/>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
-            <h3>{{localize "PTU.GenerateHeldItem"}}</h3>
-        </div>
-        <div class="d-flex flex-row justify-content-center center-text mb-2">
-            <input type="checkbox" name="generateHeldItem" {{#if data.generateHeldItem}}checked{{/if}}/>
-        </div>
-        <div class="d-flex flex-row justify-content-center pb-1 header-bar ball-themes ball-theme-default highlight">
-            <h3>{{localize "PTU.MassGenerator.PokemonSelect"}}</h3>
-        </div>
-        <div class="d-flex flex-column mb-2">
-            <div class="d-flex flex-row justify-content-center header-bar ball-themes ball-theme-default highlight">
-                <div class="d-flex flex-row justify-content-center center-text fb-60">
-                    <div class="fb-50 mr-1">
-                        <button class="tab-button" data-tab="species">{{localize "PTU.MassGenerator.Species"}}</button>
-                    </div>
-                    <div class="fb-50 ml-1">
-                        <button class="tab-button" data-tab="table">{{localize "PTU.MassGenerator.HabitatTable"}}</button>
-                    </div>
+<div class="gen-form-body">
+    <section class="ptu-card">
+        <header class="ptu-card-header">
+            <h3><i class="fas fa-sliders-h"></i> Options</h3>
+        </header>
+        <div class="ptu-card-body">
+            <div class="form-row">
+                <label>{{localize "PTU.MassGenerator.Amount"}}</label>
+                <input type="number" name="amount" min="1" max="100" value="{{data.amount}}"/>
+            </div>
+            <div class="form-row">
+                <label>{{localize "PTU.MassGenerator.Level"}}</label>
+                <div class="range-inputs">
+                    <input class="level" type="number" name="level.min" min="1" max="100" value="{{data.level.min}}"/>
+                    <span class="range-sep">–</span>
+                    <input class="level" type="number" name="level.max" min="1" max="100" value="{{data.level.max}}"/>
                 </div>
             </div>
+            <div class="form-row">
+                <label>{{localize "PTU.ShinyChance"}}</label>
+                <input type="number" name="shiny-chance" step="1" min="0" max="100" value="{{data.shinyChance}}"/>
+            </div>
+            <div class="form-row">
+                <label>{{localize "PTU.AlphaChance"}}</label>
+                <input type="number" name="alpha-chance" step="1" min="0" max="100" value="{{data.alphaChance}}"/>
+            </div>
+            <label class="form-row toggle-row">
+                <span>{{localize "PTU.PreventEvolution"}}</span>
+                <input type="checkbox" name="preventEvolution" {{#if data.preventEvolution}}checked{{/if}}/>
+            </label>
+            <label class="form-row toggle-row">
+                <span>{{localize "PTU.GenerateHeldItem"}}</span>
+                <input type="checkbox" name="generateHeldItem" {{#if data.generateHeldItem}}checked{{/if}}/>
+            </label>
+        </div>
+    </section>
+
+    <section class="ptu-card">
+        <header class="ptu-card-header">
+            <h3><i class="fas fa-paw"></i> {{localize "PTU.MassGenerator.PokemonSelect"}}</h3>
+        </header>
+        <div class="ptu-card-body">
+            <div class="tab-toggle">
+                <button type="button" class="tab-button{{#if (is data.speciesTab "species")}} active{{/if}}" data-action="switchTab" data-tab="species">{{localize "PTU.MassGenerator.Species"}}</button>
+                <button type="button" class="tab-button{{#if (not (is data.speciesTab "species"))}} active{{/if}}" data-action="switchTab" data-tab="table">{{localize "PTU.MassGenerator.HabitatTable"}}</button>
+            </div>
             {{#if (is data.speciesTab "species")}}
-                <div class="d-flex flex-row justify-content-center mt-1">
-                    <div class="d-flex flex-row justify-content-center m-1 center-text fb-60">
-                        <input class="fb-65" type="text" name="species" placeholder="Pokemon Species" value="{{data.speciesField.value}}">
-                    </div>
-                </div>
+                <input class="full-input" type="text" name="species" placeholder="Pokemon Species" value="{{data.speciesField.value}}">
                 {{#if data.helpText.species}}
-                    <div class="d-flex flex-row justify-content-center">
-                        <div class="d-flex flex-row justify-content-center m-1 center-text fb-70 species">
-                            {{{data.helpText.species}}}
-                        </div>
+                    <div class="species">
+                        {{{data.helpText.species}}}
                     </div>
                 {{/if}}
             {{else}}
-                <div class="d-flex flex-row justify-content-center mt-1">
-                    <div class="d-flex flex-row justify-content-center m-1 center-text fb-60">
-                        <select id="tableSelect">
-                            {{selectOptions data.tableSelect.options selected=data.tableSelect.value valueAttr="uuid"}}
-                        </select>
-                    </div>
-                </div>
+                <select id="tableSelect" class="full-input">
+                    {{selectOptions data.tableSelect.options selected=data.tableSelect.value valueAttr="uuid"}}
+                </select>
                 {{#if data.helpText.table}}
-                    <div class="d-flex flex-row justify-content-center">
-                        <div class="d-flex flex-row justify-content-center m-1 center-text fb-70 species">
-                            {{{data.helpText.table}}}
-                        </div>
+                    <div class="species">
+                        {{{data.helpText.table}}}
                     </div>
                 {{/if}}
             {{/if}}
         </div>
-        <div class="d-flex flex-row justify-content-center mb-2 header-bar ball-themes ball-theme-default highlight">
-            <h3>{{localize "PTU.MassGenerator.Folder"}}</h3>
-        </div>
-        <div class="d-flex flex-row justify-content-center center-text mb-2">
-            <input class="fb-40" type="text" name="folder" placeholder="Folder Name" value="{{data.folderField.value}}">
-        </div>
-        {{#if data.helpText.folder}}
-            <div class="d-flex flex-row justify-content-center">
-                <div class="d-flex flex-row justify-content-center m-1 center-text fb-70 species">
+    </section>
+
+    <section class="ptu-card">
+        <header class="ptu-card-header">
+            <h3><i class="fas fa-folder"></i> {{localize "PTU.MassGenerator.Folder"}}</h3>
+        </header>
+        <div class="ptu-card-body">
+            <input class="full-input" type="text" name="folder" placeholder="Folder Name" value="{{data.folderField.value}}">
+            {{#if data.helpText.folder}}
+                <div class="species">
                     {{{data.helpText.folder}}}
                 </div>
-            </div>
-        {{/if}}
-    </div>
-    <div class="d-flex flex-row justify-content-center mt-auto mb-2">
-        <input type="submit" autofocus value="{{localize "PTU.MassGenerator.Submit"}}"/>
-    </div>
-</form>
+            {{/if}}
+        </div>
+    </section>
+
+    <button class="primary-submit" type="button" data-action="generate" autofocus>{{localize "PTU.MassGenerator.Submit"}}</button>
+</div>

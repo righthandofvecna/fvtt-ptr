@@ -1,0 +1,273 @@
+<aside class="ptu-sidebar">
+  <div class="sidebar-ball-banner">
+    <div class="banner-band"></div>
+    <button type="button" class="sidebar-toggle always-interactive" data-action="toggleSidebar"
+            data-tooltip="{{localize 'PTU.ActorSheetV2.ToggleSidebar'}}">
+      <i class="fa-solid fa-angles-left"></i>
+    </button>
+  </div>
+
+  <div class="sidebar-identity">
+    <img class="profile-img {{#if editing}}editable{{/if}}" src="{{actor.img}}" alt="{{actor.name}}"
+         {{#if editing}}data-action="pickImage"{{/if}}>
+    <div class="identity-text">
+      {{#if editing}}
+        <input class="actor-name-input" type="text" name="name" value="{{actor.name}}" placeholder="Name">
+      {{else}}
+        <h2 class="actor-name" data-tooltip="{{actor.name}}">{{actor.name}}</h2>
+      {{/if}}
+
+      {{#if isPokemon}}
+        <div class="identity-meta">
+          <span class="level-badge">Lv. {{xp.current}}</span>
+          {{#if actor.system.gender}}
+            <span class="meta-chip">{{actor.system.gender}}</span>
+          {{/if}}
+          {{#if actor.system.nature.value}}
+            <span class="meta-chip nature-chip" {{#if natureTooltip}}data-tooltip="{{natureTooltip}}"{{/if}}>{{actor.system.nature.value}}</span>
+          {{/if}}
+        </div>
+        {{#if actor.species}}
+          <div class="species-line">
+            <a class="content-link" data-action="openSpecies" data-tooltip="{{actor.species.name}}">
+              <i class="fa-solid fa-suitcase"></i> {{actor.species.name}}
+            </a>
+          </div>
+        {{else if actor.system.species}}
+          <div class="species-line muted">{{actor.system.species}}</div>
+        {{/if}}
+        {{#if actor.trainer}}
+          <div class="trainer-line">
+            <a class="content-link" data-action="openTrainer" data-tooltip="{{actor.trainer.name}}">
+              <i class="fa-solid fa-user"></i> {{actor.trainer.name}}
+            </a>
+          </div>
+        {{/if}}
+      {{else}}
+        <div class="identity-meta">
+          <span class="level-badge">Lv. {{xp.current}}</span>
+          <span class="meta-chip" data-tooltip="{{localize 'PTU.LevelMaxControl'}}">
+            Ctrl {{xp.minControl}}–{{xp.maxControl}}
+          </span>
+        </div>
+      {{/if}}
+    </div>
+  </div>
+
+  {{#if loafingWarning}}
+    <div class="loafing-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{loafingWarning}}</div>
+  {{/if}}
+
+  {{> "systems/ptu/static/templates/actor-v2/partials/_type-pills.hbs" types=types}}
+
+  <div class="meter-group">
+    <div class="meter sectioned hit-points {{hp.state}}" data-tooltip="{{hp.tooltip}}">
+      <div class="progress hit-points" role="meter" aria-valuemin="0" aria-valuenow="{{hp.value}}" aria-valuemax="{{hp.max}}"
+           style="--bar-percentage: {{hp.barPercent}}%; --depleted-percentage: {{hp.injuryPercent}}%;">
+        <div class="label">
+          <span class="value">{{hp.value}}</span>
+          <span class="separator">/</span>
+          <span class="max">{{hp.max}}</span>
+        </div>
+        <input type="text" class="always-interactive" data-delta-path="system.health.value"
+               value="{{hp.value}}" placeholder="0" hidden>
+      </div>
+      <div class="shield" data-tooltip="{{localize 'PTU.ActorSheetV2.TempHP'}}">
+        <input type="number" class="always-interactive" name="system.tempHp.value"
+               value="{{#if actor.system.tempHp.value}}{{actor.system.tempHp.value}}{{/if}}" placeholder="THP">
+      </div>
+    </div>
+    <div class="meter-badge">HP</div>
+  </div>
+
+  <div class="stepper-row injuries-row" data-tooltip="{{localize 'PTU.ActorSheetV2.InjuryPenalty' pct=hp.injuryPenalty}}{{#if hp.hardened}} ({{localize 'PTU.Hardened'}}){{/if}}">
+    <span class="stepper-label"><i class="fa-solid fa-bandage"></i> {{localize "PTU.Injuries"}}</span>
+    <div class="stepper always-interactive">
+      <button type="button" data-action="adjustInjuries" data-delta="-1" aria-label="Decrease injuries">−</button>
+      <span class="stepper-value {{#if hp.injuries}}has-injuries{{/if}}">{{hp.injuries}}</span>
+      <button type="button" data-action="adjustInjuries" data-delta="1" aria-label="Increase injuries">+</button>
+    </div>
+  </div>
+
+  {{#if isCharacter}}
+    <div class="meter-group">
+      <div class="meter action-points" {{#if apTooltip}}data-tooltip="{{apTooltip}}"{{/if}}>
+        <div class="progress action-points" role="meter" aria-valuemin="0" aria-valuenow="{{actor.system.ap.value}}"
+             aria-valuemax="{{actor.system.ap.max}}" style="--bar-percentage: {{apPercent}}%; --depleted-percentage: {{apDepletedPercent}}%;">
+          <div class="label">
+            <span class="value">{{actor.system.ap.value}}</span>
+            <span class="separator">/</span>
+            <span class="max">{{actor.system.ap.max}}</span>
+          </div>
+          <input type="text" class="always-interactive" data-delta-path="system.ap.value" data-min="0"
+                 value="{{actor.system.ap.value}}" hidden>
+        </div>
+      </div>
+      <div class="meter-badge">AP</div>
+    </div>
+  {{/if}}
+
+  {{#if usePP}}
+    <div class="meter-group">
+      <div class="meter power-points">
+        <div class="progress power-points" role="meter" aria-valuemin="0" aria-valuenow="{{actor.system.pp.value}}"
+             aria-valuemax="{{actor.system.pp.max}}" style="--bar-percentage: {{ppPercent}}%;">
+          <div class="label">
+            <span class="value">{{actor.system.pp.value}}</span>
+            <span class="separator">/</span>
+            <span class="max">{{actor.system.pp.max}}</span>
+          </div>
+          <input type="text" class="always-interactive" data-delta-path="system.pp.value" data-min="0"
+                 value="{{actor.system.pp.value}}" hidden>
+        </div>
+      </div>
+      <div class="meter-badge">PP</div>
+    </div>
+  {{/if}}
+
+  {{#if isPokemon}}
+    <div class="stepper-row bond-row">
+      <span class="stepper-label"><i class="fa-solid fa-heart"></i> {{bond.label}}</span>
+      <div class="stepper always-interactive">
+        <button type="button" data-action="adjustBond" data-delta="-1">−</button>
+        <span class="stepper-value">{{bond.value}}</span>
+        <button type="button" data-action="adjustBond" data-delta="1">+</button>
+      </div>
+    </div>
+
+    {{#if spiritEnabled}}
+      <div class="stepper-row spirit-row">
+        <span class="stepper-label">
+          <i class="fa-solid fa-sparkles"></i> {{localize "PTU.Spirit.Spirit"}}
+          {{#if spirit.weary}}<span class="weary-badge">Weary</span>{{/if}}
+        </span>
+        <div class="stepper always-interactive">
+          <button type="button" data-action="adjustSpirit" data-delta="-1">−</button>
+          <span class="stepper-value">{{spirit.value}}</span>
+          <button type="button" data-action="adjustSpirit" data-delta="1">+</button>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if (eq xp.mode "level-tied")}}
+      <div class="sidebar-card xp-card">
+        <div class="xp-line">
+          <span>{{localize "PTU.Level"}} {{xp.current}} / {{xp.softCap}}</span>
+          {{#if xp.canLevelUp}}
+            <button type="button" class="mini-btn always-interactive" data-action="pokemonLevelUp">
+              <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.LevelUp"}}
+            </button>
+          {{/if}}
+        </div>
+      </div>
+    {{else if (eq xp.mode "milestones")}}
+      <div class="sidebar-card xp-card">
+        <label>{{localize "PTU.LevelMilestones"}}</label>
+        <input type="number" name="system.level.milestones" value="{{xp.milestones}}" min="0" step="1">
+      </div>
+    {{else}}
+      <div class="meter-group">
+        <div class="meter exp-bar">
+          <div class="progress exp-bar" role="meter" aria-valuemin="0" aria-valuenow="{{xp.exp}}"
+               aria-valuemax="{{xp.nextXp}}" style="--bar-percentage: {{xp.percent}}%;">
+            <div class="label">
+              <span class="value">{{xp.exp}}</span>
+              <span class="separator">/</span>
+              <span class="max">{{xp.nextXp}}</span>
+            </div>
+            <input type="text" name="system.level.exp" value="{{xp.exp}}" hidden>
+          </div>
+        </div>
+        <div class="meter-badge">XP</div>
+      </div>
+      {{#if xp.pendingExp}}
+        <button type="button" class="sidebar-action-btn always-interactive" data-action="applyPendingXp">
+          <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.ApplyXP"}} (+{{xp.pendingExp}})
+        </button>
+      {{/if}}
+    {{/if}}
+  {{else}}
+    <div class="sidebar-card xp-card">
+      <div class="xp-grid">
+        <label>
+          <span>{{localize "PTU.LevelMilestones"}}</span>
+          <input type="number" name="system.level.milestones" value="{{xp.milestones}}" min="0">
+        </label>
+        <label>
+          <span>{{localize "PTU.LevelMiscExp"}}</span>
+          <input type="number" name="system.level.miscexp" value="{{xp.miscexp}}" min="0">
+        </label>
+        {{#if xp.useDexExp}}
+          <label>
+            <span>{{localize "PTU.LevelDexExp"}}</span>
+            <input type="number" value="{{xp.dexexp}}" disabled>
+          </label>
+        {{/if}}
+      </div>
+      <div class="xp-buttons">
+        <button type="button" class="mini-btn always-interactive" data-action="openXpPool">
+          <i class="fa-solid fa-coins"></i> {{localize "PTU.XPPool"}}
+        </button>
+        <button type="button" class="mini-btn always-interactive" data-action="openTrainerLevelUp">
+          <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.LevelUp"}}
+        </button>
+      </div>
+    </div>
+  {{/if}}
+
+  <div class="sidebar-card evasions-card">
+    <div class="card-mini-title">{{localize "PTU.ActorSheetV2.Evasions"}}</div>
+    <div class="evasion-grid">
+      <div class="evasion-chip"><span>Phys</span><strong>{{actor.system.evasion.physical}}</strong></div>
+      <div class="evasion-chip"><span>Spec</span><strong>{{actor.system.evasion.special}}</strong></div>
+      <div class="evasion-chip"><span>Spd</span><strong>{{actor.system.evasion.speed}}</strong></div>
+    </div>
+    <button type="button" class="sidebar-action-btn always-interactive" data-action="rollSave">
+      <i class="fa-solid fa-dice-d20"></i> {{localize "PTU.ActorSheetV2.SaveCheck"}}
+    </button>
+  </div>
+
+  {{#if activeStages.length}}
+    <div class="sidebar-card stages-card">
+      <div class="card-mini-title">{{localize "PTU.ActorSheetV2.ActiveStages"}}</div>
+      <div class="stage-pills">
+        {{#each activeStages as |stage|}}
+          <span class="stage-pill {{stage.direction}}">
+            <i class="fa-solid {{#if (eq stage.direction 'positive')}}fa-angles-up{{else}}fa-angles-down{{/if}}"></i>
+            {{stage.label}} {{stage.value}}
+          </span>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if conditions.length}}
+    <div class="sidebar-card conditions-card">
+      <div class="card-mini-title">{{localize "PTU.ActorSheetV2.Conditions"}}</div>
+      <div class="condition-strip">
+        {{#each conditions as |cond|}}
+          <button type="button" class="condition-icon always-interactive" data-action="switchTab" data-tab="effects"
+                  data-tooltip="{{cond.name}}">
+            <img src="{{cond.img}}" alt="{{cond.name}}">
+          </button>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+
+  <div class="sidebar-footer">
+    {{#if isCharacter}}
+      <div class="wealth-line">
+        <span><span class="pokedollar-icon" aria-hidden="true"></span> {{moneyDisplay}}</span>
+        <span class="muted" data-tooltip="{{localize 'PTU.ActorSheetV2.TotalWealth'}}">Σ {{totalWealthDisplay}}</span>
+      </div>
+    {{else if heldItems.length}}
+      <div class="held-line">
+        <span class="muted">{{localize "PTU.ActorSheetV2.HeldItems"}}:</span>
+        {{#each heldItems as |item|}}
+          <span class="held-chip">{{item.name}}</span>
+        {{/each}}
+      </div>
+    {{/if}}
+  </div>
+</aside>

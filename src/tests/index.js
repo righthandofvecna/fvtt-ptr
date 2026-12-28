@@ -40,6 +40,8 @@ import "./prerequisites/prereq-checker.test.js";
 
 import "./token-panel.test.js";
 import "./item-use.test.js";
+import "./grants-disambiguation.test.js";
+import "./actor-sheet-v2.test.js";
 import "./activities/data.test.js";
 import "./activities/execution.test.js";
 import "./activities/sheets.test.js";

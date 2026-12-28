@@ -7,7 +7,19 @@
     "origin": "",
     "effect": "The target's Attack Combat Stages are increased by 2. The targets Defense Combat Stages are lowered by 2.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.3VLO3GqPLRdvhLKT",
+        "predicate": [
+          "attack:outcome:hit"
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "spicy-extract",
     "contentSet": "",
@@ -141,7 +153,8 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "_stats": {
@@ -149,7 +162,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017214658,
-    "modifiedTime": 1798017214658,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

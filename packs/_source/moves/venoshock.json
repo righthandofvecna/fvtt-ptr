@@ -6,7 +6,23 @@
     "origin": "",
     "effect": "If the target is Poisoned, Venoshock has a Damage Base of 13 (4d10+10 / 35) instead.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "{item|id}-damage-base"
+        ],
+        "value": 6,
+        "predicate": [
+          {
+            "or": [
+              "target:condition:poisoned",
+              "target:condition:badly-poisoned"
+            ]
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "venoshock",
     "contentSet": "",
@@ -146,11 +162,15 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017211304,
-    "modifiedTime": 1798017211304,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed"
+    }
+  },
   "folder": null
 }

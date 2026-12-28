@@ -3,7 +3,8 @@
   "type": "move",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "effects": [],
@@ -12,7 +13,25 @@
     "origin": "",
     "effect": "Legal Targets are Badly Poisoned.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.39Ty93ddaWcIhagZ",
+        "predicate": [
+          "attack:outcome:hit",
+          {
+            "nor": [
+              "target:types:poison",
+              "target:types:steel"
+            ]
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "nuclear-waste",
     "contentSet": "",
@@ -148,7 +167,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017209946,
-    "modifiedTime": 1798017209946,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

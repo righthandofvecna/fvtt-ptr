@@ -2,11 +2,32 @@ import { PTUItem } from '../index.js';
 class PTUItemItem extends PTUItem {
 
   get container() {
-    return this.grantedBy;
+    const id = this.flags?.ptu?.containerId ?? "";
+    if (!id || id === this.id) return null;
+    return this.actor?.items.get(id) ?? null;
   }
 
   get isContainer() {
     return this.system.container;
+  }
+
+  get contents() {
+    if (!this.isContainer || !this.actor) return [];
+    const items = [
+      ...(this.actor.itemTypes?.item ?? []),
+      ...(this.actor.itemTypes?.pokeball ?? []),
+    ];
+    return items
+      .filter((i) => i.id !== this.id && i.flags?.ptu?.containerId === this.id)
+      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
+  }
+
+  get nestedItems() {
+    return this._mergeNestedItems(this.contents);
+  }
+
+  get isNestedInParent() {
+    return Boolean(this.container || super.isNestedInParent);
   }
 
   get canStack() {
@@ -15,52 +36,25 @@ class PTUItemItem extends PTUItem {
 
   prepareBaseData() {
     super.prepareBaseData();
-        
-    if(this.enabled) {
+
+    if (this.enabled) {
       this.flags.ptu.rollOptions.all[`item:equipped`] = true;
       this.flags.ptu.rollOptions.item[`item:equipped`] = true;
     }
   }
 
   /** @override */
-  prepareSiblingData() {
-    const itemGrants = this.flags.ptu.itemGrants;
-    if(!itemGrants) return this.grants = [];
-    this.grants = Object.values(itemGrants).flatMap((grant) => {
-      return this.actor?.items.get(grant.id) ? [this.actor.items.get(grant.id)] : [];
-    }).sort((a,b) => (a.sort || 0) - (b.sort || 0));
-  }
-
-  /** @override */
-  async _preUpdate(changed, options, user) {
-    let oldClass = {}, newClass = {};
-        
-    if(changed.flags?.ptu?.grantedBy !== undefined) {
-      const container = this.actor?.items.get(changed.flags.ptu.grantedBy.id);
-      if(container) {
-        newClass.actor = container;
-        newClass.update = {"flags.ptu.itemGrants": {[this._id]: {id: this._id, onDelete: "detach"}}};   
-      }
-      if(this.flags.ptu?.grantedBy?.id) {
-        const oldContainer = this.actor?.items.get(this.flags.ptu.grantedBy.id);
-        if(oldContainer) {
-          oldClass.actor = oldContainer;
-          oldClass.update = {"flags.ptu.itemGrants": {[`-=${this._id}`]: null}};
-        }
+  async _preDelete(options, user) {
+    if (this.isContainer && this.actor) {
+      const updates = this.contents.map((item) => ({
+        _id: item.id,
+        "flags.ptu.-=containerId": null,
+      }));
+      if (updates.length > 0) {
+        await this.actor.updateEmbeddedDocuments("Item", updates, { render: false });
       }
     }
-    else if(changed.flags?.ptu?.["-=grantedBy"] !== undefined) {
-      const oldContainer = this.actor?.items.get(this.flags.ptu?.grantedBy?.id);
-      if(oldContainer) {
-        oldClass.actor = oldContainer;
-        oldClass.update = {"flags.ptu.itemGrants": {[`-=${this._id}`]: null}};
-      }
-    }
-
-    await super._preUpdate(changed, options, user);
-
-    if(oldClass?.actor) await oldClass.actor.update(oldClass.update);
-    if(newClass?.actor) await newClass.actor.update(newClass.update);
+    return super._preDelete(options, user);
   }
 
   async purchase() {

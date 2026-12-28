@@ -1,0 +1,136 @@
+<li class="item-row {{item.type}}-item {{#if isKeystone}}class-keystone-row{{/if}} {{#if item.onCooldown}}on-cooldown{{/if}} {{#unless item.enabled}}disabled{{/unless}} {{#if item.flags.ptu.phantom}}phantom-item{{/if}}"
+    data-item-id="{{#if item.flags.ptu.phantom}}{{item.realId}}{{else}}{{item.id}}{{/if}}" data-item-name="{{item.name}}" draggable="true">
+  <div class="item-main">
+    <button type="button" class="item-icon always-interactive" data-action="useItem"
+            data-tooltip="{{item.name}}">
+      <img src="{{#if (eq item.type 'move')}}{{loadTypeImageIcon item.system.type}}{{else}}{{item.img}}{{/if}}" alt="{{item.name}}">
+      <i class="fa-solid fa-dice-d20 hover-icon"></i>
+    </button>
+    {{#if (and (eq item.type "move") item.system.category)}}
+      <img class="move-category-icon"
+           src="/systems/ptu/static/images/svg/types/{{toLowerCase item.system.category}}_bkg.svg"
+           data-tooltip="{{item.system.category}}" alt="{{item.system.category}}">
+    {{/if}}
+
+    <div class="item-info">
+      <button type="button" class="item-name always-interactive" data-action="toggleSummary">
+        {{item.name}}
+      </button>
+      <div class="item-tags">
+        {{#if isKeystone}}
+          <span class="meta-tag tag-class">{{localize "PTU.ActorSheetV2.ClassFeat"}}</span>
+        {{/if}}
+        {{#if item.system.actionCost.extended}}<ptu-icon class="action-svg" src="systems/ptu/static/images/icons/ExtendedAction.svg" data-tooltip="Extended Action"></ptu-icon>{{/if}}
+        {{#if item.system.actionCost.standard}}<ptu-icon class="action-svg" src="systems/ptu/static/images/icons/StandardAction.svg" data-tooltip="Standard Action"></ptu-icon>{{/if}}
+        {{#if item.system.actionCost.rapid}}<ptu-icon class="action-svg" src="systems/ptu/static/images/icons/RapidAction.svg" data-tooltip="Rapid Action"></ptu-icon>{{/if}}
+        {{#if item.system.actionCost.shift}}<ptu-icon class="action-svg" src="systems/ptu/static/images/icons/ShiftAction.svg" data-tooltip="Shift Action"></ptu-icon>{{/if}}
+        {{#if item.system.actionCost.free}}<ptu-icon class="action-svg" src="systems/ptu/static/images/icons/FreeAction.svg" data-tooltip="Free Action"></ptu-icon>{{/if}}
+        {{#if item.system.frequency.modifiers.reaction}}
+          <span class="meta-tag" data-tooltip="Reaction"><i class="fa-solid fa-reply"></i></span>
+        {{/if}}
+        {{#if item.system.type}}
+          {{#unless (eq item.system.type "Untyped")}}
+            <span class="meta-tag tag-type" style="--pill-color: var(--type-color-{{slugify item.system.type}}, #888);">{{item.system.type}}</span>
+          {{/unless}}
+        {{/if}}
+        {{#if item.system.category}}
+          {{#unless (or (eq item.type "item") (eq item.type "pokeball"))}}
+            <span class="meta-tag">{{item.system.category}}</span>
+          {{/unless}}
+        {{/if}}
+        {{#if item.grantedBy}}
+          <span class="meta-tag tag-granted" data-tooltip="{{localize 'PTU.ActorSheetV2.GrantedBy' name=item.grantedBy.name}}">
+            <i class="fa-solid fa-link"></i> {{item.grantedBy.name}}
+          </span>
+        {{/if}}
+        {{#if item.system.free}}
+          <span class="meta-tag" data-tooltip="Free slot"><i class="fa-solid fa-ticket"></i></span>
+        {{/if}}
+        {{#if item.isWeatherEffect}}
+          <span class="meta-tag" data-tooltip="Weather"><i class="fa-solid fa-cloud-sun-rain"></i></span>
+        {{/if}}
+        {{#if item.isMassApplyEffect}}
+          <span class="meta-tag" data-tooltip="Mass Apply"><i class="fa-solid fa-layer-group"></i></span>
+        {{/if}}
+        {{#if item.flags.ptu.phantom}}
+          <span class="meta-tag tag-phantom">Phantom</span>
+        {{/if}}
+        {{#if item.hasAutomation}}
+          <span class="meta-tag" data-tooltip="Automated"><i class="fa-solid fa-bolt"></i></span>
+        {{/if}}
+        {{#if item.onCooldown}}
+          <span class="meta-tag tag-cooldown" data-tooltip="On Cooldown"><i class="fa-solid fa-clock"></i></span>
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="item-meta-right">
+      {{#if (eq item.type "move")}}
+        <div class="stat-chips">
+          {{#if item.acDisplay}}
+            <span class="stat-chip ac" data-tooltip="Accuracy Check">AC {{item.acDisplay}}</span>
+          {{else}}
+            <span class="stat-chip-empty" aria-hidden="true"></span>
+          {{/if}}
+          {{#if item.dbDisplay}}
+            <span class="stat-chip db" data-tooltip="Damage Base">DB {{item.dbDisplay}}</span>
+          {{else}}
+            <span class="stat-chip-empty" aria-hidden="true"></span>
+          {{/if}}
+        </div>
+      {{/if}}
+
+      {{#if item.spiritCost}}
+        <span class="freq-pill">{{item.spiritCost}} SP</span>
+      {{else if item.system.frequency.type}}
+        {{#if usePP}}
+          <span class="freq-pill">{{item.effectivePpCost}} PP</span>
+        {{else}}
+          <span class="freq-pill">{{item.frequency}}</span>
+        {{/if}}
+      {{/if}}
+
+      {{#if showQuantity}}
+        <div class="qty-control always-interactive">
+          <button type="button" data-action="adjustQuantity" data-item-id="{{item.id}}" data-delta="-1">−</button>
+          <input type="number" data-item-field="system.quantity" data-item-id="{{item.id}}"
+                 value="{{item.system.quantity}}" min="0">
+          <button type="button" data-action="adjustQuantity" data-item-id="{{item.id}}" data-delta="1">+</button>
+        </div>
+      {{/if}}
+
+      <div class="item-controls">
+        {{#unless item.flags.ptu.phantom}}
+          {{#if (or (eq item.type "item") (eq item.type "pokeball"))}}
+            <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
+                    data-tooltip="{{#if item.enabled}}Unequip{{else}}Equip{{/if}}">
+              <i class="fa-solid {{#if item.enabled}}fa-shirt{{else}}fa-grip-lines{{/if}}"></i>
+            </button>
+          {{else}}
+            <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
+                    data-tooltip="{{#if item.enabled}}Disable{{else}}Enable{{/if}}">
+              <i class="fa-solid {{#if item.enabled}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
+            </button>
+          {{/if}}
+        {{/unless}}
+        <button type="button" class="icon-btn always-interactive" data-action="itemToChat" data-tooltip="Send to Chat">
+          <i class="fa-solid fa-comment"></i>
+        </button>
+        {{#if editing}}
+          {{#unless (eq item.type "condition")}}
+            <button type="button" class="icon-btn" data-action="itemEdit" data-tooltip="Edit">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+          {{/unless}}
+        {{/if}}
+        {{#if (or editing (eq item.type "effect"))}}
+          {{#unless item.flags.ptu.phantom}}
+            <button type="button" class="icon-btn danger {{#if (eq item.type 'effect')}}always-interactive{{/if}}" data-action="itemDelete" data-tooltip="Delete">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          {{/unless}}
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</li>

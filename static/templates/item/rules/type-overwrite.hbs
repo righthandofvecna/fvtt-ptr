@@ -18,8 +18,10 @@
 </div>
 
 <div class="form-group">
-    <label class="fill">
-        Overwrite existing types (replace rather than add)
-        <input type="checkbox" name="system.rules.{{index}}.overwrite" {{checked rule.overwrite}}>
-    </label>
+    <label class="short">Mode</label>
+    <select name="system.rules.{{index}}.mode">
+        <option value="add" {{#if (eq rule.mode "add")}}selected{{/if}}>Add</option>
+        <option value="overwrite" {{#if (eq rule.mode "overwrite")}}selected{{/if}}>Overwrite</option>
+        <option value="subtract" {{#if (eq rule.mode "subtract")}}selected{{/if}}>Subtract</option>
+    </select>
 </div>

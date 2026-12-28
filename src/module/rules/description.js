@@ -79,6 +79,7 @@ const EXACT_SELECTORS = {
   "apply-effects": "use",
   "apply-effects-received": "effect received",
   "attack-roll-received": "attack received",
+  "faint": "faint",
 };
 
 const AFFECTS_LABELS = {
@@ -87,6 +88,11 @@ const AFFECTS_LABELS = {
   allies: "to allies (weather)",
   enemies: "to enemies (weather)",
   all: "to everyone (weather)",
+};
+
+const RECEIVED_AFFECTS_LABELS = {
+  target: "to self",
+  origin: "to attacker",
 };
 
 const TRIGGER_LABELS = {
@@ -233,7 +239,11 @@ export function formatModeValue(mode, value) {
   }
 }
 
-export function formatAffects(affects) {
+export function formatAffects(affects, selectors) {
+  const list = Array.isArray(selectors) ? selectors : (selectors ? [selectors] : []);
+  if (list.some((s) => typeof s === "string" && s.endsWith("-received")) && RECEIVED_AFFECTS_LABELS[affects]) {
+    return RECEIVED_AFFECTS_LABELS[affects];
+  }
   return AFFECTS_LABELS[affects] ?? "";
 }
 

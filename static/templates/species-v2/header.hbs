@@ -1,0 +1,39 @@
+<header class="ptu-item-header">
+  <div class="item-avatar-frame">
+    <img
+      class="item-avatar{{#if editing}} editable{{/if}}"
+      src="{{item.img}}"
+      alt="{{item.name}}"
+      {{#if editing}}data-action="pickImage" title="Click to change image"{{/if}}
+    />
+  </div>
+  <div class="header-main">
+    {{#if editing}}
+      <div class="species-header-inputs">
+        <input class="item-name-input" type="text" name="name" value="{{item.name}}" placeholder="Name" />
+        <input class="species-form-input" type="text" name="system.form" value="{{item.system.form}}" placeholder="Form" />
+        <label class="species-number-input">
+          <span>#</span>
+          <input type="number" name="system.number" value="{{item.system.number}}" placeholder="0" />
+        </label>
+      </div>
+    {{else}}
+      <h2 class="item-name-display">{{item.name}}</h2>
+    {{/if}}
+    <div class="header-meta">
+      <span class="type-badge">species</span>
+      <span class="ptu-meta-chip">#{{dexNumberLabel}}</span>
+      {{#if item.system.form}}
+        <span class="origin-label">{{item.system.form}}</span>
+      {{/if}}
+      {{#if isFullView}}
+        {{#each typeVisuals}}
+          <span class="ptu-meta-chip ptu-type-chip" style="--ptu-type-color: {{color}};">
+            {{#if iconImg}}<img src="{{iconImg}}" alt="{{label}}" />{{/if}}
+            {{label}}
+          </span>
+        {{/each}}
+      {{/if}}
+    </div>
+  </div>
+</header>

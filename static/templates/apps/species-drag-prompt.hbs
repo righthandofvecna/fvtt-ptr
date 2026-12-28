@@ -1,45 +1,39 @@
-<form class="{{cssClass}} container-fluid" autocomplete="off">
-    <div class="d-flex flex-column center-text">
-        <div class="d-flex flex-column justify-content-center mb-2">
-            <h3>{{localize "PTU.QuickPokemonGeneration"}}</h3>
-            <h1>{{species}}</h1>
+<div class="gen-form-body">
+    <section class="ptu-card">
+        <header class="ptu-card-header center-header">
+            <span class="header-kicker">{{localize "PTU.QuickPokemonGeneration"}}</span>
+            <h3>{{species}}</h3>
+        </header>
+        <div class="ptu-card-body">
+            <div class="form-row">
+                <label>{{localize "PTU.LevelRange"}}</label>
+                <div class="range-inputs">
+                    <input class="level" type="number" name="level.min" min="1" max="100" value="{{levelMinDefault}}"/>
+                    <span class="range-sep">–</span>
+                    <input class="level" type="number" name="level.max" min="1" max="100" value="{{levelMaxDefault}}"/>
+                </div>
+            </div>
+            <div class="form-row">
+                <label for="shiny-chance">{{localize "PTU.ShinyChance"}}</label>
+                <input id="shiny-chance" type="number" name="shiny-chance" step="1" min="0" max="100" value="{{shinyChanceDefault}}"/>
+            </div>
+            <div class="form-row">
+                <label for="stat-randomness">{{localize "PTU.StatRandomness"}}</label>
+                <input id="stat-randomness" type="number" name="stat-randomness" step="1" min="0" max="100" value="{{statRandomnessDefault}}"/>
+            </div>
+            <div class="form-row">
+                <label for="alpha-chance">{{localize "PTU.AlphaChance"}}</label>
+                <input id="alpha-chance" type="number" name="alpha-chance" step="1" min="0" max="100" value="{{alphaChanceDefault}}"/>
+            </div>
+            <label class="form-row toggle-row">
+                <span>{{localize "PTU.PreventEvolution"}}</span>
+                <input type="checkbox" name="prevent-evolution" {{checked preventDefault}}/>
+            </label>
+            <label class="form-row toggle-row">
+                <span>{{localize "PTU.GenerateHeldItem"}}</span>
+                <input type="checkbox" name="generate-held-item" {{checked generateHeldItemDefault}}/>
+            </label>
         </div>
-        <div class="d-flex flex-row justify-content-center mb-2">
-            <label for="level">{{localize "PTU.LevelRange"}}</label>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2">
-            <input class="level" type="number" name="level.min" min="1" max="100" value="{{levelMinDefault}}"/>
-            <span class="ml-2 mr-2" style="align-self: center;">-</span>
-            <input class="level" type="number" name="level.max" min="1" max="100" value="{{levelMaxDefault}}"/>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2">
-            <label for="shiny-chance">{{localize "PTU.ShinyChance"}}</label>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2">
-            <input type="number" name="shiny-chance" step="1" min="0" max="100" value="{{shinyChanceDefault}}"/>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2">
-            <label for="stat-randomness">{{localize "PTU.StatRandomness"}}</label>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2">
-            <input type="number" name="stat-randomness" step="1" min="0" max="100" value="{{statRandomnessDefault}}"/>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2">
-            <label for="alpha-chance">{{localize "PTU.AlphaChance"}}</label>
-        </div>
-        <div class="d-flex flex-row justify-content-center mb-2">
-            <input type="number" name="alpha-chance" step="1" min="0" max="100" value="{{alphaChanceDefault}}"/>
-        </div> 
-        <div class="d-flex flex-column justify-content-center align-items-center mb-2">
-            <label for="prevent-evolution">{{localize "PTU.PreventEvolution"}}</label>
-            <input type="checkbox" name="prevent-evolution" {{checked preventDefault}}/>
-        </div>
-        <div class="d-flex flex-column justify-content-center align-items-center mb-2">
-            <label for="generate-held-item">{{localize "PTU.GenerateHeldItem"}}</label>
-            <input type="checkbox" name="generate-held-item" {{checked generateHeldItemDefault}}/>
-        </div>
-    </div>
-    <div class="d-flex flex-row justify-content-center mt-auto">
-        <input type="submit" autofocus value="{{localize "PTU.Submit"}}"/>
-    </div>
-</form>
+    </section>
+    <input class="primary-submit" type="submit" autofocus value="{{localize "PTU.Submit"}}"/>
+</div>

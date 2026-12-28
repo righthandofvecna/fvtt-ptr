@@ -1,22 +1,37 @@
 import { PokemonGenerator } from "../../actor/pokemon/generator.js";
 import { PTUSpecies } from "../../item/index.js";
 
-export class PTUSpeciesDragOptionsPrompt extends FormApplication {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["ptu", "pokemon", "drag-in"],
-      template: "systems/ptu/static/templates/apps/species-drag-prompt.hbs",
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+export class PTUSpeciesDragOptionsPrompt extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["ptu", "pokemon", "drag-in"],
+    position: {
       width: 250,
       height: "auto",
-      title: "Species Drag-In"
-    });
-  }
+    },
+    window: {
+      title: "Species Drag-In",
+    },
+    form: {
+      handler: PTUSpeciesDragOptionsPrompt.#onSubmitForm,
+      closeOnSubmit: true,
+    },
+  };
 
-  constructor(species, options) {
-    if(!(species instanceof PTUSpecies)) throw new Error("Species must be a valid PTUSPecies instance");
-    super(species, options);
-        
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/species-drag-prompt.hbs",
+    },
+  };
+
+  #autoSubmitted = false;
+
+  constructor(species, options = {}) {
+    if (!(species instanceof PTUSpecies)) throw new Error("Species must be a valid PTUSPecies instance");
+    super(options);
+
     this.species = species;
     this.x = options.x;
     this.y = options.y;
@@ -24,60 +39,53 @@ export class PTUSpeciesDragOptionsPrompt extends FormApplication {
   }
 
   /** @override */
-  getData() {
-    const data = super.getData();
-
-    const shinyChanceDefault = Number(game.settings.get("ptu", "generation.defaultDexDragInShinyChance"));
-    const statRandomnessDefault = Number(game.settings.get("ptu", "generation.defaultDexDragInStatRandomness"));
-    const alphaChanceDefault = Number(game.settings.get("ptu", "generation.defaultDexDragInAlphaChance"));
-
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     return {
-      ...data,
+      ...context,
       levelMinDefault: game.settings.get("ptu", "generation.defaultDexDragInLevelMin"),
       levelMaxDefault: game.settings.get("ptu", "generation.defaultDexDragInLevelMax"),
-      shinyChanceDefault,
-      statRandomnessDefault,
-      alphaChanceDefault,
+      shinyChanceDefault: Number(game.settings.get("ptu", "generation.defaultDexDragInShinyChance")),
+      statRandomnessDefault: Number(game.settings.get("ptu", "generation.defaultDexDragInStatRandomness")),
+      alphaChanceDefault: Number(game.settings.get("ptu", "generation.defaultDexDragInAlphaChance")),
       preventDefault: game.settings.get("ptu", "generation.defaultDexDragInPreventEvolution"),
       generateHeldItemDefault: game.settings.get("ptu", "generation.defaultDexDragInGenerateHeldItem"),
-      species: this.species.name
-    }
+      species: this.species.name,
+    };
   }
 
   /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    if(this.skip) {
-      return this.submit();
+  _onRender(context, options) {
+    super._onRender(context, options);
+    if (this.skip && !this.#autoSubmitted) {
+      this.#autoSubmitted = true;
+      this.element.requestSubmit();
     }
   }
 
-  /** @override */
-  async _updateObject(event, formData) {
-    event.preventDefault();
-
+  static async #onSubmitForm(event, form, formData) {
+    const data = formData.object;
     await Promise.all([
-      game.settings.set("ptu", "generation.defaultDexDragInLevelMin", formData["level.min"]),
-      game.settings.set("ptu", "generation.defaultDexDragInLevelMax", formData["level.max"]),
-      game.settings.set("ptu", "generation.defaultDexDragInShinyChance", formData["shiny-chance"]),
-      game.settings.set("ptu", "generation.defaultDexDragInStatRandomness", formData["stat-randomness"]),
-      game.settings.set("ptu", "generation.defaultDexDragInPreventEvolution", formData["prevent-evolution"]),
-      game.settings.set("ptu", "generation.defaultDexDragInAlphaChance", formData["alpha-chance"]),
-      game.settings.set("ptu", "generation.defaultDexDragInGenerateHeldItem", formData["generate-held-item"] ?? false),
+      game.settings.set("ptu", "generation.defaultDexDragInLevelMin", data["level.min"]),
+      game.settings.set("ptu", "generation.defaultDexDragInLevelMax", data["level.max"]),
+      game.settings.set("ptu", "generation.defaultDexDragInShinyChance", data["shiny-chance"]),
+      game.settings.set("ptu", "generation.defaultDexDragInStatRandomness", data["stat-randomness"]),
+      game.settings.set("ptu", "generation.defaultDexDragInPreventEvolution", data["prevent-evolution"]),
+      game.settings.set("ptu", "generation.defaultDexDragInAlphaChance", data["alpha-chance"]),
+      game.settings.set("ptu", "generation.defaultDexDragInGenerateHeldItem", data["generate-held-item"] ?? false),
     ]);
 
-    const generator = new PokemonGenerator(this.species, { x: this.x, y: this.y })
+    const generator = new PokemonGenerator(this.species, { x: this.x, y: this.y });
     await generator.prepare({
-      minLevel: formData["level.min"],
-      maxLevel: formData["level.max"],
-      shinyChance: formData["shiny-chance"],
-      statRandomness: formData["stat-randomness"],
-      preventEvolution: formData["prevent-evolution"],
-      alphaChance: formData["alpha-chance"],
-      generateHeldItem: formData["generate-held-item"] ?? false,
-      saveDefault: false
-    })
+      minLevel: data["level.min"],
+      maxLevel: data["level.max"],
+      shinyChance: data["shiny-chance"],
+      statRandomness: data["stat-randomness"],
+      preventEvolution: data["prevent-evolution"],
+      alphaChance: data["alpha-chance"],
+      generateHeldItem: data["generate-held-item"] ?? false,
+      saveDefault: false,
+    });
     await generator.create();
   }
 }

@@ -9,6 +9,7 @@ export function registerTemplates() {
     // Item Sheet Partials
     "systems/ptu/static/templates/partials/rules/rule-partial.hbs",
     "systems/ptu/static/templates/partials/rules/rules-list.hbs",
+    "systems/ptu/static/templates/partials/rules/rule-warnings.hbs",
     "systems/ptu/static/templates/partials/species-item-partial.hbs",
     "systems/ptu/static/templates/partials/item-frequency-partial.hbs",
     "systems/ptu/static/templates/partials/dev-automation.hbs",
@@ -44,6 +45,30 @@ export function registerTemplates() {
     "systems/ptu/static/templates/item-v2/details/recipe.hbs",
     "systems/ptu/static/templates/item-v2/details/reference.hbs",
     "systems/ptu/static/templates/item-v2/details/dexentry.hbs",
+
+    // Species Sheet V2 Templates
+    "systems/ptu/static/templates/species-v2/header.hbs",
+    "systems/ptu/static/templates/species-v2/overview.hbs",
+    "systems/ptu/static/templates/species-v2/capabilities.hbs",
+    "systems/ptu/static/templates/species-v2/evolutions.hbs",
+    "systems/ptu/static/templates/species-v2/moves.hbs",
+    "systems/ptu/static/templates/species-v2/abilities.hbs",
+    "systems/ptu/static/templates/species-v2/held-items.hbs",
+
+    // Actor Sheet V2 Templates
+    "systems/ptu/static/templates/actor-v2/sidebar.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs.hbs",
+    "systems/ptu/static/templates/actor-v2/partials/_activities.hbs",
+    "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs",
+    "systems/ptu/static/templates/actor-v2/partials/_type-pills.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/stats.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/moves.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/features.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/inventory.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/spirit.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/contests.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/effects.hbs",
+    "systems/ptu/static/templates/actor-v2/tabs/details.hbs",
 
     // Token Panel partials
     "systems/ptu/static/templates/partials/token-panel/tab-strip-tabs-partial.hbs",

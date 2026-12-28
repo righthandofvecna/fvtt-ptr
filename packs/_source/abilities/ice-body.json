@@ -6,7 +6,37 @@
     "origin": "",
     "effect": "The user gains a Tick of Hit Points. Ice Body may only be used while the user is under 50% Hit Points or in Hailing Weather. The user is immune to Hit Point loss from Hail.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "InstantChange",
+        "trigger": "onRoll",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "mode": "add",
+        "path": "system.health.value",
+        "value": "{actor|system.health.tick}",
+        "predicate": [
+          {
+            "or": [
+              {
+                "lt": [
+                  "{actor|system.health.percent}",
+                  50
+                ]
+              },
+              "effect:hail"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:weather:hail",
+        "value": true
+      }
+    ],
     "enabled": true,
     "slug": "ice-body",
     "contentSet": "",
@@ -116,13 +146,20 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017211075,
-    "modifiedTime": 1798017211075,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -1,83 +1,133 @@
 import { Progress } from "../../../util/progress.js";
+import { bindDropZone, getDropData } from "../../../util/misc.js";
 
-class PTUPartySheet extends FormApplication {
+const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
+
+export function averageLevelOfMons(monArray) {
+  return (
+    monArray.reduce((a, b) => a + (b.attributes.level.current ?? 0), 0) / monArray.length
+  ).toFixed(1);
+}
+
+export function bindOuterPartyDrop(sheet) {
+  if (!sheet.isEditable) return;
+  bindDropZone(sheet.element, (event) => {
+    if (event.target.closest(".party-list.droppable")) return;
+    sheet._onDrop(event);
+  });
+}
+
+export function bindPartyDragDrop(sheet, html) {
+  if (!sheet.isEditable) return;
+  for (const item of html.querySelectorAll(".party-list .party-item.draggable")) {
+    item.addEventListener("dragstart", (event) => sheet._onDragStart(event));
+  }
+  for (const list of html.querySelectorAll(".party-list.droppable")) {
+    bindDropZone(list, (event) => sheet._onDrop(event), { dragoverClass: "dragover" });
+  }
+}
+
+export function bindOpenActorDblClick(html, selector) {
+  for (const el of html.querySelectorAll(selector)) {
+    el.addEventListener("dblclick", async (event) => {
+      event.preventDefault();
+      const actor = await fromUuid(event.currentTarget.dataset.actorUuid);
+      actor?.sheet?.render(true);
+    });
+  }
+}
+
+class PTUPartySheet extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["ptu", "sheet", "party"],
+    position: {
+      width: 637,
+      height: 600,
+    },
+    window: {
+      title: "PTU.PartySheet.Title",
+      resizable: true,
+      controls: [
+        { icon: "fas fa-download", label: "Download Party", action: "downloadParty" },
+      ],
+    },
+    actions: {
+      downloadParty: PTUPartySheet.#onDownloadParty,
+      splitTrainerFolder: PTUPartySheet.#onSplitTrainerFolder,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/party-sheet.hbs",
+      scrollable: [""],
+    },
+  };
+
   constructor({ actor, ...options } = {}) {
     if (!actor) throw new Error("PTU.PartySheet.NoActor");
     super(options);
-
 
     this.trainer = null;
     this.party = null;
     this._prepare(actor, options.strict);
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      title: "PTU.PartySheet.Title",
-      classes: ["ptu", "sheet", "party"],
-      width: 637,
-      height: 600,
-      template: 'systems/ptu/static/templates/apps/party-sheet.hbs',
-      dragDrop: [
-        { dragSelector: ".party-list .party-item.draggable", dropSelector: ".party-list.droppable" },
-        { dragSelector: undefined, dropSelector: '.party-list.droppable' },
-        { dragSelector: undefined, dropSelector: undefined }
-      ],
-      resizable: true,
-      //tabs: [{ navSelector: ".tabs", contentSelector: ".sheet-body", initial: "description" }]
-    });
-  };
-
-  /** @override */
-  _canDragStart(selector) {
-    return this.isEditable;
-  }
-  /** @override */
-  _canDragDrop(selector) {
-    return this.isEditable;
+  get isEditable() {
+    return Boolean(this.trainer?.isOwner);
   }
 
-  getData() {
-    const data = super.getData();
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
-    const averageLevelOfMons = monArray => (
-      monArray.reduce(
-        (a, b) => a + (b.attributes.level.current ?? 0),
-        0
-      ) / monArray.length
-    ).toFixed(1);
+    const sharedTrainers = this.#getSharedFolderTrainers();
+    const sharedFolderWarning = sharedTrainers.length > 0
+      ? {
+        folderName: this.trainer.folder.name,
+        otherTrainerNames: sharedTrainers.map(a => a.name).join(", "),
+        isGM: game.user.isGM,
+      }
+      : null;
 
-    data.trainer = this.trainer;
-    data.partyBreakdown = this.#computePartyBreakdown();
-    data.boxes = {
+    const partyBreakdown = game.settings.get("ptu", "showPartyBreakdown")
+      ? this.#computePartyBreakdown()
+      : null;
+
+    const boxes = {
       party: {
         contents: this.party,
-        apl: this.party?.length > 0 ? averageLevelOfMons(this.party) : undefined
+        apl: this.party?.length > 0 ? averageLevelOfMons(this.party) : undefined,
       },
       boxed: {
         contents: this.boxed,
-        apl: this.boxed?.length > 0 ? averageLevelOfMons(this.boxed) : undefined
+        apl: this.boxed?.length > 0 ? averageLevelOfMons(this.boxed) : undefined,
       },
-    }
-    if(this.available?.length > 0) {
-      data.boxes.available = {
+    };
+    if (this.available?.length > 0) {
+      boxes.available = {
         contents: this.available,
-        apl: averageLevelOfMons(this.available)
-      }
+        apl: averageLevelOfMons(this.available),
+      };
     }
 
     for (const child of this.trainer.folder.children) {
       if ([this.folders.party?.id, this.folders.box?.id].includes(child.folder.id)) continue;
-            
+
       const slug = CONFIG.PTU.util.sluggify(child.folder.name);
-      data.boxes[slug] = {
+      boxes[slug] = {
         contents: child.entries.filter(actor => actor.type == "pokemon"),
-      }
-      data.boxes[slug].apl = data.boxes[slug].contents?.length > 0 ? averageLevelOfMons(data.boxes[slug].contents) : undefined;
+      };
+      boxes[slug].apl = boxes[slug].contents?.length > 0 ? averageLevelOfMons(boxes[slug].contents) : undefined;
       this.folders[slug] = child.folder;
     }
 
-    return data;
+    return {
+      ...context,
+      trainer: this.trainer,
+      sharedFolderWarning,
+      partyBreakdown,
+      boxes,
+    };
   }
 
   #computePartyBreakdown() {
@@ -418,39 +468,66 @@ class PTUPartySheet extends FormApplication {
     this.available = available;
   }
 
-  /** @override */
-  _getHeaderButtons() {
-    let buttons = super._getHeaderButtons();
+  static #onDownloadParty() {
+    this.downloadParty();
+  }
 
-    buttons.unshift({
-      label: "Download Party",
-      class: "party-download",
-      icon: "fas fa-download",
-      onclick: this.downloadParty.bind(this)
-    });
-
-    return buttons;
+  static async #onSplitTrainerFolder(event, target) {
+    event.preventDefault();
+    target.disabled = true;
+    try {
+      await this.#moveTrainerToNewFolder();
+    } catch (err) {
+      target.disabled = false;
+      throw err;
+    }
   }
 
   /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    bindOuterPartyDrop(this);
+  }
 
-    html.find('.party-list.droppable').on('dragover', (event) => {
-      event.preventDefault();
-      event.currentTarget.classList.add("dragover");
+  /** @override */
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const html = this.element;
+    bindPartyDragDrop(this, html);
+    bindOpenActorDblClick(html, ".party-item[data-actor-uuid], .breakdown-callout[data-actor-uuid]");
+  }
+
+  #getSharedFolderTrainers() {
+    const trainerFolder = this.trainer?.folder;
+    if (!trainerFolder) return [];
+    return trainerFolder.contents.filter(
+      actor => actor.type === "character" && actor.id !== this.trainer.id
+    );
+  }
+
+  async #moveTrainerToNewFolder() {
+    if (!game.user.isGM || !this.trainer?.folder) return;
+
+    const trainerFolder = this.trainer.folder;
+    const partyFolder = this.folders.party
+      ?? trainerFolder.children.find(c => c.folder.name === "Party")?.folder;
+    const boxFolder = this.folders.box
+      ?? trainerFolder.children.find(c => c.folder.name === "Box")?.folder;
+
+    const newFolder = await Folder.create({
+      name: this.trainer.name,
+      type: "Actor",
+      folder: trainerFolder.folder?.id ?? null
     });
 
-    html.find('.party-list.droppable').on('dragleave', (event) => {
-      event.preventDefault();
-      event.currentTarget.classList.remove("dragover");
-    });
+    await this.trainer.update({ folder: newFolder.id });
+    if (partyFolder) await partyFolder.update({ folder: newFolder.id });
+    if (boxFolder) await boxFolder.update({ folder: newFolder.id });
 
-    html.find(".party-item[data-actor-uuid], .breakdown-callout[data-actor-uuid]").on('dblclick', async (event) => {
-      event.preventDefault();
-      const actor = await fromUuid(event.currentTarget.dataset.actorUuid);
-      actor?.sheet?.render(true);
-    })
+    ui.notifications.info(`Moved ${this.trainer.name} to a new "${newFolder.name}" folder.`);
+
+    this._prepare(this.trainer, false);
+    this.render(true);
   }
 
   /** @override */
@@ -465,10 +542,10 @@ class PTUPartySheet extends FormApplication {
     }));
   }
 
-  /** @override */
   async _onDrop(event) {
-    const data = JSON.parse(event.dataTransfer.getData('text/plain'));
-    $(event.currentTarget)?.find('.item-list')?.removeClass("dragover");
+    event.preventDefault();
+    const data = getDropData(event);
+    if (!data) return;
 
     if (data.type == "Actor" && data.uuid) {
       if (this.handledDrop) return;
@@ -738,8 +815,8 @@ class PTUPartySheet extends FormApplication {
       const existingActor = folder.contents.find(a => a.name == trainer.name);
       if (existingActor) {
         // Prompt user to overwrite
-        const confirmed = await Dialog.confirm({
-          title: "Overwrite Party",
+        const confirmed = await DialogV2.confirm({
+          window: { title: "Overwrite Party" },
           content: "It appears you're trying to import a party that already exists. Would you like to overwrite it?",
         });
         if (!confirmed) return;

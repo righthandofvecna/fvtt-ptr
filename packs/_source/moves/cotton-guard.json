@@ -7,7 +7,17 @@
     "origin": "",
     "effect": "Raise the user's Defense 3 Combat Stages.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "origin",
+        "uuid": "Compendium.ptu.effects.Item.PL88yhrvOchgllAA",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "cotton-guard",
     "contentSet": "",
@@ -133,7 +143,8 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "_stats": {
@@ -141,7 +152,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017216261,
-    "modifiedTime": 1798017216261,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

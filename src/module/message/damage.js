@@ -1,5 +1,5 @@
-import { extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
-import { applyPostAttackEffects, buildItemDomains } from "../rules/pipeline.js";
+import { dispatchReminders, dispatchRuleHookAsync, extractApplyEffects, extractEphemeralEffects, extractHealOnDamageDealt } from "../rules/helpers.js";
+import { applyPostAttackEffects, buildItemDomains, createEffectsAndNotify, stampLinkedGroup } from "../rules/pipeline.js";
 import { DamageRoll } from "../system/damage/roll.js";
 import {
   combineStrikeOutcomes,
@@ -270,6 +270,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
 
   let totalActualDamageDealt = 0;
   const processedTargets = [];
+  const faintedTargets = [];
 
   // Build domains that cover both -damage-received AND -apply-effects selectors, so ApplyEffect
   // rule elements registered under either suffix are found during damage application.
@@ -330,6 +331,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
       ...contextClone.getSelfRollOptions()
     ]);
 
+    const preHp = token.actor.system.health?.value ?? 0;
     const hpDamage = await contextClone.applyDamage({
       damage,
       token,
@@ -339,6 +341,10 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
       rollOptions: applicationRollOptions,
       skipIWR
     });
+    const postHp = token.actor.system.health?.value ?? 0;
+    if (preHp > 0 && postHp <= 0) {
+      faintedTargets.push({ actor: token.actor, rollOptions: applicationRollOptions });
+    }
     totalActualDamageDealt += Math.max(0, hpDamage ?? 0);
 
     processedTargets.push({ actor: token.actor, createOn: contextClone, outcome: token.outcome });
@@ -356,6 +362,72 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
     roll: Number(message.flags.ptu.context.accuracyRollResult ?? 0),
     linkedGroupId,
   });
+
+  for (const fainted of faintedTargets) {
+    const context = {
+      origin: message.actor,
+      target: fainted.actor,
+      item: message.item,
+      activity,
+      rollOptions: fainted.rollOptions,
+    };
+    await dispatchRuleHookAsync(fainted.actor.rules, "onFaint", { ...context, role: "target" });
+    if (message.actor) {
+      const faintTargetEffects = await extractApplyEffects({
+        affects: "target",
+        origin: message.actor,
+        target: fainted.actor,
+        item: message.item,
+        activity,
+        domains: ["faint"],
+        options: fainted.rollOptions,
+      });
+      for (const e of faintTargetEffects) {
+        foundry.utils.setProperty(e, "flags.ptu.originActorUUID", message.actor.uuid);
+      }
+      stampLinkedGroup(faintTargetEffects, linkedGroupId);
+      if (faintTargetEffects.length > 0) {
+        await createEffectsAndNotify(fainted.actor, faintTargetEffects);
+      }
+    }
+    await dispatchReminders({
+      affects: "target",
+      origin: message.actor,
+      target: fainted.actor,
+      item: message.item,
+      activity,
+      domains: ["faint"],
+      options: fainted.rollOptions,
+    });
+    if (message.actor && message.actor.uuid !== fainted.actor.uuid) {
+      await dispatchRuleHookAsync(message.actor.rules, "onFaint", { ...context, role: "origin" });
+      const faintOriginEffects = await extractApplyEffects({
+        affects: "origin",
+        origin: message.actor,
+        target: fainted.actor,
+        item: message.item,
+        activity,
+        domains: ["faint"],
+        options: fainted.rollOptions,
+      });
+      for (const e of faintOriginEffects) {
+        foundry.utils.setProperty(e, "flags.ptu.originActorUUID", fainted.actor.uuid);
+      }
+      stampLinkedGroup(faintOriginEffects, linkedGroupId);
+      if (faintOriginEffects.length > 0) {
+        await createEffectsAndNotify(message.actor, faintOriginEffects);
+      }
+      await dispatchReminders({
+        affects: "origin",
+        origin: message.actor,
+        target: fainted.actor,
+        item: message.item,
+        activity,
+        domains: ["faint"],
+        options: fainted.rollOptions,
+      });
+    }
+  }
 
   // Drain / recoil: heal or damage the origin based on total damage dealt
   if (totalActualDamageDealt > 0 && message.actor) {

@@ -5,9 +5,20 @@
   "folder": null,
   "system": {
     "origin": "",
-    "effect": "The user regains HP equal to half of its full HP. If the user is a Flying Type, it loses the Flying Type until the start of their next turn.",
+    "effect": "<p>The user regains HP equal to half of its full HP. If the user is a Flying Type, it loses the Flying Type until the start of their next turn.</p>",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "affects": "origin",
+        "selectors": "{item|id}-utility-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.r2mHRVNPLL1MoonX",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "roost",
     "contentSet": "",
@@ -65,8 +76,8 @@
     "leagueLegal": false,
     "type": "Flying",
     "category": "Status",
-    "damageBase": "--",
-    "ac": "--",
+    "damageBase": "",
+    "ac": "",
     "range": "Self",
     "contestType": "Cool - Safe Option",
     "stab": false,
@@ -131,13 +142,20 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": true
+    }
+  },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017219934,
-    "modifiedTime": 1798017219934,
+    "modifiedTime": 1798057558490,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

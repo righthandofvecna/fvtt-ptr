@@ -135,6 +135,7 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
         }
       }, { capture: true });
       this._ruleForm?.activateListeners(ruleBody);
+      this._ruleForm?.bindValidation(ruleBody);
       // Listen for changes so form structure updates can happen
       ruleBody.addEventListener("change", (event) => {
         if (!event.target.matches("select, input[type='radio'], input[type='checkbox']")) return;

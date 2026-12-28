@@ -1,18 +1,33 @@
-class Weather extends Application {
+import { bindDropZone, getDropData } from "../../util/misc.js";
+
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+class Weather extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @type {Map<string, CONFIG.PTU.Item.baseEffect>} */
   static globalEffects = new Map();
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["ptu", "weather"],
-      title: "Weather",
-      template: "systems/ptu/static/templates/apps/weather.hbs",
+  static DEFAULT_OPTIONS = {
+    id: "ptu-weather",
+    classes: ["ptu", "weather"],
+    position: {
       width: 450,
       height: 300,
+    },
+    window: {
+      title: "Weather",
       resizable: true,
-      dragDrop: [{ dragSelector: ".window-title", dropSelector: null }],
-    });
-  }
+    },
+    actions: {
+      effectToChat: Weather.#onEffectToChat,
+      effectDelete: Weather.#onEffectDelete,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/weather.hbs",
+    },
+  };
 
   static _initializeGlobalEffects() {
     Weather.globalEffects.clear();
@@ -28,17 +43,18 @@ class Weather extends Application {
     }
   }
 
-  constructor() {
-    super();
+  constructor(options = {}) {
+    super(options);
     Weather._initializeGlobalEffects();
   }
 
-  getData() {
-    const data = super.getData();
+  /** @override */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
-    data.effects = [];
+    const effects = [];
     for (const effect of Weather.globalEffects.values()) {
-      data.effects.push({
+      effects.push({
         id: effect.id,
         name: effect.name,
         icon: effect.img,
@@ -46,25 +62,36 @@ class Weather extends Application {
       });
     }
 
-    data.modeOptions = CONFIG.PTU.data.weather.modeOptions;
-
-    return data;
+    return {
+      ...context,
+      effects,
+      modeOptions: CONFIG.PTU.data.weather.modeOptions,
+    };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
+  /** @override */
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    bindDropZone(this.element, (event) => this._onDrop(event));
+  }
 
-    html.find("select[name='mode']").on("change", this._onModeChange.bind(this));
+  /** @override */
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const html = this.element;
 
-    html.find(".item-control.effect-to-chat").on("click", (event) => {
-      const effectId = event.currentTarget.dataset.effectId;
-      const effect = Weather.globalEffects.get(effectId);
-      return effect?.sendToChat?.();
-    });
-    html.find(".item-control.effect-delete").on("click", (event) => {
-      const effectId = event.currentTarget.dataset.effectId;
-      this.removeEffect(effectId);
-    });
+    for (const select of html.querySelectorAll("select[name='mode']")) {
+      select.addEventListener("change", (event) => this._onModeChange(event));
+    }
+  }
+
+  static #onEffectToChat(_event, target) {
+    const effect = Weather.globalEffects.get(target.dataset.effectId);
+    return effect?.sendToChat?.();
+  }
+
+  static #onEffectDelete(_event, target) {
+    this.removeEffect(target.dataset.effectId);
   }
 
   async _onModeChange(event) {
@@ -75,19 +102,18 @@ class Weather extends Application {
     effect.updateSource({ "system.mode": event.target.value });
 
     await game.settings.set("ptu", "weatherEffects", Array.from(Weather.globalEffects.values(), effect => effect.toObject()));
-    this.render(true);
+    this.render();
   }
 
   async _onDrop(event) {
-    const data = JSON.parse(event.dataTransfer.getData("text/plain"));
-
-    if (data.type !== "Item") return;
+    const data = getDropData(event);
+    if (!data || data.type !== "Item") return;
 
     const item = await fromUuid(data.uuid);
     if (!item || !(item instanceof CONFIG.PTU.Item.baseEffect)) return;
 
     await Weather.addEffect(item);
-    this.render(true);
+    this.render();
   }
 
   /**
@@ -138,9 +164,7 @@ class Weather extends Application {
     tempItem.updateSource(sourceUpdates);
 
     await game.settings.set("ptu", "weatherEffects", Array.from(Weather.globalEffects.values(), e => e.toObject()));
-    for (const app of Object.values(ui.windows)) {
-      if (app instanceof Weather) app.render(false);
-    }
+    foundry.applications.instances.get("ptu-weather")?.render();
   }
 
   /**
@@ -153,7 +177,7 @@ class Weather extends Application {
 
     await game.settings.set("ptu", "weatherEffects", Array.from(Weather.globalEffects.values(), effect => effect.toObject()));
     // onChange fires updateGameState → applyWeatherEffectsToActors; no explicit call needed.
-    this.render(true);
+    this.render();
   }
 
   /**
@@ -276,20 +300,17 @@ class Weather extends Application {
     if (changed) {
       await game.settings.set("ptu", "weatherEffects", Array.from(Weather.globalEffects.values(), e => e.toObject()));
       await Weather.applyWeatherEffectsToActors();
-      for (const app of Object.values(ui.windows)) {
-        if (app instanceof Weather) app.render(false);
-      }
+      foundry.applications.instances.get("ptu-weather")?.render();
     }
   }
 
   static openWeatherMenu() {
-    for(const apps of Object.values(ui.windows)) {
-      if(apps instanceof Weather) {
-        apps.bringToTop();
-        return;
-      }
+    const existing = foundry.applications.instances.get("ptu-weather");
+    if (existing) {
+      existing.bringToFront();
+      return;
     }
-    new Weather().render(true);
+    new Weather().render({ force: true });
   }
 }
 

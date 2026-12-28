@@ -23,11 +23,11 @@ export const TrainerPokemonSync = {
         }
       });
           
-      Object.values(ui.windows).forEach(window => {
-        if (window.constructor.name === "PTUPokemonTrainingSheet" && window.trainer?.id === actor.id) {
-          window.render(false);
+      for (const app of foundry.applications.instances.values()) {
+        if (app.constructor.name === "PTUPokemonTrainingSheet" && app.trainer?.id === actor.id) {
+          app.render();
         }
-      });
+      }
     });
       
     // When Pokemon are added/removed from a trainer's party, refresh their data

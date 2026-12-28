@@ -15,6 +15,12 @@
         "selectors": "ice-damage-received",
         "affects": "origin",
         "uuid": "Compendium.ptu.effects.Item.q5JL9sN9f404PJpN"
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:immune:weather:hail",
+        "value": true
       }
     ],
     "enabled": true,
@@ -82,7 +88,7 @@
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "createdTime": 1798017209164,
-    "modifiedTime": 1798017209164,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

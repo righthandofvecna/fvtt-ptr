@@ -7,7 +7,35 @@
     "origin": "",
     "effect": "Captivate lowers the target's Special Attack by 2 Combat Stages. Captivate may not affect something that is the same gender as the user or something that is genderless.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "selectors": [
+          "{item|id}-apply-effects"
+        ],
+        "affects": "target",
+        "uuid": "Compendium.ptu.effects.Item.wSj804ABTQ8Hrd7r",
+        "predicate": [
+          "attack:outcome:hit",
+          {
+            "or": [
+              {
+                "and": [
+                  "self:gender:male",
+                  "target:gender:female"
+                ]
+              },
+              {
+                "and": [
+                  "self:gender:female",
+                  "target:gender:male"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "slug": "captivate",
     "contentSet": "",
@@ -141,7 +169,8 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed"
     }
   },
   "_stats": {
@@ -149,7 +178,7 @@
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017209948,
-    "modifiedTime": 1798017209948,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

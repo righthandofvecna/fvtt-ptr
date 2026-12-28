@@ -1,7 +1,7 @@
 {
   "name": "Effect: Adrenaline Rush",
   "type": "effect",
-  "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
+  "img": "systems/ptu/static/css/images/icons/effect_buff_icon.png",
   "system": {
     "origin": "",
     "effect": "From @UUID[Compendium.ptu.feats.Item.xdpnroki9dAARIRb]",
@@ -78,7 +78,8 @@
         "priority": null
       },
       {
-        "key": "TempHP"
+        "key": "TempHP",
+        "value": "@actor.system.health.tick"
       }
     ],
     "enabled": true,
@@ -107,7 +108,7 @@
     },
     "duration": {
       "value": -1,
-      "unit": "unlimited",
+      "unit": "encounter",
       "expiry": null
     },
     "start": {
@@ -135,10 +136,10 @@
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017212409,
-    "modifiedTime": 1798017212409,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": {

@@ -1,4 +1,35 @@
-class CombatXPDialog extends FormApplication {
+import { bindDropZone, getDropData } from "../../../util/misc.js";
+
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+class CombatXPDialog extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["ptu", "sheet", "combat-xp"],
+    position: {
+      width: 600,
+      height: "auto",
+    },
+    window: {
+      title: "PTU.CombatXP.Title",
+      resizable: false,
+    },
+    form: {
+      handler: CombatXPDialog.#onSubmitForm,
+      submitOnChange: false,
+      closeOnSubmit: true,
+    },
+    actions: {
+      "remove-reward-item": CombatXPDialog.#onRemoveRewardItem,
+    },
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/ptu/static/templates/apps/combat-xp-dialog.hbs",
+    },
+  };
+
   constructor(combat, options = {}) {
     super(options);
     this.combat = combat;
@@ -10,23 +41,9 @@ class CombatXPDialog extends FormApplication {
     this.isTrainerBattle = null;
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      title: game.i18n.localize("PTU.CombatXP.Title"),
-      classes: ["ptu", "sheet", "combat-xp"],
-      template: "systems/ptu/static/templates/apps/combat-xp-dialog.hbs",
-      width: 600,
-      height: "auto",
-      submitOnChange: false,
-      submitOnClose: false,
-      closeOnSubmit: true,
-      resizable: false,
-      dragDrop: [{ dropSelector: ".reward-drop-zone" }],
-    });
-  }
-
   /** @override */
-  async getData() {
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     const budget = this.combat.expBudget;
     const useTrainerPool = game.settings.get("ptu", "automation.xpToTrainerPool");
 
@@ -102,6 +119,7 @@ class CombatXPDialog extends FormApplication {
     }
 
     return {
+      ...context,
       budget,
       trainerCount,
       perPlayerXP,
@@ -215,47 +233,42 @@ class CombatXPDialog extends FormApplication {
     };
   }
 
-  /**
-     * Sync qty inputs from the live DOM back into this.rewardItems before mutating the list.
-     * @param {JQuery} html
-     */
-  _syncRewardQtys(html) {
-    if (!this.rewardItems) return;
+  _syncRewardQtys() {
+    if (!this.rewardItems || !this.element) return;
     for (let i = 0; i < this.rewardItems.length; i++) {
-      const val = parseInt(html.find(`input[name="reward-qty-${i}"]`).val());
+      const input = this.element.querySelector(`input[name="reward-qty-${i}"]`);
+      const val = parseInt(input?.value);
       if (!isNaN(val) && val > 0) this.rewardItems[i].quantity = val;
     }
   }
 
   /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    html.on("click", "[data-action='remove-reward-item']", (event) => {
-      event.preventDefault();
-      const index = parseInt(event.currentTarget.dataset.index);
-      if (isNaN(index)) return;
-      this._syncRewardQtys(html);
-      this.rewardItems.splice(index, 1);
-      this.render(true);
-    });
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const dropZone = this.element.querySelector(".reward-drop-zone");
+    if (dropZone) {
+      bindDropZone(dropZone, (event) => this._onDrop(event));
+    }
   }
 
-  /** @override */
+  static #onRemoveRewardItem(event, target) {
+    event.preventDefault();
+    const index = parseInt(target.dataset.index);
+    if (isNaN(index)) return;
+    this._syncRewardQtys();
+    this.rewardItems.splice(index, 1);
+    this.render();
+  }
+
   async _onDrop(event) {
-    let data;
-    try {
-      data = JSON.parse(event.dataTransfer.getData("text/plain"));
-    } catch (e) {
-      return;
-    }
-    if (data.type !== "Item" || !data.uuid) return;
+    event.preventDefault();
+    const data = getDropData(event);
+    if (!data || data.type !== "Item" || !data.uuid) return;
 
     const item = await fromUuid(data.uuid);
     if (!item || item.type !== "item") return;
 
-    const html = $(this.element);
-    this._syncRewardQtys(html);
+    this._syncRewardQtys();
 
     const existing = this.rewardItems.find(r => r.uuid === item.uuid);
     if (existing) {
@@ -270,30 +283,29 @@ class CombatXPDialog extends FormApplication {
       });
     }
 
-    this.render(true);
+    this.render();
   }
 
-  /** @override */
-  async _updateObject(_event, formData) {
+  static async #onSubmitForm(_event, _form, formData) {
+    const data = formData.object;
     const useTrainerPool = game.settings.get("ptu", "automation.xpToTrainerPool");
 
     const trainerIds = [...new Set(
-      Object.keys(formData)
+      Object.keys(data)
         .filter(k => k.startsWith("pool-"))
         .map(k => k.slice(5))
     )];
 
     const pokemonActorIds = [...new Set(
-      Object.keys(formData)
+      Object.keys(data)
         .filter(k => k.startsWith("xp-"))
         .map(k => k.slice(3))
     )];
 
-    // Award pending XP to each non-excluded pokemon
     for (const actorId of pokemonActorIds) {
-      if (formData[`exclude-${actorId}`]) continue;
+      if (data[`exclude-${actorId}`]) continue;
 
-      const xpAmount = parseInt(formData[`xp-${actorId}`]) || 0;
+      const xpAmount = parseInt(data[`xp-${actorId}`]) || 0;
       if (xpAmount <= 0) continue;
 
       const actor = game.actors.get(actorId);
@@ -303,12 +315,11 @@ class CombatXPDialog extends FormApplication {
       await actor.update({ "system.level.pendingExp": currentPending + xpAmount });
     }
 
-    // Award XP pool to each trainer
     if (useTrainerPool) {
       for (const trainerId of trainerIds) {
-        if (formData[`exclude-trainer-${trainerId}`]) continue;
+        if (data[`exclude-trainer-${trainerId}`]) continue;
 
-        const poolAmount = parseInt(formData[`pool-${trainerId}`]) || 0;
+        const poolAmount = parseInt(data[`pool-${trainerId}`]) || 0;
         if (poolAmount <= 0) continue;
 
         const trainer = game.actors.get(trainerId);
@@ -319,13 +330,12 @@ class CombatXPDialog extends FormApplication {
       }
     }
 
-    // Award money to trainers (trainer battles)
     if (this.isTrainerBattle) {
       const moneyTrainerIds = Object.keys(this.moneyRewards ?? {});
       for (const trainerId of moneyTrainerIds) {
-        if (formData[`exclude-money-${trainerId}`]) continue;
+        if (data[`exclude-money-${trainerId}`]) continue;
 
-        const moneyAmount = parseInt(formData[`money-${trainerId}`]) || 0;
+        const moneyAmount = parseInt(data[`money-${trainerId}`]) || 0;
         if (moneyAmount <= 0) continue;
 
         const trainer = game.actors.get(trainerId);
@@ -336,12 +346,11 @@ class CombatXPDialog extends FormApplication {
       }
     }
 
-    // Collect awarded items from form
     const awardedItems = [];
     if (this.rewardItems) {
       for (let i = 0; i < this.rewardItems.length; i++) {
-        const uuid = formData[`reward-uuid-${i}`];
-        const qty = parseInt(formData[`reward-qty-${i}`]) || 0;
+        const uuid = data[`reward-uuid-${i}`];
+        const qty = parseInt(data[`reward-qty-${i}`]) || 0;
         const name = this.rewardItems[i]?.name;
         const img = this.rewardItems[i]?.img;
         if (!uuid || qty <= 0 || !name) continue;
@@ -349,7 +358,6 @@ class CombatXPDialog extends FormApplication {
       }
     }
 
-    // Post chat message with awarded items
     if (awardedItems.length > 0) {
       const rows = awardedItems.map(item =>
         `<li style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">

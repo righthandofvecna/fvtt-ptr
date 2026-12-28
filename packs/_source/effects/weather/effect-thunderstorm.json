@@ -13,10 +13,10 @@
         "predicate": {
           "and": [
             {
-              "not": "self:type:electric"
+              "not": "self:types:electric"
             },
             {
-              "not": "self:type:ground"
+              "not": "self:types:ground"
             }
           ]
         },

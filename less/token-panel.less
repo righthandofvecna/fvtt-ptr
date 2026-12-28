@@ -30,6 +30,12 @@ body.token-panel-minimized .token-panel {
 }
 
 .token-panel {
+  .ptu-theme-tokens-light();
+  --ptu-surface-hover: rgba(0, 0, 0, 0.06);
+  --ptu-accent: var(--ptu-ball-accent, #c42835);
+  --ptu-on-accent: var(--ptu-ball-on-accent, #ffffff);
+  --ptu-accent-soft: color-mix(in srgb, var(--ptu-accent) 12%, var(--ptu-surface));
+
   pointer-events: initial;
   z-index: var(--z-index-app);
   position: absolute;
@@ -40,25 +46,26 @@ body.token-panel-minimized .token-panel {
     min-width: 300px;
     max-height: @tokenPanelHeight;
     height: @tokenPanelHeight;
-    background: url(../../../../ui/denim075.png) repeat;
+    background: var(--ptu-sheet-bg);
+    border-top: 1px solid var(--ptu-surface-border);
+    border-left: 1px solid var(--ptu-surface-border);
     max-width: calc(100vw - 320px - 205px);
     display: flex;
     flex-direction: row;
     justify-content: start;
     align-items: center;
-    border-top-right-radius: 5px;
+    border-top-right-radius: 8px;
     overflow: hidden;
 
     .items-body {
-      @itemsGap: 3px;
+      @itemsGap: 4px;
       width: 300px;
       max-height: 160px;
       height: 160px - ((2 * @itemsGap));
       max-width: calc(100vw - 100px - 130px - 320px - 205px);
-      overflow: auto;
+      overflow-y: auto;
+      overflow-x: hidden;
       margin: @itemsGap;
-
-      overflow: auto;
       min-height: 48px;
 
       >* {
@@ -73,12 +80,13 @@ body.token-panel-minimized .token-panel {
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        border-radius: 5px;
-        --text-color: #222224;
-        --gradient-start: #ecdbeb;
-        --gradient-end: #dffffe;
-        background: linear-gradient(125deg, var(--gradient-start), var(--gradient-start), var(--gradient-end));
+        border-radius: 7px;
+        --text-color: var(--color-text-primary);
+        background: var(--ptu-surface);
+        border: 1px solid var(--ptu-surface-border);
+        border-left: 3px solid var(--ptu-accent);
         position: relative;
+        transition: background 120ms ease, border-color 120ms ease;
 
         // ── shared usage badge ──────────────────────────────────────────
         .usage-badge {
@@ -208,7 +216,7 @@ body.token-panel-minimized .token-panel {
           align-items: center;
 
           .cost-icon {
-            --icon-color: white;
+            --icon-color: var(--ptu-text-muted);
             --icon-size: 25px;
           }
         }
@@ -255,8 +263,9 @@ body.token-panel-minimized .token-panel {
         &.rollable,
         &.sendtochat {
           &:hover {
-            background: linear-gradient(45deg, #e6bfe3, #c2fffd);
-            --text-color: #222224;
+            background: var(--ptu-surface-muted);
+            --text-color: var(--color-text-primary);
+            border-color: color-mix(in srgb, var(--ptu-accent) 45%, var(--ptu-surface-border));
             cursor: pointer;
 
             .icon-wrap {
@@ -264,7 +273,7 @@ body.token-panel-minimized .token-panel {
               .dice-overlay { opacity: 1; }
             }
             &:not(.on-cooldown) .action-costs .cost-icon {
-              --icon-color: black;
+              --icon-color: var(--color-text-primary);
             }
           }
         }
@@ -439,7 +448,8 @@ body.token-panel-minimized .token-panel {
       align-items: center;
       min-width: 85px;
       height: 100%;
-      background: linear-gradient(45deg, #ecdbeb, #dffffe) !important;
+      background: var(--ptu-surface);
+      border-right: 1px solid var(--ptu-surface-border);
       border-radius: 5px;
 
       img {
@@ -557,14 +567,16 @@ body.token-panel-minimized .token-panel {
     align-items: center;
     width: 300px;
     height: @tokenNavHeight;
-    background: #222224bb;
+    background: var(--ptu-surface);
+    border: 1px solid var(--ptu-surface-border);
+    border-bottom: 2px solid var(--ptu-accent);
     gap: 2px;
     position: absolute;
     top: -@tokenNavHeight;
     right: 5px;
-    padding: 2px 2px 0 2px;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+    padding: 2px 3px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
 
 
     .tab-strip-tab {
@@ -572,33 +584,36 @@ body.token-panel-minimized .token-panel {
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      width: 100%;
       cursor: pointer;
-      gap: 2px;
+      gap: 1px;
       border-radius: 5px;
-      width: 32px;
+      border: 1px solid transparent;
+      width: 36px;
+      padding: 2px 0;
 
       i {
-        font-size: 16px;
+        font-size: 14px;
       }
 
       .tab-label {
         font-size: 9px;
+        font-weight: 600;
         white-space: nowrap;
       }
 
       &.active {
-        background: linear-gradient(45deg, #ecdbeb, #dffffe);
-        color: #222224;
-        box-shadow: inset 0 0 8px rgba(34, 34, 36, 0.25);
+        background: var(--ptu-accent);
+        border-color: var(--ptu-accent);
+        color: var(--ptu-on-accent);
       }
 
       &.inactive {
-        color: #ffffffaa;
+        color: var(--ptu-text-muted);
 
         &:hover {
-          background: rgba(255, 255, 255, 0.1);
-          color: whitesmoke;
+          background: var(--ptu-surface-muted);
+          border-color: var(--ptu-surface-border);
+          color: inherit;
         }
       }
     }
@@ -612,17 +627,17 @@ body.token-panel-minimized .token-panel {
       width: 24px;
       height: 100%;
       cursor: pointer;
-      color: #ffffffaa;
+      color: var(--ptu-text-muted);
       border-radius: 5px;
       flex-shrink: 0;
 
       i {
-        font-size: 14px;
+        font-size: 13px;
       }
 
       &:hover {
-        background: rgba(255, 255, 255, 0.1);
-        color: whitesmoke;
+        background: var(--ptu-surface-muted);
+        color: inherit;
       }
     }
     .tab-strip-dex {
@@ -632,12 +647,12 @@ body.token-panel-minimized .token-panel {
 
   .top-panel {
     position: absolute;
-    border-top-left-radius: 15px;
-    background: url(../../../../ui/denim075.png) repeat;
-    /* Position the top-panel to the left of the token panel */
+    border-top-left-radius: 10px;
+    background: var(--ptu-sheet-bg);
+    border-top: 1px solid var(--ptu-surface-border);
+    border-left: 1px solid var(--ptu-surface-border);
     right: 100%;
     bottom: 0;
-    // width: 172px;
     height: @tokenPanelHeight;
     overflow: hidden;
     padding: 5px 5px 0.5rem 5px;
@@ -653,10 +668,12 @@ body.token-panel-minimized .token-panel {
 
     .header {
       align-self: center;
-      color: whitesmoke;
-      // font-style: italic;
+      color: var(--ptu-text-muted);
       text-align: center;
-      // font-size: 18px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       line-height: 20px;
       margin: 0;
     }
@@ -740,7 +757,7 @@ body.token-panel-minimized .token-panel {
       .name {
         flex: 0 0 auto;
         align-self: center;
-        color: whitesmoke;
+        color: var(--color-text-primary);
         margin-left: 5px;
         font-size: 12px;
       }
@@ -757,14 +774,15 @@ body.token-panel-minimized .token-panel {
         height: 32px;
         width: 32px;
         object-fit: cover;
-        border: unset;
-        background: #222224;
+        border: 1px solid var(--ptu-surface-border);
+        border-radius: 4px;
+        background: var(--ptu-surface-muted);
       }
 
       .name {
         flex: 0 0 auto;
         align-self: center;
-        color: whitesmoke;
+        color: var(--color-text-primary);
         margin-left: 5px;
         font-size: 12px;
       }
@@ -779,7 +797,7 @@ body.token-panel-minimized .token-panel {
     cursor: pointer;
     padding: 4px 2px;
     gap: 5px;
-    color: whitesmoke;
+    color: var(--ptu-text-muted);
     width: 20px;
     border-radius: 5px;
 
@@ -789,8 +807,8 @@ body.token-panel-minimized .token-panel {
     }
 
     &:hover {
-      color: #ddd;
-      background: rgba(255, 255, 255, 0.05);
+      color: var(--color-text-primary);
+      background: var(--ptu-surface-hover);
     }
   }
   
@@ -937,11 +955,18 @@ body.token-panel-minimized .token-panel {
 }
 
 // ── Undocked / pop-out window ─────────────────────────────────────────────────
-.app.token-panel-window {
+.token-panel-window {
+  .ptu-theme-tokens-light();
+  --ptu-surface-hover: rgba(0, 0, 0, 0.06);
+  --ptu-accent: var(--ptu-ball-accent, #c42835);
+  --ptu-on-accent: var(--ptu-ball-on-accent, #ffffff);
+  --ptu-accent-soft: color-mix(in srgb, var(--ptu-accent) 12%, var(--ptu-surface));
+
   .window-content {
     display: flex;
     flex-direction: column;
-    padding: 5px;
+    padding: 0.5rem;
+    background: var(--ptu-sheet-bg);
     overflow: hidden;
     gap: 0;
   }
@@ -949,56 +974,64 @@ body.token-panel-minimized .token-panel {
   .tpw-content {
     display: flex;
     flex-direction: row;
+    flex: 1;
+    min-height: 0;
     width: 100%;
     overflow: hidden;
-    gap: 6px;
+    gap: 0.5rem;
   }
 
-  // ── Left column: actor info + movement + status ──────────────────────────
   .tpw-left {
     display: flex;
     flex-direction: column;
-    width: 170px;
+    width: 184px;
     flex-shrink: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    gap: 5px;
+    gap: 0.45rem;
   }
 
-  // ── Right column: tab-strip + scrollable items body ────────────────────────
   .tpw-right {
     display: flex;
     flex-direction: column;
     flex: 1;
     min-width: 0;
     overflow: hidden;
-    gap: 4px;
+    gap: 0.45rem;
   }
 
-  // Header: avatar + name + HP
   .tpw-header {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 6px;
-    background: linear-gradient(45deg, #ecdbeb, #dffffe);
-    border-radius: 5px;
-    padding: 4px;
+    gap: 0.5rem;
+    background: var(--ptu-surface);
+    border: 1px solid var(--ptu-surface-border);
+    border-left: 4px solid var(--ptu-accent);
+    border-radius: 8px;
+    padding: 0.4rem 0.5rem;
     flex-shrink: 0;
   }
 
   .tpw-avatar {
     flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: var(--ptu-surface-muted);
+    border: 1px solid var(--ptu-surface-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     img {
-      width: 52px;
-      height: 52px;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       border: none;
-      border-radius: 4px;
     }
     &.pokemon img {
-      width: 52px;
-      height: 52px;
+      object-fit: scale-down;
     }
   }
 
@@ -1011,12 +1044,11 @@ body.token-panel-minimized .token-panel {
   }
 
   .tpw-name {
-    font-size: 13px;
-    font-weight: bold;
+    font-size: 0.86rem;
+    font-weight: 700;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: #222224;
   }
 
   .tpw-hp-wrap {
@@ -1028,22 +1060,22 @@ body.token-panel-minimized .token-panel {
   .tpw-hp-bar {
     height: 7px;
     flex: 1;
-    background: #555;
-    border-radius: 4px;
+    background: var(--ptu-surface-border);
+    border-radius: 999px;
     overflow: hidden;
 
     .tpw-hp-fill {
       height: 100%;
       background: #4caf50;
-      border-radius: 4px;
+      border-radius: 999px;
       transition: width 0.3s;
     }
   }
 
   .tpw-hp-text {
-    font-size: 10px;
-    font-weight: bold;
-    color: #222224;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ptu-text-muted);
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -1053,50 +1085,54 @@ body.token-panel-minimized .token-panel {
     align-items: center;
     gap: 4px;
     img {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       object-fit: contain;
       border: none;
     }
     span {
-      font-size: 10px;
-      color: #222224;
+      font-size: 0.7rem;
+      color: var(--ptu-text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
   }
 
-  // Movement row
   .tpw-movement {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 3px;
+    gap: 0.25rem;
     flex-shrink: 0;
 
     .movement-card {
-      border: 1px solid #222224aa;
-      background: #222224aa;
-      color: #ffffffcd;
-      display: flex;
-      justify-content: space-evenly;
+      border: 1px solid var(--ptu-surface-border);
+      background: var(--ptu-surface);
+      color: inherit;
+      border-radius: 999px;
+      display: inline-flex;
+      justify-content: center;
       align-items: center;
-      padding: 2px 6px;
+      gap: 0.25rem;
+      padding: 0.12rem 0.45rem;
       height: 22px;
-      font-size: 11px;
+      font-size: 0.72rem;
+      font-weight: 600;
     }
   }
 
-  // Tab strip
   .tpw-tab-strip {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 2px;
-    background: #222224bb;
-    border-radius: 5px;
-    padding: 3px;
+    align-items: center;
+    gap: 0.2rem;
+    background: var(--ptu-surface);
+    border: 1px solid var(--ptu-surface-border);
+    border-bottom: 2px solid var(--ptu-accent);
+    border-radius: 8px;
+    padding: 0.25rem 0.35rem;
     flex-shrink: 0;
 
     .tab-strip-tab {
@@ -1105,29 +1141,33 @@ body.token-panel-minimized .token-panel {
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      gap: 2px;
-      border-radius: 4px;
-      width: 38px;
-      padding: 2px 0;
+      gap: 1px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      width: 42px;
+      padding: 3px 0;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
 
-      i { font-size: 14px; }
+      i { font-size: 13px; }
 
       .tab-label {
         font-size: 9px;
+        font-weight: 600;
         white-space: nowrap;
       }
 
       &.active {
-        background: linear-gradient(45deg, #ecdbeb, #dffffe);
-        color: #222224;
-        box-shadow: inset 0 0 8px rgba(34, 34, 36, 0.25);
+        background: var(--ptu-accent);
+        border-color: var(--ptu-accent);
+        color: var(--ptu-on-accent);
       }
 
       &.inactive {
-        color: #ffffffaa;
+        color: var(--ptu-text-muted);
         &:hover {
-          background: rgba(255, 255, 255, 0.1);
-          color: whitesmoke;
+          background: var(--ptu-surface-muted);
+          border-color: var(--ptu-surface-border);
+          color: inherit;
         }
       }
     }
@@ -1142,22 +1182,21 @@ body.token-panel-minimized .token-panel {
       justify-content: center;
       align-items: center;
       width: 28px;
+      height: 28px;
       cursor: pointer;
-      color: #ffffffaa;
-      border-radius: 4px;
+      color: var(--ptu-text-muted);
+      border-radius: 6px;
       flex-shrink: 0;
-      padding: 2px;
 
-      i { font-size: 14px; }
+      i { font-size: 13px; }
 
       &:hover {
-        background: rgba(255, 255, 255, 0.15);
-        color: whitesmoke;
+        background: var(--ptu-surface-muted);
+        color: inherit;
       }
     }
   }
 
-  // Items body — inherit action card styles from docked panel
   .items-body {
     &:extend(.token-panel .main-panel .items-body all);
     width: auto;
@@ -1165,45 +1204,107 @@ body.token-panel-minimized .token-panel {
     height: auto;
     max-height: none;
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
     overflow-y: auto;
     overflow-x: hidden;
     min-height: 60px;
+
+    > * {
+      margin-bottom: 0;
+    }
+
+    .action {
+      flex: 0 0 auto;
+      --text-color: var(--color-text-primary);
+      background: var(--ptu-surface);
+      border: 1px solid var(--ptu-surface-border);
+      border-left: 3px solid var(--ptu-accent);
+      border-radius: 7px;
+      transition: background 120ms ease, border-color 120ms ease;
+
+      &:hover {
+        background: var(--ptu-surface-muted);
+        border-color: color-mix(in srgb, var(--ptu-accent) 45%, var(--ptu-surface-border));
+      }
+
+      .row-main {
+        padding: 0.3rem 0.45rem 0.15rem;
+        gap: 0.4rem;
+      }
+
+      .row-meta {
+        padding: 0.1rem 0.45rem 0.3rem;
+        gap: 0.3rem;
+      }
+
+      .icon-wrap {
+        border-radius: 4px;
+        background: var(--ptu-surface-muted);
+      }
+
+      .name {
+        color: var(--color-text-primary);
+        font-size: 0.82rem;
+      }
+
+      .chip {
+        border-radius: 999px;
+        padding: 0.1rem 0.35rem;
+      }
+
+      .usage-badge {
+        border-radius: 999px;
+        padding: 0.12rem 0.4rem;
+      }
+    }
   }
 
-  // Status panel: party / conditions / effects
   .tpw-status-panel {
     flex-shrink: 0;
-    background: #222224aa;
-    border-radius: 5px;
+    background: var(--ptu-surface);
+    border: 1px solid var(--ptu-surface-border);
+    border-radius: 8px;
     overflow: hidden;
 
     .tpw-toggle {
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
+      width: 100%;
+      box-sizing: border-box;
+      gap: 0.4rem;
+      padding: 0.35rem 0.55rem;
       cursor: pointer;
-      color: whitesmoke;
-      font-size: 11px;
-      font-weight: bold;
+      background: var(--ptu-accent-soft);
+      border-left: 4px solid var(--ptu-accent);
+      font-size: 0.78rem;
+      font-weight: 700;
 
-      &:hover { background: rgba(255, 255, 255, 0.08); }
+      &:hover {
+        filter: brightness(0.97);
+      }
     }
 
     .tpw-status-body {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 5px;
+      gap: 0.45rem;
+      padding: 0.45rem;
+      border-top: 1px solid var(--ptu-surface-border);
       overflow-y: auto;
 
       .block {
         .header {
-          color: whitesmoke;
+          color: var(--ptu-text-muted);
           text-align: center;
           margin: 0 0 3px 0;
-          font-size: 11px;
+          font-size: 0.7rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.03em;
           line-height: 16px;
         }
       }
@@ -1213,21 +1314,21 @@ body.token-panel-minimized .token-panel {
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 4px;
+        gap: 0.35rem;
         margin-bottom: 2px;
 
         .icon {
-          height: 24px;
-          width: 24px;
+          height: 22px;
+          width: 22px;
           object-fit: cover;
-          border: none;
-          background: #222224;
+          border: 1px solid var(--ptu-surface-border);
+          border-radius: 4px;
+          background: var(--ptu-surface-muted);
           flex-shrink: 0;
         }
 
         .name {
-          font-size: 11px;
-          color: whitesmoke;
+          font-size: 0.74rem;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1238,11 +1339,11 @@ body.token-panel-minimized .token-panel {
         width: auto;
 
         > img.trainer {
-          border: unset;
+          border: 1px solid var(--ptu-surface-border);
+          border-radius: 4px;
           width: 32px;
           height: 32px;
-          background: white;
-          box-shadow: inset 0 0 5px #222224;
+          background: var(--ptu-surface-muted);
           object-fit: contain;
           margin-bottom: 4px;
           display: block;
@@ -1256,8 +1357,67 @@ body.token-panel-minimized .token-panel {
     align-items: center;
     justify-content: center;
     height: 100%;
-    color: #888;
+    color: var(--ptu-text-muted);
     font-style: italic;
-    font-size: 12px;
+    font-size: 0.82rem;
   }
+}
+
+.theme-dark .token-panel:not(.theme-light),
+.token-panel.theme-dark,
+.theme-dark .token-panel-window:not(.theme-light),
+.token-panel-window.theme-dark {
+  .ptu-theme-tokens-dark();
+  --ptu-surface-hover: rgba(255, 255, 255, 0.08);
+  --ptu-accent: var(--ptu-ball-accent, #e04653);
+  --ptu-accent-soft: color-mix(in srgb, var(--ptu-accent) 20%, var(--ptu-surface));
+
+  .tpw-status-panel .tpw-toggle:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.token-panel,
+.token-panel-window .tpw-content {
+  &[data-ball-theme="default"] { --ptu-ball-accent: #c42835; }
+  &[data-ball-theme="air"] { --ptu-ball-accent: #44899f; }
+  &[data-ball-theme="great"] { --ptu-ball-accent: #0040a1; }
+  &[data-ball-theme="ultra"] { --ptu-ball-accent: #c69835; }
+  &[data-ball-theme="master"] { --ptu-ball-accent: #5c3194; }
+  &[data-ball-theme="premier"] { --ptu-ball-accent: #c42835; }
+  &[data-ball-theme="cherish"] { --ptu-ball-accent: #d9564e; }
+  &[data-ball-theme="dive"] { --ptu-ball-accent: #4a82b0; }
+  &[data-ball-theme="dusk"] { --ptu-ball-accent: #35a03d; }
+  &[data-ball-theme="earth"] { --ptu-ball-accent: #788b20; }
+  &[data-ball-theme="fabulous"] { --ptu-ball-accent: #8c3aad; }
+  &[data-ball-theme="fast"] { --ptu-ball-accent: #c56121; }
+  &[data-ball-theme="friend"] { --ptu-ball-accent: #5d8734; }
+  &[data-ball-theme="gossamer"] { --ptu-ball-accent: #c96998; }
+  &[data-ball-theme="hail"] { --ptu-ball-accent: #4c93a8; }
+  &[data-ball-theme="heal"] { --ptu-ball-accent: #d63a8d; }
+  &[data-ball-theme="heavy"] { --ptu-ball-accent: #5b7ab9; }
+  &[data-ball-theme="park"] { --ptu-ball-accent: #c78b18; }
+  &[data-ball-theme="level"] { --ptu-ball-accent: #d9a707; --ptu-ball-on-accent: #222224; }
+  &[data-ball-theme="love"] { --ptu-ball-accent: #aa5286; }
+  &[data-ball-theme="lure"] { --ptu-ball-accent: #269eb0; }
+  &[data-ball-theme="luxury"] { --ptu-ball-accent: #d59340; }
+  &[data-ball-theme="mold"] { --ptu-ball-accent: #6e241e; }
+  &[data-ball-theme="moon"] { --ptu-ball-accent: #29a5b9; }
+  &[data-ball-theme="nest"] { --ptu-ball-accent: #68a13a; }
+  &[data-ball-theme="net"] { --ptu-ball-accent: #259da4; }
+  &[data-ball-theme="power"] { --ptu-ball-accent: #e02d00; }
+  &[data-ball-theme="quick"] { --ptu-ball-accent: #3984ca; }
+  &[data-ball-theme="rain"] { --ptu-ball-accent: #4376f0; }
+  &[data-ball-theme="repeat"] { --ptu-ball-accent: #c42835; }
+  &[data-ball-theme="safari"] { --ptu-ball-accent: #368859; }
+  &[data-ball-theme="sand"] { --ptu-ball-accent: #c78f16; }
+  &[data-ball-theme="solid"] { --ptu-ball-accent: #64686e; }
+  &[data-ball-theme="sport"] { --ptu-ball-accent: #c42835; }
+  &[data-ball-theme="sun"] { --ptu-ball-accent: #c98f06; --ptu-ball-on-accent: #222224; }
+  &[data-ball-theme="timer"] { --ptu-ball-accent: #db761d; }
+}
+.token-panel-window .tpw-content[data-ball-theme] {
+  --ptu-accent: var(--ptu-ball-accent, #c42835);
+  --ptu-on-accent: var(--ptu-ball-on-accent, #ffffff);
+  --ptu-accent-soft: color-mix(in srgb, var(--ptu-accent) 16%, var(--ptu-surface));
 }

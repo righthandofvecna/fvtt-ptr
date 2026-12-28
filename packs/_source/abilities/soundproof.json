@@ -6,7 +6,12 @@
     "origin": "",
     "effect": "The Pokémon is immune to Moves with the Sonic Keyword. Defensive.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "self:immune:keyword:sonic"
+      }
+    ],
     "enabled": true,
     "slug": "soundproof",
     "contentSet": "",
@@ -69,17 +74,17 @@
   },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
+      "automationStatus": "completed",
       "devNote": "",
       "showInTokenPanel": false
     }
   },
   "_stats": {
     "systemId": "ptu",
-    "systemVersion": "4.5.0.1",
+    "systemVersion": "4.5.0.2",
     "coreVersion": "14.371",
     "createdTime": 1798017209901,
-    "modifiedTime": 1798017209901,
+    "modifiedTime": 1798052986156,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

@@ -50,6 +50,7 @@ export function transform(data) {
   if (data?.flags?.ptu?.bonusItemSource) delete data.flags.ptu.bonusItemSource;
   if (data?.flags?.ptu?.itemGrants) delete data.flags.ptu.itemGrants;
   if (data?.flags?.ptu?.grantedBy) delete data.flags.ptu.grantedBy;
+  if (data?.flags?.ptu?.containerId) delete data.flags.ptu.containerId;
   return data;
 }
 

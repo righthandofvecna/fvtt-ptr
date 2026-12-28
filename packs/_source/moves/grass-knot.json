@@ -7,7 +7,17 @@
     "origin": "",
     "effect": "Grass Knot's Damage Base is equal to twice the target's Weight Class.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "predicate": [],
+        "hideIfDisabled": false,
+        "selectors": [
+          "{item|id}-damage-base"
+        ],
+        "value": "@target.system.capabilities.weightClass * 2 - 1"
+      }
+    ],
     "enabled": true,
     "slug": "grass-knot",
     "contentSet": "",
@@ -68,7 +78,7 @@
     "leagueLegal": false,
     "type": "Grass",
     "category": "Special",
-    "damageBase": "X, See Effect",
+    "damageBase": "1",
     "ac": "2",
     "range": "Range 5",
     "contestType": "Smart - Incentives",
@@ -80,7 +90,7 @@
     "activities": {
       "ptuactivity00000": {
         "_id": "ptuactivity00000",
-        "type": "statusAttack",
+        "type": "attack",
         "name": "",
         "slug": "",
         "sort": 0,
@@ -128,6 +138,10 @@
           "type": "",
           "category": "",
           "ac": ""
+        },
+        "damage": {
+          "base": "",
+          "bonus": null
         }
       }
     },
@@ -139,13 +153,17 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "completed"
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
     "coreVersion": "14.371",
     "createdTime": 1798017217445,
-    "modifiedTime": 1798017217445,
+    "modifiedTime": 1798095955878,
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null

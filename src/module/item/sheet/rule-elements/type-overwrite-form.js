@@ -12,7 +12,7 @@ class TypeOverwriteForm extends RuleElementForm {
     const valueIsArray = Array.isArray(this.rule.value);
     const types = Object.keys(CONFIG.PTU.data.typeEffectiveness ?? {});
 
-    data.rule.overwrite ??= false;
+    data.rule.mode ??= data.rule.overwrite ? "overwrite" : "add";
 
     return {
       ...data,
@@ -42,6 +42,8 @@ class TypeOverwriteForm extends RuleElementForm {
     if (!formData.value || (Array.isArray(formData.value) && !formData.value.length)) {
       delete formData.value;
     }
+
+    delete formData.overwrite;
   }
 }
 
