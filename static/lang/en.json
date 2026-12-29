@@ -1091,6 +1091,7 @@
         "Type": "Type",
         "Target": "Target",
         "Origin": "Origin",
+        "PathWarning": "Path may be invalid",
         "Affects": "Affects",
         "Priority": "Priority",
         "Modes": {
