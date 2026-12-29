@@ -45,13 +45,16 @@ function main() {
         return;
     }
 
-    const statusOutput = runGit(["status", "--porcelain=v1"]);
+    const statusOutput = runGit(["status", "--porcelain=v1", "-z"]);
     const conflicted = [];
-    for (const line of statusOutput.split(/\r?\n/)) {
-        if (line.length < 4) continue;
-        const code = line.slice(0, 2);
+    const entries = statusOutput.split("\0");
+    for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        if (entry.length < 4) continue;
+        const code = entry.slice(0, 2);
+        const filePath = entry.slice(3);
+        if (code.includes("R") || code.includes("C")) i++;
         if (!UNMERGED_CODES.has(code)) continue;
-        const filePath = line.slice(3).replace(/^"|"$/g, "");
         conflicted.push({ code, filePath });
     }
 

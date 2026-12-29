@@ -88,14 +88,22 @@ jobs:
                   SYSTEM_NAME=$(jq -r '.id' system.json)
                   RELEASE_DESCRIPTION=$(cat "${RUNNER_TEMP}/release_notes.md")
 
+                  HEADER=$(printf 'Released `%s` of `%s`!' "$VERSION" "$SYSTEM_NAME")
                   if [ -n "$RELEASE_DESCRIPTION" ]; then
-                    CONTENT=$(printf 'Released `%s` of `%s`!\n%s\n\n%s' "$VERSION" "$SYSTEM_NAME" "$RELEASE_DESCRIPTION" "$MENTION")
-                  else
-                    CONTENT=$(printf 'Released `%s` of `%s`!\n\n%s' "$VERSION" "$SYSTEM_NAME" "$MENTION")
+                    MAX_DESC=$((2000 - ${#HEADER} - ${#MENTION} - 3))
+                    if [ "${#RELEASE_DESCRIPTION}" -gt "$MAX_DESC" ]; then
+                      if [ "$MAX_DESC" -gt 3 ]; then
+                        RELEASE_DESCRIPTION="${RELEASE_DESCRIPTION:0:$((MAX_DESC - 3))}..."
+                      else
+                        RELEASE_DESCRIPTION=""
+                      fi
+                    fi
                   fi
 
-                  if [ "${#CONTENT}" -gt 2000 ]; then
-                    CONTENT="${CONTENT:0:1997}..."
+                  if [ -n "$RELEASE_DESCRIPTION" ]; then
+                    CONTENT=$(printf '%s\n%s\n\n%s' "$HEADER" "$RELEASE_DESCRIPTION" "$MENTION")
+                  else
+                    CONTENT=$(printf '%s\n\n%s' "$HEADER" "$MENTION")
                   fi
 
                   PAYLOAD=$(jq -n --arg content "$CONTENT" '{content: $content}')

@@ -102,21 +102,30 @@ while true; do
     prepare_worktree "$branch"
 
     if (cd "$WORKDIR" && node "$REPO_ROOT/scripts/resolve-sync-conflict.mjs" --base "origin/$BASE_BRANCH"); then
-      git -C "$WORKDIR" commit -m "Merge $BASE_BRANCH and resolve pack conflicts" >/dev/null
+      if ! git -C "$WORKDIR" commit -m "Merge $BASE_BRANCH and resolve pack conflicts" >/dev/null; then
+        echo "Failed to commit conflict resolution on PR #$pr; skipping."
+        continue
+      fi
       if (cd "$WORKDIR" && node "$REPO_ROOT/scripts/autofix-sync-pr.mjs" --base "origin/$BASE_BRANCH"); then
         if [[ -n "$(git -C "$WORKDIR" status --porcelain)" ]]; then
           git -C "$WORKDIR" add -A
-          git -C "$WORKDIR" commit --amend --no-edit >/dev/null
+          if ! git -C "$WORKDIR" commit --amend --no-edit >/dev/null; then
+            echo "Failed to amend auto-fix on PR #$pr; skipping."
+            continue
+          fi
         fi
       fi
       if (cd "$WORKDIR" && node "$REPO_ROOT/utils/lint-packs.mjs" --base "origin/$BASE_BRANCH"); then
         if $DRY_RUN; then
           echo "[dry-run] Conflicts resolved and lint passed; would push merge commit to $branch"
         else
-          git -C "$WORKDIR" push origin "HEAD:refs/heads/$branch"
-          echo "Pushed conflict resolution to PR #$pr."
-          pushed_prs["$pr"]=1
-          did_work=true
+          if git -C "$WORKDIR" push origin "HEAD:refs/heads/$branch"; then
+            echo "Pushed conflict resolution to PR #$pr."
+            pushed_prs["$pr"]=1
+            did_work=true
+          else
+            echo "Failed to push conflict resolution to PR #$pr; skipping."
+          fi
         fi
       else
         echo "Conflicts resolved on PR #$pr, but pack lint still failed; skipping push."
@@ -151,11 +160,13 @@ while true; do
               echo "[dry-run] Lint passed; would commit and push fix to $branch"
             else
               git -C "$WORKDIR" add -A
-              git -C "$WORKDIR" commit -m "Auto-fix pack sync issues"
-              git -C "$WORKDIR" push origin "HEAD:refs/heads/$branch"
-              echo "Pushed auto-fix to PR #$pr."
-              pushed_prs["$pr"]=1
-              did_work=true
+              if git -C "$WORKDIR" commit -m "Auto-fix pack sync issues" && git -C "$WORKDIR" push origin "HEAD:refs/heads/$branch"; then
+                echo "Pushed auto-fix to PR #$pr."
+                pushed_prs["$pr"]=1
+                did_work=true
+              else
+                echo "Failed to commit or push auto-fix to PR #$pr; skipping."
+              fi
             fi
           else
             echo "Auto-fix did not resolve all lint errors on PR #$pr; skipping push."
@@ -172,10 +183,13 @@ while true; do
           if $DRY_RUN; then
             echo "[dry-run] Pack lint passes locally on PR #$pr; would merge $BASE_BRANCH into $branch to re-trigger CI"
           else
-            git -C "$WORKDIR" push origin "HEAD:refs/heads/$branch"
-            echo "Merged $BASE_BRANCH into PR #$pr to re-trigger CI."
-            pushed_prs["$pr"]=1
-            did_work=true
+            if git -C "$WORKDIR" push origin "HEAD:refs/heads/$branch"; then
+              echo "Merged $BASE_BRANCH into PR #$pr to re-trigger CI."
+              pushed_prs["$pr"]=1
+              did_work=true
+            else
+              echo "Failed to push merge update to PR #$pr; skipping."
+            fi
           fi
         else
           git -C "$WORKDIR" merge --abort 2>/dev/null || true
