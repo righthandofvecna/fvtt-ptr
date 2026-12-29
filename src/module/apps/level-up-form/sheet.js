@@ -22,6 +22,7 @@ class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     },
     actions: {
       finalize: LevelUpForm.#onFinalize,
+      clearAbility: LevelUpForm.#onClearAbility,
     },
   };
 
@@ -91,6 +92,7 @@ class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     const evolveSelect = html.querySelector("#evolve-select");
     evolveSelect?.addEventListener("change", (event) => {
       event.preventDefault();
+      event.stopPropagation();
       if (event.currentTarget.value === this.data.evolutions.current.slug) return;
       const evolution = this.data.evolutions.available.find(e => e.slug == event.currentTarget.value);
       this.data.evolutions.current = evolution;
@@ -127,13 +129,9 @@ class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
       const zone = event.currentTarget?.dataset?.zone;
       if (!zone || event.currentTarget?.classList?.contains("locked")) return;
 
-      const current = this.data.abilities.current[zone]?.uuid
-        ? foundry.utils.duplicate(this.data.abilities.current[zone])
-        : null;
-
+      this.data.clearAbility(zone);
       this.data.abilities.current[zone] = { uuid: data.uuid, category: data.category, slug: data.slug };
       this.data.abilities[data.category] = this.data.abilities[data.category].filter(a => a.uuid != data.uuid);
-      if (current) this.data.abilities[current.category].push(current);
       this.render();
     }
   }
@@ -151,6 +149,14 @@ class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onFinalize(event) {
     event.preventDefault();
     await this.close({ properClose: true });
+  }
+
+  static #onClearAbility(event, target) {
+    event.preventDefault();
+    const zone = target.dataset.zone;
+    if (!zone || !this.data.abilities.current[zone]) return;
+    this.data.clearAbility(zone);
+    this.render();
   }
 
   /** @override */

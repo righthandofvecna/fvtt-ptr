@@ -44,103 +44,83 @@ class LevelUpData {
 
   #setAbilities(species) {
     const currentAbilities = this.pokemon.itemTypes.ability;
+    const speciesChanged = species.slug !== this.pokemon.species.slug;
+    const tiers = [
+      { key: "basic", unlocked: true },
+      { key: "advanced", unlocked: this.newLevel >= 20 },
+      { key: "high", unlocked: this.newLevel >= 40 },
+    ];
+    const currentByTier = {
+      basic: currentAbilities.find(a => a.flags.ptu?.abilityChosen === "basic"),
+      advanced: currentAbilities.find(a => a.flags.ptu?.abilityChosen === "advanced"),
+      high: currentAbilities.find(a => a.flags.ptu?.abilityChosen === "high"),
+    };
+    const originalCurrent = this.abilities?.originalCurrent ?? { ...currentByTier };
 
     this.abilities = {
       basic: [],
       advanced: [],
       high: [],
-      current: {
-        basic: currentAbilities.find(a => a.flags.ptu?.abilityChosen === "basic"),
-        advanced: currentAbilities.find(a => a.flags.ptu?.abilityChosen === "advanced"),
-        high: currentAbilities.find(a => a.flags.ptu?.abilityChosen === "high")
-      },
+      current: currentByTier,
+      originalCurrent,
       index: {
         basic: this.abilities?.index?.basic ?? -1,
         advanced: this.abilities?.index?.advanced ?? -1,
-        high: this.abilities?.index?.high ?? -1
+        high: this.abilities?.index?.high ?? -1,
       },
       helpText: {
-        advanced: this.level.current < 20 && this.newLevel >= 20 ? "select" : "locked",
-        high: this.level.current < 40 && this.newLevel >= 40 ? "select" : "locked"
+        basic: "select",
+        advanced: tiers[1].unlocked ? "select" : "locked",
+        high: tiers[2].unlocked ? "select" : "locked",
       },
-      remove: []
-    }
+      remove: [],
+    };
 
-    for (const ability of species.system.abilities.basic) {
-
-      if (this.abilities.current.basic && currentAbilities.some(a => a.slug === ability.slug)) {
-        if (this.abilities.index.basic === -1)
-          this.abilities.index.basic = species.system.abilities.basic.findIndex(a => a.slug === ability.slug);
-        continue;
-      }
-      // If the species is evolving, check if basic ability has been changed
-      if (this.abilities.index.basic !== -1 && species.slug != this.pokemon.species.slug) {
-        if (this.pokemon.species.system.abilities.basic[this.abilities.index.basic].slug === ability.slug) {
-          continue;
-        }
-
-        this.abilities.remove.push(this.abilities.current.basic);
-
-        this.abilities.current.basic = ability;
-        this.abilities.index.basic = species.system.abilities.basic.findIndex(a => a.slug === ability.slug);
-        continue;
-      }
-      this.abilities.basic.push(ability);
-    }
-
-    if (this.level.current < 20 && this.newLevel >= 20) {
-      for (const ability of species.system.abilities.advanced) {
-        if (this.abilities.current.advanced && currentAbilities.some(a => a.slug === ability.slug)) {
-          if (this.abilities.index.advanced === -1)
-            this.abilities.index.advanced = species.system.abilities.advanced.findIndex(a => a.slug === ability.slug);
-          continue;
-        }
-        // If the species is evolving, check if advanced ability has been changed
-        if (this.abilities.index.advanced !== -1 && species.slug != this.pokemon.species.slug) {
-          if (this.pokemon.species.system.abilities.advanced[this.abilities.index.advanced].slug === ability.slug) {
-            continue;
+    for (const { key, unlocked } of tiers) {
+      if (!unlocked) continue;
+      const tierAbilities = species.system.abilities[key];
+      const baseAbilities = this.pokemon.species.system.abilities[key];
+      for (const ability of tierAbilities) {
+        if (this.abilities.current[key] && currentAbilities.some(a => a.slug === ability.slug)) {
+          if (this.abilities.index[key] === -1) {
+            this.abilities.index[key] = tierAbilities.findIndex(a => a.slug === ability.slug);
           }
-
-          this.abilities.remove.push(this.abilities.current.advanced);
-
-          this.abilities.current.advanced = ability;
-          this.abilities.index.advanced = species.system.abilities.advanced.findIndex(a => a.slug === ability.slug);
           continue;
         }
-        this.abilities.advanced.push(ability);
-      }
-    }
-    if (this.level.current < 40 && this.newLevel >= 40) {
-      for (const ability of species.system.abilities.high) {
-        if (this.abilities.current.high && currentAbilities.some(a => a.slug === ability.slug)) {
-          if (this.abilities.index.high === -1)
-            this.abilities.index.high = species.system.abilities.high.findIndex(a => a.slug === ability.slug);
+        // If the species is evolving, swap the selected ability slot if it changed
+        if (this.abilities.index[key] !== -1 && speciesChanged) {
+          if (baseAbilities[this.abilities.index[key]].slug === ability.slug) continue;
+          this.abilities.remove.push(this.abilities.current[key]);
+          this.abilities.current[key] = ability;
+          this.abilities.index[key] = tierAbilities.findIndex(a => a.slug === ability.slug);
           continue;
         }
-        // If the species is evolving, check if high ability has been changed
-        if (this.abilities.index.high !== -1 && species.slug != this.pokemon.species.slug) {
-          if (this.pokemon.species.system.abilities.high[this.abilities.index.high].slug === ability.slug) {
-            continue;
-          }
-
-          this.abilities.remove.push(this.abilities.current.high);
-
-          this.abilities.current.high = ability;
-          this.abilities.index.high = species.system.abilities.high.findIndex(a => a.slug === ability.slug);
-          continue;
-        }
-        this.abilities.high.push(ability);
+        this.abilities[key].push(ability);
       }
     }
 
-    if (this.abilities.current.basic) this.abilities.helpText.basic = "locked";
-    if (this.abilities.current.advanced) this.abilities.helpText.advanced = "locked";
-    if (this.abilities.current.high) this.abilities.helpText.high = "locked";
+    const currentSlugs = new Set(
+      Object.values(this.abilities.current)
+        .filter((ability) => ability?.slug)
+        .map((ability) => ability.slug)
+    );
 
-    if (this.abilities.helpText.basic === "locked" && this.abilities.helpText.advanced === "locked" && this.abilities.helpText.high === "locked") {
-      this.abilities.basic = [];
-      this.abilities.advanced = [];
-      this.abilities.high = [];
+    const addUniqueOptions = (targetTier, sourceAbilities) => {
+      for (const ability of sourceAbilities) {
+        if (!ability?.slug) continue;
+        if (currentSlugs.has(ability.slug)) continue;
+        if (this.abilities[targetTier].some((candidate) => candidate.slug === ability.slug)) continue;
+        this.abilities[targetTier].push(ability);
+      }
+    };
+
+    if (tiers[1].unlocked) {
+      addUniqueOptions("advanced", species.system.abilities.basic);
+    }
+
+    if (tiers[2].unlocked) {
+      addUniqueOptions("high", species.system.abilities.basic);
+      addUniqueOptions("high", species.system.abilities.advanced);
     }
   }
 
@@ -299,6 +279,21 @@ class LevelUpData {
     this.levelUpPoints = (10 + this.level.new + (this.pokemon.system.modifiers.statPoints.total ?? 0)) - results.pointsSpend;
   }
 
+  clearAbility(tier) {
+    const current = this.abilities.current[tier];
+    if (!current) return;
+
+    this.abilities.current[tier] = null;
+    const category = current.category ?? tier;
+    if (!this.abilities[category]?.some((ability) => ability.slug === current.slug)) {
+      this.abilities[category].push({
+        uuid: current.uuid,
+        slug: current.slug,
+        category
+      });
+    }
+  }
+
   async finalize() {
     const movesToAdd = [], movesToRemove = [];
     for (const move of this.moves.available) {
@@ -326,6 +321,22 @@ class LevelUpData {
       });
     }
 
+    const selectedAbilitySlugs = new Set(abilities.map((ability) => ability.slug));
+    const removedFromOriginal = Object.values(this.abilities.originalCurrent ?? {}).filter((ability) => {
+      if (!ability?.slug) return false;
+      return !selectedAbilitySlugs.has(ability.slug);
+    });
+
+    const abilityRemovals = [...removedFromOriginal, ...this.abilities.remove]
+      .filter(Boolean)
+      .reduce((acc, ability) => {
+        const key = ability.id ?? ability._id ?? ability.slug ?? ability.uuid;
+        if (!key || acc.seen.has(key)) return acc;
+        acc.seen.add(key);
+        acc.values.push(ability.toObject?.() ?? ability);
+        return acc;
+      }, { seen: new Set(), values: [] }).values;
+
     return {
       changed: {
         system: {
@@ -345,7 +356,7 @@ class LevelUpData {
       },
       abilities: {
         add: abilities,
-        remove: this.abilities.remove.map(a => a.toObject?.()).filter(a => a)
+        remove: abilityRemovals
       },
       evolution: this.evolution
     };

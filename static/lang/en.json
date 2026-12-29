@@ -758,6 +758,7 @@
         "High": "High",
         "Header": "New abilities gained from Level Up",
         "Locked": "Locked until Level",
+        "Clear": "Clear slot",
         "Select": "Select Ability"
       },
       "EvolutionHint": "It appears {name} is ready to evolve. Would you like to evolve it now?",
@@ -1090,8 +1091,8 @@
         "Range": "Range",
         "Selectors": "Selectors",
         "SelectorWarning": "Selector(s) will never fire",
-        "PredicateWarning": "Predicate may never match",
         "PathWarning": "Path may be invalid",
+        "PredicateWarning": "Predicate may never match",
         "PredicateInvalidJSON": "Invalid JSON",
         "Value": "Value",
         "Domain": "Domain",
