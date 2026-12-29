@@ -5,6 +5,7 @@ import { SpeciesGeneratorData } from "./document.js";
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
 export class PTUSpeciesMassGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
+  #isGenerating = false;
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["ptu", "pokemon", "generator"],
@@ -134,21 +135,27 @@ export class PTUSpeciesMassGenerator extends HandlebarsApplicationMixin(Applicat
 
   /** @override */
   async close(options = {}) {
-    if (options.properClose) {
-      await Promise.all([
-        game.settings.set("ptu", "generation.defaultMassGeneratorLevelMin", this.data.level.min),
-        game.settings.set("ptu", "generation.defaultMassGeneratorLevelMax", this.data.level.max),
-        game.settings.set("ptu", "generation.defaultMassGeneratorPreventEvolution", this.data.preventEvolution),
-        game.settings.set("ptu", "generation.defaultMassGeneratorShinyChance", this.data.shinyChance),
-        game.settings.set("ptu", "generation.defaultMassGeneratorAlphaChance", this.data.alphaChance),
-        game.settings.set("ptu", "generation.defaultMassGeneratorAmount", this.data.amount),
-        game.settings.set("ptu", "generation.defaultMassGeneratorSpeciesTab", this.data.speciesTab),
-        game.settings.set("ptu", "generation.defaultMassGeneratorSpeciesUuid", this.data.speciesField.value ?? ""),
-        game.settings.set("ptu", "generation.defaultMassGeneratorTableUuid", this.data.tableSelect.value ?? ""),
-        game.settings.set("ptu", "generation.defaultMassGeneratorFolderField", this.data.folderField.value ?? ""),
-        game.settings.set("ptu", "generation.defaultMassGeneratorGenerateHeldItem", this.data.generateHeldItem ?? false),
-      ]);
-      await this.generate(await this.data.finalize());
+    if (options.properClose && !this.#isGenerating) {
+      this.#isGenerating = true;
+      try {
+        await Promise.all([
+          game.settings.set("ptu", "generation.defaultMassGeneratorLevelMin", this.data.level.min),
+          game.settings.set("ptu", "generation.defaultMassGeneratorLevelMax", this.data.level.max),
+          game.settings.set("ptu", "generation.defaultMassGeneratorPreventEvolution", this.data.preventEvolution),
+          game.settings.set("ptu", "generation.defaultMassGeneratorShinyChance", this.data.shinyChance),
+          game.settings.set("ptu", "generation.defaultMassGeneratorAlphaChance", this.data.alphaChance),
+          game.settings.set("ptu", "generation.defaultMassGeneratorAmount", this.data.amount),
+          game.settings.set("ptu", "generation.defaultMassGeneratorSpeciesTab", this.data.speciesTab),
+          game.settings.set("ptu", "generation.defaultMassGeneratorSpeciesUuid", this.data.speciesField.value ?? ""),
+          game.settings.set("ptu", "generation.defaultMassGeneratorTableUuid", this.data.tableSelect.value ?? ""),
+          game.settings.set("ptu", "generation.defaultMassGeneratorFolderField", this.data.folderField.value ?? ""),
+          game.settings.set("ptu", "generation.defaultMassGeneratorGenerateHeldItem", this.data.generateHeldItem ?? false),
+        ]);
+        await this.generate(await this.data.finalize());
+      } catch (err) {
+        this.#isGenerating = false;
+        throw err;
+      }
     }
 
     return super.close(options);

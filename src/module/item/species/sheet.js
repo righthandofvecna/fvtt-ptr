@@ -695,7 +695,9 @@ export class PTUSpeciesSheet extends PTUItemSheetBaseV2 {
     const input = event.currentTarget;
     const { uuid, slug = "" } = input.dataset;
     if (!uuid) return;
-    const chance = Math.clamp(Number(input.value), 0, 100);
+    const parsed = Number(input.value);
+    if (!Number.isFinite(parsed)) return;
+    const chance = Math.clamp(parsed, 0, 100);
     await this.#updateHeldItemChances((entries) => {
       const entry = entries.find(e => e.uuid === uuid);
       if (entry) entry.chance = chance;

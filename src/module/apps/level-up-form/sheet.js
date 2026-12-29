@@ -131,7 +131,11 @@ class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
 
       this.data.clearAbility(zone);
       this.data.abilities.current[zone] = { uuid: data.uuid, category: data.category, slug: data.slug };
-      this.data.abilities[data.category] = this.data.abilities[data.category].filter(a => a.uuid != data.uuid);
+      for (const tier of ["basic", "advanced", "high"]) {
+        this.data.abilities[tier] = this.data.abilities[tier].filter(
+          a => a.uuid != data.uuid && (!data.slug || a.slug !== data.slug)
+        );
+      }
       this.render();
     }
   }

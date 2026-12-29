@@ -85,7 +85,11 @@ export default class PTUFilterMenu {
     if (properties.size > 0) {
       const footer = document.createElement("li");
       footer.classList.add("context-item", "filter-reset");
-      footer.innerHTML = `<i class="fa-solid fa-rotate-left"></i><span>${game.i18n.localize("PTU.ActorSheetV2.ClearFilters")}</span>`;
+      const icon = document.createElement("i");
+      icon.classList.add("fa-solid", "fa-rotate-left");
+      const label = document.createElement("span");
+      label.textContent = game.i18n.localize("PTU.ActorSheetV2.ClearFilters");
+      footer.append(icon, label);
       footer.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();

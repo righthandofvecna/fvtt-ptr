@@ -605,11 +605,12 @@ class TokenPanelWindow extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** @override */
   async close(options = {}) {
-    await super.close(options);
+    const result = await super.close(options);
     // When user closes the window manually (not a forced close from docking), revert to docked
     if (!options.force) {
       await game.user.setFlag("ptu", "settings.tokenPanelUndocked", false);
       game.ptu.tokenPanel.render({ force: true });
     }
+    return result;
   }
 }

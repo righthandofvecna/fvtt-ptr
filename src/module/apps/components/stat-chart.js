@@ -68,7 +68,7 @@ export default class StatChartElement extends HTMLElement {
     const axes = data.axes;
     const count = axes.length;
     const datasets = data.datasets ?? [];
-    const maxVal = data.max ?? Math.max(
+    const maxVal = data.max || Math.max(
       20,
       Math.ceil(Math.max(0, ...datasets.flatMap((d) => d.values ?? [])) / 10) * 10
     );

@@ -89,7 +89,7 @@ class LevelUpData {
         }
         // If the species is evolving, swap the selected ability slot if it changed
         if (this.abilities.index[key] !== -1 && speciesChanged) {
-          if (baseAbilities[this.abilities.index[key]].slug === ability.slug) continue;
+          if (baseAbilities[this.abilities.index[key]]?.slug === ability.slug) continue;
           this.abilities.remove.push(this.abilities.current[key]);
           this.abilities.current[key] = ability;
           this.abilities.index[key] = tierAbilities.findIndex(a => a.slug === ability.slug);

@@ -66,6 +66,13 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
   }
 
   /** @override */
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    this.element.addEventListener("dragover", event => event.preventDefault());
+    this.element.addEventListener("drop", event => this._onDrop(event));
+  }
+
+  /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
     // Remove any loading overlay left from a prior async operation
@@ -147,7 +154,7 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
       event.preventDefault();
       const attr = event.currentTarget.dataset.edit;
       const current = foundry.utils.getProperty(this.data, attr);
-      const fp = new FilePicker({
+      const fp = new foundry.applications.apps.FilePicker.implementation({
         current,
         type: "image",
         redirectToRoot: current ? [current] : [],
@@ -241,10 +248,6 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
       this.data.setProperty(input.name, value);
       this.render(true);
     });
-
-    // Allow dropping a character actor to pre-populate trainer data
-    html.addEventListener("dragover", event => event.preventDefault());
-    html.addEventListener("drop", event => this._onDrop(event));
   }
 
   async preload() {
@@ -314,6 +317,7 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
           log: "error",
           ...options,
         });
+        this.element?.querySelector(".npc-build-loading-overlay")?.remove();
         this.#isGenerating = false;
         return;
       }
