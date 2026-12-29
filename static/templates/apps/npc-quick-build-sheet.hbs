@@ -1,143 +1,177 @@
-<form class="container-fluid d-flex flex-column" autocomplete="off" data-page="{{data.page}}">
-    <div class="d-flex flex-column">
-        <div class="header-bar">
-            <h2 class="title">{{localize "PTU.NpcQuickBuild.TrainerQuickBuild"}}</h2>
+<form class="npc-quick-build-form" autocomplete="off" data-page="{{data.page}}">
+    <section class="ptu-card header-card">
+        <header class="ptu-card-header center-header">
+            <h3 class="title">{{localize "PTU.NpcQuickBuild.TrainerQuickBuild"}}</h3>
             <p class="drop-hint"><i class="fa-solid fa-person-arrow-down-to-line"></i> {{localize "PTU.NpcQuickBuild.DropActorHint"}}</p>
-            <nav>
-                <a class="page {{#if (eq data.page 1)}}current{{/if}}" data-page="1" {{#if (eq data.page 1)}}disabled{{/if}}>{{localize "PTU.NpcQuickBuild.Page.TrainerInfo"}}</a>
-                <a class="page {{#if (eq data.page 2)}}current{{/if}}" data-page="2" {{#if (eq data.page 2)}}disabled{{/if}}>{{localize "PTU.NpcQuickBuild.Page.FeaturesEdges"}}</a>
-                <a class="page {{#if (eq data.page 3)}}current{{/if}}" data-page="3" {{#if (eq data.page 3)}}disabled{{/if}}>{{localize "PTU.NpcQuickBuild.Page.SkillsStats"}}</a>
-                <a class="page {{#if (eq data.page 4)}}current{{/if}}" data-page="4" {{#if (eq data.page 4)}}disabled{{/if}}>{{localize "PTU.NpcQuickBuild.Page.Party"}}</a>
+        </header>
+        <div class="ptu-card-body nav-body">
+            <nav class="tab-toggle">
+                <button type="button" class="page tab-button{{#if (eq data.page 1)}} active current{{/if}}" data-page="1" {{#if (eq data.page 1)}}disabled{{/if}}>{{localize "PTU.NpcQuickBuild.Page.TrainerInfo"}}</button>
+                <button type="button" class="page tab-button{{#if (eq data.page 2)}} active current{{/if}}" data-page="2" {{#if (eq data.page 2)}}disabled{{/if}}>{{localize "PTU.NpcQuickBuild.Page.FeaturesEdges"}}</button>
+                <button type="button" class="page tab-button{{#if (eq data.page 3)}} active current{{/if}}" data-page="3" {{#if (eq data.page 3)}}disabled{{/if}}>{{localize "PTU.NpcQuickBuild.Page.SkillsStats"}}</button>
+                <button type="button" class="page tab-button{{#if (eq data.page 4)}} active current{{/if}}" data-page="4" {{#if (eq data.page 4)}}disabled{{/if}}>{{localize "PTU.NpcQuickBuild.Page.Party"}}</button>
             </nav>
         </div>
+    </section>
 
-
-        {{!-- Warnings box  --}}
+    <div class="npc-quick-build-scroll">
         {{#if (gt data.warnings.num 0)}}
-        <div class="warning-box">
-            <h4 class="warning-title"><i class="fa-solid fa-triangle-exclamation"></i> Validation Warnings <span class="warning-num">({{data.warnings.num}})</span></h4>
-            <div class="warnings">
-            {{#each data.warnings.unmet as |warning|}}
-                <p class="unmet">{{warning}}</p>
-            {{/each}}
-            {{#each data.warnings.unknown as |warning|}}
-                <p class="unknown">{{warning}}</p>
-            {{/each}}
+        <section class="ptu-card warning-box">
+            <header class="ptu-card-header warning-header">
+                <h3 class="warning-title"><i class="fa-solid fa-triangle-exclamation"></i> Validation Warnings</h3>
+                <span class="warning-pill">{{data.warnings.num}}</span>
+            </header>
+            <div class="ptu-card-body warnings">
+                {{#each data.warnings.unmet as |warning|}}
+                    <p class="unmet">{{warning}}</p>
+                {{/each}}
+                {{#each data.warnings.unknown as |warning|}}
+                    <p class="unknown">{{warning}}</p>
+                {{/each}}
             </div>
-        </div>
+        </section>
         {{/if}}
-
 
         {{#if (eq data.page 1)}}
-        <div class="trainer-info">
-            <label class="profile-img-label">{{localize "PTU.NpcQuickBuild.Image"}}</label>
-            <img class="profile-img fb-40" src="{{data.trainer.img}}" data-edit="trainer.img" title="Trainer Image" />
+        <section class="ptu-card">
+            <header class="ptu-card-header">
+                <h3><i class="fa-solid fa-id-card"></i> {{localize "PTU.NpcQuickBuild.Page.TrainerInfo"}}</h3>
+            </header>
+            <div class="ptu-card-body trainer-info">
+                <div class="trainer-identity">
+                    <img class="profile-img" src="{{data.trainer.img}}" data-edit="trainer.img" data-tooltip="Trainer Image" />
+                    <div class="trainer-identity-fields">
+                        <div class="field-row">
+                            <label>{{localize "PTU.NpcQuickBuild.Name"}}</label>
+                            <input type="text" name="trainer.name" value="{{data.trainer.name}}"/>
+                        </div>
+                        <div class="field-row">
+                            <label>{{localize "PTU.NpcQuickBuild.Alliance"}}</label>
+                            <select name="alliance">
+                                {{selectOptions allianceOptions selected=data.alliance localize=true}}
+                            </select>
+                        </div>
+                        <div class="field-row">
+                            <label>{{localize "PTU.NpcQuickBuild.Sex"}}</label>
+                            <input class="ptu-tagify trainer-sex one-entry" name="trainer.sex" data-filter-name="sex" value="{{json data.trainer.sex}}" data-dtype="JSON" />
+                        </div>
+                    </div>
+                </div>
 
-            <label>{{localize "PTU.NpcQuickBuild.Alliance"}}</label>
-            <select name="alliance">
-                {{selectOptions allianceOptions selected=data.alliance localize=true}}
-            </select>
-            
-            <label>{{localize "PTU.NpcQuickBuild.Name"}}</label>
-            <input class="fb-40" type="text" name="trainer.name" value="{{data.trainer.name}}"/>
+                <div class="field-grid">
+                    <div class="field-row">
+                        <label>{{localize "PTU.NpcQuickBuild.TrainerLevel"}}</label>
+                        <input type="number" name="trainer.level" min="1" max="50" value="{{data.trainer.level}}"/>
+                    </div>
+                    <div class="field-row">
+                        <label>{{localize "PTU.NpcQuickBuild.PartySize"}}</label>
+                        <input type="number" name="trainer.partySize" min="1" value="{{data.trainer.partySize}}"/>
+                    </div>
+                </div>
 
-            <label>{{localize "PTU.NpcQuickBuild.Sex"}}</label>
-            <input class="ptu-tagify trainer-sex one-entry" name="trainer.sex" data-filter-name="sex" value="{{json data.trainer.sex}}" data-dtype="JSON" />
+                <div class="field-row">
+                    <label>{{localize "PTU.NpcQuickBuild.Classes"}}</label>
+                    <input class="ptu-tagify trainer-classes" name="trainer.classes.selected" data-filter-name="classes" value="{{json data.trainer.classes.selected}}" data-dtype="JSON" />
+                </div>
 
-            <label>{{localize "PTU.NpcQuickBuild.TrainerLevel"}}</label>
-            <input class="fb-40" type="number" name="trainer.level" min="1" max="50" value="{{data.trainer.level}}"/>
+                {{#if data.didSelectClassesManually}}
+                <label class="toggle-row">
+                    <span>{{localize "PTU.NpcQuickBuild.ClassesRestricted"}}</span>
+                    <input type="checkbox" name="trainer.classes.restricted" {{#if data.trainer.classes.restricted}}checked{{/if}} />
+                </label>
+                {{/if}}
 
-            <label>{{localize "PTU.NpcQuickBuild.PartySize"}}</label>
-            <input class="fb-40" type="number" name="trainer.partySize" min="1" value="{{data.trainer.partySize}}"/>
-
-            <label>{{localize "PTU.NpcQuickBuild.Classes"}}</label>
-            <input class="ptu-tagify trainer-classes" name="trainer.classes.selected" data-filter-name="classes" value="{{json data.trainer.classes.selected}}" data-dtype="JSON" />
-
-            {{#if data.didSelectClassesManually}}
-            <label>{{localize "PTU.NpcQuickBuild.ClassesRestricted"}}</label>
-            <input type="checkbox" name="trainer.classes.restricted" {{#if data.trainer.classes.restricted}}checked{{/if}} />
-            {{/if}}
-
-            <label>{{localize "PTU.NpcQuickBuild.FeaturesRestricted"}}</label>
-            <input type="checkbox" name="trainer.features.restricted" {{#if data.trainer.features.restricted}}checked{{/if}} />
-        </div>
+                <label class="toggle-row">
+                    <span>{{localize "PTU.NpcQuickBuild.FeaturesRestricted"}}</span>
+                    <input type="checkbox" name="trainer.features.restricted" {{#if data.trainer.features.restricted}}checked{{/if}} />
+                </label>
+            </div>
+        </section>
         {{/if}}
 
-        {{!-- Features / Edges --}}
         {{#if (eq data.page 2)}}
-            <div class="selected-features">
-                <h4>{{localize "PTU.NpcQuickBuild.Features"}}</h4>
+        <section class="ptu-card selected-features">
+            <header class="ptu-card-header">
+                <h3><i class="fa-solid fa-star"></i> {{localize "PTU.NpcQuickBuild.Features"}}</h3>
+            </header>
+            <div class="ptu-card-body">
                 <input class="ptu-tagify trainer-features" name="trainer.features.selected" data-filter-name="features" value="{{json data.trainer.features.selected}}" data-dtype="JSON" />
-            </div>
-
-            <div class="generation-source-row">
-                <label>{{localize "PTU.NpcQuickBuild.FeaturesSource"}}</label>
-                <select id="featureSourceSelect">
-                    {{selectOptions data.featureSourceSelect.options selected=data.featureSourceSelect.value valueAttr="uuid"}}
-                </select>
-                {{#if data.featureSourceSelect.link.uuid}}
-                <a class="content-link" draggable="true" data-link="" data-uuid="{{data.featureSourceSelect.link.uuid}}" data-id="{{data.featureSourceSelect.link._id}}" data-type="RollTable" data-tooltip="Roll Table"><i class="fas fa-th-list"></i>{{data.featureSourceSelect.link.label}}</a>
+                <div class="generation-source-row">
+                    <label>{{localize "PTU.NpcQuickBuild.FeaturesSource"}}</label>
+                    <select id="featureSourceSelect">
+                        {{selectOptions data.featureSourceSelect.options selected=data.featureSourceSelect.value valueAttr="uuid"}}
+                    </select>
+                    {{#if data.featureSourceSelect.link.uuid}}
+                    <a class="content-link" draggable="true" data-link="" data-uuid="{{data.featureSourceSelect.link.uuid}}" data-id="{{data.featureSourceSelect.link._id}}" data-type="RollTable" data-tooltip="Roll Table"><i class="fas fa-th-list"></i>{{data.featureSourceSelect.link.label}}</a>
+                    {{/if}}
+                </div>
+                {{#if data.trainer.features.computed.length}}
+                <div class="computed-links computed-features">
+                    {{#each data.trainer.features.computed as |feature|}}
+                        <a class="content-link{{#if feature.auto}} auto{{/if}}" draggable="true" data-link="" data-uuid="{{feature.uuid}}" data-id="{{feature._id}}" data-type="Item" data-tooltip="Feature Item"><i class="fas fa-suitcase"></i>{{feature.name}}</a>
+                    {{/each}}
+                </div>
                 {{/if}}
             </div>
+        </section>
 
-            <div class="computed-links computed-features">
-                {{#each data.trainer.features.computed as |feature|}}
-                    <a class="content-link{{#if feature.auto}} auto{{/if}}" draggable="true" data-link="" data-uuid="{{feature.uuid}}" data-id="{{feature._id}}" data-type="Item" data-tooltip="Feature Item"><i class="fas fa-suitcase"></i>{{feature.name}}</a>
-                {{/each}}
-            </div>
-
-            <div class="selected-edges">
-                <h4>{{localize "PTU.NpcQuickBuild.Edges"}}</h4>
+        <section class="ptu-card selected-edges">
+            <header class="ptu-card-header">
+                <h3><i class="fa-solid fa-bolt"></i> {{localize "PTU.NpcQuickBuild.Edges"}}</h3>
+            </header>
+            <div class="ptu-card-body">
                 <input class="ptu-tagify trainer-edges" name="trainer.edges.selected" data-filter-name="edges" value="{{json data.trainer.edges.selected}}" data-dtype="JSON" />
-            </div>
-
-            <div class="generation-source-row">
-                <label>{{localize "PTU.NpcQuickBuild.EdgesSource"}}</label>
-                <select id="edgeSourceSelect">
-                    {{selectOptions data.edgeSourceSelect.options selected=data.edgeSourceSelect.value valueAttr="uuid"}}
-                </select>
-                {{#if data.edgeSourceSelect.link.uuid}}
-                <a class="content-link" draggable="true" data-link="" data-uuid="{{data.edgeSourceSelect.link.uuid}}" data-id="{{data.edgeSourceSelect.link._id}}" data-type="RollTable" data-tooltip="Roll Table"><i class="fas fa-th-list"></i>{{data.edgeSourceSelect.link.label}}</a>
+                <div class="generation-source-row">
+                    <label>{{localize "PTU.NpcQuickBuild.EdgesSource"}}</label>
+                    <select id="edgeSourceSelect">
+                        {{selectOptions data.edgeSourceSelect.options selected=data.edgeSourceSelect.value valueAttr="uuid"}}
+                    </select>
+                    {{#if data.edgeSourceSelect.link.uuid}}
+                    <a class="content-link" draggable="true" data-link="" data-uuid="{{data.edgeSourceSelect.link.uuid}}" data-id="{{data.edgeSourceSelect.link._id}}" data-type="RollTable" data-tooltip="Roll Table"><i class="fas fa-th-list"></i>{{data.edgeSourceSelect.link.label}}</a>
+                    {{/if}}
+                </div>
+                {{#if data.trainer.edges.computed.length}}
+                <div class="computed-links computed-edges">
+                    {{#each data.trainer.edges.computed as |edge|}}
+                        <a class="content-link{{#if edge.auto}} auto{{/if}}" draggable="true" data-link="" data-uuid="{{edge.uuid}}" data-id="{{edge._id}}" data-type="Item" data-tooltip="Edge Item"><i class="fas fa-suitcase"></i>{{edge.name}}</a>
+                    {{/each}}
+                </div>
                 {{/if}}
             </div>
+        </section>
 
-            <div class="computed-links computed-edges">
-                {{#each data.trainer.edges.computed as |edge|}}
-                    <a class="content-link{{#if edge.auto}} auto{{/if}}" draggable="true" data-link="" data-uuid="{{edge.uuid}}" data-id="{{edge._id}}" data-type="Item" data-tooltip="Edge Item"><i class="fas fa-suitcase"></i>{{edge.name}}</a>
-                {{/each}}
-            </div>
-
-            {{!-- All the sub-selectables --}}
-            {{#each data.trainer.subSelectables as | sub |}}
-            {{#if sub.visible}}
-            <div class="sub-choices">
-                {{!-- <a class="content-link{{#if edge.auto}} auto{{/if}}" draggable="true" data-link="" data-uuid="{{edge.uuid}}" data-id="{{edge._id}}" data-type="Item" data-tooltip="Edge Item"><i class="fas fa-suitcase"></i>{{edge.name}}</a> --}}
-                <h4>Selection for {{sub.label}}</h4>
+        {{#each data.trainer.subSelectables as | sub |}}
+        {{#if sub.visible}}
+        <section class="ptu-card sub-choices">
+            <header class="ptu-card-header">
+                <h3>Selection for {{sub.label}}</h3>
+            </header>
+            <div class="ptu-card-body">
                 <div class="options">
                 {{#each sub.choices as | choice |}}
                     <label class="sub-choice {{#if (eq sub.selected choice.value)}}checked{{/if}} {{#if choice.disabled}}disabled{{/if}}">{{choice.label}} <input type="radio" name="trainer.subSelectables.{{sub.key}}.selected" value="{{choice.value}}" {{#if (eq sub.selected choice.value)}}checked{{/if}} {{#if choice.disabled}}disabled{{/if}} /></label>
                 {{/each}}
                 </div>
             </div>
-            {{/if}}
-            {{/each}}
+        </section>
+        {{/if}}
+        {{/each}}
         {{/if}}
 
-        {{!-- Skills --}}
         {{#if (eq data.page 3)}}
-            <div class="skills-box">
-                <h4>{{localize "PTU.NpcQuickBuild.Skills"}}</h4>
+        <section class="ptu-card skills-box">
+            <header class="ptu-card-header">
+                <h3><i class="fa-solid fa-sliders"></i> {{localize "PTU.NpcQuickBuild.Skills"}}</h3>
+                <span class="points-pill">{{localize "PTU.NpcQuickBuild.ApproximatePointsRemaining" points=data.skillPointsRemaining}}</span>
+            </header>
+            <div class="ptu-card-body">
                 <div class="skills">
                 {{#each data.trainer.skills as | skill key |}}
                     <div class="skill skill-{{skill.rankSlug}}">
-                         
                         <label class="skill-name">{{localize skill.label}}</label>
                         <label class="skill-rank">{{localize skill.valueLabel}}</label>
-                        {{!-- These are just icons. The real buttons come later --}}
                         {{#if skill.prevRank includeZero=true}}<span class="skill-prev-rank"><i class="fa-solid fa-minus"></i></span>{{/if}}
                         {{#if skill.nextRank includeZero=true}}<span class="skill-next-rank"><i class="fa-solid fa-plus"></i></span>{{/if}}
-                        
-                        {{!-- These get turned into shaders, and are the "real" buttons --}}
                         {{#if skill.prevRank includeZero=true}}
                             <a class="skill-prev-rank-clickarea button-set" data-value="{{skill.prevRank}}" data-path="trainer.skills.{{key}}.value" data-dtype="Number"></a>
                         {{else}}
@@ -151,20 +185,22 @@
                     </div>
                 {{/each}}
                 </div>
-                <p class="skill-points-remaining">{{localize "PTU.NpcQuickBuild.ApproximatePointsRemaining" points=data.skillPointsRemaining}}</p>
             </div>
-            <div class="stats-box">
-                <h4>{{localize "PTU.NpcQuickBuild.Stats"}}</h4>
+        </section>
+
+        <section class="ptu-card stats-box">
+            <header class="ptu-card-header">
+                <h3><i class="fa-solid fa-chart-column"></i> {{localize "PTU.NpcQuickBuild.Stats"}}</h3>
+                <span class="points-pill">{{localize "PTU.NpcQuickBuild.ApproximatePointsRemaining" points=data.statPointsRemaining}}</span>
+            </header>
+            <div class="ptu-card-body">
                 <div class="stats">
                 {{#each data.trainer.stats as | stat key |}}
                     <div class="stat stat-{{stat.ranking}}">
                         <label class="stat-name">{{localize stat.label}}</label>
                         <input type="number" class="stat-value" name="trainer.stats.{{key}}.value" min="{{stat.min}}" max="{{stat.max}}" value="{{stat.value}}"/>
-                        {{!-- These are just icons. The real buttons come later --}}
                         {{#if stat.prev includeZero=true}}<span class="stat-prev"><i class="fa-solid fa-minus"></i></span>{{/if}}
                         {{#if stat.next includeZero=true}}<span class="stat-next"><i class="fa-solid fa-plus"></i></span>{{/if}}
-
-                        {{!-- These get turned into shaders, and are the "real" buttons --}}
                         {{#if stat.prev includeZero=true}}
                             <a class="stat-prev-clickarea button-set" data-value="{{stat.prev}}" data-path="trainer.stats.{{key}}.value" data-dtype="Number"></a>
                         {{else}}
@@ -178,16 +214,18 @@
                     </div>
                 {{/each}}
                 </div>
-                <p class="stat-points-remaining">{{localize "PTU.NpcQuickBuild.ApproximatePointsRemaining" points=data.statPointsRemaining}}</p>
             </div>
+        </section>
         {{/if}}
 
-        {{!-- Party Pokemon --}}
         {{#if (eq data.page 4)}}
-            <div class="pokemon-box">
-                <h4>{{localize "PTU.NpcQuickBuild.PartyPkmn"}}</h4>
+        <section class="ptu-card pokemon-box">
+            <header class="ptu-card-header">
+                <h3><i class="fa-solid fa-paw"></i> {{localize "PTU.NpcQuickBuild.PartyPkmn"}}</h3>
+            </header>
+            <div class="ptu-card-body">
                 <div class="pokemon-party-settings">
-                    <div class="pokemon-party-size">
+                    <div class="field-row pokemon-party-size">
                         <label>{{localize "PTU.NpcQuickBuild.PartySize"}}</label>
                         <input type="number" name="trainer.partySize" min="1" value="{{data.trainer.partySize}}"/>
                     </div>
@@ -196,7 +234,7 @@
                             {{selectOptions data.sourceSelect.options selected=data.sourceSelect.value valueAttr="uuid"}}
                         </select>
                         {{#if data.sourceSelect.link.uuid}}
-                        <div>
+                        <div class="source-link-hint">
                             {{localize "PTU.MassGenerator.FoundTable"}} <a class="content-link" draggable="true" data-link="" data-uuid="{{data.sourceSelect.link.uuid}}" data-id="{{data.sourceSelect.link._id}}" data-type="RollTable" data-tooltip="Roll Table"><i class="fas fa-th-list"></i>{{data.sourceSelect.link.label}}</a>
                         </div>
                         {{/if}}
@@ -207,43 +245,39 @@
                 {{#if pkmn.configured}}
                     <div class="party-pokemon {{key}}" data-slot="{{key}}">
                         <img class="pokemon-img" src="{{pkmn.species.img}}" data-edit="party.{{key}}.species.img" />
-
-                        <div class="pokemon-name" data-tooltip="PTU.NpcQuickBuild.Nickname">
-                            <label>{{localize "PTU.NpcQuickBuild.Name"}}</label>
-                            <input type="text" name="party.{{key}}.nickname" placeholder="{{pkmn.species.name}}" value="{{pkmn.nickname}}"/>
+                        <div class="pokemon-details">
+                            <div class="pokemon-top-row">
+                                <input class="pokemon-name" type="text" name="party.{{key}}.nickname" placeholder="{{pkmn.species.name}}" value="{{pkmn.nickname}}" data-tooltip="PTU.NpcQuickBuild.Nickname"/>
+                                <div class="pokemon-gender gender-{{pkmn.species.gender.selected}}" data-tooltip="PTU.NpcQuickBuild.Gender">
+                                    {{#if pkmn.species.gender.choosable}}
+                                    <select name="party.{{key}}.species.gender.selected">
+                                        {{selectOptions pkmn.species.gender.options selected=pkmn.species.gender.selected localize=true}}
+                                    </select>
+                                    {{else}}
+                                    <span>{{pkmn.species.gender.selected}}</span>
+                                    {{/if}}
+                                    {{#if (eq pkmn.species.gender.selected "Male")}}
+                                    <i class="fa-solid fa-mars"></i>
+                                    {{/if}}
+                                    {{#if (eq pkmn.species.gender.selected "Female")}}
+                                    <i class="fa-solid fa-venus"></i>
+                                    {{/if}}
+                                </div>
+                            </div>
+                            <div class="pokemon-bottom-row">
+                                <label class="pokemon-level" data-tooltip="PTU.NpcQuickBuild.Level">
+                                    <span>{{localize "PTU.NpcQuickBuild.Lv"}}</span>
+                                    <input type="number" name="party.{{key}}.level.value" min="{{pkmn.level.min}}" max="{{pkmn.level.max}}" value="{{pkmn.level.value}}"/>
+                                </label>
+                                <div class="pokemon-actions">
+                                    <label class="pokemon-shiny {{checked pkmn.shiny}}" data-tooltip="PTU.NpcQuickBuild.Shiny">
+                                        <i class="fa-solid fa-sparkles"></i>
+                                        <input type="checkbox" name="party.{{key}}.shiny" {{checked pkmn.shiny}}/>
+                                    </label>
+                                    <a class="pokemon-remove" data-tooltip="PTU.NpcQuickBuild.RemovePokemon"><i class="fa-solid fa-trash"></i></a>
+                                </div>
+                            </div>
                         </div>
-
-                        <div class="pokemon-gender gender-{{pkmn.species.gender.selected}}" data-tooltip="PTU.NpcQuickBuild.Gender">
-                            <label>{{localize "PTU.NpcQuickBuild.Gender"}}</label>
-                            {{#if pkmn.species.gender.choosable}}
-                            <select name="party.{{key}}.species.gender.selected">
-                                {{selectOptions pkmn.species.gender.options selected=pkmn.species.gender.selected localize=true}}
-                            </select>
-                            {{else}}
-                            <div>{{pkmn.species.gender.selected}}</div>
-                            {{/if}}
-
-                            {{#if (eq pkmn.species.gender.selected "Male")}}
-                            <i class="fa-solid fa-mars"></i>
-                            {{/if}}
-                            {{#if (eq pkmn.species.gender.selected "Female")}}
-                            <i class="fa-solid fa-venus"></i>
-                            {{/if}}
-                        </div>
-
-                        <div class="pokemon-level" data-tooltip="PTU.NpcQuickBuild.Level">
-                            <label>{{localize "PTU.NpcQuickBuild.Lv"}}</label>
-                            <input type="number" name="party.{{key}}.level.value" min="{{pkmn.level.min}}" max="{{pkmn.level.max}}" value="{{pkmn.level.value}}"/>
-                        </div>
-                        
-                        <div class="pokemon-shiny {{checked pkmn.shiny}}" data-tooltip="PTU.NpcQuickBuild.Shiny">
-                            <label>
-                                <i class="fa-solid fa-sparkles"></i>
-                                <input type="checkbox" name="party.{{key}}.shiny" {{checked pkmn.shiny}}/>
-                            </label>
-                        </div>
-
-                        <a class="pokemon-remove" data-tooltip="PTU.NpcQuickBuild.RemovePokemon"><i class="fa-solid fa-trash"></i></a>
                     </div>
                 {{else}}
                     <div class="party-pokemon {{key}} species-unset" data-slot="{{key}}">
@@ -251,34 +285,21 @@
                             <label>{{localize "PTU.NpcQuickBuild.SpeciesName"}}</label>
                             <input class="ptu-tagify one-entry" name="party.{{key}}.species.selected" data-filter-name="species" value="{{json pkmn.species.selected}}" data-dtype="JSON" />
                         </div>
-
                         <a class="pokemon-randomize" data-tooltip="PTU.NpcQuickBuild.RandomizePokemon"><i class="fa-solid fa-dice"></i></a>
                     </div>
                 {{/if}}
                 {{/each}}
                 </div>
             </div>
+        </section>
         {{/if}}
     </div>
 
     <div class="footer-controls">
-        {{!-- {{#if (gt data.page 1)}}
-        <input type="button" class="prev-page" value="{{localize "PTU.NpcQuickBuild.Prev"}}"/>
-        {{/if}}
-
-        {{#if (gt data.page 3)}}
-            {{#if data.ready}}
-            <input type="submit" autofocus value="{{localize "PTU.NpcQuickBuild.Submit"}}"/>
-            {{else}}
-            <input type="button" autofocus disabled value="{{localize "PTU.NpcQuickBuild.Submit"}}"/>
-            {{/if}}
-        {{else}}
-        <input type="button" class="next-page" autofocus value="{{localize "PTU.NpcQuickBuild.Next"}}"/>
-        {{/if}} --}}
         {{#if data.ready}}
-        <input type="button" class="submit" value="{{localize "PTU.NpcQuickBuild.Submit"}}"/>
+        <button type="button" class="primary-submit submit">{{localize "PTU.NpcQuickBuild.Submit"}}</button>
         {{else}}
-        <input type="button" class="next-page" autofocus value="{{localize "PTU.NpcQuickBuild.Next"}}"/>
+        <button type="button" class="primary-submit next-page" autofocus>{{localize "PTU.NpcQuickBuild.Next"}}</button>
         {{/if}}
     </div>
 </form>

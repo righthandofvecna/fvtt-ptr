@@ -6,15 +6,15 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
 
   static DEFAULT_OPTIONS = {
     id: "npc-quick-build",
-    classes: ["ptu", "pokemon", "npc-quick-build"],
+    classes: ["ptu", "sheet", "pokemon", "npc-quick-build"],
     position: {
       width: 660,
-      height: "auto",
+      height: 700,
     },
     window: {
       title: "NPC Quick Build",
       minimizable: true,
-      resizable: false,
+      resizable: true,
       controls: [
         {
           icon: "fas fa-dice",
@@ -35,6 +35,7 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
   static PARTS = {
     content: {
       template: "systems/ptu/static/templates/apps/npc-quick-build-sheet.hbs",
+      scrollable: [".npc-quick-build-scroll"],
     },
   };
 
@@ -211,7 +212,7 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
     }
 
     // Generate / Submit button
-    html.querySelectorAll("input.submit[type='button']").forEach(el => el.addEventListener('click', event => {
+    html.querySelectorAll("button.submit").forEach(el => el.addEventListener('click', event => {
       event.preventDefault();
       if (this.data.ready) {
         this.loading().then(() => this.close({ properClose: true }));
