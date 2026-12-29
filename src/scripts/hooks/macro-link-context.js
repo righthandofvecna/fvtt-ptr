@@ -56,11 +56,10 @@ export const MacroLinkContext = {
     });
 
     // --- Item sheet context ---
-    // renderPTUItemSheet passes (sheet, $html) where $html is a jQuery object
-    Hooks.on("renderPTUItemSheet", (sheet, $html) => {
+    const bindItemSheetMacroLinks = (sheet, root) => {
       const item = sheet.item;
       const selector = "a[data-link][data-type='Macro'], a[data-link][data-uuid^='Macro.']";
-      for (const link of $html.find(selector)) {
+      for (const link of root.querySelectorAll(selector)) {
         link.addEventListener("click", event => handleMacroLinkClick(event, {
           type: "item-sheet",
           itemId: item.id,
@@ -68,6 +67,9 @@ export const MacroLinkContext = {
           item,
         }));
       }
-    });
+    };
+    Hooks.on("renderPTUItemSheet", (sheet, $html) => bindItemSheetMacroLinks(sheet, $html[0]));
+    Hooks.on("renderPTUItemSheetV2", (sheet, html) => bindItemSheetMacroLinks(sheet, html));
+    Hooks.on("renderPTUSpeciesSheet", (sheet, html) => bindItemSheetMacroLinks(sheet, html));
   }
 };
