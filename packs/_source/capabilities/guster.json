@@ -104,6 +104,10 @@
           "override": false
         }
       }
+    },
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
     }
   },
   "_id": "St6x6ofobU8ztcts",
@@ -128,6 +132,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }

@@ -12,10 +12,10 @@
         "key": "ActiveEffectLike",
         "predicate": [],
         "mode": "add",
-        "path": "system.stats.spdef.mod.mod",
+        "path": "system.stats.spdef.stage.mod",
         "phase": "applyAEs",
         "value": -1,
-        "priority": null
+        "priority": ""
       }
     ],
     "enabled": true,
@@ -56,7 +56,11 @@
       "show": true
     },
     "badge": null,
-    "context": null
+    "context": null,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "effects": [],
   "ownership": {
