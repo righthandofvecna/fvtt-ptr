@@ -257,7 +257,11 @@ export function uuidToKey(uuid) {
 
 export function normalizeSchemaInfo(system) {
   if (system.schema && typeof system.schema === "object") {
-    system.schemaInfo ??= system.schema;
+    if (system.schemaInfo == null) {
+      system.schemaInfo = system.schema;
+    } else if (system.schemaInfo.version == null && system.schema.version != null) {
+      system.schemaInfo = { ...system.schema, ...system.schemaInfo, version: system.schema.version };
+    }
     delete system.schema;
   }
 }

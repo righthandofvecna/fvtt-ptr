@@ -304,7 +304,7 @@ function _registerBasicHelpers() {
   });
 
   Handlebars.registerHelper("toLowerCase", function (str) {
-    return str.toLowerCase ? str.toLowerCase() : str;
+    return typeof str === "string" ? str.toLowerCase() : str;
   });
 
   Handlebars.registerHelper("capitalizeFirst", (e) => { return "string" != typeof e ? e : e.charAt(0).toUpperCase() + e.slice(1) });
