@@ -239,6 +239,7 @@
       "ClassFeat": "Class",
       "ClassFeatMissing": "Base class not owned",
       "GrantedBy": "Granted by {name}",
+      "UnslottedAbility": "Unslotted",
       "OnTurn": "On Turn",
       "Reaction": "Reaction",
       "Extended": "Extended",

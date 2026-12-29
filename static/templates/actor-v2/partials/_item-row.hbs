@@ -46,6 +46,19 @@
         {{#if item.system.free}}
           <span class="meta-tag" data-tooltip="Free slot"><i class="fa-solid fa-ticket"></i></span>
         {{/if}}
+        {{#if (eq item.type "ability")}}
+          {{#if (eq item.flags.ptu.abilityChosen "basic")}}
+            <span class="meta-tag">{{localize "PTU.LevelUpForm.Abilities.Basic"}}</span>
+          {{else if (eq item.flags.ptu.abilityChosen "advanced")}}
+            <span class="meta-tag">{{localize "PTU.LevelUpForm.Abilities.Advanced"}}</span>
+          {{else if (eq item.flags.ptu.abilityChosen "high")}}
+            <span class="meta-tag">{{localize "PTU.LevelUpForm.Abilities.High"}}</span>
+          {{else}}
+            {{#unless item.grantedBy}}
+              <span class="meta-tag">{{localize "PTU.ActorSheetV2.UnslottedAbility"}}</span>
+            {{/unless}}
+          {{/if}}
+        {{/if}}
         {{#if item.isWeatherEffect}}
           <span class="meta-tag" data-tooltip="Weather"><i class="fa-solid fa-cloud-sun-rain"></i></span>
         {{/if}}

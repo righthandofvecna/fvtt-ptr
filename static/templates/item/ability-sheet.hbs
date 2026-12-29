@@ -73,7 +73,7 @@
                                         class="ml-2"
                                         name=""
                                         type="text"
-                                        value="{{item.system.tier}}"
+                                        value="{{item.flags.ptu.abilityChosen}}"
                                         placeholder=""
                                         disabled
                                     />
@@ -112,8 +112,13 @@
         <div class="tab details h-100" data-group="primary" data-tab="details">
             {{> systems/ptu/static/templates/partials/item-frequency-partial.hbs hasAP=false}}
             <div class="item-row">
-                <label for="system.tier">{{localize "ITEM.Tier"}}</label>
-                <input class="ml-1 mr-1" name="system.tier" type="text" value="{{item.system.tier}}" placeholder="{{localize "ITEM.Tier"}}"/>
+                <label for="flags.ptu.abilityChosen">{{localize "ITEM.Tier"}}</label>
+                <select class="ml-1 mr-1" name="flags.ptu.abilityChosen" {{#if editLocked}}disabled{{/if}}>
+                    <option value="" {{#unless item.flags.ptu.abilityChosen}}selected{{/unless}}>{{localize "PTU.ActorSheetV2.UnslottedAbility"}}</option>
+                    <option value="basic" {{#if (eq item.flags.ptu.abilityChosen "basic")}}selected{{/if}}>{{localize "PTU.LevelUpForm.Abilities.Basic"}}</option>
+                    <option value="advanced" {{#if (eq item.flags.ptu.abilityChosen "advanced")}}selected{{/if}}>{{localize "PTU.LevelUpForm.Abilities.Advanced"}}</option>
+                    <option value="high" {{#if (eq item.flags.ptu.abilityChosen "high")}}selected{{/if}}>{{localize "PTU.LevelUpForm.Abilities.High"}}</option>
+                </select>
             </div>
             <div class="item-row">
                 <label for="system.tutorSlotCost">{{localize "ITEM.TutorSlotCost"}}</label>

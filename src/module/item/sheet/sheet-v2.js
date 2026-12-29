@@ -197,6 +197,12 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       "delete": "PTU.DevAutomation.Status.Delete",
     };
 
+    const abilitySlotOptions = {
+      "": "PTU.ActorSheetV2.UnslottedAbility",
+      basic: "PTU.LevelUpForm.Abilities.Basic",
+      advanced: "PTU.LevelUpForm.Abilities.Advanced",
+      high: "PTU.LevelUpForm.Abilities.High",
+    };
     return {
       ...context,
       item,
@@ -232,6 +238,8 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       devNote: item.getFlag("ptu", "devNote") ?? "",
       automationStatusOptions,
       prerequisitesValue: (item.resolvedPrerequisites ?? item.system.prerequisites)?.join?.(", ") ?? "",
+      abilityChosen: item.getFlag("ptu", "abilityChosen") ?? "",
+      abilitySlotOptions,
       keywordsValue: item.system.keywords?.join?.(", ") ?? "",
     };
   }
@@ -282,10 +290,19 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
     } else if (item.type === "spiritaction") {
       badges.push({ label: "Cost", value: `${item.system.cost ?? 0} Spirit` });
       if (item.system.trigger) badges.push({ label: "Trigger", value: item.system.trigger });
-    } else if (item.type === "ability" && item.system.tier) {
-      badges.push({ label: "Tier", value: item.system.tier });
-    } else if (item.type === "feat" && item.system.class) {
-      badges.push({ label: "Class", value: item.system.class });
+      if (item.system.active) badges.push({ label: "Active", value: "Yes" });
+    } else if (item.type === "ability") {
+      const abilityChosen = item.getFlag("ptu", "abilityChosen");
+      const slotLabels = {
+        basic: "PTU.LevelUpForm.Abilities.Basic",
+        advanced: "PTU.LevelUpForm.Abilities.Advanced",
+        high: "PTU.LevelUpForm.Abilities.High",
+      };
+      if (abilityChosen && slotLabels[abilityChosen]) {
+        badges.push({ label: game.i18n.localize("ITEM.Tier"), value: game.i18n.localize(slotLabels[abilityChosen]) });
+      }
+    } else if (item.type === "feat") {
+      if (item.system.class) badges.push({ label: "Class", value: item.system.class });
     } else if (item.type === "item" || item.type === "pokeball") {
       badges.push({ label: "Qty", value: item.system.quantity ?? 1 });
       if (item.system.category) badges.push({ label: "Category", value: item.system.category });
@@ -434,6 +451,10 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
     const type = await DialogV2.prompt({
       window: { title: game.i18n.localize("PTU.Activity.AddTitle") },
       content: `<div class="form-group"><label>${game.i18n.localize("PTU.Activity.Type")}</label><select name="type">${options}</select></div>`,
+    if (expanded.flags?.ptu?.abilityChosen === "") {
+      delete expanded.flags.ptu.abilityChosen;
+      expanded.flags.ptu["-=abilityChosen"] = null;
+    }
       ok: {
         label: game.i18n.localize("ITEM.AddButton"),
         callback: (_event, button) => button.form.elements.type.value,
