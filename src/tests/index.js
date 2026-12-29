@@ -59,7 +59,7 @@ let _localTestsLoaded = false;
 async function loadLocalTestDir(FP, dir) {
   const result = await FP.browse("data", dir);
   for (const file of result.files.filter(f => f.endsWith(".test.js"))) {
-    await import(`/${file}`);
+    await import(foundry.utils.getRoute(`/${file}`));
   }
   for (const subdir of result.dirs) {
     await loadLocalTestDir(FP, subdir);
@@ -68,13 +68,17 @@ async function loadLocalTestDir(FP, dir) {
 
 async function loadLocalTests() {
   if (_localTestsLoaded || !game.user?.isGM) return;
-  _localTestsLoaded = true;
 
-  const FP = foundry.applications.apps.FilePicker.implementation;
-  const base = await FP.browse("data", "systems/ptu/src/tests");
-  if (!base.dirs.includes("systems/ptu/src/tests/local")) return;
-
-  await loadLocalTestDir(FP, "systems/ptu/src/tests/local");
+  try {
+    const FP = foundry.applications.apps.FilePicker.implementation;
+    const base = await FP.browse("data", "systems/ptu/src/tests");
+    if (base.dirs.includes("systems/ptu/src/tests/local")) {
+      await loadLocalTestDir(FP, "systems/ptu/src/tests/local");
+    }
+    _localTestsLoaded = true;
+  } catch (err) {
+    console.warn("PTU | Failed to load local tests:", err);
+  }
 }
 
 /**
