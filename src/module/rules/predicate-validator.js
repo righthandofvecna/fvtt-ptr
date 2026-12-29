@@ -325,7 +325,7 @@ function checkAtom(raw, context, warnings, { negated = false, isPrefix = false }
     return;
   }
 
-  if (MOVE_ONLY_EXACT.has(resolved) || MOVE_ONLY_PREFIXES.some(p => resolved.startsWith(p))) {
+  if (MOVE_ONLY_EXACT.has(resolved) || MOVE_ONLY_PREFIXES.some(p => resolved.startsWith(p) || (isPrefix && p === `${resolved}:`))) {
     if (!supportsMoveOptions(ruleKey, trigger, selectors, item)) {
       warnings.push({ atom: trimmed, reason: "Move roll options are not available for this rule/selector" });
     }

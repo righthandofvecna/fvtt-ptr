@@ -35,8 +35,12 @@ export class TokenAlterationRuleElement extends RuleElementPTU {
     if (!(typeof this.img === "string" || isBracketedValue(this.img))) {
       this.img = null;
     }
-    if (typeof this.tint === "string") {
-      this.tint = Color.from(this.tint).toString();
+    if (typeof this.tint === "string" && !isBracketedValue(this.tint)) {
+      try {
+        this.tint = Color.from(this.tint).toString();
+      } catch {
+        this.tint = null;
+      }
     }
   }
 

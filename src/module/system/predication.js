@@ -122,7 +122,7 @@ class StatementValidator {
   static isBinaryOp(statement) {
     if(!(typeof statement === "object" )) return false;
     const entries = Object.entries(statement);
-    if(entries.length > 1) return false;
+    if(entries.length !== 1) return false;
     const [operator, operands] = entries[0];
     return (
       this.binaryOperators.has(operator) &&
