@@ -1,6 +1,6 @@
 {
   "folder": "7YqKhwjbTBoIpy5X",
-  "name": "Breackneck Blitz",
+  "name": "Breakneck Blitz",
   "type": "move",
   "_id": "qNmmSuKBaM0usZkQ",
   "img": "/systems/ptu/static/images/item_icons/normalium%20z.webp",
@@ -10,7 +10,7 @@
     "snippet": "",
     "rules": [],
     "enabled": true,
-    "slug": "breackneck-blitz",
+    "slug": "breakneck-blitz",
     "contentSet": "",
     "replacesSlug": "",
     "schema": {
@@ -137,7 +137,11 @@
         }
       }
     },
-    "isRangedStruggle": false
+    "isRangedStruggle": false,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "effects": [],
   "sort": 162500,
