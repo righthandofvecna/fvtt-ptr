@@ -810,6 +810,10 @@ img.icon-svg {
 		padding: 0;
 		background: var(--ptu-sheet-bg);
 	}
+	.window-content {
+		max-height: 85vh;
+		overflow-y: auto;
+	}
 	.check-modifiers-content {
 		display: flex;
 		flex-direction: column;
@@ -1629,6 +1633,8 @@ a.pokedollar {
 	.window-content {
 		background: var(--ptu-sheet-bg);
 		padding: 0.7rem;
+		max-height: 85vh;
+		overflow-y: auto;
 	}
 	.migration-summary-content {
 		display: flex;
@@ -3209,6 +3215,8 @@ a.content-link {
 
 .ptu.pokemon.npc-quick-build {
 	.window-content {
+		max-height: 85vh;
+		overflow-y: auto;
 		// Ensure stat/skill inputs inherit their parent's text color so they remain
 		// readable regardless of the active Foundry theme.
 		input[type="number"], input[type="text"] {
@@ -4134,6 +4142,8 @@ a.content-link {
 	.window-content {
 		background: var(--ptu-sheet-bg);
 		padding: unset;
+		max-height: 85vh;
+		overflow-y: auto;
 		>.ball-themes.gradient {
 			background: var(--ptu-sheet-bg) !important;
 		}
@@ -7394,6 +7404,7 @@ a.content-link {
 	.window-content {
 		background: var(--ptu-sheet-bg);
 		padding: 0.65rem;
+		max-height: 85vh;
 		overflow-y: auto;
 	}
 	.combat-xp-body {
@@ -7741,6 +7752,8 @@ a.content-link {
 	min-width: 250px;
 	section.window-content {
 		background: var(--ptu-sheet-bg);
+		max-height: 85vh;
+		overflow-y: auto;
 		h3 {
 			display: flex;
 			justify-content: center;
@@ -8599,6 +8612,8 @@ a.content-link {
 .ptu.session-end {
 	.window-content {
 		padding: 0;
+		max-height: 85vh;
+		overflow-y: auto;
 	}
 
 	.session-end-content {
@@ -8810,4 +8825,11 @@ a.content-link {
 
 blockquote {
 	border-left: 4px solid grey;
+}
+
+.ptu.gm-control-panel {
+	.window-content {
+		max-height: 85vh;
+		overflow-y: auto;
+	}
 }
