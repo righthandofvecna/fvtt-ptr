@@ -118,9 +118,16 @@ export class AttackActivity extends StatusAttackActivity {
       }
       if (targets.length === 0) {
         targets.push(...game.user.targets);
-        outcomes = null;
-        strikeOutcomes = null;
       }
+    } else if (preTargets.length > 0) {
+      for (const target of preTargets) {
+        const tok = target.getActiveTokens?.()?.[0];
+        if (tok) targets.push(tok);
+      }
+    }
+    if (Object.keys(outcomes).length === 0) {
+      outcomes = null;
+      strikeOutcomes = null;
     }
 
     const check = new PTUDamageCheck({

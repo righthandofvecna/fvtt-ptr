@@ -256,7 +256,7 @@ export class BaseActivity extends foundry.abstract.DataModel {
     if (!targets.some(t => t.type === "ap")) {
       const ap = item.system?.ap;
       if (ap?.cost > 0) {
-        if (ap.type === "use" && actor.system.ap !== undefined) {
+        if (ap.type === "use" && actor.system.ap != null) {
           const current = accum.actorUpdates["system.ap.value"] ?? (Number(actor.system.ap.value) || 0);
           accum.actorUpdates["system.ap.value"] = Math.max(0, current - ap.cost);
         } else if (ap.type === "bind" || ap.type === "drain") {

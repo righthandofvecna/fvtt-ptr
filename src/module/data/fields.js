@@ -211,7 +211,7 @@ export class ConsumptionTargetData extends foundry.abstract.DataModel {
         if (cost <= 0) return;
         const apType = this.target || "use";
         if (apType === "use") {
-          if (actor?.system?.ap !== undefined) {
+          if (actor?.system?.ap != null) {
             const current = accum.actorUpdates["system.ap.value"] ?? (Number(actor.system.ap.value) || 0);
             accum.actorUpdates["system.ap.value"] = Math.max(0, current - cost);
           }

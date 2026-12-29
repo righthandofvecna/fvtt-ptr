@@ -23,9 +23,9 @@ function hasApplyEffectsRule(system) {
 function getAPCostTarget(system) {
   const ap = system.ap;
   if (!ap) return null;
-  const cost = Number(ap.cost) || 0;
+  const cost = typeof ap === "number" ? ap : Number(ap.cost) || 0;
   if (cost <= 0) return null;
-  const type = ap.type || (ap.bind ? "bind" : "use");
+  const type = (typeof ap === "object" && (ap.type || (ap.bind ? "bind" : "use"))) || "use";
   return { type: "ap", target: type, value: String(cost) };
 }
 

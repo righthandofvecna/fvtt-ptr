@@ -63,7 +63,7 @@
           <select name="contestType" {{#unless editable}}disabled{{/unless}}>
             <option value="">{{localize "PTU.Activity.Inherit"}} ({{activity.effectiveContestType}})</option>
             {{#each contestTypes}}
-              <option value="{{this}}" {{#if (eq ../source.contestType this)}}selected{{/if}}>{{this}}</option>
+              <option value="{{this}}" {{#if (eq (toLowerCase ../source.contestType) this)}}selected{{/if}}>{{capitalize this}}</option>
             {{/each}}
           </select>
         </div>
