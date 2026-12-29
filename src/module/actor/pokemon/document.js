@@ -561,7 +561,7 @@ class PTUPokemonActor extends PTUActor {
     }
 
     for (const stat of Object.keys(stats)) {
-      stats[stat].value = stats[stat].base + this.system.modifiers?.baseStats?.[stat]?.total ?? 0;
+      stats[stat].value = stats[stat].base + (this.system.modifiers?.baseStats?.[stat]?.total ?? 0);
     }
 
     return stats;

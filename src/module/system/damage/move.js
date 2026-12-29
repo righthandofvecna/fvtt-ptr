@@ -13,7 +13,7 @@ class PTUMoveDamage {
     if (!rawDb) return null;
     const resolvedDb = (()=>{
       if (!isNaN(Number(rawDb))) return Number(rawDb);
-      if ((/[^0-9 +\-\*\/\(\)]/i).test(rawDb) && !/\{\{.*\}\}/.test(rawDb)) return null;
+      if ((/[^0-9 +\-*/()]/i).test(rawDb) && !/\{\{.*\}\}/.test(rawDb)) return null;
       return resolveDbFormula(rawDb, { target });
     })();
 
@@ -26,7 +26,7 @@ class PTUMoveDamage {
 
     context.skipDialog ??= game.settings.get("ptu", "skipRollDialog");
 
-    context.title ??= `${context.item?.name}: Damage Roll` ?? check.slug;
+    context.title ??= `${context.item?.name}: Damage Roll`;
         
     const damageBonus = isNaN(Number(move.system.damageBonus)) ? 0 : Number(move.system.damageBonus);
 

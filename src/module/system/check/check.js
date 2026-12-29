@@ -329,7 +329,7 @@ class PTUDiceCheck {
           targets,
           options: Array.from(this.targetOptions).sort(),
           rollMode: dialogContext.rollMode,
-          rollTwice: !!dialogContext.fortuneType ?? false,
+          rollTwice: !!dialogContext.fortuneType,
           title,
           type,
           skipDialog,
@@ -584,7 +584,7 @@ class PTUCheck {
       check.calculateTotal(rollOptions)
     }
 
-    context.title ??= `${context.item?.name}: Attack Roll` ?? check.slug;
+    context.title ??= `${context.item?.name}: Attack Roll`;
 
     if (!context.skipDialog && diceStatistic) {
       const dialogClosed = new Promise((resolve) => {

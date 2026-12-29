@@ -223,7 +223,7 @@ class PTUSkillCheck extends PTUDiceCheck {
           targets,
           options: Array.from(this.options).sort(),
           rollMode: dialogContext.rollMode,
-          rollTwice: !!dialogContext.fortuneType ?? false,
+          rollTwice: !!dialogContext.fortuneType,
           title,
           type: "skill-check",
           skipDialog,

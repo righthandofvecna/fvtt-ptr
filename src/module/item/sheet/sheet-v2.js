@@ -83,10 +83,6 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
     return RULES_TYPES.has(this.item.type);
   }
 
-  static #canCommitToGithub() {
-    return game.settings.get("ptu", "devMode") && GithubSyncManager.isCommittableItem(this.document);
-  }
-
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
     if (!this.isEditing) {

@@ -59,7 +59,7 @@ class PTUMove extends PTUItem {
     if (raw === "--") return false;
     if (!isNaN(Number(raw))) return true;
     // non-numeric and non-arithmetic without a {{...}} token = not a valid formula
-    if ((/[^0-9 +\-\*\/\(\)]/i).test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
+    if ((/[^0-9 +\-*/()]/i).test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
     return true;
   }
 

@@ -38,8 +38,8 @@ export class SpeciesGeneratorData {
       max: game.settings.get("ptu", "generation.defaultMassGeneratorLevelMax") ?? 0
     }
     this.preventEvolution = game.settings.get("ptu", "generation.defaultMassGeneratorPreventEvolution") ?? false;
-    this.shinyChance = Number(game.settings.get("ptu", "generation.defaultMassGeneratorShinyChance")) ?? 0;
-    this.alphaChance = Number(game.settings.get("ptu", "generation.defaultMassGeneratorAlphaChance")) ?? 0;
+    this.shinyChance = Number(game.settings.get("ptu", "generation.defaultMassGeneratorShinyChance")) || 0;
+    this.alphaChance = Number(game.settings.get("ptu", "generation.defaultMassGeneratorAlphaChance")) || 0;
     this.generateHeldItem = game.settings.get("ptu", "generation.defaultMassGeneratorGenerateHeldItem") ?? false;
     this.helpText = {
       species: undefined,

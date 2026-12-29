@@ -379,7 +379,7 @@ class PTUTrainerActor extends PTUActor {
 
     const updates = {};
     // restore all AP that isn't drained or still bound
-    if (this.system?.ap?.value ?? 0 < this.system?.ap?.max ?? 0) {
+    if ((this.system?.ap?.value ?? 0) < (this.system?.ap?.max ?? 0)) {
       updates["system.ap.value"] = this.system?.ap?.max ?? 0;
     }
     if (Object.keys(updates).length) await this.update(updates);
@@ -403,7 +403,7 @@ class PTUTrainerActor extends PTUActor {
       if (stat === "hp") stats[stat].base = 10;
       else stats[stat].base = 5;
 
-      stats[stat].value = stats[stat].base + this.system.modifiers?.baseStats?.[stat]?.total ?? 0;
+      stats[stat].value = stats[stat].base + (this.system.modifiers?.baseStats?.[stat]?.total ?? 0);
     }
 
     return stats;

@@ -2,7 +2,7 @@ export const PokeDollarEnricher = {
   listen: () => {
     Hooks.on('setup', () => {
       CONFIG.TextEditor.enrichers.push({
-        pattern: /\@Poke\[((\d+)|([0-9a-zA-Z\-=. ]*?))( noname)?\]/gim,
+        pattern: /@Poke\[((\d+)|([0-9a-zA-Z\-=. ]*?))( noname)?\]/gim,
         enricher: async (match, options) => {
           const [_, input, __, ___, noname] = match;
           const data = {

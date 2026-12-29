@@ -48,7 +48,7 @@ export class AttackActivity extends StatusAttackActivity {
     const raw = this.effectiveDamageBaseRaw;
     if (!raw || raw === "--") return false;
     if (!Number.isNaN(Number(raw))) return true;
-    if (/[^0-9 +\-\*\/\(\)]/i.test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
+    if (/[^0-9 +\-*/()]/i.test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
     return true;
   }
 

@@ -7,9 +7,9 @@ const SINGLE_MIN_SKILL_RANK_RE = /(?<rank>(Pathetic)|(Untrained)|(Novice)|(Adept
 const ANY_N_SKILLS_AT_RE = /(any )?(?<n>([0-9]+)|(A)|(One)|(Two)|(Three)|(Four)|(Five)|(Six)|(Seven)|(Eight)|(Nine)) Skills? at (?<rank>(Untrained)|(Novice)|(Adept)|(Expert)|(Master)|(Virtuoso))( Rank)?/i;
 const N_SKILLS_AT_FROM_LIST_RE = /(?<n>([0-9]+)|(A)|(One)|(Two)|(Three)|(Four)|(Five)|(Six)|(Seven)|(Eight)|(Nine))( Skills?)? of (?<skills>.+) at (?<rank>(Untrained)|(Novice)|(Adept)|(Expert)|(Master)|(Virtuoso))( Rank)?( or higher)?/i;
 
-const FEAT_WITH_SUB_RE = /(?<main>[^\(\)]+) (\((?<sub>.+)\)) ?(?<cr>\[CR\])?/i;
+const FEAT_WITH_SUB_RE = /(?<main>[^()]+) (\((?<sub>.+)\)) ?(?<cr>\[CR\])?/i;
 const N_FEATS_FROM_LIST_RE = /(?<n>([0-9]+)|(A)|(One)|(Two)|(Three)|(Four)|(Five)|(Six)|(Seven)|(Eight)|(Nine)) of (?<features>.+)?/i;
-const COMPENDIUM_ITEM_RE = /Compendium\.([\w\.]+).Item.[a-zA-Z0-9]+/;
+const COMPENDIUM_ITEM_RE = /Compendium\.([\w.]+)\.Item\.[a-zA-Z0-9]+/;
 
 const LEVEL_RE = /Level (?<lv>[0-9]+)/i
 
@@ -1059,7 +1059,7 @@ export class NpcQuickBuildData {
       const rank = [1, 2, 3, 4, 5, 6, 8].find(r => CONFIG.PTU.data.skills.PTUSkills.getRankSlug(r) == anySkillMatch.groups.rank.toLowerCase());
       const n = parseIntA(anySkillMatch.groups.n || "100");
       if (rank && n) {
-        if (CONFIG.PTU.data.skills.keys.filter(k => rank <= skillsComputed[k] ?? 0).length >= n) {
+        if (CONFIG.PTU.data.skills.keys.filter(k => rank <= (skillsComputed[k] ?? 0)).length >= n) {
           RETURN.met = true;
           return RETURN;
         }
@@ -1076,7 +1076,7 @@ export class NpcQuickBuildData {
       const n = parseIntA(nSkillMatch.groups.n || "100");
       const skills = nSkillMatch.groups.skills.split(/ or /gi).map(getSkill);
       if (rank && n) {
-        if (skills.filter(k => rank <= skillsComputed[k] ?? 0).length >= n) {
+        if (skills.filter(k => rank <= (skillsComputed[k] ?? 0)).length >= n) {
           RETURN.met = true;
           return RETURN;
         }

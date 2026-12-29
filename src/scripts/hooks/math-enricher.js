@@ -4,7 +4,7 @@ export const MathEnricher = {
   listen() {
     Hooks.on('setup', () => {
       CONFIG.TextEditor.enrichers.push({
-        pattern: /@Math\[([^\[\]]*)\](:?{(:?[^\[\]\{\}@]*)?})?/gim,
+        pattern: /@Math\[([^[\]]*)\](:?{(:?[^[\]{}@]*)?})?/gim,
         enricher: async (match, enrichmentOptions) => {
           const [paramString, displayText] = match.slice(1, 4)
 
@@ -33,7 +33,9 @@ export const MathEnricher = {
           let resolved = RuleElementPTU.prototype.resolveInjectedProperties.call({item}, paramString, { actor, item });
           try {
             resolved = Roll.safeEval(resolved);
-          } catch { }
+          } catch {
+            // keep unresolved expression string if safeEval fails
+          }
           span.innerText = resolved ?? displayText ?? "None";
 
           return span;

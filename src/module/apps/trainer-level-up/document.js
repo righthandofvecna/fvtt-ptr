@@ -210,7 +210,9 @@ export class TrainerLevelUpData {
       try {
         const item = await fromUuid(uuid);
         if (item) this._resolvedUuids[uuid] = item.name;
-      } catch {}
+      } catch {
+        // unresolved UUIDs fall back to raw references
+      }
     }));
 
     this.isLoaded = true;

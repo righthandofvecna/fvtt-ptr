@@ -268,7 +268,7 @@ function _registerPTUHelpers() {
       move.system.category === "Physical" ?
         owner.system.stats.atk.total + (owner.system.modifiers.damageBonus?.physical?.total ?? 0) :
         owner.system.stats.spatk.total + (owner.system.modifiers.damageBonus?.special?.total ?? 0)
-    ) : 0) + move.system.damageBonus ?? 0);
+    ) : 0) + (move.system.damageBonus ?? 0));
 
     if (move.system.damageBase.toString().match(/^[0-9]+$/) != null) {
       const stab = owner.system.typing && owner.system.typing.includes(move.system.type);

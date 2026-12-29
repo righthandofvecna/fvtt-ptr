@@ -279,7 +279,7 @@ export const Ready = {
               if (typeof position === 'number') {
                 return position;
               } else if (typeof position === 'string') {
-                let match = position.match(/^([0-9\.]+)(px|%)?$/);
+                let match = position.match(/^([0-9.]+)(px|%)?$/);
                 if (match) {
                   if (match[2] && match[2] == '%') {
                     let splitter = currentSplitter || self;
@@ -471,8 +471,7 @@ export const Ready = {
           onDrag: $.noop
         };
 
-      })
-      (jQuery);
+      })(jQuery);
 
 
       GamePTU.onReady();

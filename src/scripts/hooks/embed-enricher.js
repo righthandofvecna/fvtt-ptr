@@ -44,7 +44,9 @@ export const V11EmbedCompatability = {
                       config.values.splice(i, 1);
                       break;
                     }
-                  } catch { }
+                  } catch {
+                  // non-UUID positional args remain in config.values
+                }
                 }
               }
               return config;

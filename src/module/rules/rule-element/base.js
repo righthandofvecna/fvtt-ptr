@@ -293,7 +293,7 @@ class RuleElementPTU extends foundry.abstract.DataModel {
 
     // If the source is a string, parse it for injected properties
     if (typeof source === "string") {
-      const regex = /{(actor|item|trainer|rule|target)\|([^\{\}]*)}/g;
+      const regex = /{(actor|item|trainer|rule|target)\|([^{}]*)}/g;
       function replaceFunc(_match, key, prop) {
         const data = (() => {
           if (key === "rule") return this;

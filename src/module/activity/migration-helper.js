@@ -7,7 +7,7 @@ function isMoveDamaging(system) {
   const raw = String(system.damageBase ?? "").trim();
   if (!raw || raw === "--") return false;
   if (!Number.isNaN(Number(raw))) return true;
-  if (/[^0-9 +\-\*\/\(\)]/i.test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
+  if (/[^0-9 +\-*/()]/i.test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
   return true;
 }
 

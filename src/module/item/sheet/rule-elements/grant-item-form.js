@@ -17,7 +17,7 @@ class GrantItemForm extends RuleElementForm {
     return {
       ...data, 
       granted, 
-      allowduplicate: !!this.rule.allowduplicate ?? true,
+      allowduplicate: Boolean(this.rule.allowduplicate ?? true),
       predicationIsMultiple: Array.isArray(this.rule.predicate) && this.rule.predicate.every(p => typeof p === "string")
     };
   }

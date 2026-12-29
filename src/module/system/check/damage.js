@@ -590,7 +590,7 @@ class PTUDamageCheck extends PTUDiceCheck {
           targets: options.targets,
           options: Array.from(this.targetOptions).sort(),
           rollMode: dialogContext.rollMode,
-          rollTwice: !!dialogContext.fortuneType ?? false,
+          rollTwice: !!dialogContext.fortuneType,
           title,
           type,
           skipDialog,

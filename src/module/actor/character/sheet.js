@@ -50,7 +50,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
       await this._prepareCharacterItems(data);
     }
     // TODO: merge this into _prepareCharacterItems
-    data['totalWealth'] = [...this.actor.itemTypes.item, ...(this.actor.itemTypes.pokeball ?? [])].reduce((total, item) => total + (!isNaN(Number(item.system.cost)) ? Number(item.system.cost) * (Number(item.system.quantity) ?? 0) : 0), Number(this.actor.system.money));
+    data['totalWealth'] = [...this.actor.itemTypes.item, ...(this.actor.itemTypes.pokeball ?? [])].reduce((total, item) => total + (!isNaN(Number(item.system.cost)) ? Number(item.system.cost) * (Number(item.system.quantity) || 0) : 0), Number(this.actor.system.money));
 
     data["ballStyle"] = this.ballStyle;
 
