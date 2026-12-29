@@ -4,7 +4,7 @@
   "img": "systems/ptu/static/images/svg/types/flying_bkg.svg",
   "system": {
     "origin": "",
-    "effect": "For the remainder of the encounter, all allied trainers and Pokémon gain +5 to their Initiative. Multiple instances of Tailwind cannot stack. *Grants: Guster\n\nAlt: @UUID[Compendium.ptu.effects.Item.9uDrqDIX9OxOn7th]",
+    "effect": "<p>For the remainder of the encounter, all allied trainers and Pokémon gain +5 to their Initiative. Multiple instances of Tailwind cannot stack. *Grants: @UUID[Compendium.ptu.capabilities.St6x6ofobU8ztcts]{Guster} Alt: @UUID[Compendium.ptu.effects.Item.9uDrqDIX9OxOn7th]</p>",
     "snippet": "",
     "rules": [
       {
@@ -12,6 +12,16 @@
         "predicate": [],
         "allowDuplicate": false,
         "uuid": "Compendium.ptu.capabilities.Item.St6x6ofobU8ztcts"
+      },
+      {
+        "key": "ApplyEffect",
+        "affects": "allies",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.kQdPof3rxBVN6BiS",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": ""
       }
     ],
     "enabled": true,
@@ -131,7 +141,11 @@
         }
       }
     },
-    "isRangedStruggle": false
+    "isRangedStruggle": false,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "_id": "1WQ6vh8cbOaUzhaf",
   "effects": [],
@@ -156,6 +170,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }

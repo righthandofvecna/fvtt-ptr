@@ -103,6 +103,10 @@
           "override": false
         }
       }
+    },
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
     }
   },
   "_id": "v4OOr4KlIO0DKw5r",
@@ -127,6 +131,5 @@
       "devNote": "",
       "showInTokenPanel": false
     }
-  },
-  "folder": null
+  }
 }

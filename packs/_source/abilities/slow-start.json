@@ -99,18 +99,23 @@
           "override": false
         }
       }
+    },
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
     }
   },
   "_id": "lOkRQcGlkoPjXWsK",
   "effects": [],
-  "folder": null,
   "sort": 41000000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": ""
     }
   },
   "_stats": {

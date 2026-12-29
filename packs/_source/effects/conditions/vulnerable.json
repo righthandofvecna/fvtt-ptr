@@ -54,6 +54,10 @@
     "name": "",
     "tokenIcon": {
       "show": true
+    },
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
     }
   },
   "folder": "rPNjp26cMp3XQ6aC",
@@ -72,6 +76,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "flags": {}
+  }
 }

@@ -10,10 +10,11 @@
       {
         "key": "ActiveEffectLike",
         "predicate": [],
-        "mode": "multiply",
-        "path": "system.stats.spd.mod",
-        "phase": "applyAEs",
-        "value": 0.5
+        "mode": "override",
+        "path": "system.stats.spd.total",
+        "phase": "afterDerived",
+        "value": "floor(@actor.system.stats.spd.total / 2)",
+        "priority": ""
       },
       {
         "key": "ActiveEffectLike",
@@ -30,6 +31,15 @@
         "path": "system.modifiers.damageReduction.physical.mod",
         "phase": "applyAEs",
         "value": 10
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "override",
+        "path": "system.stats.atk.total",
+        "phase": "afterDerived",
+        "value": "floor(@actor.system.stats.atk.total / 2)",
+        "priority": "",
+        "predicate": []
       }
     ],
     "enabled": true,
@@ -57,9 +67,9 @@
       "value": 1
     },
     "duration": {
-      "value": -1,
-      "unit": "unlimited",
-      "expiry": null
+      "value": 3,
+      "unit": "rounds",
+      "expiry": "turn-end"
     },
     "start": {
       "value": 0,
@@ -70,7 +80,11 @@
       "show": true
     },
     "badge": null,
-    "context": null
+    "context": null,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "effects": [],
   "folder": "HTNFGIxy9zsCONjI",
@@ -79,7 +93,9 @@
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {
