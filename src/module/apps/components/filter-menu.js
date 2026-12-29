@@ -111,6 +111,10 @@ export default class PTUFilterMenu {
         this.close();
       }
     }, { signal });
+    window.addEventListener("scroll", (event) => {
+      if (menu.contains(event.target)) return;
+      this.close();
+    }, { signal, capture: true });
   }
 
   close() {

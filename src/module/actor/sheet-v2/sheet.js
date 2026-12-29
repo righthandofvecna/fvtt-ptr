@@ -383,14 +383,14 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     const groupPref = foundry.utils.getProperty(game.user.flags?.ptu, `sheetV2Prefs.${actor.type}.inventory.group`) ?? "category";
     const categoryOrder = Object.keys(itemsCategorized);
     const inventorySections = groupPref === "flat"
-      ? [{ key: "all", label: game.i18n.localize("ITEM.TypeItemPlural"), items: inventory }]
+      ? [{ key: "all", label: game.i18n.localize("ITEM.TypeItemPlural"), items: inventory.filter((i) => !i.container) }]
       : categoryOrder
-        .filter((cat) => (itemsCategorized[cat] ?? []).length > 0 || (this.isCharacter && editing))
         .map((cat) => ({
           key: cat,
           label: cat,
           items: (itemsCategorized[cat] ?? []).filter((i) => !i.container),
-        }));
+        }))
+        .filter((section) => section.items.length > 0 || (this.isCharacter && editing));
 
     const naturePair = this.isPokemon ? CONFIG.PTU.data.natureData?.[actor.system.nature?.value] : null;
     const natureTooltip = naturePair
@@ -979,16 +979,18 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       }
 
       if (item.type === "item" || item.type === "pokeball") {
-        let containerTarget = dropTarget;
-        if (containerTarget?.isContainer === false && containerTarget.container?.id) {
-          containerTarget = containerTarget.container;
-        }
-        if (containerTarget?.isContainer && containerTarget.id !== item.id) {
-          if (item.flags?.ptu?.containerId !== containerTarget.id) {
-            await item.update({ "flags.ptu.containerId": containerTarget.id });
+        if (dropTarget?.id !== item.id) {
+          let containerTarget = dropTarget;
+          if (containerTarget?.isContainer === false && containerTarget.container?.id) {
+            containerTarget = containerTarget.container;
           }
-        } else if (item.flags?.ptu?.containerId) {
-          await item.update({ "flags.ptu.-=containerId": null });
+          if (containerTarget?.isContainer && containerTarget.id !== item.id) {
+            if (item.flags?.ptu?.containerId !== containerTarget.id) {
+              await item.update({ "flags.ptu.containerId": containerTarget.id });
+            }
+          } else if (item.flags?.ptu?.containerId) {
+            await item.update({ "flags.ptu.-=containerId": null });
+          }
         }
 
         const cat = invSection?.dataset.category;
@@ -1271,7 +1273,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       system: {},
     };
     if (target.dataset.className) itemData.system.class = target.dataset.className;
-    if (target.dataset.category) itemData.system.category = target.dataset.category;
+    if (target.dataset.category && target.dataset.category !== "all") itemData.system.category = target.dataset.category;
     const [created] = await this.actor.createEmbeddedDocuments("Item", [itemData]);
     created?.sheet?.render(true);
   }
