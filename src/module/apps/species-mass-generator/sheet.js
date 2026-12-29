@@ -208,6 +208,6 @@ export class PTUSpeciesMassGenerator extends HandlebarsApplicationMixin(Applicat
       });
     }
 
-    await CONFIG.PTU.Actor.documentClasses.pokemon.createDocuments(actorsToGenerate);
+    await CONFIG.PTU.Actor.documentClasses.pokemon.createDocuments(actorsToGenerate, { keepEmbeddedIds: true });
   }
 }
