@@ -6,8 +6,8 @@
         <div class="species-entry-list species-entry-grid">
           {{#each section.items as |ability|}}
             <div
-              class="species-entry-card{{#if @root.editing}} draggable{{/if}}"
-              {{#if @root.editing}}draggable="true"{{/if}}
+              class="species-entry-card draggable"
+              draggable="true"
               data-type="ability"
               data-uuid="{{ability.uuid}}"
               data-item-subtype="{{section.subtype}}"

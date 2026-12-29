@@ -24,6 +24,8 @@
                   </span>
                 {{/each}}
               </span>
+            {{else if html}}
+              {{{html}}}
             {{else}}
               {{value}}
             {{/if}}
@@ -51,6 +53,22 @@
           <span class="ptu-dev-summary-note">{{devNote}}</span>
         </div>
       {{/if}}
+    </div>
+  {{/if}}
+  {{#if (and (eq item.type "edge") item.system.notes)}}
+    <div class="ptu-overview-section">
+      <h3>{{localize "ITEM.Notes"}}</h3>
+      <p>{{item.system.notes}}</p>
+    </div>
+  {{/if}}
+  {{#if (and (eq item.type "recipe") item.system.ingredients.length)}}
+    <div class="ptu-overview-section">
+      <h3>Ingredients</h3>
+      <ul>
+        {{#each item.system.ingredients}}
+          <li>{{quantity}}× {{name}}</li>
+        {{/each}}
+      </ul>
     </div>
   {{/if}}
   <div class="ptu-item-effect">

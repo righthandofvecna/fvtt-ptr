@@ -77,7 +77,7 @@
       <legend>{{localize "SPECIES.Other"}}</legend>
       <div class="species-entry-list">
         {{#each item.system.capabilities.other as |cap|}}
-          <div class="species-entry-card" data-type="capability" data-uuid="{{cap.uuid}}" data-item-slug="{{cap.slug}}" data-item-index="{{@index}}">
+          <div class="species-entry-card draggable" draggable="true" data-type="capability" data-uuid="{{cap.uuid}}" data-item-slug="{{cap.slug}}" data-item-index="{{@index}}">
             <a class="species-entry-name" data-action="openLinkedItem" data-uuid="{{cap.uuid}}">{{formatSlug cap.slug}}</a>
             {{#if @root.editing}}
               <div class="species-entry-controls">

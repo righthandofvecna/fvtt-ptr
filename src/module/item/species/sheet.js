@@ -304,8 +304,9 @@ export class PTUSpeciesSheet extends PTUItemSheetBaseV2 {
     if (item.system.size?.weightClass !== undefined && item.system.size?.weightClass !== "") {
       summaryBadges.push({ label: "WC", value: item.system.size.weightClass });
     }
-    if (item.system.breeding?.eggGroups?.length) {
-      summaryBadges.push({ label: "Egg Group", value: item.system.breeding.eggGroups.join(", ") });
+    const eggGroupsValue = parseTagList(item.system.breeding?.eggGroups).join(", ");
+    if (eggGroupsValue) {
+      summaryBadges.push({ label: "Egg Group", value: eggGroupsValue });
     }
     const habitatsValue = parseTagList(item.system.habitats).join(", ");
     const dietValue = parseTagList(item.system.diet).join(", ");
@@ -358,12 +359,12 @@ export class PTUSpeciesSheet extends PTUItemSheetBaseV2 {
       this.element.style.removeProperty("--ptu-type-color");
     }
 
-    if (this.isEditing) {
-      for (const el of this.element.querySelectorAll(".species-entry-card.draggable")) {
-        el.removeEventListener("dragstart", this._onDragStartBound);
-        el.addEventListener("dragstart", this._onDragStartBound);
-      }
+    for (const el of this.element.querySelectorAll(".species-entry-card.draggable")) {
+      el.removeEventListener("dragstart", this._onDragStartBound);
+      el.addEventListener("dragstart", this._onDragStartBound);
+    }
 
+    if (this.isEditing) {
       for (const zone of this.element.querySelectorAll(".species-drop-zone")) {
         zone.removeEventListener("dragover", this._onDragOverBound);
         zone.removeEventListener("dragleave", this._onDragLeaveBound);
@@ -537,14 +538,13 @@ export class PTUSpeciesSheet extends PTUItemSheetBaseV2 {
       }
       case "item": {
         if (!game.user.isGM) return;
-        const heldItemChances = game.settings.get("ptu", "heldItemChances");
-        const speciesSlug = this.item.slug;
-        const current = PTUSpeciesSheet.#getOrCopyDefaultEntries(heldItemChances, speciesSlug);
-        if (current.find(e => e.uuid === item.uuid)) return;
-        current.push({ slug: item.slug, uuid: item.uuid, chance: 5 });
-        heldItemChances[speciesSlug] = current;
-        await game.settings.set("ptu", "heldItemChances", heldItemChances);
-        return this.render();
+        const changed = await this.#updateHeldItemChances((entries) => {
+          if (entries.find(e => e.uuid === item.uuid)) return false;
+          entries.push({ slug: item.slug, uuid: item.uuid, chance: 5 });
+          return true;
+        });
+        if (changed) return this.render();
+        break;
       }
     }
   }
@@ -679,19 +679,28 @@ export class PTUSpeciesSheet extends PTUItemSheetBaseV2 {
     return { type, typeIconImg, category, categoryIconImg, ac, db };
   }
 
+  async #updateHeldItemChances(updater) {
+    const heldItemChances = foundry.utils.deepClone(game.settings.get("ptu", "heldItemChances"));
+    const speciesSlug = this.item.slug;
+    const entries = PTUSpeciesSheet.#getOrCopyDefaultEntries(heldItemChances, speciesSlug);
+    const result = updater(entries);
+    if (result === false) return false;
+    heldItemChances[speciesSlug] = Array.isArray(result) ? result : entries;
+    await game.settings.set("ptu", "heldItemChances", heldItemChances);
+    return true;
+  }
+
   async _onHeldItemChanceChange(event) {
+    event.stopPropagation();
     const input = event.currentTarget;
     const { uuid, slug = "" } = input.dataset;
     if (!uuid) return;
     const chance = Math.clamp(Number(input.value), 0, 100);
-    const heldItemChances = game.settings.get("ptu", "heldItemChances");
-    const speciesSlug = this.item.slug;
-    const entries = PTUSpeciesSheet.#getOrCopyDefaultEntries(heldItemChances, speciesSlug);
-    const entry = entries.find(e => e.uuid === uuid);
-    if (entry) entry.chance = chance;
-    else entries.push({ slug, uuid, chance });
-    heldItemChances[speciesSlug] = entries;
-    await game.settings.set("ptu", "heldItemChances", heldItemChances);
+    await this.#updateHeldItemChances((entries) => {
+      const entry = entries.find(e => e.uuid === uuid);
+      if (entry) entry.chance = chance;
+      else entries.push({ slug, uuid, chance });
+    });
   }
 
   static async #onOpenLinkedItem(_event, target) {
@@ -749,11 +758,7 @@ export class PTUSpeciesSheet extends PTUItemSheetBaseV2 {
     if (!game.user.isGM) return;
     const uuid = target.dataset.uuid;
     if (!uuid) return;
-    const heldItemChances = game.settings.get("ptu", "heldItemChances");
-    const speciesSlug = this.item.slug;
-    const entries = PTUSpeciesSheet.#getOrCopyDefaultEntries(heldItemChances, speciesSlug);
-    heldItemChances[speciesSlug] = entries.filter(e => e.uuid !== uuid);
-    await game.settings.set("ptu", "heldItemChances", heldItemChances);
+    await this.#updateHeldItemChances((entries) => entries.filter(e => e.uuid !== uuid));
     return this.render();
   }
 }

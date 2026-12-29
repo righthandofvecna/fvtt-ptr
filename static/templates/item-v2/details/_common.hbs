@@ -21,14 +21,14 @@
   {{/if}}
   <div class="form-group stacked">
     <label>{{localize "ITEM.Effect"}}</label>
-    <prose-mirror name="system.effect" value="{{source.system.effect}}" toggled>
+    <prose-mirror name="system.effect" value="{{source.system.effect}}" document-uuid="{{item.uuid}}" toggled>
       {{{enrichedEffect}}}
     </prose-mirror>
   </div>
   {{#if showSnippet}}
     <div class="form-group stacked">
       <label>{{localize "ITEM.Snippet"}}</label>
-      <prose-mirror name="system.snippet" value="{{source.system.snippet}}" toggled>
+      <prose-mirror name="system.snippet" value="{{source.system.snippet}}" document-uuid="{{item.uuid}}" toggled>
         {{{enrichedSnippet}}}
       </prose-mirror>
     </div>

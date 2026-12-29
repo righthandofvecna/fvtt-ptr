@@ -1,4 +1,4 @@
-import { getAvailableTypes, sluggify } from "../../../util/misc.js";
+import { bindDropZone, getAvailableTypes, sluggify } from "../../../util/misc.js";
 import { normalizeEmptyTagify, parseTagList } from "../../../util/tags.js";
 import { prepareRulesListContext } from "../../apps/rule-element-dialog.js";
 import { PTUItemSheetBaseV2 } from "./base-v2.js";
@@ -12,7 +12,7 @@ const { DialogV2 } = foundry.applications.api;
 
 const RULES_TYPES = new Set([
   "move", "feat", "edge", "pokeedge", "ability", "capability",
-  "contestmove", "spiritaction", "item", "pokeball", "effect", "condition",
+  "contestmove", "spiritaction", "item", "pokeball", "effect", "condition", "recipe",
 ]);
 
 export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
@@ -65,6 +65,7 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
   constructor(options = {}) {
     super(options);
     this._onDropBound = this._onDropItemData.bind(this);
+    this._dropZoneElement = null;
   }
 
   get item() {
@@ -153,7 +154,7 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
 
     const typeOptions = getAvailableTypes();
 
-    const summaryBadges = this._buildSummaryBadges();
+    const summaryBadges = this._buildSummaryBadges(itemCost);
     const moveVisuals = this._buildMoveVisuals();
     const activities = this.hasActivitiesTab && item.system.activities
       ? [...item.system.activities].map((a, idx, arr) => {
@@ -196,13 +197,13 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       "no-automation-needed": "PTU.DevAutomation.Status.NoAutomationNeeded",
       "delete": "PTU.DevAutomation.Status.Delete",
     };
-
     const abilitySlotOptions = {
       "": "PTU.ActorSheetV2.UnslottedAbility",
       basic: "PTU.LevelUpForm.Abilities.Basic",
       advanced: "PTU.LevelUpForm.Abilities.Advanced",
       high: "PTU.LevelUpForm.Abilities.High",
     };
+
     return {
       ...context,
       item,
@@ -226,7 +227,7 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       activities,
       rules,
       detailsTemplate: `systems/ptu/static/templates/item-v2/details/${detailsType}.hbs`,
-      types: item.type === "contestmove" ? ["Cool", "Tough", "Beauty", "Smart", "Cute"] : typeOptions,
+      types: item.type === "contestmove" ? Object.keys(CONFIG.PTU.data.contestTypes) : typeOptions,
       eotCooldown: Boolean(item.flags.ptu?.eot),
       freqConst: CONFIG.PTU.data.frequencies[item.system.frequency?.type] ?? {},
       ppVariant: game.settings.get("ptu", "variant.usePP"),
@@ -237,9 +238,9 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       automationStatusLabel: game.i18n.localize(automationStatusOptions[automationStatus] ?? automationStatus),
       devNote: item.getFlag("ptu", "devNote") ?? "",
       automationStatusOptions,
-      prerequisitesValue: (item.resolvedPrerequisites ?? item.system.prerequisites)?.join?.(", ") ?? "",
       abilityChosen: item.getFlag("ptu", "abilityChosen") ?? "",
       abilitySlotOptions,
+      prerequisitesValue: (item.resolvedPrerequisites ?? item.system.prerequisites)?.join?.(", ") ?? "",
       keywordsValue: item.system.keywords?.join?.(", ") ?? "",
     };
   }
@@ -262,10 +263,11 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
     }
     if (item.type === "contestmove") {
       const contestType = item.system.type;
+      const cap = contestType ? contestType.capitalize() : "";
       return {
-        typeLabel: contestType || "",
-        typeBarImg: contestType ? `/systems/ptu/static/css/images/types2/${contestType}IC.png` : null,
-        typeIconImg: contestType ? `/systems/ptu/static/css/images/types2/${contestType}IC_Icon.png` : null,
+        typeLabel: cap,
+        typeBarImg: cap ? `/systems/ptu/static/css/images/types2/${cap}IC.png` : null,
+        typeIconImg: cap ? `/systems/ptu/static/css/images/types2/${cap}IC_Icon.png` : null,
         typeColor: null,
         categoryLabel: "",
         categoryBarImg: null,
@@ -275,13 +277,18 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
     return null;
   }
 
-  _buildSummaryBadges() {
+  _buildSummaryBadges(itemCost = null) {
     const item = this.item;
     const badges = [];
     if (item.type === "move") {
       if (item.system.ac) badges.push({ label: "AC", value: item.system.ac });
-      if (item.system.damageBase) {
-        badges.push({ label: "DB", value: item.system.damageBase });
+      if (item.system.damageBase && item.system.category !== "Status") {
+        const db = Number(item.system.damageBase);
+        const dice = Number.isInteger(db) ? CONFIG.PTU.data.dbData[Math.clamp(db, 0, 28)] : null;
+        const bonus = Number(item.system.damageBonus) || 0;
+        const bonusSuffix = bonus > 0 ? ` + ${bonus}` : bonus < 0 ? ` - ${Math.abs(bonus)}` : "";
+        const value = dice ? `${item.system.damageBase} (${dice}${bonusSuffix})` : item.system.damageBase;
+        badges.push({ label: "DB", value });
       }
       if (item.system.range) badges.push({ label: "Range", value: item.system.range });
       if (item.system.contestType) badges.push({ label: "Contest", value: item.system.contestType });
@@ -305,11 +312,17 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       if (item.system.class) badges.push({ label: "Class", value: item.system.class });
     } else if (item.type === "item" || item.type === "pokeball") {
       badges.push({ label: "Qty", value: item.system.quantity ?? 1 });
+      if (itemCost) badges.push({ label: "Cost", html: itemCost });
       if (item.system.category) badges.push({ label: "Category", value: item.system.category });
       if (item.type === "pokeball" || item.system.subtype === "pokeball") {
         badges.push({ label: "Mod", value: item.system.modifier ?? 0 });
       }
-    } else if (item.type === "effect" && item.system.duration?.unit) {
+    } else if (item.type === "recipe") {
+      if (item.system.category) badges.push({ label: "Category", value: item.system.category });
+      if (item.system.craftingCheck) badges.push({ label: "Crafting Check", value: item.system.craftingCheck });
+      if (item.system.result) badges.push({ label: "Result", value: item.system.result });
+      if (itemCost) badges.push({ label: "Cost", html: itemCost });
+    } else if ((item.type === "effect" || item.type === "condition") && item.system.duration?.unit) {
       const { value, unit, expiry } = item.system.duration;
       const effectsConfig = CONFIG.PTU.data.effects;
       const unitKey = effectsConfig.durationUnitOptions[unit];
@@ -328,6 +341,13 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       badges.push({ label: "Duration", value: durationValue });
     }
 
+    if (["move", "ability", "pokeedge"].includes(item.type) && item.system.tutorSlotCost > 0) {
+      badges.push({ label: "Tutor Slots", value: item.system.tutorSlotCost });
+    }
+    if (["feat", "edge"].includes(item.type) && item.system.free) {
+      badges.push({ label: "Free", value: "Yes" });
+    }
+
     const prerequisites = item.resolvedPrerequisites ?? item.system.prerequisites;
     if (prerequisites?.length) {
       badges.push({
@@ -336,7 +356,11 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       });
     }
 
-    if (item.system.frequency?.type) {
+    const usePP = Boolean(game.settings.get("ptu", "variant.usePP"));
+    const ppTypes = new Set(["move", "ability", "contestmove", "feat", "spiritaction"]);
+    if (usePP && ppTypes.has(item.type) && item.effectivePpCost !== undefined && item.effectivePpCost !== null) {
+      badges.push({ label: "PP Cost", value: item.effectivePpCost });
+    } else if (item.system.frequency?.type) {
       const freq = CONFIG.PTU.data.frequencies[item.system.frequency.type];
       if (freq) {
         const label = game.i18n.localize(freq.label);
@@ -370,8 +394,10 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       delete this.element.dataset.moveType;
     }
 
-    this.element.removeEventListener("drop", this._onDropBound);
-    this.element.addEventListener("drop", this._onDropBound);
+    if (this._dropZoneElement !== this.element) {
+      bindDropZone(this.element, this._onDropBound);
+      this._dropZoneElement = this.element;
+    }
   }
 
   async _onDropItemData(event) {
@@ -382,7 +408,7 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
     } catch {
       return;
     }
-    if (data?.type === "pokedollar" && this.item.type === "item") {
+    if (data?.type === "pokedollar" && ["item", "pokeball"].includes(this.item.type)) {
       const amount = parseInt(data.data?.amount);
       if (amount) await this.item.update({ "system.cost": amount });
     } else if (data?.type === "Item" && data.uuid) {
@@ -425,6 +451,10 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
     }
 
     if (expanded.system?.frequency?.ppCost === "") expanded.system.frequency.ppCost = null;
+    if (expanded.flags?.ptu?.abilityChosen === "") {
+      delete expanded.flags.ptu.abilityChosen;
+      expanded.flags.ptu["-=abilityChosen"] = null;
+    }
 
     await this.item.update(expanded);
   }
@@ -451,10 +481,6 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
     const type = await DialogV2.prompt({
       window: { title: game.i18n.localize("PTU.Activity.AddTitle") },
       content: `<div class="form-group"><label>${game.i18n.localize("PTU.Activity.Type")}</label><select name="type">${options}</select></div>`,
-    if (expanded.flags?.ptu?.abilityChosen === "") {
-      delete expanded.flags.ptu.abilityChosen;
-      expanded.flags.ptu["-=abilityChosen"] = null;
-    }
       ok: {
         label: game.i18n.localize("ITEM.AddButton"),
         callback: (_event, button) => button.form.elements.type.value,
