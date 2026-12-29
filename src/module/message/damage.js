@@ -413,9 +413,19 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
       for (const e of faintOriginEffects) {
         foundry.utils.setProperty(e, "flags.ptu.originActorUUID", fainted.actor.uuid);
       }
-      stampLinkedGroup(faintOriginEffects, linkedGroupId);
-      if (faintOriginEffects.length > 0) {
-        await createEffectsAndNotify(message.actor, faintOriginEffects);
+      const faintSelfEffects = await extractApplyEffects({
+        affects: "origin",
+        origin: message.actor,
+        target: message.actor,
+        item: message.item,
+        activity,
+        domains: ["faint"],
+        options: fainted.rollOptions,
+      });
+      const allFaintOriginEffects = [...faintOriginEffects, ...faintSelfEffects];
+      stampLinkedGroup(allFaintOriginEffects, linkedGroupId);
+      if (allFaintOriginEffects.length > 0) {
+        await createEffectsAndNotify(message.actor, allFaintOriginEffects);
       }
       await dispatchReminders({
         affects: "origin",

@@ -228,9 +228,8 @@ async function extractApplyEffects({ affects, origin, target, item, domains, opt
 }
 
 async function extractReminders({ affects, origin, target, item, domains, options, roll, activity = null }) {
-  if (!(origin && target)) return [];
-
   const [_effectsFrom, effectsTo] = affects === "target" ? [origin, target] : [target, origin];
+  if (!effectsTo) return [];
   const fullOptions = [...options, ...effectsTo.getSelfRollOptions(affects), ...(item?.getRollOptionsWithTarget?.(target, domains, activity) ?? [])];
   const resolvables = item?.type == "move" ? { move: item } : {};
 
@@ -351,9 +350,21 @@ function applyItemModifications(itemSource, modifications, { resolveString } = {
   }
 }
 
+function dedupeEffects(effects) {
+  return Object.values(
+    effects.reduce((acc, e) => {
+      if (!e) return acc;
+      const key = e?.system?.slug ?? e?.flags?.core?.sourceId ?? e?.name;
+      if (key && !acc[key]) acc[key] = e;
+      return acc;
+    }, {})
+  );
+}
+
 export {
   applyItemModifications,
   applyValueOperation,
+  dedupeEffects,
   dispatchRuleHook,
   dispatchRuleHookAsync,
   dispatchReminders,

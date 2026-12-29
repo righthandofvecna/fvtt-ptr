@@ -38,6 +38,9 @@ class PTUSpecies extends PTUItem {
       }
     }
     actor.rollOptions.all[`self:species:${slug}`] = true;
+    for (const kw of this.system.keywords ?? []) {
+      actor.rollOptions.all[`self:species:keyword:${sluggify(kw)}`] = true;
+    }
   }
 
   /** @deprecated */

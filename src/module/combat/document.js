@@ -1,5 +1,11 @@
 import { CombatXPDialog } from "../apps/combat-xp-dialog/sheet.js";
-import { dispatchRuleHookAsync } from "../rules/helpers.js";
+import { dispatchWeatherBoundEffects } from "../message/weather-apply.js";
+import {
+  dedupeEffects,
+  dispatchReminders,
+  dispatchRuleHookAsync,
+  extractApplyEffects,
+} from "../rules/helpers.js";
 
 class PTUCombat extends Combat {
   get expBudget() {
@@ -254,6 +260,29 @@ class PTUCombat extends Combat {
           await dispatchRuleHookAsync(actor.rules, "onRoundStart", actorUpdates);
           if (Object.keys(actorUpdates).length) {
             await actor.update(actorUpdates);
+          }
+
+          if (isFirstRound) {
+            const combatStartOptions = actor.getRollOptions();
+            await dispatchReminders({
+              affects: "origin", origin: actor, target: actor, item: null,
+              domains: ["combat-start"], options: combatStartOptions, roll: null,
+            });
+
+            const combatStartEffects = await extractApplyEffects({
+              affects: "origin", origin: actor, target: actor, item: null,
+              domains: ["combat-start"], options: combatStartOptions, roll: 0,
+            });
+            const dedupedCombatStart = dedupeEffects(combatStartEffects);
+            if (dedupedCombatStart.length) {
+              await actor.createEmbeddedDocuments("Item", dedupedCombatStart, { render: false });
+              actor.sheet?.render?.();
+            }
+
+            await dispatchWeatherBoundEffects({
+              origin: actor, item: null,
+              domains: ["combat-start"], options: combatStartOptions, roll: 0,
+            });
           }
 
           // Loafing check: Pokemon with a trainer may need to pass a Command roll.

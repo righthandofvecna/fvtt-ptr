@@ -34,6 +34,7 @@ const PIPELINE_SELECTORS = [
   "damage-dealt",
   "turn-start",
   "turn-end",
+  "combat-start",
   "faint",
   "apply-capture",
 ];

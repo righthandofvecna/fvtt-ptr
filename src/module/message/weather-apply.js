@@ -1,4 +1,5 @@
 import { Weather } from "../apps/weather.js";
+import { extractWeatherBoundEffects } from "../rules/helpers.js";
 
 /**
  * Map ApplyEffect `affects` value + origin alliance to a Weather mode string.
@@ -78,4 +79,22 @@ async function applyPendingWeatherEffects(message) {
   await message.update({ "flags.ptu.weatherApply.applied": true });
 }
 
-export { sendPendingWeatherMessage, applyPendingWeatherEffects, computeWeatherMode };
+async function dispatchWeatherBoundEffects({ origin, item, domains, options, roll }) {
+  try {
+    const weatherEffects = await extractWeatherBoundEffects({ origin, item, domains, options, roll });
+    if (weatherEffects.length === 0) return;
+
+    if (game.user.isActiveGM) {
+      for (const { effectData, affects } of weatherEffects) {
+        const mode = computeWeatherMode(affects, origin.system.alliance);
+        await Weather.addEffect(effectData, { mode, originActorUUID: origin.uuid });
+      }
+    } else {
+      await sendPendingWeatherMessage({ origin, pendingEffects: weatherEffects });
+    }
+  } catch (err) {
+    console.error(`PTU | Failed to extract/send ${domains.join(", ")} weather-bound effects:`, err);
+  }
+}
+
+export { sendPendingWeatherMessage, applyPendingWeatherEffects, computeWeatherMode, dispatchWeatherBoundEffects };
