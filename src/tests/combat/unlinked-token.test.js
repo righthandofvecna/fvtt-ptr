@@ -245,10 +245,10 @@ TestRegistry.register(
       const outcomeKeys = Object.keys(rollOutcomes);
       assert(outcomeKeys.length > 0, "roll.options.outcomes should have at least one entry");
 
-      const defenderTokenUUID = defenderToken.uuid;
+      const defenderTokenKey = defenderToken.uuid.replaceAll(".", "-");
       assert(
-        outcomeKeys.includes(defenderTokenUUID),
-        `roll.options.outcomes should contain the defender's token UUID "${defenderTokenUUID}". Got keys: ${outcomeKeys.join(", ")}`
+        outcomeKeys.includes(defenderTokenKey),
+        `roll.options.outcomes should contain the defender's dash-escaped token UUID "${defenderTokenKey}". Got keys: ${outcomeKeys.join(", ")}`
       );
 
       // No key should be a bare Foundry document ID (16-char alphanumeric).
@@ -508,10 +508,9 @@ TestRegistry.register(
         `Attack with +100 bonus should hit. Got: '${attackOutcome}'`
       );
 
-      // Damage outcomes are keyed by token.id (short alphanumeric), not token UUID,
-      // because Foundry expands dot-notation keys in flags (token UUIDs like
-      // "Scene.xxx.Token.yyy" would be nested into { Scene: { ... } }).
-      const defenderTokenId = defenderToken.id;
+      // Outcomes are keyed by dash-escaped token UUID (dots replaced with dashes),
+      // because Foundry expands dot-notation keys in flags.
+      const defenderTokenKey = defenderToken.uuid.replaceAll(".", "-");
 
       let damageMsg = null;
       await withSkipDialog(async () => {
@@ -525,29 +524,24 @@ TestRegistry.register(
       });
       assertDefined(damageMsg, "Damage roll should produce a chat message");
 
-      // Damage message flags must have outcomes keyed by token.id (short ID, no dots),
-      // not by actor.id (which could collide for unlinked tokens) or token UUID
-      // (which Foundry would expand due to dot-notation path handling).
       const damageOutcomes = damageMsg.flags?.ptu?.context?.outcomes ?? {};
       const damageOutcomeKeys = Object.keys(damageOutcomes);
       assert(damageOutcomeKeys.length > 0, "damage flags.ptu.context.outcomes should have at least one entry");
 
       assert(
-        damageOutcomeKeys.includes(defenderTokenId),
-        `damage flags.ptu.context.outcomes should be keyed by token.id "${defenderTokenId}". Got keys: ${damageOutcomeKeys.join(", ")}`
+        damageOutcomeKeys.includes(defenderTokenKey),
+        `damage flags.ptu.context.outcomes should be keyed by dash-escaped token UUID "${defenderTokenKey}". Got keys: ${damageOutcomeKeys.join(", ")}`
       );
 
-      // Key must NOT be the actor's short ID (which is different from the token's short ID).
       assert(
         !damageOutcomeKeys.includes(defenderActor.id),
-        `Damage outcome key must not be the actor's short ID "${defenderActor.id}"; it should be the token's short ID "${defenderTokenId}"`
+        `Damage outcome key must not be the actor's short ID "${defenderActor.id}"; it should be "${defenderTokenKey}"`
       );
 
-      // The outcome value at the token ID must match the attack outcome (hit, not null/miss).
-      const damageOutcomeValue = damageOutcomes[defenderTokenId];
+      const damageOutcomeValue = damageOutcomes[defenderTokenKey];
       assert(
         damageOutcomeValue === "hit" || damageOutcomeValue === "crit-hit",
-        `damage outcomes["${defenderTokenId}"] should be "hit" or "crit-hit", got "${damageOutcomeValue}"`
+        `damage outcomes["${defenderTokenKey}"] should be "hit" or "crit-hit", got "${damageOutcomeValue}"`
       );
 
       // The damage message targets must also carry the correct outcome (not null/miss).

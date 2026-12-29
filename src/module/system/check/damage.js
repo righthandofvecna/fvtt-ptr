@@ -1,4 +1,4 @@
-import { sluggify } from "../../../util/misc.js";
+import { sluggify, uuidToKey } from "../../../util/misc.js";
 import { PTUModifier, StatisticModifier as _StatisticModifier } from "../../actor/modifiers.js";
 import { DamageRoll } from "../damage/roll.js";
 import { PTUDiceCheck, eventToRollParams } from "./check.js";
@@ -30,7 +30,7 @@ class PTUDamageCheck extends PTUDiceCheck {
     super({ source, targets, selectors, event });
 
     this.outcomes = outcomes;
-    /** Per-strike outcomes keyed by token id, for multi-strike moves (f.e. Double Strike) */
+    /** Per-strike outcomes keyed by dash-escaped token UUID, for multi-strike moves (f.e. Double Strike) */
     this.strikeOutcomes = strikeOutcomes ?? null;
     this.accuracyRollResult = accuracyRollResult;
   }
@@ -71,9 +71,9 @@ class PTUDamageCheck extends PTUDiceCheck {
     if (!this.outcomes || this.contexts.length === 0) return new Set(this.isTripleStrike ? [0, 2, 5] : [0, 2]);
 
     for (const context of this.contexts) {
-      const tokenId = context.token?.id;
-      if (!tokenId) continue;
-      const summary = summarizeStrikes(this.strikeOutcomes?.[tokenId], this.outcomes[tokenId]);
+      const tokenKey = uuidToKey(context.token?.uuid);
+      if (!tokenKey) continue;
+      const summary = summarizeStrikes(this.strikeOutcomes?.[tokenKey], this.outcomes[tokenKey]);
       if (summary.hits > 0) {
         used.add(this.isTripleStrike ? tripleStrikeRollIndex(summary) : doubleStrikeRollIndex(summary));
       }
@@ -408,7 +408,7 @@ class PTUDamageCheck extends PTUDiceCheck {
       targets: this.contexts.map(context => ({
         actor: context.actor.uuid,
         token: context.token.uuid,
-        outcome: this.outcomes?.[context.token.id] ?? null,
+        outcome: this.outcomes?.[uuidToKey(context.token.uuid)] ?? null,
       })),
       outcomes: this.outcomes ?? {}
     }

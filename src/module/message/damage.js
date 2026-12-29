@@ -7,6 +7,7 @@ import {
   tripleStrikeRollIndex,
   summarizeStrikes,
 } from "../system/damage/double-strike.js";
+import { uuidToKey } from "../../util/misc.js";
 import { ChatMessagePTU } from "./base.js";
 
 class DamageMessagePTU extends ChatMessagePTU {
@@ -170,9 +171,10 @@ class DamageMessagePTU extends ChatMessagePTU {
 
         target.strikes = strikes;
         target.outcome = combineStrikeOutcomes(strikes);
+        const targetKey = uuidToKey(target.token.uuid);
         await this.update({
-          [`flags.ptu.context.strikeOutcomes.${target.token.id}`]: strikes,
-          [`flags.ptu.context.outcomes.${target.token.id}`]: target.outcome,
+          [`flags.ptu.context.strikeOutcomes.${targetKey}`]: strikes,
+          [`flags.ptu.context.outcomes.${targetKey}`]: target.outcome,
         })
       })
 
@@ -182,7 +184,7 @@ class DamageMessagePTU extends ChatMessagePTU {
         if (!target) return;
         target.outcome = "miss";
         await this.update({
-          [`flags.ptu.context.outcomes.${target.token.id}`]: "miss",
+          [`flags.ptu.context.outcomes.${uuidToKey(target.token.uuid)}`]: "miss",
         })
       })
       $el.find(".crit .fa-crosshairs:not([data-strike])").click(async () => {
@@ -191,7 +193,7 @@ class DamageMessagePTU extends ChatMessagePTU {
         if (!target) return;
         target.outcome = "hit";
         await this.update({
-          [`flags.ptu.context.outcomes.${target.token.id}`]: "hit",
+          [`flags.ptu.context.outcomes.${uuidToKey(target.token.uuid)}`]: "hit",
         })
       })
       $el.find(".hit .fa-times-circle:not([data-strike])").click(async () => {
@@ -200,7 +202,7 @@ class DamageMessagePTU extends ChatMessagePTU {
         if (!target) return;
         target.outcome = "hit";
         await this.update({
-          [`flags.ptu.context.outcomes.${target.token.id}`]: "hit",
+          [`flags.ptu.context.outcomes.${uuidToKey(target.token.uuid)}`]: "hit",
         })
       })
       $el.find(".crit .fa-times-circle:not([data-strike])").click(async () => {
@@ -209,7 +211,7 @@ class DamageMessagePTU extends ChatMessagePTU {
         if (!target) return;
         target.outcome = "crit-hit";
         await this.update({
-          [`flags.ptu.context.outcomes.${target.token.id}`]: "crit-hit",
+          [`flags.ptu.context.outcomes.${uuidToKey(target.token.uuid)}`]: "crit-hit",
         })
       })
 

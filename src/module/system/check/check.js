@@ -7,7 +7,7 @@ import { CheckRoll } from "./rolls/roll.js";
 import { CheckModifier } from "../../actor/modifiers.js";
 import { dispatchRuleHookAsync, extractModifiers, extractReminders } from "../../rules/helpers.js";
 import { buildItemDomains, buildOutcomeOptions } from "../../rules/pipeline.js";
-import { sluggify } from "../../../util/misc.js";
+import { sluggify, uuidToKey } from "../../../util/misc.js";
 import { combineStrikeOutcomes, isHitOutcome } from "../damage/double-strike.js";
 
 class PTUDiceCheck {
@@ -262,12 +262,12 @@ class PTUDiceCheck {
             if (isInfinity || total >= dcTarget.value) return "hit";
             return "miss";
           })();
-          if (strikeCount > 1) strikeRoll.options.outcomes[context.token.uuid] = degree;
+          if (strikeCount > 1) strikeRoll.options.outcomes[uuidToKey(context.token.uuid)] = degree;
           return degree;
         });
         const degree = strikeCount > 1 ? combineStrikeOutcomes(strikes) : strikes[0];
 
-        options.outcomes[context.token.uuid] = degree;
+        options.outcomes[uuidToKey(context.token.uuid)] = degree;
 
         const targetData = {
           actor: context.actor.uuid,
@@ -429,8 +429,8 @@ class PTUDiceCheck {
           if (!targetActor) continue;
 
           // Include attack:outcome:* options so reminder predicates can gate on hit/miss.
-          // Outcomes are stored in msgCtx.outcomes keyed by token UUID.
-          const targetOutcome = messageOutcomes[t.token] ?? t.outcome ?? null;
+          // Outcomes are stored in msgCtx.outcomes keyed by dash-escaped token UUID.
+          const targetOutcome = messageOutcomes[uuidToKey(t.token)] ?? t.outcome ?? null;
           const targetOptions = [...messageOptions, ...buildOutcomeOptions(targetOutcome)];
 
           const reminders = await extractReminders({
@@ -465,7 +465,7 @@ class PTUDiceCheck {
         const originTarget = messageTargets.length > 0 ? await fromUuid(messageTargets[0].actor ?? "") : null;
         // Merge all per-target outcome options so origin predicates can gate on any outcome.
         const allOutcomeOptions = [...new Set(messageTargets.flatMap(t => {
-          const outcome = messageOutcomes[t.token] ?? t.outcome ?? null;
+          const outcome = messageOutcomes[uuidToKey(t.token)] ?? t.outcome ?? null;
           return buildOutcomeOptions(outcome);
         }))];
         const originReminders = await extractReminders({

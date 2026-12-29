@@ -251,6 +251,10 @@ export function getAvailableTypes() {
   });
 }
 
+export function uuidToKey(uuid) {
+  return uuid?.replaceAll(".", "-") ?? "";
+}
+
 export function normalizeSchemaInfo(system) {
   if (system.schema && typeof system.schema === "object") {
     system.schemaInfo ??= system.schema;

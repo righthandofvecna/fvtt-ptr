@@ -1,4 +1,4 @@
-import { sluggify } from '../../../util/misc.js';
+import { sluggify, uuidToKey } from '../../../util/misc.js';
 import { PTUItem } from '../index.js';
 import { PTUAttackCheck } from '../../system/check/attack.js';
 import { PTUDamageCheck } from '../../system/check/damage.js';
@@ -258,8 +258,9 @@ class PTUMove extends PTUItem {
       for (const target of preTargets) {
         if (!target.token?.object) continue;
         targets.push(target.token.object);
-        outcomes[target.token.id] = target.outcome;
-        if (Array.isArray(target.strikes)) strikeOutcomes[target.token.id] = [...target.strikes];
+        const key = uuidToKey(target.token.uuid);
+        outcomes[key] = target.outcome;
+        if (Array.isArray(target.strikes)) strikeOutcomes[key] = [...target.strikes];
       }
       if (targets.length === 0) {
         targets.push(...game.user.targets);

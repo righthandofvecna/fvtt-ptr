@@ -1,4 +1,5 @@
 import { resolveDbFormula } from "../../util/value-resolver.js";
+import { uuidToKey } from "../../util/misc.js";
 import { PTUDamageCheck } from "../system/check/damage.js";
 import { StatusAttackActivity } from "./status-attack.js";
 
@@ -113,8 +114,9 @@ export class AttackActivity extends StatusAttackActivity {
       for (const target of preTargets) {
         if (!target.token?.object) continue;
         targets.push(target.token.object);
-        outcomes[target.token.id] = target.outcome;
-        if (Array.isArray(target.strikes)) strikeOutcomes[target.token.id] = [...target.strikes];
+        const key = uuidToKey(target.token.uuid);
+        outcomes[key] = target.outcome;
+        if (Array.isArray(target.strikes)) strikeOutcomes[key] = [...target.strikes];
       }
       if (targets.length === 0) {
         targets.push(...game.user.targets);
