@@ -36,13 +36,12 @@ class GrantItemForm extends RuleElementForm {
     const uuid = this.rule.uuid ? String(this.rule.uuid) : null;
     const granted = uuid ? await fromUuid(uuid) : null;
 
-    if (this.rule.predicate === undefined) this.updateItem({ predicate: [] })
-
     const deleteBehavior = getDeleteBehavior(this.rule.onDeleteActions);
 
     return {
-      ...data, 
-      granted, 
+      ...data,
+      rule: this.rule.predicate === undefined ? { ...data.rule, predicate: [] } : data.rule,
+      granted,
       allowduplicate: Boolean(this.rule.allowduplicate ?? true),
       predicationIsMultiple: Array.isArray(this.rule.predicate) && this.rule.predicate.every(p => typeof p === "string"),
       deleteBehavior,
@@ -59,15 +58,6 @@ class GrantItemForm extends RuleElementForm {
       const newValue = Array.isArray(predicate) ? {"and": predicate.length ? predicate : []} : predicate?.["and"]?.length ? predicate["and"] : [];
       this.updateItem({ predicate: newValue });
     });
-
-    const deleteBehaviorSelect = html.querySelector(`select[name="system.rules.${this.index}.deleteBehavior"]`);
-    const deleteBehaviorHint = html.querySelector("[data-delete-behavior-hint]");
-    if (deleteBehaviorSelect && deleteBehaviorHint) {
-      deleteBehaviorSelect.addEventListener("change", () => {
-        const key = DELETE_BEHAVIOR_HINTS[deleteBehaviorSelect.value];
-        deleteBehaviorHint.textContent = key ? game.i18n.localize(key) : "";
-      });
-    }
 
     html.querySelector("[data-action=modification-add]")?.addEventListener("click", () => {
       const modifications = [...(this.rule.modifications ?? []), { key: "", operation: "override", value: "" }];
