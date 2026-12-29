@@ -32,7 +32,7 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
 
   /** A stable key identifying this specific rule element instance. */
   get sourceKey() {
-    return `${this.actor.id}/${this.item.id}/${this.sourceIndex ?? 0}`;
+    return `${this.actor.uuid}/${this.item.id}/${this.sourceIndex ?? 0}`;
   }
 
   /**
@@ -41,7 +41,7 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
      * @returns {boolean}
      */
   testTarget(targetActor) {
-    if (!this.includeSelf && targetActor.id === this.actor.id) return false;
+    if (!this.includeSelf && targetActor.uuid === this.actor.uuid) return false;
 
     if (this.targetPredicate?.length > 0) {
       const predicate = this.targetPredicate instanceof PTUPredicate
@@ -88,7 +88,7 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
     for (const sourceToken of sourceTokens) {
       for (const targetToken of targetTokens) {
         const dist = sourceToken.document.distanceTo(targetToken.document, { burst: true });
-        if (!isNaN(dist) && dist < range) return true;
+        if (!isNaN(dist) && dist <= range) return true;
       }
     }
     return false;
@@ -159,9 +159,9 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
     };
 
     // Check all linked actors
-    const processedActorIds = new Set();
+    const processedActorUuids = new Set();
     for (const actor of game.actors) {
-      processedActorIds.add(actor.id);
+      processedActorUuids.add(actor.uuid);
       collectSources(actor);
     }
 
@@ -170,8 +170,8 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
       for (const tokenDoc of activeScene.tokens) {
         if (tokenDoc.isLinked) continue;
         const actor = tokenDoc.actor;
-        if (!actor || processedActorIds.has(actor.id)) continue;
-        processedActorIds.add(actor.id);
+        if (!actor || processedActorUuids.has(actor.uuid)) continue;
+        processedActorUuids.add(actor.uuid);
         collectSources(actor);
       }
     }
@@ -181,13 +181,13 @@ class MassApplyEffectRuleElement extends RuleElementPTU {
     // Build the full set of actors to evaluate as potential targets
     const allActors = new Map();
     for (const actor of game.actors) {
-      allActors.set(actor.id, actor);
+      allActors.set(actor.uuid, actor);
     }
     if (activeScene) {
       for (const tokenDoc of activeScene.tokens) {
         if (tokenDoc.isLinked) continue;
         const actor = tokenDoc.actor;
-        if (actor) allActors.set(actor.id, actor);
+        if (actor) allActors.set(actor.uuid, actor);
       }
     }
 
