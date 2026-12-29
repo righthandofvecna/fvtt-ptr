@@ -171,7 +171,6 @@ TestRegistry.register(
 
     const scene = canvas.scene;
     let attackerActor, defenderActor, attackerToken, defenderToken, combat;
-    let success = false;
 
     try {
       // Find Tackle from the moves compendium.
@@ -260,8 +259,6 @@ TestRegistry.register(
           `Outcome key "${key}" looks like a bare actor ID, not a full UUID. All keys should be full UUIDs or "base".`
         );
       }
-
-      success = true;
     } finally {
       if (combat) { try { await combat.delete(); } catch { /* gone */ } }
       if (attackerToken) { try { await removeToken(attackerToken); } catch { /* gone */ } }
@@ -304,7 +301,6 @@ TestRegistry.register(
 
     const scene = canvas.scene;
     let attackerActor, defenderActor, attackerToken, defenderToken, combat;
-    let success = false;
 
     try {
       const tackleSrc = await findItemInCompendium({ type: "move", name: "Tackle" });
@@ -423,8 +419,6 @@ TestRegistry.register(
         defenderHpAfter < defenderHpBefore,
         `Defender HP must decrease after damage from an unlinked attacker. Before: ${defenderHpBefore}, After: ${defenderHpAfter}`
       );
-
-      success = true;
     } finally {
       if (combat) { try { await combat.delete(); } catch { /* gone */ } }
       if (attackerToken) { try { await removeToken(attackerToken); } catch { /* gone */ } }

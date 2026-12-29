@@ -1,4 +1,3 @@
-import { sluggify } from "../../../util/misc.js";
 import { MigrationBase } from "../base.js";
 
 export class Migration105CustomSpeciesMigration extends MigrationBase {

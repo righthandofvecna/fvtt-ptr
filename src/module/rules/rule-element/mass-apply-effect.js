@@ -1,4 +1,3 @@
-import { measureDistanceCuboid } from "../../canvas/helpers.js";
 import { PTUPredicate } from "../../system/index.js";
 import { PredicateField } from "../../system/schema-data-fields.js";
 import { resolveUuidName } from "../description.js";

@@ -7,7 +7,7 @@
 import { TestRegistry } from "../registry.js";
 import { createTestPokemon, deleteTestActor } from "../helpers/actors.js";
 import { addEffectWithRules } from "../helpers/items.js";
-import { assertGreaterThan, assertDefined, assertEqual } from "../helpers/assert.js";
+import { assertGreaterThan, assertDefined, assertEqual as _assertEqual } from "../helpers/assert.js";
 
 const CATEGORY = "rule-elements";
 

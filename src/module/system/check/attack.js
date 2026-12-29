@@ -1,5 +1,5 @@
 import { sluggify } from "../../../util/misc.js";
-import { CheckModifier, PTUModifier, StatisticModifier } from "../../actor/modifiers.js";
+import { CheckModifier, PTUModifier, StatisticModifier as _StatisticModifier } from "../../actor/modifiers.js";
 import { PTUCondition } from "../../item/index.js";
 import { extractModifiers } from "../../rules/helpers.js";
 import { buildItemDomains } from "../../rules/pipeline.js";

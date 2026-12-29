@@ -220,7 +220,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
         else if (move.system.keywords?.includes("Maneuver")) maneuvers.push(move);
         else moves.push(move);
 
-        const effect = move.system.effect + (move.effectReference ? "<br/></br>" + move.effectReference : "");
+        const _effect = move.system.effect + (move.effectReference ? "<br/></br>" + move.effectReference : "");
         //effects[move.id] = await TextEditor.enrichHTML(effect, {async: true});
       }
 

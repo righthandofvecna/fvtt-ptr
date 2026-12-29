@@ -791,7 +791,7 @@ class PTUPartySheet extends HandlebarsApplicationMixin(ApplicationV2) {
       const input = document.createElement('input');
       input.type = 'file';
       let resolve = undefined;
-      const promise = new Promise((r, reject) => { resolve = r; });
+      const promise = new Promise((r, _reject) => { resolve = r; });
       input.onchange = function () {
         input.files[0].arrayBuffer().then(function (arrayBuffer) {
           const text = new TextDecoder().decode(arrayBuffer);
@@ -823,7 +823,7 @@ class PTUPartySheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
         // Log the existing party to the console in case of an accident
         const partySheet = new PTUPartySheet({ actor: existingActor });
-        const data = {
+        const _data = {
           trainer: partySheet.trainer,
           party: partySheet.party,
           boxed: partySheet.boxed

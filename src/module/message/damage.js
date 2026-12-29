@@ -470,7 +470,7 @@ function getMAFromMode(mode) {
 }
 
 async function shiftAdjustDamage(message, targets, mode) {
-  const [effectiveness, multiplier] = getMAFromMode(mode);
+  const [_effectiveness, multiplier] = getMAFromMode(mode);
   new Dialog({
     title: game.i18n.localize("PTU.UI.ShiftModifyDamageTitle"),
     content: `<form>

@@ -506,7 +506,7 @@ class PTUPokemonActor extends PTUActor {
         }
                 
         return result;
-      } catch (error) {
+      } catch (_error) {
         return 6;
       }
     };

@@ -154,7 +154,6 @@ export const Ready = {
           let panelOne;
           let panelTwo;
           let splitter;
-          let handle;
 
           // Wrap the existing child elements in invisible panels. These prevent unknown CSS from messing with the
           // positioning code - padding, borders, etc. easily break the splitter.
@@ -219,7 +218,7 @@ export const Ready = {
 
           splitter = $('<div class="splitter_bar splitter-handle-' + settings.handle + '"/>')
             .insertAfter(panelOne);
-          handle = $('<div class="splitter_handle"/>')
+          $('<div class="splitter_handle"/>')
             .appendTo(splitter);
 
           if (settings.invisible) {

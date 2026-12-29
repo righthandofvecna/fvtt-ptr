@@ -1,6 +1,5 @@
 import { sluggify } from "../../../util/misc.js";
-import { PTUModifier, StatisticModifier } from "../../actor/modifiers.js";
-import { PTUMove } from "../../item/index.js";
+import { PTUModifier, StatisticModifier as _StatisticModifier } from "../../actor/modifiers.js";
 import { DamageRoll } from "../damage/roll.js";
 import { PTUDiceCheck, eventToRollParams } from "./check.js";
 import { extractModifiers } from "../../rules/helpers.js";

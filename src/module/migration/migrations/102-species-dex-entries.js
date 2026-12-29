@@ -1,4 +1,3 @@
-import { sluggify } from "../../../util/misc.js";
 import { MigrationBase } from "../base.js";
 
 export class Migration102SpeciesDexEntries extends MigrationBase {
@@ -7,7 +6,7 @@ export class Migration102SpeciesDexEntries extends MigrationBase {
   /**
      * @type {MigrationBase['updateItem']}
      */
-  async updateItem(item, actor) {
+  async updateItem(_item, _actor) {
     console.debug("This migration has become obsolete.")
     // const dexentries = this.dexentries ??= await game.packs.get("ptu.dex-entries").getDocuments();
 

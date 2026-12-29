@@ -24,7 +24,7 @@ TestRegistry.register(CATEGORY, "ApplyEffect | rule element is registered and no
   const effectItem = await findItemInCompendium({ type: "effect", name: "Burned" });
   if (!effectItem) throw new Error("Could not find 'Burned' in the effects compendium. Ensure ptu.effects is loaded.");
 
-  const item = await addEffectWithRules(actor, [{
+  const _item = await addEffectWithRules(actor, [{
     key: "ApplyEffect",
     uuid: effectItem.uuid,
     affects: "target",
@@ -95,7 +95,7 @@ TestRegistry.register(CATEGORY, "ApplyEffect | rule element is not added for ref
   const effectItem = await findItemInCompendium({ type: "effect", name: "Burned" });
   if (!effectItem) throw new Error("Could not find 'Burned' in the effects compendium. Ensure ptu.effects is loaded.");
 
-  const item = await addItemWithRules(actor, "move", [{
+  const _item = await addItemWithRules(actor, "move", [{
     key: "RollOption",
     value: "test",
   }], {

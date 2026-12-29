@@ -1,4 +1,3 @@
-import { sluggify } from "../../../util/misc.js";
 import { MigrationBase } from "../base.js";
 
 export class Migration114Hardened extends MigrationBase {
@@ -7,7 +6,7 @@ export class Migration114Hardened extends MigrationBase {
   /**
      * @type {MigrationBase['updateItem']} 
      */
-  async updateItem(item, actor) {
+  async updateItem(item, _actor) {
     const rules = item.system.rules;
     if(!rules) return;
 

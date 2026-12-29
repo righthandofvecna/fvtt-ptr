@@ -1,5 +1,4 @@
 import * as Migrations from './migrations/index.js';
-import { MigrationBase } from './base.js';
 import { MigrationRunner } from './runner/index.js';
 
 class MigrationList {

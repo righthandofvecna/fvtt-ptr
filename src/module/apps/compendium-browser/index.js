@@ -431,7 +431,7 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
           const formData = foundry.utils.flattenObject(new FormDataExtended(form).object);
 
           // Save compendium pack load settings
-          for (const [t, packs] of Object.entries(this.settings)) {
+          for (const [_t, packs] of Object.entries(this.settings)) {
             for (const [key, pack] of Object.entries(packs)) {
               pack.load = formData[key] ?? pack.load;
             }
@@ -532,7 +532,7 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Generic handler for any select whose name matches a key in filterData.selects
     if (currentTab.filterData.selects) {
-      for (const [selectName, selectData] of Object.entries(currentTab.filterData.selects)) {
+      for (const [selectName, _selectData] of Object.entries(currentTab.filterData.selects)) {
         const el = controlArea.querySelector(`select[name=${selectName}]`);
         if (el) el.addEventListener("change", () => {
           if (!currentTab.filterData.selects?.[selectName]) return;

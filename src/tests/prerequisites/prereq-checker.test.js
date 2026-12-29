@@ -6,7 +6,7 @@
  *   Pathetic=1, Untrained=2, Novice=3, Adept=4, Expert=5, Master=6, Virtuoso=8
  */
 import { TestRegistry } from "../registry.js";
-import { assert, assertEqual } from "../helpers/index.js";
+import { assert, assertEqual as _assertEqual } from "../helpers/index.js";
 import { checkSinglePrereq, simplifyString, meetsPrereqsWithContext } from "../../util/prereq-checker.js";
 import { sluggify } from "../../util/misc.js";
 

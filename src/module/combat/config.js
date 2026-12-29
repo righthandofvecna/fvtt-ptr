@@ -9,7 +9,7 @@ export class PTUCombatTrackerConfig {
   static registerHooks() {  
     // Hook to inject our custom field into the rendered dialog
     // Foundry is not accepting the custom .hbs for now.
-    Hooks.on("renderCombatTrackerConfig", (app, element, data) => {
+    Hooks.on("renderCombatTrackerConfig", (app, element, _data) => {
       if (!game.user.isGM) return;
       
       const html = $(element);
@@ -32,13 +32,13 @@ export class PTUCombatTrackerConfig {
       }
     });
     
-    Hooks.on("renderCombatTrackerConfig", (app, element, data) => {
+    Hooks.on("renderCombatTrackerConfig", (app, element, _data) => {
       const html = $(element);
       const form = html.closest('form');
       
       const saveButton = form.find('button[type="submit"]');
       
-      saveButton.on('click', async (event) => {
+      saveButton.on('click', async (_event) => {
         setTimeout(async () => {
           const checkbox = html.find('input[name="ptu.leagueBattle"]');
           if (checkbox.length) {

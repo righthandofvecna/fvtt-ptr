@@ -7,7 +7,7 @@ import { PTUDiceCheck, } from "../system/check/check.js";
 import { InitiativeRoll } from "../system/check/rolls/initiative-roll.js";
 import { PTUSkillCheck } from "../system/check/skill.js";
 import { ActorConditions } from "./conditions.js";
-import { IWRData, ImmunityData, ResistanceData, WeaknessData } from "./iwr.js";
+import { IWRData as _IWRData, ImmunityData, ResistanceData, WeaknessData } from "./iwr.js";
 import { PTUModifier, StatisticModifier } from "./modifiers.js";
 
 /** @typedef {import('../../module/rules/rule-element/base').RuleElementPTU} RuleElementPTU */
@@ -164,7 +164,7 @@ class PTUActor extends Actor {
       resistances: [],
       all: {}
     }
-    let i = 0;
+    let _i = 0;
     const effectiveness = {};
 
     for (const type of this.types) {
@@ -237,7 +237,7 @@ class PTUActor extends Actor {
     return firstUpdater ?? null;
   }
 
-  _calculateLevel({ exp, milestones, dexExp, trainerAdvancementVariant, pokemonAdvancementVariant }={}) {
+  _calculateLevel({ exp: _exp, milestones, dexExp: _dexExp, trainerAdvancementVariant: _trainerAdvancementVariant, pokemonAdvancementVariant: _pokemonAdvancementVariant }={}) {
     return 1 + milestones;
   }
 
@@ -304,14 +304,14 @@ class PTUActor extends Actor {
         const spread = sortedStatSpread[i][1] - sortedStatSpread[i + 1][1];
         bonusForAllStats += Math.floor(spread / 10);
       }
-      for (const [key, stat] of Object.entries(stats)) {
+      for (const [_key, stat] of Object.entries(stats)) {
         stat.total += bonusForAllStats;
       }
 
       applyAbilities();
 
       // apply stages
-      for (const [key, stat] of Object.entries(stats)) {
+      for (const [_key, stat] of Object.entries(stats)) {
         stat.preStageTotal = stat.total;
         const stage = Math.clamp(Math.round(stat?.stage?.total), -6, 6);
         if (stage > 0) {
@@ -328,7 +328,7 @@ class PTUActor extends Actor {
 
     // This is the original PTU stat calculation logic.
     if (statCalculation === "original") {
-      for (const [key, stat] of Object.entries(stats)) {
+      for (const [_key, stat] of Object.entries(stats)) {
         stat.total = (stat?.value ?? 0) + (stat?.levelUp ?? 0) + (stat?.mod?.value ?? 0) + (stat?.mod?.mod ?? 0);
         levelUpPointsSpend += stat.levelUp;
       }
@@ -360,7 +360,7 @@ class PTUActor extends Actor {
 
       const levelDivisionConstant = isTrainer ? 25 : 50;
       //find the gross stats = (Base Stat + (level * LevelUpPoints) * Level to the power of 1/2.2)/levelDivisionConstant + Base Stat + LevelUpPoints/5
-      for (const [key, value] of Object.entries(stats)) {
+      for (const [_key, value] of Object.entries(stats)) {
         value["total"] = (value["value"] + (effectiveStatLevel + value["levelUp"]) * Math.pow(effectiveStatLevel, 1 / 2.2)) / levelDivisionConstant + value["value"] + (value["levelUp"] * CONST.STATS_FACTOR);
                 
         levelUpPointsSpend += value["levelUp"];
@@ -394,7 +394,7 @@ class PTUActor extends Actor {
 
       if (statCalculation == "improved-rework") {
         // The Fox Factor
-        for (const [key, value] of Object.entries(stats)) {
+        for (const [_key, value] of Object.entries(stats)) {
           value["total"] += Math.round(value["levelUp"] * 0.3);
         }
       }
@@ -898,7 +898,7 @@ class PTUActor extends Actor {
     // if base stats are the only thing changing, this is a "soft" level up
     // so we should update the HP along with the max HP if it changes
     const flatChanged = Object.entries(foundry.utils.flattenObject(changed)).filter(([k, v]) => v !== foundry.utils.getProperty(this._source, k));
-    if (flatChanged.filter(([k, v]) => !CONFIG.PTU.data.stats.keys.some(s => k.startsWith(`system.stats.${s}.value`) || k.startsWith(`system.modifiers.baseStats.${s}.value`))).length == 0) {
+    if (flatChanged.filter(([k, _v]) => !CONFIG.PTU.data.stats.keys.some(s => k.startsWith(`system.stats.${s}.value`) || k.startsWith(`system.modifiers.baseStats.${s}.value`))).length == 0) {
       options.ptu ??= {};
       options.ptu[this.id] = {
         oldMaxHp: this.system.health.max,

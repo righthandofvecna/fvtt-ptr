@@ -10,7 +10,7 @@ export class Migration115RulesAutomation extends MigrationBase {
   /**
      * @type {MigrationBase['updateItem']} 
      */
-  async updateItem(item, actor) {
+  async updateItem(item, _actor) {
     if(item.type !== "move") return;
     const moves = this.moves ??= await game.packs.get("ptu.moves").getDocuments();
     const slug = item.system.slug || sluggify(item.name);

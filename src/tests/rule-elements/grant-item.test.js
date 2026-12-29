@@ -30,7 +30,7 @@ TestRegistry.register(CATEGORY, "GrantItem | granted item appears on actor when 
   const uuid = await getGrantableItemUUID();
   const itemsBefore = actor.items.size;
 
-  const grantingItem = await addEffectWithRules(actor, [{
+  const _grantingItem = await addEffectWithRules(actor, [{
     key: "GrantItem",
     uuid,
     onDeleteActions: { grantee: "cascade" },

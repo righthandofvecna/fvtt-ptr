@@ -1773,7 +1773,7 @@ export class NpcQuickBuildData {
       monActorsToGenerate.push(actorData);
     }
     if (monActorsToGenerate) {
-      await CONFIG.PTU.Actor.documentClasses.pokemon.createDocuments(monActorsToGenerate).catch((err)=>{
+      await CONFIG.PTU.Actor.documentClasses.pokemon.createDocuments(monActorsToGenerate).catch((_err)=>{
         ui.notifications.error("Error creating party Pokemon, some automations may not function properly; view console error log for details");
       });
     }

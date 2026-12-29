@@ -330,7 +330,7 @@ export class ActivitiesField extends ObjectField {
     return cleaned;
   }
 
-  initialize(value, model, options = {}) {
+  initialize(value, model, _options = {}) {
     const entries = [];
     if (value) {
       for (const [id, raw] of Object.entries(value)) {

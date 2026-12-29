@@ -52,6 +52,6 @@ export default function AdoptedStyleSheetMixin(Base) {
      * @param {CSSStyleSheet} sheet  The sheet to adopt.
      * @abstract
      */
-    _adoptStyleSheet(sheet) {}
+    _adoptStyleSheet(_sheet) {}
   };
 }

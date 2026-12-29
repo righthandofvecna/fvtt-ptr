@@ -1,12 +1,12 @@
 export const ItemPilesHooks = {
   listen() {
-    Hooks.on("item-piles-preDropItemDetermined", function (a, b, dropData, d) {
+    Hooks.on("item-piles-preDropItemDetermined", function (a, b, dropData, _d) {
       if (["item", "pokeball"].includes(dropData?.item?.type) == false) {
         return false; // Cancel Item Piles dialogue if the dragged item is not a 'real' item.
       }
     });
 
-    Hooks.on("item-piles-createItemPile", async function (created_token, options) {
+    Hooks.on("item-piles-createItemPile", async function (created_token, _options) {
 
       // check if the item pile being created is a pile or not (chest, vault, merchant are other possibilities)
       // let flags = created_token?.data?.actorData?.flags;
@@ -24,7 +24,7 @@ export const ItemPilesHooks = {
       // });
     });
 
-    Hooks.on("preCreateCombatant", function (actor, { actorId, hidden, sceneId, tokenId } = {}, metadata, userId) {
+    Hooks.on("preCreateCombatant", function (actor, { actorId: _actorId, hidden: _hidden, sceneId: _sceneId, tokenId } = {}, _metadata, _userId) {
       if (!actor?.token?.flags?.["item-piles"]?.data?.enabled) return;
 
       // check if we're only selecting item piles

@@ -3,7 +3,7 @@
  * and the PokemonGenerator evolution-selection logic.
  */
 import { TestRegistry } from "../registry.js";
-import { assertEqual, assert } from "../helpers/index.js";
+import { assertEqual, assert as _assert } from "../helpers/index.js";
 import { getMinLevelFromPredicate, findItemInCompendium } from "../../util/misc.js";
 import { PokemonGenerator } from "../../module/actor/pokemon/generator.js";
 

@@ -236,7 +236,7 @@ class ChatMessagePTU extends ChatMessage {
                     token: token
                   }
                 },
-                callback: async (rolls, targets, msg, event) => {
+                callback: async (rolls, _targets, _msg, _event) => {
                   const contestedTotal = rolls[0]?.total;
                   if(contestedTotal === undefined || contestedTotal === null) return;
 
@@ -283,7 +283,7 @@ export { ChatMessagePTU, PTUChatMessageProxy }
 
 const PTUChatMessageProxy = new Proxy(ChatMessagePTU, {
   construct(_target, args) {
-    const rolls = args[0].rolls;
+    const _rolls = args[0].rolls;
     const type = args[0].flags?.ptu?.context?.type;
     if (type == "attack-roll") return new CONFIG.PTU.ChatMessage.documentClasses.attack(...args);
     if (type == "damage-roll") return new CONFIG.PTU.ChatMessage.documentClasses.damage(...args);

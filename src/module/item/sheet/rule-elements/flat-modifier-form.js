@@ -33,7 +33,7 @@ class FlatModifierForm extends RuleElementForm {
 
   /** @override */
   activateListeners(html) {
-    const $html = $(html);
+    const _$html = $(html);
     // const selectorElement = $html.find(".selectors-list")[0];
     // if (selectorElement) {
     //     tagify(selectorElement);

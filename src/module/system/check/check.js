@@ -4,8 +4,6 @@ import { CheckModifiersDialog, CheckDialog } from "./dialogs/dialog.js";
 import { CheckDiceModifiersDialog } from "./dialogs/diceDialog.js";
 import { InitiativeRoll } from "./rolls/initiative-roll.js";
 import { CheckRoll } from "./rolls/roll.js";
-import { PTUToken } from "../../canvas/token/index.js";
-import { PTUTokenDocument } from "../../canvas/token/document.js";
 import { CheckModifier } from "../../actor/modifiers.js";
 import { dispatchRuleHookAsync, extractModifiers, extractReminders } from "../../rules/helpers.js";
 import { buildItemDomains, buildOutcomeOptions } from "../../rules/pipeline.js";

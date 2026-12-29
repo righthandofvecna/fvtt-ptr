@@ -91,7 +91,7 @@ function calculateOldStatTotal(levelUpPoints, stats, { twistedPower, ignoreStage
 function dev(stats) {
   const values = Object.values(stats).map(({ levelUp }) => levelUp);
   const mean = values.reduce((total, value) => total + value, 0) / values.length;
-  const { sum, squaredDiffs, differences } = values.reduce(
+  const { sum: _sum, squaredDiffs, differences } = values.reduce(
     (accumulator, value) => {
       const { sum, squaredDiffs, differences } = accumulator;
       const diff = value - mean
@@ -161,7 +161,7 @@ function calculateStatTotal({ level, actorStats, nature, isTrainer, twistedPower
 
   let levelUpPointsSpend = 0;
   //find the gross stats = (Base Stat + (level * LevelUpPoints) * Level to the power of 1/2.2)/levelDivisionConstant + Base Stat + LevelUpPOints/5
-  for (const [key, value] of Object.entries(stats)) {
+  for (const [_key, value] of Object.entries(stats)) {
     value["total"] = (value["value"] + (level + value["levelUp"]) * Math.pow(level, 1 / 2.2)) / levelDivisionConstant + value["value"] + (value["levelUp"] * CONST.STATS_FACTOR);
     levelUpPointsSpend += value["levelUp"];
   }
@@ -210,7 +210,7 @@ function calculateStatTotal({ level, actorStats, nature, isTrainer, twistedPower
 
   if (playtestStats) {
     // The Fox Factor
-    for (const [key, value] of Object.entries(stats)) {
+    for (const [_key, value] of Object.entries(stats)) {
       value["total"] += Math.round(value["levelUp"] * 0.3);
     }
   }
@@ -263,7 +263,7 @@ function calculatePTStatTotal(levelUpPoints, level, stats, { twistedPower, ignor
 
 
   //find the gross stats = (Base Stat + (level * LevelUpPoints) * Level to the power of 1/2.2)/levelDivisionConstant + Base Stat + LevelUpPOints/5
-  for (const [key, value] of Object.entries(stats)) {
+  for (const [_key, value] of Object.entries(stats)) {
     value["total"] = (value["value"] + (level + value["levelUp"]) * Math.pow(level, 1 / 2.2)) / levelDivisionConstant + value["value"] + (value["levelUp"] * factor);
     levelUpPoints -= value["levelUp"];
   }

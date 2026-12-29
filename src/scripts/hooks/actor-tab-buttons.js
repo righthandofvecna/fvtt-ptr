@@ -21,10 +21,10 @@ export const ActorButtons = {
       sidebarButtons.append(secondRowDiv);
       sidebarButtons.append(thirdRowDiv);
 
-      $("#sidebar #actors .directory-header .action-buttons .import-party").on("click", async (event) => {
+      $("#sidebar #actors .directory-header .action-buttons .import-party").on("click", async (_event) => {
         await CONFIG.PTU.ui.party.sheetClass.importParty();
       });
-      $("#sidebar #actors .directory-header .action-buttons .mass-generator").on("click", async (event) => {
+      $("#sidebar #actors .directory-header .action-buttons .mass-generator").on("click", async (_event) => {
         new CONFIG.PTU.ui.speciesMassGenerator.sheetClass().render(true);
       });
       $("#sidebar #actors .directory-header .action-buttons .quick-build").on("click", async (event) => {
@@ -34,7 +34,7 @@ export const ActorButtons = {
           event.target.disabled = false;
         });
       });
-      $("#sidebar #actors .directory-header .action-buttons .pokemon-training").on("click", async (event) => {
+      $("#sidebar #actors .directory-header .action-buttons .pokemon-training").on("click", async (_event) => {
         game.ptu.macros.openPokemonTraining();
       });
     });
@@ -57,7 +57,7 @@ export const ActorButtons = {
       if(!window.showOpenFilePicker) return;
       sidebarButtons.append(`<button class="mass-import"><i class="fas fa-upload"></i>Mass Import</button>`)
 
-      $("#sidebar #items .directory-header .action-buttons .mass-import").on("click", async (event) => {
+      $("#sidebar #items .directory-header .action-buttons .mass-import").on("click", async (_event) => {
 
         const fileHandlers = await window.showOpenFilePicker({
           types: [

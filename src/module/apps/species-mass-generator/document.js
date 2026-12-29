@@ -58,7 +58,7 @@ export class SpeciesGeneratorData {
       }
       else {
         this.species = await (async () => {
-          const compendiums = Object.entries(game.settings.get("ptu", "compendiumBrowserPacks")?.species ?? { "ptu.species": { load: true } }).filter(([k, v]) => v.load).map(([k, v]) => k);
+          const compendiums = Object.entries(game.settings.get("ptu", "compendiumBrowserPacks")?.species ?? { "ptu.species": { load: true } }).filter(([_k, v]) => v.load).map(([k, _v]) => k);
           for (const compendium of compendiums) {
             const result = await findItemInCompendium({ type: "species", name: this.speciesField.value, compendium });
             if (result) return result;

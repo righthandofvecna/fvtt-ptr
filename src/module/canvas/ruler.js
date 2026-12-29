@@ -75,7 +75,7 @@ export default class TokenRulerPTU extends foundry.canvas.placeables.tokens.Toke
       if (!movement) return style;
 
       const movementType = (()=>{
-        const allOptions = Object.entries(CONFIG.PTU.tokenMovementCapabilityMap).filter(([key, value]) => (value === waypoint.action));
+        const allOptions = Object.entries(CONFIG.PTU.tokenMovementCapabilityMap).filter(([_key, value]) => (value === waypoint.action));
         if (!allOptions.length) return "overland";
         // find the fastest movement type that can perform the current action
         return allOptions.reduce((fastest, [key]) => {
@@ -92,7 +92,7 @@ export default class TokenRulerPTU extends foundry.canvas.placeables.tokens.Toke
       if (distance <= currActionSpeed) style.color = normal ?? style.color;
       else if (distance <= Math.ceil(currActionSpeed * 1.5)) style.color = double ?? style.color;
       else style.color = triple ?? style.color;
-    } catch (err) {
+    } catch (_err) {
       // Swallow errors and return default style
     }
     return style;

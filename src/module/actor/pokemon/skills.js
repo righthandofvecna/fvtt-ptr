@@ -1,7 +1,7 @@
 function calculateSkills(skills, speciesData, background, bonus = 0) {
   if (speciesData == null) return skills;
   if (speciesData._id == "ARCEUS") {
-    for (let [key, skill] of Object.entries(skills)) {
+    for (let [_key, skill] of Object.entries(skills)) {
       skill.value.value = 4;
       skill.modifier.value = 3;
     };
@@ -10,7 +10,7 @@ function calculateSkills(skills, speciesData, background, bonus = 0) {
 
   let speciesSkills = speciesData["Skills"];
 
-  for (let [key, skill] of Object.entries(skills).filter(x => x[1].label.includes("Ed"))) {
+  for (let [_key, skill] of Object.entries(skills).filter(x => x[1].label.includes("Ed"))) {
     skill.value.value = 1;
   };
 
@@ -36,7 +36,7 @@ function calculateSkills(skills, speciesData, background, bonus = 0) {
   }
 
   if(bonus != 0) {
-    for(let [key, skill] of Object.entries(skills)) skill.modifier.mod += bonus;
+    for(let [_key, skill] of Object.entries(skills)) skill.modifier.mod += bonus;
   }
 
   return skills;

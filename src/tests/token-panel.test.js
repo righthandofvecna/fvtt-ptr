@@ -12,7 +12,7 @@ import { TestRegistry } from "./registry.js";
 import { createTestPokemonNoSpecies, deleteTestActor } from "./helpers/actors.js";
 import { addItemWithRules } from "./helpers/items.js";
 import { placeToken, waitForCanvasToken, removeToken } from "./helpers/tokens.js";
-import { assert, assertEqual, assertDefined } from "./helpers/assert.js";
+import { assert, assertEqual as _assertEqual, assertDefined } from "./helpers/assert.js";
 
 const CATEGORY = "token-panel";
 
@@ -94,7 +94,6 @@ TestRegistry.register(
 
     let actor, tokenDoc;
     const previousShowTokenPanel = game.user.settings.showTokenPanel;
-    let success = false;
 
     try {
       actor = await createTestPokemonNoSpecies();
@@ -146,7 +145,6 @@ TestRegistry.register(
       assert(regularMoveFound, "The regular test move should appear in getData().attacks");
 
       canvasToken.release();
-      success = true;
     } finally {
       // Restore showTokenPanel setting if we changed it.
       if (!previousShowTokenPanel) {

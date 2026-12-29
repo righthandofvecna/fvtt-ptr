@@ -205,7 +205,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
         else if (move.system.keywords?.includes("Maneuver")) maneuvers.push(move);
         else moves.push(move);
 
-        const effect = move.system.effect + (move.effectReference ? "<br/></br>" + move.effectReference : "");
+        const _effect = move.system.effect + (move.effectReference ? "<br/></br>" + move.effectReference : "");
         //effects[move.id] = await TextEditor.enrichHTML(effect, {async: true});
       }
 
@@ -270,7 +270,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
     });
 
     // Open Inventory Config
-    html.find('.item-control.item-settings').click((ev) => {
+    html.find('.item-control.item-settings').click((_ev) => {
       const config = new InventoryConfigSheet(this);
       config.render(true);
     });

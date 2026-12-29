@@ -1,4 +1,4 @@
-import { CheckModifier, PTUModifier } from "../../actor/modifiers.js";
+import { CheckModifier as _CheckModifier, PTUModifier } from "../../actor/modifiers.js";
 import { DamageRoll } from "./roll.js";
 
 class PTUDamage {

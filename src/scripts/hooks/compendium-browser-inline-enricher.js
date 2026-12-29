@@ -120,7 +120,7 @@ export const CompendiumBrowserInlineEnricher = {
     Hooks.on('setup', () => {
       CONFIG.TextEditor.enrichers.push({
         pattern: /@CompSearch\[([A-Za-z]+) ?([0-9a-zA-Z\-=" ]*)\](:?{(:?[^[\]{}@]*)?})?/gim,
-        enricher: async (match, enrichmentOptions) => {
+        enricher: async (match, _enrichmentOptions) => {
           const [tabName, paramString, displayText] = match.slice(1, 4)
           const tabNameSlug = CONFIG.PTU.util.sluggify(tabName, { camel: "dromedary" })
 

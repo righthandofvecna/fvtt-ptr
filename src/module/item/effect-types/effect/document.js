@@ -1,4 +1,4 @@
-import { isObject, sluggify } from '../../../../util/misc.js';
+import { isObject, sluggify as _sluggify } from '../../../../util/misc.js';
 import { BaseEffectPTU } from '../base.js';
 class PTUEffect extends BaseEffectPTU {
   static DURATION_UNITS = {

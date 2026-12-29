@@ -1,6 +1,3 @@
-import { PTUActor } from "../../actor/base.js";
-import { PTUItem } from "../../item/base.js";
-import { PTUPredicate } from "../../system/index.js";
 import { PredicateField } from "../../system/schema-data-fields.js";
 
 /**
@@ -121,7 +118,7 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      * @param {string[]} context.domains
      * @param {Set<string>|string[]} context.rollOptions
      */
-  async beforeRoll(context) {};
+  async beforeRoll(_context) {};
 
   /**
      * Run following a check roll.
@@ -132,7 +129,7 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      * @param {Roll[]} [context.rolls]
      * @param {Roll} [context.roll]
      */
-  async afterRoll(context) {};
+  async afterRoll(_context) {};
 
   /** Runs before the rule's parent item's owning actor is updated */
   preUpdateActor() {
@@ -144,18 +141,18 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      * alter itself before its parent item is stored on an actor; it can also alter the item source itself in the same
      * manner.
      */
-  preCreate({ ruleSource, itemSource, pendingItems, context }) {};
+  preCreate({ ruleSource: _ruleSource, itemSource: _itemSource, pendingItems: _pendingItems, context: _context }) {};
 
   /**
      * Runs before this rules element's parent item is created. The item is temporarilly constructed. A rule element can
      * alter itself before its parent item is stored on an actor; it can also alter the item source itself in the same
      * manner.
      */
-  preDelete({ pendingItems, context }) {};
+  preDelete({ pendingItems: _pendingItems, context: _context }) {};
 
   /**
      * Runs before this rules element's parent item is updated */
-  preUpdate(changes) {};
+  preUpdate(_changes) {};
 
   /**
      * Runs after an item holding this rule is added to an actor. If you modify or add the rule after the item
@@ -167,44 +164,44 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      * the actor when an item is added. Keep in mind that the object for actor.update() is flattened, e.g.
      * {'data.attributes.hp.value': 5}.
      */
-  onCreate(actorUpdates) {};
+  onCreate(_actorUpdates) {};
 
   /**
      * Run at the start of the actor's turn. Similar to onCreate and onDelete, this provides an opportunity to make
      * updates to the actor.
      * @param actorUpdates A record containing update data for the actor
      */
-  onTurnStart(actorUpdates) {};
+  onTurnStart(_actorUpdates) {};
 
   /**
      * Run at the end of the actor's turn.
      * @param actorUpdates A record containing update data for the actor
      */
-  onTurnEnd(actorUpdates) {};
+  onTurnEnd(_actorUpdates) {};
 
   /**
      * Run when a combat encounter begins (round 1 start).
      * @param actorUpdates A record containing update data for the actor
      */
-  onCombatStart(actorUpdates) {};
+  onCombatStart(_actorUpdates) {};
 
   /**
      * Run when a combat encounter ends.
      * @param actorUpdates A record containing update data for the actor
      */
-  onCombatEnd(actorUpdates) {};
+  onCombatEnd(_actorUpdates) {};
 
   /**
      * Run at the start of each round.
      * @param actorUpdates A record containing update data for the actor
      */
-  onRoundStart(actorUpdates) {};
+  onRoundStart(_actorUpdates) {};
 
   /**
      * Run at the end of each round.
      * @param actorUpdates A record containing update data for the actor
      */
-  onRoundEnd(actorUpdates) {};
+  onRoundEnd(_actorUpdates) {};
 
   /**
      * Run at the end of each scene.
@@ -212,14 +209,14 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      * @param itemUpdates A record containing update data for the item
      * @param ruleUpdates A record containing update data for the rule
      */
-  onSceneEnd(actorUpdates, itemUpdates, ruleUpdates) {};
+  onSceneEnd(_actorUpdates, _itemUpdates, _ruleUpdates) {};
 
   /**
      * Run when an actor drops from above 0 HP to 0 or below during damage application.
      * Dispatched on both the fainted actor and the attacker.
      * @param {object} context { role, origin, target, item, activity, rollOptions }
      */
-  onFaint(context) {};
+  onFaint(_context) {};
 
   /**
      * Run at the end of each day.
@@ -227,7 +224,7 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      * @param itemUpdates A record containing update data for the item
      * @param ruleUpdates A record containing update data for the rule
      */
-  onDayEnd(actorUpdates, itemUpdates, ruleUpdates) {};
+  onDayEnd(_actorUpdates, _itemUpdates, _ruleUpdates) {};
 
   /**
      * Runs after an item holding this rule is removed from an actor. This method is used for cleaning up any values
@@ -235,7 +232,7 @@ class RuleElementPTU extends foundry.abstract.DataModel {
      *
      * @param actorUpdates see onCreate
      */
-  onDelete(actorUpdates) {};
+  onDelete(_actorUpdates) {};
 
   /**
      * Resolve injected properties across a list of selector strings, filtering out blanks.

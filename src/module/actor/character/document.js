@@ -1,5 +1,5 @@
 import { PTUSkills, PTUActor } from "../index.js";
-import { calculateEvasions, calculatePTStatTotal, calculateOldStatTotal, calculateStatTotal, calcLevelCap } from "../helpers.js";
+import { calculateEvasions, calculatePTStatTotal as _calculatePTStatTotal, calculateOldStatTotal as _calculateOldStatTotal, calculateStatTotal as _calculateStatTotal, calcLevelCap } from "../helpers.js";
 import { calculateTrainerCapabilities } from "./capabilities.js";
 import { PTUModifier } from "../modifiers.js";
 import { sluggify } from "../../../util/misc.js";
@@ -75,7 +75,7 @@ class PTUTrainerActor extends PTUActor {
       : 0;
   }
 
-  _calculateLevel({ exp, milestones, dexExp, trainerAdvancementVariant, pokemonAdvancementVariant }={}) {
+  _calculateLevel({ exp: _exp, milestones: _milestones, dexExp, trainerAdvancementVariant, pokemonAdvancementVariant: _pokemonAdvancementVariant }={}) {
     trainerAdvancementVariant ??= game.settings.get("ptu", "variant.trainerAdvancement");
     dexExp ??= this._calculateDexExp();
 

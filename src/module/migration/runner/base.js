@@ -6,7 +6,6 @@
  */
 
 import { normalizeSchemaInfo } from "../../../util/misc.js";
-import { MigrationBase } from "../base.js"
 
 class MigrationRunnerBase {
   /** @type {MigrationBase[]} */

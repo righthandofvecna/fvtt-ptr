@@ -561,7 +561,7 @@ class GithubSyncManager {
     let primaryBlob;
     try {
       primaryBlob = await GithubSyncManager.#prepareItemBlob(document);
-    } catch (error) {
+    } catch (_error) {
       return {
         valid: false,
         errors: ["Unexpected error during preparation (see console)."],

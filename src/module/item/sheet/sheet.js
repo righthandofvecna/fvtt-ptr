@@ -18,7 +18,7 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
   }
 
   /** @override */
-  _canDragDrop(selector) {
+  _canDragDrop(_selector) {
     return this.isEditable;
   }
 

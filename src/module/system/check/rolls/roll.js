@@ -21,7 +21,7 @@ class CheckRoll extends foundry.dice.Roll {
   async render(options = {}) {
     if(!this._evaluated) await this.evaluate();
 
-    const { isPrivate, flavor, template } = options;
+    const { isPrivate, flavor: _flavor, template } = options;
     let containsPrivate = isPrivate ?? this.options.isPrivate ?? false;
 
     const actor = this.options?.origin?.actor ? await fromUuid(this.options.origin.actor) : null;

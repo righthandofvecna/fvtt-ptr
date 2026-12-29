@@ -1,7 +1,5 @@
 import { sluggify } from "../../../util/misc.js";
 import { ImmunityData, ResistanceData, WeaknessData } from "../../actor/iwr.js";
-import { PTUModifier } from "../../actor/modifiers.js";
-import { PTUPredicate } from "../../system/predication.js";
 import { ResolvableValueField } from "../../system/schema-data-fields.js";
 import { formatValue } from "../description.js";
 import { RuleElementPTU } from "./base.js";
@@ -46,7 +44,7 @@ class EffectivenessRuleElement extends RuleElementPTU {
   beforePrepareData() {
     if(this.ignored) return;
 
-    const slug = this.slug ?? sluggify(this.reducedLabel);
+    const _slug = this.slug ?? sluggify(this.reducedLabel);
 
     const resolvedValue = Number(this.resolveValue(this.value, 1));
     const resolvedType = this.resolveInjectedProperties(this.type);

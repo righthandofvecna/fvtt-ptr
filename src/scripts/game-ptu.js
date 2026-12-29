@@ -19,7 +19,6 @@ import { Weather } from "../module/apps/weather.js";
 import { PTUPokemonTrainingSheet } from "../module/apps/pokemon-training/index.js";
 import { PTUXpPoolSheet } from "../module/apps/xp-pool-sheet/sheet.js";
 import { PTUTests } from "../tests/index.js";
-import { PTUSessionEndApp } from "../module/apps/session-tracker/index.js";
 
 
 const ASYNC_READY_HOOKS = [];
