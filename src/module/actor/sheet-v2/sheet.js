@@ -811,8 +811,8 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
             }
             next = parsed;
           }
-          if (input.dataset.min !== undefined) next = Math.max(Number(input.dataset.min), next);
-          if (input.dataset.max !== undefined) next = Math.min(Number(input.dataset.max), next);
+          if (input.dataset.min !== undefined && input.dataset.min !== "") next = Math.max(Number(input.dataset.min), next);
+          if (input.dataset.max !== undefined && input.dataset.max !== "") next = Math.min(Number(input.dataset.max), next);
           await this.actor.update({ [path]: Math.trunc(next) });
         }, { signal });
       }
@@ -996,7 +996,12 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       const activitiesHtml = await this.#renderActivitiesHtml(item);
       if (!summary.innerHTML.trim() && !activitiesHtml) return;
       if (activitiesHtml) summary.insertAdjacentHTML("beforeend", activitiesHtml);
-      row.append(summary);
+      const existing = row.querySelector(":scope > .item-summary");
+      if (existing) {
+        summary = existing;
+      } else {
+        row.append(summary);
+      }
     }
     row.classList.add("expanded");
     summary.hidden = false;
@@ -1080,10 +1085,11 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     const isSameActor = this.actor.uuid === item.parent?.uuid;
 
     if (isSameActor) {
+      const itemUpdates = {};
       if (item.type === "feat" && !item.isClass && classSection) {
         const nextClass = classSection.dataset.className || null;
         if ((item.system.class || null) !== nextClass) {
-          await item.update({ "system.class": nextClass });
+          itemUpdates["system.class"] = nextClass;
         }
       }
 
@@ -1095,17 +1101,21 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
           }
           if (containerTarget?.isContainer && containerTarget.id !== item.id) {
             if (item.flags?.ptu?.containerId !== containerTarget.id) {
-              await item.update({ "flags.ptu.containerId": containerTarget.id });
+              itemUpdates["flags.ptu.containerId"] = containerTarget.id;
             }
           } else if (item.flags?.ptu?.containerId) {
-            await item.update({ "flags.ptu.-=containerId": null });
+            itemUpdates["flags.ptu.-=containerId"] = null;
           }
         }
 
         const cat = invSection?.dataset.category;
         if (cat && cat !== "all" && item.system.category !== cat) {
-          await item.update({ "system.category": cat });
+          itemUpdates["system.category"] = cat;
         }
+      }
+
+      if (Object.keys(itemUpdates).length) {
+        await item.update(itemUpdates);
       }
 
       if (dropTarget && dropTarget.id !== item.id) {
@@ -1147,7 +1157,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
         return;
       }
       await this.actor.update({ "system.money": this.actor.system.money - amount });
-      const existing = this.actor.items.getName(item.name);
+      const existing = this.actor.getStackableItem?.(item);
       if (existing && existing.system.quantity !== undefined) {
         const addQty = item.system.quantity > 0 ? Number(item.system.quantity) : 1;
         await existing.update({ "system.quantity": Math.ceil(Number(existing.system.quantity) || 0) + addQty });

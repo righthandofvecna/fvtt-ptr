@@ -151,7 +151,7 @@
   {{#if (and showContents item.contents.length)}}
     <ul class="item-rows container-contents">
       {{#each item.contents as |child|}}
-        {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=child showQuantity=true usePP=../usePP editing=../editing}}
+        {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=child showQuantity=true showContents=true usePP=../usePP editing=../editing}}
       {{/each}}
     </ul>
   {{/if}}
