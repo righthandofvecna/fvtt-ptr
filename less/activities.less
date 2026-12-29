@@ -298,14 +298,13 @@
   }
 }
 
-.theme-dark {
-  .activity-badge {
-    &.eot {
-      color: #6bc4f0;
-    }
+.theme-dark .application:not(.theme-light) .activity-badge,
+.application.theme-dark .activity-badge {
+  &.eot {
+    color: #6bc4f0;
+  }
 
-    &.cooldown {
-      color: #ef8686;
-    }
+  &.cooldown {
+    color: #ef8686;
   }
 }

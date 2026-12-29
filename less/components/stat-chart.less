@@ -130,7 +130,8 @@ ptu-stat-chart {
   }
 }
 
-.theme-dark ptu-stat-chart {
+.theme-dark .application:not(.theme-light) ptu-stat-chart,
+.application.theme-dark ptu-stat-chart {
   --ptu-chart-grid: rgba(255, 255, 255, 0.22);
   --ptu-chart-base: #94a3b8;
   --ptu-chart-allocated: #60a5fa;
@@ -138,7 +139,7 @@ ptu-stat-chart {
   --ptu-chart-down: #f87171;
 }
 
-.theme-light ptu-stat-chart {
+.application.theme-light ptu-stat-chart {
   --ptu-chart-grid: rgba(0, 0, 0, 0.22);
   --ptu-chart-base: #7c8798;
   --ptu-chart-allocated: #3b82f6;

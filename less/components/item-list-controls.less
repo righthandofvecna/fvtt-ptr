@@ -2,6 +2,7 @@
 
 ptu-item-list-controls {
   display: block;
+  flex: 0 0 auto;
   margin-bottom: 0.5rem;
 
   .item-list-controls {
@@ -90,9 +91,9 @@ ptu-item-list-controls {
   max-height: 360px;
   overflow-y: auto;
   border-radius: 6px;
-  border: 1px solid var(--color-border-dark-tertiary, rgba(0, 0, 0, 0.35));
-  background: var(--color-bg-option, #23221d);
-  color: var(--color-text-light-primary, #f0f0e0);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  background: #23221d;
+  color: #f0f0e0;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 
   .context-items {
@@ -133,6 +134,10 @@ ptu-item-list-controls {
     padding: 0.25rem 0.65rem;
     cursor: pointer;
 
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
     .filter-indicator {
       width: 0.9rem;
       text-align: center;
@@ -170,5 +175,22 @@ ptu-item-list-controls {
     font-size: 0.78rem;
     opacity: 0.85;
     cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      opacity: 1;
+    }
+  }
+}
+
+.theme-light .ptu-filter-menu {
+  border-color: rgba(0, 0, 0, 0.2);
+  background: #f8f7f2;
+  color: #1f1e1a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+
+  .filter-item:hover,
+  .filter-reset:hover {
+    background: rgba(0, 0, 0, 0.07);
   }
 }
