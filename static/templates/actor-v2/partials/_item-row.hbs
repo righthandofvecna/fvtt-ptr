@@ -1,4 +1,4 @@
-<li class="item-row {{item.type}}-item {{#if isKeystone}}class-keystone-row{{/if}} {{#if item.onCooldown}}on-cooldown{{/if}} {{#unless item.enabled}}disabled{{/unless}} {{#if item.flags.ptu.phantom}}phantom-item{{/if}}"
+<li class="item-row {{item.type}}-item {{#if isKeystone}}class-keystone-row{{/if}} {{#if item.onCooldown}}on-cooldown{{/if}} {{#unless item.enabled}}is-disabled{{/unless}} {{#if item.flags.ptu.phantom}}phantom-item{{/if}}"
     data-item-id="{{#if item.flags.ptu.phantom}}{{item.realId}}{{else}}{{item.id}}{{/if}}" data-item-name="{{item.name}}" draggable="true">
   <div class="item-main">
     <button type="button" class="item-icon always-interactive" data-action="useItem"
