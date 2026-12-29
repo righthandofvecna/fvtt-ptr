@@ -178,7 +178,7 @@ export class CheckDialog extends BaseCheckDialog {
     const totalDamageBase = hasDamageBase
       ? Math.max(
         Object.values(this.damageBaseModifiers.reduce((a, b) => {
-          if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+          if (!b.ignored && !(b.slug in a)) a[b.slug] = b.modifier;
           return a;
         }, {})).reduce((a, b) => a + b, 0),
         1

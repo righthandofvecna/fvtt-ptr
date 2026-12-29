@@ -17,7 +17,7 @@ import {
 function calculateDamageBase(modifiers) {
   return Math.max(
     Object.values(modifiers.reduce((a, b) => {
-      if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+      if (!b.ignored && !(b.slug in a)) a[b.slug] = b.modifier;
       return a;
     }, {})).reduce((a, b) => a + b, 0),
     1
@@ -325,7 +325,12 @@ class PTUDamageCheck extends PTUDiceCheck {
         }),
         ...otherModifiers
       ];
+      const previousMultiStrikeDb = this.damageBase;
       this.damageBase = calculateDamageBase(this.damageBaseModifiers);
+      if (this.damageBase !== previousMultiStrikeDb) {
+        this.targetOptions.delete(`damage-base:${previousMultiStrikeDb}`);
+        this.targetOptions.add(`damage-base:${this.damageBase}`);
+      }
     }
 
     const skipDialog = eventToRollParams(this.event).skipDialog;
@@ -525,7 +530,7 @@ class PTUDamageCheck extends PTUDiceCheck {
                 }),
                 ...otherDbModifiers
               ].reduce((a, b) => {
-                if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+                if (!b.ignored && !(b.slug in a)) a[b.slug] = b.modifier;
                 return a;
               }, {})
             ).reduce((a, b) => a + b, 0),
