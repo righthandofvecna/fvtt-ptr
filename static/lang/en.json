@@ -244,6 +244,9 @@
       "Reaction": "Reaction",
       "Extended": "Extended",
       "IdentityBio": "Identity & Biography",
+      "FlavorPreference": "Flavor",
+      "FlavorPreferenceValue": "Likes {likes}, Dislikes {dislikes}",
+      "NoFlavorPreference": "No Flavor Preference",
       "SkillBackground": "Skill Background",
       "Modifiers": "Modifiers",
       "BossSettings": "Boss Settings",
@@ -262,7 +265,11 @@
       "DRSpecial": "DR (Special)",
       "EvasionPhysical": "Evasion (Physical)",
       "EvasionSpecial": "Evasion (Special)",
-      "EvasionSpeed": "Evasion (Speed)"
+      "EvasionSpeed": "Evasion (Speed)",
+      "LevelCapTooltip": "Max controlled level (includes Friendship). When it differs, the value in parentheses is the EXP Training level cap (without Friendship).",
+      "TrainingCapInline": "{value} training",
+      "DailyTrainingExp": "Daily Training EXP",
+      "DailyTrainingExpTooltip": "Amount of EXP this Pokémon can gain from Daily EXP Training (Trainer Level × milestone multiplier)."
     },
     "Skills": {
       "acrobatics": "Acrobatics",
@@ -1084,6 +1091,7 @@
         "Selectors": "Selectors",
         "SelectorWarning": "Selector(s) will never fire",
         "PredicateWarning": "Predicate may never match",
+        "PathWarning": "Path may be invalid",
         "PredicateInvalidJSON": "Invalid JSON",
         "Value": "Value",
         "Domain": "Domain",
@@ -1092,7 +1100,6 @@
         "Type": "Type",
         "Target": "Target",
         "Origin": "Origin",
-        "PathWarning": "Path may be invalid",
         "Affects": "Affects",
         "Priority": "Priority",
         "Modes": {
@@ -1494,7 +1501,17 @@
       "Friendship": "Friendship",
       "Spirit": "Spirit",
       "Weary": "Weary",
-      "Effects": "Passive Effects"
+      "Effects": "Passive Effects",
+      "EffectHeader": "Effect",
+      "EffectTable": {
+        "3": "+1 Accuracy, Evasion & Crit Rate, +2 Save & Skill Checks",
+        "2": "+2 Save & Skill Checks",
+        "1": "+2 Skill Checks",
+        "0": "No effect",
+        "-1": "-2 Skill Checks",
+        "-2": "-2 Save & Skill Checks",
+        "-3": "-1 Accuracy, Evasion & Crit Rate, -2 Save & Skill Checks"
+      }
     },
     "Broadcast": {
       "TempHP": {

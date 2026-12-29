@@ -14,31 +14,42 @@
   </ptu-item-list-controls>
 
   <div data-item-list="spirit" class="item-list-container">
-    <section class="ptu-card item-section">
-      <header class="card-header"><h3>{{localize "PTU.ActorSheetV2.OnTurn"}}</h3></header>
-      <ul class="item-rows">
-        {{#each spiritActions.onTurn as |item|}}
-          {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
-        {{/each}}
-      </ul>
-    </section>
+    {{#each spiritActionSections as |section|}}
+      <section class="ptu-card item-section">
+        <header class="card-header">
+          <h3>{{localize section.labelKey}}</h3>
+          {{#if ../editing}}
+            <button type="button" class="mini-btn" data-action="itemCreate" data-type="spiritaction">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          {{/if}}
+        </header>
+        <ul class="item-rows">
+          {{#each section.items as |item|}}
+            {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../../usePP editing=../../editing}}
+          {{/each}}
+        </ul>
+      </section>
+    {{/each}}
 
-    <section class="ptu-card item-section">
-      <header class="card-header"><h3>{{localize "PTU.ActorSheetV2.Reaction"}}</h3></header>
-      <ul class="item-rows">
-        {{#each spiritActions.reaction as |item|}}
-          {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
-        {{/each}}
-      </ul>
-    </section>
-
-    <section class="ptu-card item-section">
-      <header class="card-header"><h3>{{localize "PTU.ActorSheetV2.Extended"}}</h3></header>
-      <ul class="item-rows">
-        {{#each spiritActions.extended as |item|}}
-          {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item usePP=../usePP editing=../editing}}
-        {{/each}}
-      </ul>
+    <section class="ptu-card spirit-effects-card">
+      <header class="card-header"><h3>{{localize "PTU.Spirit.Effects"}}</h3></header>
+      <table class="stats-table spirit-effects-table">
+        <thead>
+          <tr>
+            <th>{{localize "PTU.Spirit.Spirit"}}</th>
+            <th>{{localize "PTU.Spirit.EffectHeader"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each spirit.effects as |row|}}
+            <tr class="{{#if row.active}}active{{/if}}">
+              <td class="spirit-value">{{row.value}}</td>
+              <td>{{row.effect}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
     </section>
   </div>
 </section>

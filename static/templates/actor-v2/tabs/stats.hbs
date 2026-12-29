@@ -32,7 +32,7 @@
                   <input type="number" name="system.stats.{{stat.key}}.mod.value" value="{{stat.mod.value}}"
                          {{#if stat.modTooltip}}data-tooltip="{{stat.modTooltip}}"{{/if}}>
                 {{else}}
-                  <span {{#if stat.modTooltip}}data-tooltip="{{stat.modTooltip}}"{{/if}}>{{stat.mod.value}}{{#if stat.mod.mod}} ({{stat.mod.mod}}){{/if}}</span>
+                  <span {{#if stat.modTooltip}}data-tooltip="{{stat.modTooltip}}"{{/if}}>{{stat.mod.total}}</span>
                 {{/if}}
               </td>
               <td>
@@ -99,9 +99,9 @@
         {{#each coreCapabilities as |cap|}}
           <div class="cap-chip"><span>{{cap.label}}</span><strong>{{cap.value}}</strong></div>
         {{/each}}
-        {{#if weightClass}}
+        {{#unless (eq weightClass null)}}
           <div class="cap-chip"><span>{{localize "weightClass"}}</span><strong>{{weightClass}}</strong></div>
-        {{/if}}
+        {{/unless}}
       </div>
       {{#if naturewalk}}
         <div class="naturewalk-line"><span class="muted">{{localize "naturewalk"}}:</span> {{naturewalk}}</div>
@@ -128,10 +128,14 @@
             <span class="skill-name">{{localize skill.labelKey}}</span>
           </button>
           <span class="skill-rank rank-{{skill.rank}}">{{localize skill.rankLabelKey}}</span>
-          <input class="skill-val" type="number" name="system.skills.{{skill.key}}.value.value" value="{{skill.value.value}}"
-                 {{#if skill.valueTooltip}}data-tooltip="{{skill.valueTooltip}}"{{/if}}>
+          {{#if (and ../editing ../isCharacter)}}
+            <input class="skill-val" type="number" name="system.skills.{{skill.key}}.value.value" value="{{skill.value.value}}"
+                   {{#if skill.valueTooltip}}data-tooltip="{{skill.valueTooltip}}"{{/if}}>
+          {{else}}
+            <span class="skill-val-display" {{#if skill.valueTooltip}}data-tooltip="{{skill.valueTooltip}}"{{/if}}>{{skill.value.total}}</span>
+          {{/if}}
           <span class="skill-mod" {{#if skill.modTooltip}}data-tooltip="{{skill.modTooltip}}"{{/if}}>
-            {{#if editing}}
+            {{#if (and ../editing ../isCharacter)}}
               <input type="number" name="system.skills.{{skill.key}}.modifier.value" value="{{skill.modifier.value}}">
             {{else}}
               {{#if skill.modifier.total}}{{skill.modifier.total}}{{else}}0{{/if}}

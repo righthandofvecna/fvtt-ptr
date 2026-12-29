@@ -41,7 +41,7 @@ class PTUPokemonActor extends PTUActor {
   }
 
   get natureDislikes() {
-    switch (CONFIG.PTU.data.natureData[this.nature].at(1)) {
+    switch (CONFIG.PTU.data.natureData[this.nature]?.at(1)) {
       case "Attack": return "Spicy";
       case "Defense": return "Sour";
       case "Special Attack": return "Dry";
