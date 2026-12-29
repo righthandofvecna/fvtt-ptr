@@ -281,6 +281,7 @@ export function bindDropZone(el, onDrop, { dragoverClass } = {}) {
     });
   }
   el.addEventListener("drop", (event) => {
+    event.preventDefault();
     if (dragoverClass) el.classList.remove(dragoverClass);
     onDrop(event);
   });

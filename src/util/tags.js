@@ -17,10 +17,14 @@ function transformWhitelist(whitelist) {
  * @param {boolean} options.enforceWhitelist 
  */
 function tagify(input, {whitelist, maxTags, enforceWhitelist = true} = {}) {
-  if (input?.hasAttribute("name") && input.dataset.dtype !== "JSON") {
-    throw Error("Usable only on input elements with JSON data-dtype");
-  } else if (!input) {
+  if (!input) {
     return null;
+  }
+  if (input.hasAttribute("name") && input.dataset.dtype !== "JSON") {
+    throw Error("Usable only on input elements with JSON data-dtype");
+  }
+  if (input.__tagify || input.previousElementSibling?.classList.contains("tagify")) {
+    return input.__tagify ?? null;
   }
 
   const whitelistTransformed = whitelist ? transformWhitelist(whitelist) : [];

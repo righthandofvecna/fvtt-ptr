@@ -66,6 +66,7 @@ export class PTUSpeciesMassGenerator extends HandlebarsApplicationMixin(Applicat
 
     const tableSelect = html.querySelector("#tableSelect");
     tableSelect?.addEventListener("change", (event) => {
+      event.stopPropagation();
       this.data.tableSelect.value = event.currentTarget.value;
       this.data.tableSelect.updated = true;
       this.render();

@@ -225,6 +225,7 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
   static PARTS = {
     content: {
       template: "systems/ptu/static/templates/apps/compendium-browser/compendium-browser.hbs",
+      scrollable: [".control-area", ".item-list"],
     },
   };
 
@@ -371,7 +372,7 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
     if (tabName === "settings") {
       await this.packLoader.updateSources(this.loadedPacksAll());
       if (this.activeTab !== tabName) return;
-      return await this.render(true);
+      return await this.render({ force: true });
     }
 
     if (!this.dataTabsList.includes(tabName)) {
@@ -385,7 +386,7 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
       if (this.activeTab !== tabName) return;
     }
 
-    await this.render(true, { focus: true });
+    await this.render({ force: true, focus: true });
   }
 
   /**
@@ -419,7 +420,7 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Set the navigation tab. This is only needed when the browser is openend
     // with CompendiumBrowserTab#open
-    if (this.navigationTab.active !== activeTabName) {
+    if (activeTabName && this.navigationTab.active !== activeTabName) {
       this.navigationTab.activate(activeTabName);
     }
 
@@ -428,7 +429,7 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
       const form = html.querySelector(".compendium-browser-settings form");
       if (form) {
         html.querySelector(".compendium-browser-settings button.save-settings")?.addEventListener("click", async () => {
-          const formData = foundry.utils.flattenObject(new FormDataExtended(form).object);
+          const formData = foundry.utils.flattenObject(new foundry.applications.ux.FormDataExtended(form).object);
 
           // Save compendium pack load settings
           for (const [_t, packs] of Object.entries(this.settings)) {
@@ -565,7 +566,7 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                 option.selected = false;
               }
               checkboxes[filterName].selected = [];
-              this.render(true);
+              this.render({ force: true });
             }
             break;
           }
@@ -575,7 +576,7 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
               if (objectHasKey(ranges, filterName)) {
                 ranges[filterName].values = currentTab.defaultFilterData.ranges[filterName].values;
                 ranges[filterName].changed = false;
-                this.render(true);
+                this.render({ force: true });
               }
             }
           }
@@ -874,13 +875,15 @@ class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
         uuid: item.dataset.entryUuid,
       })
     );
-    window.addEventListener("dragover", () => {
+    const onDragOver = () => {
       el.style.pointerEvents = "none";
-    }, { once: true });
+    };
+    window.addEventListener("dragover", onDragOver, { once: true });
 
     window.addEventListener(
       "dragend",
       () => {
+        window.removeEventListener("dragover", onDragOver);
         this.#dragFadeTimer = window.setTimeout(() => {
           el.style.opacity = "1";
           this.#dragPointerTimer = window.setTimeout(() => {

@@ -479,16 +479,19 @@ export const Ready = {
 }
 
 function testWorldSettings() {
-  Hooks.on("renderSettings", (settings, $html, _) => {
-    $html.find('#settings-game').prepend("<h4>Settings Disabled on Test World</h4>")
-    $html.find('#settings-game').find("button").attr("disabled", true);
-    $html.find('#settings-game').find("button[data-action='players']").remove()
-  });
-  Hooks.on("changeSidebarTab", (_) => {
-    $('#settings-game').prepend("<h4>Settings Disabled on Test World</h4>")
-    $('#settings-game').find("button").attr("disabled", true);
-    $('#settings-game').find("button[data-action='players']").remove()
-  })
+  const disableSettings = (root) => {
+    const gameSettings = root?.querySelector("#settings-game");
+    if (!gameSettings) return;
+    const notice = document.createElement("h4");
+    notice.textContent = "Settings Disabled on Test World";
+    gameSettings.prepend(notice);
+    for (const btn of gameSettings.querySelectorAll("button")) {
+      btn.disabled = true;
+    }
+    gameSettings.querySelector("button[data-action='players']")?.remove();
+  };
+  Hooks.on("renderSettings", (_settings, html) => disableSettings(html));
+  Hooks.on("changeSidebarTab", () => disableSettings(document));
 }
 
 /** Store the world system and schema versions for the first time */

@@ -136,7 +136,9 @@ export class BaseCheckDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
-    this.element.querySelector("button.roll")?.focus();
+    if (options.isFirstRender) {
+      this.element.querySelector("button.roll")?.focus();
+    }
   }
 
   /** @override */
