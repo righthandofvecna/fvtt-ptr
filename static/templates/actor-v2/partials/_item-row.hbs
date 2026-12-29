@@ -113,19 +113,21 @@
       {{/if}}
 
       <div class="item-controls">
-        {{#unless item.flags.ptu.phantom}}
-          {{#if (or (eq item.type "item") (eq item.type "pokeball"))}}
-            <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
-                    data-tooltip="{{#if item.enabled}}Unequip{{else}}Equip{{/if}}">
-              <i class="fa-solid {{#if item.enabled}}fa-shirt{{else}}fa-grip-lines{{/if}}"></i>
-            </button>
-          {{else}}
-            <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
-                    data-tooltip="{{#if item.enabled}}Disable{{else}}Enable{{/if}}">
-              <i class="fa-solid {{#if item.enabled}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
-            </button>
-          {{/if}}
-        {{/unless}}
+        {{#if @root.isEditable}}
+          {{#unless item.flags.ptu.phantom}}
+            {{#if (or (eq item.type "item") (eq item.type "pokeball"))}}
+              <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
+                      data-tooltip="{{#if item.enabled}}Unequip{{else}}Equip{{/if}}">
+                <i class="fa-solid {{#if item.enabled}}fa-shirt{{else}}fa-grip-lines{{/if}}"></i>
+              </button>
+            {{else}}
+              <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
+                      data-tooltip="{{#if item.enabled}}Disable{{else}}Enable{{/if}}">
+                <i class="fa-solid {{#if item.enabled}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
+              </button>
+            {{/if}}
+          {{/unless}}
+        {{/if}}
         <button type="button" class="icon-btn always-interactive" data-action="itemToChat" data-tooltip="Send to Chat">
           <i class="fa-solid fa-comment"></i>
         </button>
@@ -136,7 +138,7 @@
             </button>
           {{/unless}}
         {{/if}}
-        {{#if (or editing (eq item.type "effect"))}}
+        {{#if (or editing (and @root.isEditable (eq item.type "effect")))}}
           {{#unless item.flags.ptu.phantom}}
             <button type="button" class="icon-btn danger {{#if (eq item.type 'effect')}}always-interactive{{/if}}" data-action="itemDelete" data-tooltip="Delete">
               <i class="fa-solid fa-trash"></i>

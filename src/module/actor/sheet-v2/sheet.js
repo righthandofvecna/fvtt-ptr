@@ -859,7 +859,10 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       {
         name: "Edit",
         icon: '<i class="fa-solid fa-edit"></i>',
-        condition: (el) => this.isEditable && this.#resolveItem(el.dataset.itemId)?.type !== "condition",
+        condition: (el) => {
+          const item = this.#resolveItem(el.dataset.itemId);
+          return Boolean(this.isEditable && item && item.type !== "condition");
+        },
         callback: async (el) => {
           const item = await this.#getEditableItem(el.dataset.itemId);
           item?.sheet?.render({ force: true });
@@ -1271,6 +1274,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onAdjustInjuries(_event, target) {
+    if (!this.isEditable) return;
     const delta = Number(target.dataset.delta ?? 0);
     const current = Number(this.actor.system.health?.injuries ?? 0);
     const next = Math.clamp(current + delta, 0, 10);
@@ -1278,6 +1282,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onAdjustSpirit(_event, target) {
+    if (!this.isEditable) return;
     const delta = Number(target.dataset.delta ?? 0);
     const spirit = this.actor.system.spirit ?? {};
     const next = Math.clamp(Number(spirit.value ?? 0) + delta, Number(spirit.min ?? -3), Number(spirit.max ?? 3));
@@ -1295,6 +1300,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onAdjustQuantity(_event, target) {
+    if (!this.isEditable) return;
     const itemId = target.dataset.itemId ?? target.closest("[data-item-id]")?.dataset.itemId;
     const item = this.actor.items.get(itemId);
     if (!item) return;
@@ -1304,6 +1310,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onAdjustStage(_event, target) {
+    if (!this.isEditable) return;
     const statKey = target.dataset.stat;
     const delta = Number(target.dataset.delta ?? 0);
     if (!statKey || statKey === "hp") return;
@@ -1358,6 +1365,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onToggleItemEnable(_event, target) {
+    if (!this.isEditable) return;
     const itemId = target.closest("[data-item-id]")?.dataset.itemId;
     await this.actor.items.get(itemId)?.toggleEnableState?.();
   }
@@ -1368,17 +1376,20 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onItemEdit(_event, target) {
+    if (!this.isEditable) return;
     const itemId = target.closest("[data-item-id]")?.dataset.itemId;
     const item = await this.#getEditableItem(itemId);
     item?.sheet?.render(true);
   }
 
   static async #onItemDelete(event, target) {
+    if (!this.isEditable) return;
     const itemId = target.closest("[data-item-id]")?.dataset.itemId;
     await this.#deleteItemWithRestrictCheck(itemId, event.shiftKey);
   }
 
   static async #onItemCreate(_event, target) {
+    if (!this.isEditable) return;
     const type = target.dataset.type;
     if (!type) return;
     const typeLabel = game.i18n.localize(`TYPES.Item.${type}`);
@@ -1402,6 +1413,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onApplyPendingXp() {
+    if (!this.isEditable) return;
     const actor = this.actor;
     const exp = Number(actor.system.level?.exp ?? 0);
     const pendingExp = Number(actor.system.level?.pendingExp ?? 0);
@@ -1427,6 +1439,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onPokemonLevelUp() {
+    if (!this.isEditable) return;
     if (game.settings.get("ptu", "variant.pokemonAdvancement") !== "level-tied") return;
     const current = Number(this.actor.system.level?.current ?? 1);
     const softCap = Number(this.actor.system.level?.softCap ?? current);

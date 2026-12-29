@@ -162,7 +162,7 @@
       <div class="sidebar-card xp-card">
         <div class="xp-line">
           <span>{{localize "PTU.Level"}} {{xp.current}} / {{xp.softCap}}</span>
-          {{#if xp.canLevelUp}}
+          {{#if (and isEditable xp.canLevelUp)}}
             <button type="button" class="mini-btn always-interactive" data-action="pokemonLevelUp">
               <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.LevelUp"}}
             </button>
@@ -195,7 +195,7 @@
         </div>
         <div class="meter-badge">XP</div>
       </div>
-      {{#if xp.pendingExp}}
+      {{#if (and isEditable xp.pendingExp)}}
         <button type="button" class="sidebar-action-btn always-interactive" data-action="applyPendingXp">
           <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.ApplyXP"}} (+{{xp.pendingExp}})
         </button>
@@ -219,16 +219,18 @@
           </label>
         {{/if}}
       </div>
-      <div class="xp-buttons">
-        {{#if xp.xpToTrainerPool}}
-          <button type="button" class="mini-btn always-interactive" data-action="openXpPool">
-            <i class="fa-solid fa-coins"></i> {{localize "PTU.XPPool"}} ({{xp.xpPool}})
+      {{#if isEditable}}
+        <div class="xp-buttons">
+          {{#if xp.xpToTrainerPool}}
+            <button type="button" class="mini-btn always-interactive" data-action="openXpPool">
+              <i class="fa-solid fa-coins"></i> {{localize "PTU.XPPool"}} ({{xp.xpPool}})
+            </button>
+          {{/if}}
+          <button type="button" class="mini-btn always-interactive" data-action="openTrainerLevelUp">
+            <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.LevelUp"}}
           </button>
-        {{/if}}
-        <button type="button" class="mini-btn always-interactive" data-action="openTrainerLevelUp">
-          <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.LevelUp"}}
-        </button>
-      </div>
+        </div>
+      {{/if}}
     </div>
   {{/if}}
 
@@ -239,9 +241,11 @@
       <div class="evasion-chip"><span>Spec</span><strong>{{actor.system.evasion.special}}</strong></div>
       <div class="evasion-chip"><span>Spd</span><strong>{{actor.system.evasion.speed}}</strong></div>
     </div>
-    <button type="button" class="sidebar-action-btn always-interactive" data-action="rollSave">
-      <i class="fa-solid fa-dice-d20"></i> {{localize "PTU.ActorSheetV2.SaveCheck"}}
-    </button>
+    {{#if isEditable}}
+      <button type="button" class="sidebar-action-btn always-interactive" data-action="rollSave">
+        <i class="fa-solid fa-dice-d20"></i> {{localize "PTU.ActorSheetV2.SaveCheck"}}
+      </button>
+    {{/if}}
   </div>
 
   {{#if activeStages.length}}
