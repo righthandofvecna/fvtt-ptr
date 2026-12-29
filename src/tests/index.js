@@ -54,6 +54,29 @@ function getApp() {
   return _app;
 }
 
+let _localTestsLoaded = false;
+
+async function loadLocalTestDir(FP, dir) {
+  const result = await FP.browse("data", dir);
+  for (const file of result.files.filter(f => f.endsWith(".test.js"))) {
+    await import(`/${file}`);
+  }
+  for (const subdir of result.dirs) {
+    await loadLocalTestDir(FP, subdir);
+  }
+}
+
+async function loadLocalTests() {
+  if (_localTestsLoaded || !game.user?.isGM) return;
+  _localTestsLoaded = true;
+
+  const FP = foundry.applications.apps.FilePicker.implementation;
+  const base = await FP.browse("data", "systems/ptu/src/tests");
+  if (!base.dirs.includes("systems/ptu/src/tests/local")) return;
+
+  await loadLocalTestDir(FP, "systems/ptu/src/tests/local");
+}
+
 /**
  * Public API attached to `game.ptu.tests`.
  */
@@ -66,9 +89,10 @@ const PTUTests = {
 
   /**
      * Open the test suite dialog without running tests.
-     * @returns {PTUTestApp}
+     * @returns {Promise<PTUTestApp>}
      */
-  open() {
+  async open() {
+    await loadLocalTests();
     const app = getApp();
     app.render({ force: true });
     return app;
@@ -79,6 +103,7 @@ const PTUTests = {
      * @returns {Promise<PTUTestApp>}
      */
   async run() {
+    await loadLocalTests();
     const app = getApp();
     app.render({ force: true });
     // Small delay to let the dialog render before kicking off the run.

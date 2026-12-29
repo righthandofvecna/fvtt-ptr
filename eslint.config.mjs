@@ -10,6 +10,7 @@ export default [
             "scripts/**",
             "css/**",
             "images/**",
+            "src/tests/local/**",
         ],
     },
     {
