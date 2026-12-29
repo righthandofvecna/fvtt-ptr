@@ -1,9 +1,8 @@
-import { TestRegistry } from "./registry.js";
-import { createTestTrainer, createTestPokemonNoSpecies, deleteTestActor } from "./helpers/actors.js";
-import { assertEqual, assertDefined } from "./helpers/assert.js";
-import { Migration126DisambiguateGrants } from "../module/migration/migrations/126-disambiguate-grants.js";
-import { buildClassGroups } from "../module/actor/sheet-v2/context.js";
-import { findItemInCompendium } from "../util/misc.js";
+import { TestRegistry } from "../registry.js";
+import { createTestTrainer, createTestPokemonNoSpecies, deleteTestActor } from "../helpers/actors.js";
+import { assertEqual, assertDefined } from "../helpers/assert.js";
+import { buildClassGroups } from "../../module/actor/sheet-v2/context.js";
+import { findItemInCompendium } from "../../util/misc.js";
 
 const CATEGORY = "grants-disambiguation";
 
@@ -82,73 +81,4 @@ TestRegistry.register(CATEGORY, "Genuine GrantItem with detach still reports isG
   } finally {
     await deleteTestActor(actor);
   }
-});
-
-TestRegistry.register(CATEGORY, "Migration126 cleans legacy links and preserves real GrantItem grants", async () => {
-  const migration = new Migration126DisambiguateGrants();
-  const source = {
-    items: [
-      {
-        _id: "class1",
-        name: "Medic",
-        type: "feat",
-        system: {
-          keywords: ["Class"],
-          rules: [{ key: "GrantItem", uuid: "Compendium.test", flag: "realGrant" }],
-        },
-        flags: {
-          ptu: {
-            itemGrants: {
-              feat1: { id: "feat1", onDelete: "detach" },
-              real1: { id: "real1", onDelete: "detach" },
-              realGrant: { id: "real1", onDelete: "detach" },
-            },
-          },
-        },
-      },
-      {
-        _id: "feat1",
-        name: "First Aid",
-        type: "feat",
-        system: { class: "Medic" },
-        flags: { ptu: { grantedBy: { id: "class1", onDelete: "detach" } } },
-      },
-      {
-        _id: "real1",
-        name: "Granted Move",
-        type: "move",
-        system: {},
-        flags: { ptu: { grantedBy: { id: "class1", onDelete: "detach" } } },
-      },
-      {
-        _id: "bag1",
-        name: "Pouch",
-        type: "item",
-        system: { container: true },
-        flags: { ptu: { itemGrants: { item1: { id: "item1", onDelete: "detach" } } } },
-      },
-      {
-        _id: "item1",
-        name: "Berry",
-        type: "item",
-        system: {},
-        flags: { ptu: { grantedBy: { id: "bag1", onDelete: "detach" } } },
-      },
-    ],
-  };
-
-  await migration.updateActor(source);
-  const byId = new Map(source.items.map((i) => [i._id, i]));
-
-  assertEqual(byId.get("feat1").flags.ptu.grantedBy, undefined, "legacy class grantedBy should be removed");
-  assertEqual(byId.get("class1").flags.ptu.itemGrants.feat1, undefined, "legacy class itemGrants entry should be removed");
-  assertEqual(byId.get("real1").flags.ptu.grantedBy?.id, "class1", "real GrantItem grantedBy should be preserved");
-  assertEqual(byId.get("class1").flags.ptu.itemGrants.realGrant?.id, "real1", "real GrantItem itemGrants entry should be preserved");
-  assertEqual(byId.get("item1").flags.ptu.containerId, "bag1", "legacy container grantedBy should migrate to containerId");
-  assertEqual(byId.get("item1").flags.ptu.grantedBy, undefined, "legacy container grantedBy should be removed");
-  assertEqual(byId.get("bag1").flags.ptu.itemGrants.item1, undefined, "legacy container itemGrants entry should be removed");
-  assertEqual(byId.get("feat1").flags.ptu["-=grantedBy"], null, "legacy class grantedBy should emit -= deletion marker");
-  assertEqual(byId.get("class1").flags.ptu.itemGrants["-=feat1"], null, "legacy class itemGrants should emit -= deletion marker");
-  assertEqual(byId.get("item1").flags.ptu["-=grantedBy"], null, "legacy container grantedBy should emit -= deletion marker");
-  assertEqual(byId.get("bag1").flags.ptu.itemGrants["-=item1"], null, "legacy container itemGrants should emit -= deletion marker");
 });

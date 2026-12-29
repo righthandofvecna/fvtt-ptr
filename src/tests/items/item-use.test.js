@@ -1,21 +1,12 @@
-import { TestRegistry } from "./registry.js";
-import { createTestPokemon, createTestPokemonNoSpecies, createTestTrainer, deleteTestActor } from "./helpers/actors.js";
-import { addEffectWithRules, addItemWithRules } from "./helpers/items.js";
-import { placeToken, waitForCanvasToken, removeToken } from "./helpers/tokens.js";
-import { assert, assertEqual, assertDefined } from "./helpers/assert.js";
-import { findItemInCompendium } from "../util/misc.js";
+import { TestRegistry } from "../registry.js";
+import { createTestPokemon, createTestPokemonNoSpecies, createTestTrainer, deleteTestActor } from "../helpers/actors.js";
+import { addEffectWithRules, addItemWithRules } from "../helpers/items.js";
+import { placeToken, waitForCanvasToken, removeToken } from "../helpers/tokens.js";
+import { assert, assertEqual, assertDefined } from "../helpers/assert.js";
+import { assertScene, waitForCondition, withSetting, withUserFlag } from "../helpers/env.js";
+import { findItemInCompendium } from "../../util/misc.js";
 
 const CATEGORY = "item-use";
-
-async function withSetting(key, value, fn) {
-  const previous = game.settings.get("ptu", key);
-  await game.settings.set("ptu", key, value);
-  try {
-    return await fn();
-  } finally {
-    await game.settings.set("ptu", key, previous);
-  }
-}
 
 async function deleteMessages(messages) {
   for (const msg of messages) {
@@ -136,7 +127,10 @@ TestRegistry.register(CATEGORY, "Non-rollable move | use() applies bind AP effec
 
       const msg = await move.use();
       if (msg) createdMessages.push(msg);
-      await new Promise(resolve => setTimeout(resolve, 150));
+      await waitForCondition(
+        () => game.actors.get(actor.id)?.items.find(i => i.type === "effect" && i.name === `AP: ${move.name}`),
+        { label: "bind AP effect to be created" }
+      );
 
       actor = game.actors.get(actor.id);
       const updatedMove = actor.items.get(move.id);
@@ -144,6 +138,11 @@ TestRegistry.register(CATEGORY, "Non-rollable move | use() applies bind AP effec
 
       const apEffect = actor.items.find(i => i.type === "effect" && i.name === `AP: ${move.name}`);
       assertDefined(apEffect, "use() on a non-rollable move with bind AP should create an AP effect");
+      await waitForCondition(
+        () => game.actors.get(actor.id)?.system.ap?.value === 3,
+        { label: "AP to drop from 5 to 3" }
+      );
+      assertEqual(game.actors.get(actor.id).system.ap.value, 3, "Bind AP cost of 2 should reduce trainer AP from 5 to 3");
     });
   } finally {
     await deleteMessages(createdMessages);
@@ -200,6 +199,10 @@ TestRegistry.register(CATEGORY, "Rollable limited move | use() consumes uses aft
           assertEqual(move.rollable, true, "Attack move should be rollable");
           await move.use({ targets: [] });
 
+          const created = game.messages.filter(m => !beforeMsgIds.has(m.id));
+          assert(created.some(m => m.flags?.ptu?.context?.type === "attack-roll"),
+            "Rollable move use() should create an attack-roll chat message");
+
           const updatedMove = game.actors.get(actor.id).items.get(move.id);
           assertEqual(updatedMove.flags.ptu.used, 1, "Rollable move use() should increment flags.ptu.used to 1");
         });
@@ -240,13 +243,12 @@ TestRegistry.register(CATEGORY, "Non-move limited item (Feat) | use() consumes u
   }
 });
 
-TestRegistry.register(CATEGORY, "Item without frequency | use() does not throw and spirit action deducts spirit", async () => {
+TestRegistry.register(CATEGORY, "Item without frequency | use() sends usage message without throwing", async () => {
   let actor;
   const createdMessages = [];
   try {
     await withSetting("variant.usePP", false, async () => {
-      actor = await createTestPokemonNoSpecies({ system: { spirit: { value: 5, max: 5 } } });
-
+      actor = await createTestPokemonNoSpecies();
       const plainItem = await addItemWithRules(actor, "item", [], {
         name: "[TEST] Frequency-less Item",
       });
@@ -254,7 +256,19 @@ TestRegistry.register(CATEGORY, "Item without frequency | use() does not throw a
       if (itemMsg) createdMessages.push(itemMsg);
       assertEqual(itemMsg?.flags?.ptu?.context?.type, "usage",
         "Item without frequency should send a usage message without throwing");
+    });
+  } finally {
+    await deleteMessages(createdMessages);
+    await deleteTestActor(actor);
+  }
+});
 
+TestRegistry.register(CATEGORY, "Spirit action | use() deducts spirit cost", async () => {
+  let actor;
+  const createdMessages = [];
+  try {
+    await withSetting("variant.usePP", false, async () => {
+      actor = await createTestPokemonNoSpecies({ system: { spirit: { value: 5, max: 5 } } });
       const spiritAction = await addItemWithRules(actor, "spiritaction", [], {
         name: "[TEST] Spirit Action",
         extraSystem: { cost: 2 },
@@ -309,14 +323,10 @@ TestRegistry.register(CATEGORY, "Disabled condition | isUsageProhibited() checks
 });
 
 TestRegistry.register(CATEGORY, "Token Panel | usageDisplay decrements after Wish use()", async () => {
-  if (!canvas?.scene) {
-    console.warn("PTU Tests | Skipping Token Panel Wish test; no active scene.");
-    return;
-  }
+  assertScene("item-use Token Panel");
 
-  let actor, tokenDoc;
+  let actor, tokenDoc, canvasToken;
   const createdMessages = [];
-  const previousShowTokenPanel = game.user.settings.showTokenPanel;
   try {
     await withSetting("variant.usePP", false, async () => {
       actor = await createTestPokemonNoSpecies();
@@ -324,34 +334,28 @@ TestRegistry.register(CATEGORY, "Token Panel | usageDisplay decrements after Wis
       actor = game.actors.get(actor.id);
 
       tokenDoc = await placeToken(actor, canvas.scene, { x: 600, y: 600 });
-      const canvasToken = await waitForCanvasToken(tokenDoc);
+      canvasToken = await waitForCanvasToken(tokenDoc);
       assertDefined(canvasToken, "Canvas token must exist");
       canvasToken.control({ releaseOthers: true });
 
-      if (!game.user.settings.showTokenPanel) {
-        await game.user.setFlag("ptu", "settings.showTokenPanel", true);
-      }
+      await withUserFlag("settings.showTokenPanel", true, async () => {
+        const dataBefore = await game.ptu.tokenPanel._prepareContext();
+        const wishBefore = dataBefore.attacks.find(a => a.id === wish.id);
+        assertDefined(wishBefore, "Wish should appear in Token Panel attacks");
+        assertEqual(wishBefore.usageDisplay?.remaining, 2, "Wish should start with 2 remaining uses");
 
-      const dataBefore = await game.ptu.tokenPanel._prepareContext();
-      const wishBefore = dataBefore.attacks.find(a => a.id === wish.id);
-      assertDefined(wishBefore, "Wish should appear in Token Panel attacks");
-      assertEqual(wishBefore.usageDisplay?.remaining, 2, "Wish should start with 2 remaining uses");
+        const msg = await wish.use();
+        if (msg) createdMessages.push(msg);
 
-      const msg = await wish.use();
-      if (msg) createdMessages.push(msg);
-
-      const dataAfter = await game.ptu.tokenPanel._prepareContext();
-      const wishAfter = dataAfter.attacks.find(a => a.id === wish.id);
-      assertDefined(wishAfter, "Wish should still appear in Token Panel attacks after use");
-      assertEqual(wishAfter.usageDisplay?.remaining, 1, "Wish should show 1 remaining use after use()");
-
-      canvasToken.release();
+        const dataAfter = await game.ptu.tokenPanel._prepareContext();
+        const wishAfter = dataAfter.attacks.find(a => a.id === wish.id);
+        assertDefined(wishAfter, "Wish should still appear in Token Panel attacks after use");
+        assertEqual(wishAfter.usageDisplay?.remaining, 1, "Wish should show 1 remaining use after use()");
+      });
     });
   } finally {
+    canvasToken?.release();
     await deleteMessages(createdMessages);
-    if (!previousShowTokenPanel) {
-      await game.user.setFlag("ptu", "settings.showTokenPanel", false);
-    }
     await removeToken(tokenDoc);
     await deleteTestActor(actor);
   }

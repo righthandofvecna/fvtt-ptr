@@ -249,18 +249,20 @@ TestRegistry.register(CATEGORY, "Phantom struggles, maneuvers, and spirit action
           assertDefined(struggle);
           assert(struggle.system.activities.size > 0, "Struggle phantom should have an activity");
           await struggle.use({ targets: [] });
+          assert(
+            game.messages.some(m => !beforeMsgs.has(m.id)),
+            "Struggle phantom use() should post a chat message"
+          );
 
           const maneuver = [...pokemon.phantomItems.values()].find(i => i.type === "move" && !i.system.isStruggle);
-          if (maneuver) {
-            assert(maneuver.system.activities.size > 0, "Maneuver phantom should have an activity");
-            await maneuver.use({ targets: [] });
-          }
+          assertDefined(maneuver, "Pokemon should expose at least one maneuver phantom item");
+          assert(maneuver.system.activities.size > 0, "Maneuver phantom should have an activity");
+          await maneuver.use({ targets: [] });
 
           const spiritPhantom = [...pokemon.phantomItems.values()].find(i => i.type === "spiritaction");
-          if (spiritPhantom) {
-            assert(spiritPhantom.system.activities.size > 0, "Spirit action phantom should have an activity");
-            await spiritPhantom.use();
-          }
+          assertDefined(spiritPhantom, "Pokemon with spiritPlaytest enabled should expose a spirit action phantom");
+          assert(spiritPhantom.system.activities.size > 0, "Spirit action phantom should have an activity");
+          await spiritPhantom.use();
         });
       });
     });

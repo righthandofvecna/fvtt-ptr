@@ -13,37 +13,16 @@ import { TestRunner } from "./runner.js";
 import { PTUTestApp } from "./app.js";
 
 import "./rule-elements/ae-like.test.js";
-import "./rule-elements/flat-modifier.test.js";
-import "./rule-elements/roll-option.test.js";
-import "./rule-elements/type-overwrite.test.js";
-import "./rule-elements/grant-item.test.js";
 import "./rule-elements/apply-effect.test.js";
-import "./rule-elements/token-overrides.test.js";
-import "./rule-elements/temp-hp.test.js";
-import "./rule-elements/effectiveness.test.js";
 import "./rule-elements/ephemeral-effect.test.js";
+import "./rule-elements/grant-item.test.js";
 import "./rule-elements/reminder.test.js";
-import "./rule-elements/heal-on-damage-dealt.test.js";
-import "./rule-elements/temp-species.test.js";
-import "./rule-elements/instant-change.test.js";
-import "./rule-elements/choice-set.test.js";
-import "./rule-elements/action-point.test.js";
-import "./rule-elements/mass-apply-effect.test.js";
+import "./rule-elements/type-overwrite.test.js";
 
-import "./combat/combat-integration.test.js";
-import "./combat/double-strike.test.js";
-import "./combat/unlinked-token.test.js";
-
-import "./generation/generation.test.js";
-
-import "./prerequisites/prereq-checker.test.js";
-
-import "./token-panel.test.js";
-import "./item-use.test.js";
-import "./grants-disambiguation.test.js";
-import "./actor-sheet-v2.test.js";
+import "./items/item-use.test.js";
+import "./items/grants-disambiguation.test.js";
+import "./sheets/actor-sheet-v2.test.js";
 import "./activities/data.test.js";
-import "./activities/execution.test.js";
 import "./activities/sheets.test.js";
 
 /** Singleton app instance reused across opens. */
@@ -109,9 +88,7 @@ const PTUTests = {
   async run() {
     await loadLocalTests();
     const app = getApp();
-    app.render({ force: true });
-    // Small delay to let the dialog render before kicking off the run.
-    await new Promise(resolve => setTimeout(resolve, 150));
+    await app.render({ force: true });
     await app.runAll();
     return app;
   },

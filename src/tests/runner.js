@@ -4,10 +4,21 @@ import { TestRegistry } from "./registry.js";
  * @typedef {Object} TestResult
  * @property {string} category
  * @property {string} name
- * @property {"pass"|"fail"|"pending"} status
- * @property {string|null} error   - Error message if status is "fail"
+ * @property {"pass"|"fail"|"skip"|"pending"} status
+ * @property {string|null} error   - Error message if status is "fail" or skip reason if "skip"
  * @property {number|null} duration - Milliseconds
  */
+
+export class TestSkipError extends Error {
+  constructor(reason) {
+    super(reason);
+    this.name = "TestSkipError";
+  }
+}
+
+export function skipTest(reason) {
+  throw new TestSkipError(reason);
+}
 
 /**
  * The currently-executing test context.  Helper utilities (actors, items, tokens)
@@ -41,6 +52,16 @@ class TestRunner {
         duration: Math.round(performance.now() - start),
       };
     } catch (err) {
+      if (err instanceof TestSkipError) {
+        console.warn(`PTU Tests | SKIP [${entry.category}] "${entry.name}": ${err.message}`);
+        return {
+          category: entry.category,
+          name: entry.name,
+          status: "skip",
+          error: err.message,
+          duration: Math.round(performance.now() - start),
+        };
+      }
       console.error(`PTU Tests | FAIL [${entry.category}] "${entry.name}"`, err);
       return {
         category: entry.category,
