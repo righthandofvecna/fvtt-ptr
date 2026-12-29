@@ -80,7 +80,7 @@
     <div class="dialog-buttons">
         <button type="button" class="primary-btn" data-action="close">{{localize "PTU.OK"}}</button>
         {{#if canRemigrate}}
-            <button type="button" class="secondary-btn" data-action="remigrate" {{disabled helpResources}}>{{localize "PTU.Migrations.Summary.Remigrate"}}</button>
+            <button type="button" class="secondary-btn" data-action="remigrate" {{disabled remigrateDisabled}}>{{localize "PTU.Migrations.Summary.Remigrate"}}</button>
         {{/if}}
     </div>
 </div>

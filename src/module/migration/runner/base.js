@@ -11,7 +11,7 @@ class MigrationRunnerBase {
   /** @type {MigrationBase[]} */
   migrations = []
 
-  static LATEST_SCHEMA_VERSION = 0.125;
+  static LATEST_SCHEMA_VERSION = 0.126;
   static MINIMUM_SAFE_VERSION = 0.103;
   static RECOMMENDED_SAFE_VERSION = 0.124;
 
@@ -244,7 +244,9 @@ class MigrationRunnerBase {
      */
   updateSchemaInfo(source, latestMigration) {
     source.system ??= {};
+    const hadLegacySchema = Boolean(source.system.schema && typeof source.system.schema === "object");
     normalizeSchemaInfo(source.system);
+    if (hadLegacySchema) source.system["-=schema"] = null;
     source.system.schemaInfo ??= { version: null, lastMigration: null };
     this.updateSchemaRecord(source.system.schemaInfo, latestMigration);
   }
