@@ -1127,7 +1127,20 @@
       "GrantItem": {
         "AllowDuplicate": "Allow Duplicates",
         "ReevaluateOnUpdate": "Reevaluate on Update",
-        "ReplaceSelf": "Replace Self"
+        "ReplaceSelf": "Replace Self",
+        "DeleteBehavior": {
+          "Label": "Delete Behavior",
+          "Normal": "Normal (default)",
+          "Keep": "Keep granted item",
+          "Linked": "Linked",
+          "Protected": "Protected",
+          "Custom": "Custom",
+          "NormalHint": "Deleting this item also removes the granted item.",
+          "KeepHint": "Deleting either item leaves the other alone.",
+          "LinkedHint": "Deleting either item removes both.",
+          "ProtectedHint": "Prevents deleting the granted item directly while this item exists.",
+          "CustomHint": "Uses custom deletion settings defined in JSON."
+        }
       },
       "ApplyEffect": {
         "LinkedGroup": "Linked Group",
