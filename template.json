@@ -780,10 +780,11 @@
     "recipe": {
       "templates": ["base"],
       "category": "",
-      "cost": 0,
+      "cost": "",
       "craftingCheck": "",
       "result": "",
-      "ingredients": []
+      "ingredients": [],
+      "prerequisites": []
     },
     "pokeball": {
       "templates": ["base", "frequencyTracked"],

@@ -147,9 +147,12 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
 
     const itemCost = await (async () => {
       if (!["item", "pokeball", "recipe"].includes(item.type)) return null;
-      const cost = parseInt(item.system.cost);
-      if (!cost) return item.system.cost || "-";
-      return foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Poke[${item.uuid} noname]`, { async: true, relativeTo: item });
+      const rawCost = String(item.system.cost ?? "").trim();
+      if (!rawCost) return { value: "-" };
+      if (/^\d+(\.\d+)?$/.test(rawCost) && Number(rawCost) > 0) {
+        return { html: await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Poke[${item.uuid} noname]`, { async: true, relativeTo: item }) };
+      }
+      return { value: rawCost };
     })();
 
     const typeOptions = getAvailableTypes();
@@ -312,7 +315,7 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       if (item.system.class) badges.push({ label: "Class", value: item.system.class });
     } else if (item.type === "item" || item.type === "pokeball") {
       badges.push({ label: "Qty", value: item.system.quantity ?? 1 });
-      if (itemCost) badges.push({ label: "Cost", html: itemCost });
+      if (itemCost) badges.push({ label: "Cost", ...itemCost });
       if (item.system.category) badges.push({ label: "Category", value: item.system.category });
       if (item.type === "pokeball" || item.system.subtype === "pokeball") {
         badges.push({ label: "Mod", value: item.system.modifier ?? 0 });
@@ -321,7 +324,7 @@ export class PTUItemSheetV2 extends PTUItemSheetBaseV2 {
       if (item.system.category) badges.push({ label: "Category", value: item.system.category });
       if (item.system.craftingCheck) badges.push({ label: "Crafting Check", value: item.system.craftingCheck });
       if (item.system.result) badges.push({ label: "Result", value: item.system.result });
-      if (itemCost) badges.push({ label: "Cost", html: itemCost });
+      if (itemCost) badges.push({ label: "Cost", ...itemCost });
     } else if ((item.type === "effect" || item.type === "condition") && item.system.duration?.unit) {
       const { value, unit, expiry } = item.system.duration;
       const effectsConfig = CONFIG.PTU.data.effects;
