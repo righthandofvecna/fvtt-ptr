@@ -214,6 +214,7 @@ export class BaseActivity extends foundry.abstract.DataModel {
 
     const itemUpdatesById = new Map();
     const pendingUsed = new Map();
+    const pendingQty = new Map();
     const accum = {
       actorUpdates: {},
       ppDelta: 0,
@@ -233,6 +234,12 @@ export class BaseActivity extends foundry.abstract.DataModel {
         pendingUsed.set(key, current);
         return current;
       },
+      getPendingQuantity(doc) {
+        if (pendingQty.has(doc.id)) return pendingQty.get(doc.id);
+        const current = Number(doc.system.quantity ?? 0);
+        pendingQty.set(doc.id, current);
+        return current;
+      },
     };
 
     const targets = this.consumption?.targets ?? [];
@@ -243,6 +250,12 @@ export class BaseActivity extends foundry.abstract.DataModel {
         if (tItem) {
           const entry = itemUpdatesById.get(tItem.id)?.data;
           if (entry && "flags.ptu.used" in entry) pendingUsed.set(tItem.id, entry["flags.ptu.used"]);
+        }
+      } else if (target.type === "itemQuantity") {
+        const tItem = target.resolveTargetItem(actor, item);
+        if (tItem) {
+          const entry = itemUpdatesById.get(tItem.id)?.data;
+          if (entry && "system.quantity" in entry) pendingQty.set(tItem.id, entry["system.quantity"]);
         }
       } else if (target.type === "activityUses") {
         const key = `${item.id}:${this.id}`;

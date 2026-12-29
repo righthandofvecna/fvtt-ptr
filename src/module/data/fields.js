@@ -203,7 +203,7 @@ export class ConsumptionTargetData extends foundry.abstract.DataModel {
       case "itemQuantity": {
         const targetItem = this.resolveTargetItem(actor, item);
         if (!targetItem || cost <= 0) return;
-        const currentQty = Number(targetItem.system.quantity ?? 0);
+        const currentQty = accum.getPendingQuantity(targetItem);
         accum.addItemUpdate(targetItem, { "system.quantity": Math.max(0, currentQty - cost) }, targetItem.id === item.id);
         return;
       }
