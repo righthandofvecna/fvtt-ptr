@@ -62,19 +62,26 @@ class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /** @override */
+  async _renderHTML(context, options) {
+    const result = await super._renderHTML(context, options);
+    if (result.content) {
+      await Promise.all(
+        Array.from(result.content.querySelectorAll(".linked-item"), async (element) => {
+          const parent = element.parentElement;
+          await CONFIG.PTU.util.Enricher.enrichContentLinks(element);
+          if (parent?.classList.contains("locked")) {
+            for (const child of parent.children) child.setAttribute("draggable", "false");
+          }
+        })
+      );
+    }
+    return result;
+  }
+
+  /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
     const html = this.element;
-
-    await Promise.all(
-      Array.from(html.querySelectorAll(".linked-item"), async (element) => {
-        const parent = element.parentElement;
-        await CONFIG.PTU.util.Enricher.enrichContentLinks(element);
-        if (parent?.classList.contains("locked")) {
-          for (const child of parent.children) child.setAttribute("draggable", "false");
-        }
-      })
-    );
 
     for (const zone of html.querySelectorAll(".moves-dropzone")) {
       bindDropZone(zone, (event) => this.#onDrop(event), { dragoverClass: "dragover" });
@@ -101,6 +108,7 @@ class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   #onDragStart(event) {
+    event.stopPropagation();
     const { category, type, uuid, slug } = event.currentTarget.parentElement.dataset;
     event.dataTransfer.setData("text/plain", JSON.stringify({ uuid, slug, type, category }));
   }
