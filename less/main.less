@@ -4093,6 +4093,7 @@ a.content-link {
 				display: flex;
 				align-items: center;
 				justify-content: center;
+				gap: 0.25rem;
 				width: 100%;
 				min-height: 36px;
 				padding: 0.25rem 0.35rem;
@@ -4107,6 +4108,33 @@ a.content-link {
 					border-color: var(--ptu-accent);
 					background: var(--ptu-accent-soft);
 					box-shadow: 0 0 0 1px color-mix(in srgb, var(--ptu-accent) 20%, transparent);
+				}
+			}
+			.icon-btn {
+				flex: 0 0 auto;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 22px;
+				height: 22px;
+				min-height: 0;
+				padding: 0;
+				border: none;
+				border-radius: 4px;
+				background: transparent;
+				box-shadow: none;
+				color: inherit;
+				font-size: 0.72rem;
+				opacity: 0.65;
+				cursor: pointer;
+
+				&:hover {
+					opacity: 1;
+					background: color-mix(in srgb, currentColor 10%, transparent);
+				}
+
+				&.danger:hover {
+					color: #dc2626;
 				}
 			}
 			.linked-item {
