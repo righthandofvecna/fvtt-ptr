@@ -79,7 +79,7 @@ export const AdvancementPending = {
       });
     });
 
-    Hooks.on("updateActor", (actor, updateData) => {
+    Hooks.on("updateActor", (actor, _updateData) => {
       if (!game.settings.get("ptu", "advancementPendingIndicator")) return;
       if (!actor.isProperOwner && !(game.user.isGM && actor.hasPlayerOwner)) return;
 

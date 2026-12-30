@@ -1,4 +1,4 @@
-import { pokeballStyles, pokeballShapes } from "./config/data/pokeball-themes.js";
+import { pokeballStyles as _pokeballStyles, pokeballShapes as _pokeballShapes } from "./config/data/pokeball-themes.js";
 import { capitalize, formatSlug, sluggify } from "../util/misc.js";
 
 export function registerHandlebarsHelpers() {
@@ -76,7 +76,7 @@ function _registerPTUHelpers() {
     const frequency = item.system?.frequency ?? item?.frequency;
     // New object format: { type, max }
     if (frequency && typeof frequency === "object") {
-      const { type, max } = frequency;
+      const { type, max: _max } = frequency;
       if (type === "custom") return frequency.custom || "";
       const freq = CONFIG.PTU.data.frequencies[type];
       return game.i18n.localize(freq?.label) ?? type[0].toUpperCase();
@@ -130,7 +130,7 @@ function _registerPTUHelpers() {
     return (move.damageBase.toString().match(/^[0-9]+$/) != null) ? move.stab ? parseInt(move.damageBase) + 2 : move.damageBase : move.damageBase;
   });
 
-  Handlebars.registerHelper("dbToDice", function (db, actor) {
+  Handlebars.registerHelper("dbToDice", function (_db, _actor) {
   });
 
   Handlebars.registerHelper("moveDbToDice", (item, actor) => {
@@ -268,7 +268,7 @@ function _registerPTUHelpers() {
       move.system.category === "Physical" ?
         owner.system.stats.atk.total + (owner.system.modifiers.damageBonus?.physical?.total ?? 0) :
         owner.system.stats.spatk.total + (owner.system.modifiers.damageBonus?.special?.total ?? 0)
-    ) : 0) + move.system.damageBonus ?? 0);
+    ) : 0) + (move.system.damageBonus ?? 0));
 
     if (move.system.damageBase.toString().match(/^[0-9]+$/) != null) {
       const stab = owner.system.typing && owner.system.typing.includes(move.system.type);
@@ -304,7 +304,7 @@ function _registerBasicHelpers() {
   });
 
   Handlebars.registerHelper("toLowerCase", function (str) {
-    return str.toLowerCase ? str.toLowerCase() : str;
+    return typeof str === "string" ? str.toLowerCase() : str;
   });
 
   Handlebars.registerHelper("capitalizeFirst", (e) => { return "string" != typeof e ? e : e.charAt(0).toUpperCase() + e.slice(1) });

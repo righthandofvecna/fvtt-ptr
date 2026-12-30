@@ -6,15 +6,15 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
 
   static DEFAULT_OPTIONS = {
     id: "npc-quick-build",
-    classes: ["ptu", "pokemon", "npc-quick-build"],
+    classes: ["ptu", "sheet", "pokemon", "npc-quick-build"],
     position: {
       width: 660,
-      height: "auto",
+      height: 700,
     },
     window: {
       title: "NPC Quick Build",
       minimizable: true,
-      resizable: false,
+      resizable: true,
       controls: [
         {
           icon: "fas fa-dice",
@@ -35,6 +35,7 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
   static PARTS = {
     content: {
       template: "systems/ptu/static/templates/apps/npc-quick-build-sheet.hbs",
+      scrollable: [".npc-quick-build-scroll"],
     },
   };
 
@@ -62,6 +63,13 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
       allianceOptions,
       data: this.data,
     };
+  }
+
+  /** @override */
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    this.element.addEventListener("dragover", event => event.preventDefault());
+    this.element.addEventListener("drop", event => this._onDrop(event));
   }
 
   /** @override */
@@ -146,7 +154,7 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
       event.preventDefault();
       const attr = event.currentTarget.dataset.edit;
       const current = foundry.utils.getProperty(this.data, attr);
-      const fp = new FilePicker({
+      const fp = new foundry.applications.apps.FilePicker.implementation({
         current,
         type: "image",
         redirectToRoot: current ? [current] : [],
@@ -211,7 +219,7 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
     }
 
     // Generate / Submit button
-    html.querySelectorAll("input.submit[type='button']").forEach(el => el.addEventListener('click', event => {
+    html.querySelectorAll("button.submit").forEach(el => el.addEventListener('click', event => {
       event.preventDefault();
       if (this.data.ready) {
         this.loading().then(() => this.close({ properClose: true }));
@@ -240,10 +248,6 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
       this.data.setProperty(input.name, value);
       this.render(true);
     });
-
-    // Allow dropping a character actor to pre-populate trainer data
-    html.addEventListener("dragover", event => event.preventDefault());
-    html.addEventListener("drop", event => this._onDrop(event));
   }
 
   async preload() {
@@ -313,6 +317,7 @@ export class PTUNpcQuickBuild extends HandlebarsApplicationMixin(ApplicationV2) 
           log: "error",
           ...options,
         });
+        this.element?.querySelector(".npc-build-loading-overlay")?.remove();
         this.#isGenerating = false;
         return;
       }

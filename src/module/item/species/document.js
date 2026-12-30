@@ -1,4 +1,5 @@
 import { sluggify, findItemInCompendium, inferRequirementsFromPredicate } from '../../../util/misc.js';
+import { RuleElements } from '../../rules/index.js';
 import { PTUItem } from '../index.js';
 
 class PTUSpecies extends PTUItem {
@@ -38,6 +39,34 @@ class PTUSpecies extends PTUItem {
       }
     }
     actor.rollOptions.all[`self:species:${slug}`] = true;
+    for (const kw of this.system.keywords ?? []) {
+      actor.rollOptions.all[`self:species:keyword:${sluggify(kw)}`] = true;
+    }
+  }
+
+  /** @override */
+  prepareRuleElements(options = {}) {
+    if (!this.actor) throw new Error("PTU | Item must have an actor to prepare rule elements");
+    if (!this.actor.canHostRuleElements) return (this.rules = []);
+    super.prepareRuleElements(options);
+
+    const { GrantItem } = RuleElements.builtin;
+    const otherCapabilities = this.system.capabilities?.other ?? [];
+    for (const [i, capability] of otherCapabilities.entries()) {
+      if (!capability?.uuid) continue;
+      this.rules.push(new GrantItem({
+        key: "GrantItem",
+        uuid: capability.uuid,
+        flag: capability.slug || null,
+        allowduplicate: false,
+        onDeleteActions: {
+          granter: "cascade",
+          grantee: "detach",
+        },
+      }, this, { ...options, sourceIndex: -(i + 1) }));
+    }
+
+    return this.rules;
   }
 
   /** @deprecated */

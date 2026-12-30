@@ -15,7 +15,7 @@
         </div>
         <div class="activity-meta">
           {{#each actionCostIcons}}
-            <img class="icon-svg" src="{{src}}" title="{{label}}" alt="{{label}}" />
+            <ptu-icon class="action-cost-icon" src="{{src}}" aria-label="{{label}}" title="{{label}}"></ptu-icon>
           {{/each}}
           {{#if freqLabel}}
             <span class="activity-freq">{{freqLabel}}{{#if maxUses}} ({{remaining}}/{{maxUses}}){{/if}}</span>

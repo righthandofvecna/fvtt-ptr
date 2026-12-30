@@ -74,11 +74,12 @@ class BaseEffectPTU extends PTUItem {
       return { remaining, expired: remaining <= 0 };
     }
     if (this.system.duration.unit === "days") {
-      const { hoursPerDay, minutesPerHour, secondsPerMinute } = CONFIG?.time?.worldCalendarConfig?.days ; 
+      const { hoursPerDay, minutesPerHour, secondsPerMinute } = CONFIG?.time?.worldCalendarConfig?.days ?? {};
       const startTime = this.system.start?.time ?? 0;
       const remaining = duration + ((startTime - (game.time.worldTime ?? 0)) / (hoursPerDay * minutesPerHour * secondsPerMinute));
       return { remaining, expired: remaining <= 0 };
     }
+    return { expired: false, remaining: Infinity };
   }
 
   /** @override */

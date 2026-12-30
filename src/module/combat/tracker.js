@@ -1,4 +1,3 @@
-import { PTUCombatant } from "./combatant.js";
 
 class PTUCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
 
@@ -37,7 +36,7 @@ class PTUCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
      * @param {*} options 
      * @returns 
      */
-  async _prepareHeaderContext(context, options) {
+  async _prepareHeaderContext(context, _options) {
     context.expBudget = context.combat?.expBudget;
     return context;
   }

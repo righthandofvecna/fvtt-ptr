@@ -2,8 +2,8 @@ export const PokeDollarEnricher = {
   listen: () => {
     Hooks.on('setup', () => {
       CONFIG.TextEditor.enrichers.push({
-        pattern: /\@Poke\[((\d+)|([0-9a-zA-Z\-=. ]*?))( noname)?\]/gim,
-        enricher: async (match, options) => {
+        pattern: /@Poke\[((\d+)|([0-9a-zA-Z\-=. ]*?))( noname)?\]/gim,
+        enricher: async (match, _options) => {
           const [_, input, __, ___, noname] = match;
           const data = {
             cls: ["content-link", "pokedollar"],
@@ -45,42 +45,37 @@ export const PokeDollarEnricher = {
       });
     });
 
+    const boundRoots = new WeakSet();
     const activateListeners = (htmlElement) => {
-      const anchors = htmlElement.querySelectorAll("a.pokedollar");
-      for (const anchor of anchors) {
-        const {amount, item} = anchor.dataset;
-        anchor.addEventListener("dragstart", ev => {
-          ev.stopPropagation();
-          ev.dataTransfer.setData("text/plain", JSON.stringify({type: "pokedollar", data: {amount, item}}));
-        });
-        if(item) {
-          anchor.addEventListener("click", async ev => {
-            ev.preventDefault();
-            const document = await fromUuid(item);
-            if(!document) return;
-            await document.purchase();
-          });
+      if (!htmlElement || boundRoots.has(htmlElement)) return;
+      boundRoots.add(htmlElement);
+
+      htmlElement.addEventListener("dragstart", ev => {
+        const anchor = ev.target.closest?.("a.pokedollar");
+        if (!anchor || !htmlElement.contains(anchor)) return;
+        const { amount, item } = anchor.dataset;
+        ev.stopPropagation();
+        ev.dataTransfer.setData("text/plain", JSON.stringify({ type: "pokedollar", data: { amount, item } }));
+      });
+
+      htmlElement.addEventListener("click", async ev => {
+        const anchor = ev.target.closest?.("a.pokedollar");
+        if (!anchor || !htmlElement.contains(anchor)) return;
+        ev.preventDefault();
+        const { amount, item } = anchor.dataset;
+        if (item) {
+          const document = await fromUuid(item);
+          if (!document) return;
+          await document.purchase();
+          return;
         }
-        else {
-          anchor.addEventListener("click", async ev => {
-            ev.preventDefault();
-            const actor = (() => {
-              const character = game.user.character;
-              if(character) return character;
-                
-              const token = canvas.tokens.controlled[0];
-              if(token) return token.actor;
-                
-              return null;
-            })();
-            if(!actor) return ui.notifications.error("No actor selected");
-            if(isNaN(Number(amount))) return ui.notifications.error("Invalid amount");
-            await actor.update({"system.money": actor.system.money + Number(amount)});
-            ui.notifications.info(`${actor.name} Gained ${amount} Poké (New Total: ${actor.system.money})`);
-          });
-        }
-      }
-    }
+        const actor = game.user.character ?? canvas.tokens.controlled[0]?.actor ?? null;
+        if (!actor) return ui.notifications.error("No actor selected");
+        if (isNaN(Number(amount))) return ui.notifications.error("Invalid amount");
+        await actor.update({ "system.money": actor.system.money + Number(amount) });
+        ui.notifications.info(`${actor.name} Gained ${amount} Poké (New Total: ${actor.system.money})`);
+      });
+    };
 
     // These Sheets should be interactive, such that clicking on the anchor actually does something
     // Due to some performance stutters during development, those are relatively restrictive.
@@ -102,6 +97,12 @@ export const PokeDollarEnricher = {
       // maybe related to why this does not need a filter? https://github.com/foundryvtt/foundryvtt/issues/3088
       const itemHtmlElement = $html.get(0)
       activateListeners(itemHtmlElement)
+    });
+    Hooks.on("renderPTUItemSheetV2", (_itemSheet, htmlElement) => {
+      activateListeners(htmlElement);
+    });
+    Hooks.on("renderPTUSpeciesSheet", (_speciesSheet, htmlElement) => {
+      activateListeners(htmlElement);
     });
   }
 };

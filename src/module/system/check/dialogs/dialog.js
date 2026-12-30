@@ -136,7 +136,9 @@ export class BaseCheckDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
-    this.element.querySelector("button.roll")?.focus();
+    if (options.isFirstRender) {
+      this.element.querySelector("button.roll")?.focus();
+    }
   }
 
   /** @override */
@@ -176,7 +178,7 @@ export class CheckDialog extends BaseCheckDialog {
     const totalDamageBase = hasDamageBase
       ? Math.max(
         Object.values(this.damageBaseModifiers.reduce((a, b) => {
-          if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+          if (!b.ignored && !(b.slug in a)) a[b.slug] = b.modifier;
           return a;
         }, {})).reduce((a, b) => a + b, 0),
         1

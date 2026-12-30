@@ -1,4 +1,3 @@
-import { sluggify } from "../../../util/misc.js";
 import { MigrationBase } from "../base.js";
 
 export class Migration105CustomSpeciesMigration extends MigrationBase {
@@ -20,7 +19,7 @@ export class Migration105CustomSpeciesMigration extends MigrationBase {
         const specie = await CONFIG.PTU.Item.documentClasses.species.convertToPTUSpecies(data, { prepareOnly: true });
         specie._id = foundry.utils.randomID();
         const ownEvolution = specie.system.evolutions.at(1);
-        if(!!ownEvolution.uuid) ownEvolution.uuid = specie._id;
+        if(ownEvolution.uuid) ownEvolution.uuid = specie._id;
         specie.folder = folder.id;
         species.push(specie);
       }

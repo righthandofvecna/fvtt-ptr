@@ -40,6 +40,7 @@ const MOVE_CONTEXT_EXACT_SELECTORS = new Set([
   "damage-dealt",
   "effect-range",
   "evasion",
+  "faint",
 ]);
 const MOVE_CONTEXT_SUFFIXES = [
   ...ATTACK_SUFFIXES,
@@ -60,6 +61,7 @@ const SKILL_EXACT_SELECTORS = new Set([
 const SELF_ONLY_EXACT_SELECTORS = new Set([
   "turn-start",
   "turn-end",
+  "combat-start",
   "initiative",
   "skill-check",
   "skill-check-dice",
@@ -139,7 +141,7 @@ function supportsAttackOutcome(ruleKey, trigger, selectors, item) {
   if (selectors.length === 0) return false;
   switch (ruleKey) {
     case "ApplyEffect":
-      return selectorMatchesAny(selectors, item, new Set(["apply-effects", "damage-received", "damage-dealt"]), ["apply-effects", "damage-received", "damage-dealt"]);
+      return selectorMatchesAny(selectors, item, new Set(["apply-effects", "damage-received", "damage-dealt", "faint"]), ["apply-effects", "damage-received", "damage-dealt"]);
     case "FlatModifier":
       return selectorMatchesAny(selectors, item, DAMAGE_EXACT_SELECTORS, DAMAGE_SUFFIXES);
     case "EphemeralEffect":
@@ -222,7 +224,7 @@ function supportsTargetOrOrigin(ruleKey, trigger, selectors, item) {
 }
 
 function supportsDamageIWR(ruleKey, trigger, selectors, item) {
-  if (item?.type === "condition") return true;
+  if (item?.type === "condition" || item?.type === "effect") return true;
   if (ruleKey === "Effectiveness") return true;
   if (ruleKey === "InstantChange" && trigger !== "onRoll") return false;
   if (selectors.length === 0) return false;
@@ -323,7 +325,7 @@ function checkAtom(raw, context, warnings, { negated = false, isPrefix = false }
     return;
   }
 
-  if (MOVE_ONLY_EXACT.has(resolved) || MOVE_ONLY_PREFIXES.some(p => resolved.startsWith(p))) {
+  if (MOVE_ONLY_EXACT.has(resolved) || MOVE_ONLY_PREFIXES.some(p => resolved.startsWith(p) || (isPrefix && p === `${resolved}:`))) {
     if (!supportsMoveOptions(ruleKey, trigger, selectors, item)) {
       warnings.push({ atom: trimmed, reason: "Move roll options are not available for this rule/selector" });
     }

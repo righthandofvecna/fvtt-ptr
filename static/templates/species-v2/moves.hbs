@@ -6,8 +6,8 @@
         <div class="species-entry-list{{#unless section.isLevel}} species-entry-grid{{#unless @root.editing}} species-move-grid-play{{/unless}}{{/unless}}">
           {{#each section.items as |move|}}
             <div
-              class="species-entry-card{{#if @root.editing}} draggable{{/if}}"
-              {{#if @root.editing}}draggable="true"{{/if}}
+              class="species-entry-card draggable"
+              draggable="true"
               data-type="move"
               data-uuid="{{move.uuid}}"
               data-item-subtype="{{section.subtype}}"

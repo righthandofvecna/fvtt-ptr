@@ -1,0 +1,134 @@
+{
+  "folder": "IVRTgXiB0UTigTh5",
+  "name": "Beast Ball",
+  "type": "pokeball",
+  "img": "/systems/ptu/static/images/item_icons/beast%20ball.webp",
+  "system": {
+    "origin": "",
+    "effect": "<p>-20 Modifier, if the target is a Ultra Beast.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "predicate": [
+          "species:ultra-beast"
+        ],
+        "hideIfDisabled": false,
+        "selectors": "{item|id}-capture-roll",
+        "value": -20,
+        "label": "Ultra Beast?"
+      }
+    ],
+    "enabled": true,
+    "slug": "beast-ball",
+    "contentSet": "",
+    "replacesSlug": "",
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PTR Compendiums"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Poke Ball"
+    ],
+    "frequency": {
+      "type": "at-will",
+      "max": 0,
+      "custom": "",
+      "modifiers": {
+        "priorityLimited": false,
+        "priorityAdvanced": false,
+        "priority": false,
+        "reaction": false,
+        "interrupt": false
+      },
+      "ppCost": null
+    },
+    "actionCost": {
+      "standard": true,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "type": "use"
+    },
+    "leagueLegal": false,
+    "quantity": 1,
+    "category": "PokeBalls",
+    "cost": 1500,
+    "consumable": 0,
+    "modifier": 0,
+    "subtype": "",
+    "container": false,
+    "activities": {
+      "ptuactivity00000": {
+        "_id": "ptuactivity00000",
+        "type": "capture",
+        "name": "",
+        "slug": "",
+        "sort": 0,
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemQuantity",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "img": null,
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "visibility": [],
+        "frequency": {
+          "type": "at-will",
+          "max": 0,
+          "custom": "",
+          "modifiers": {
+            "priorityLimited": false,
+            "priorityAdvanced": false,
+            "priority": false,
+            "reaction": false,
+            "interrupt": false
+          },
+          "ppCost": null
+        },
+        "actionCost": {
+          "standard": true,
+          "rapid": false,
+          "shift": false,
+          "free": false,
+          "extended": false,
+          "override": false
+        },
+        "range": {
+          "value": "",
+          "override": false
+        },
+        "capture": {
+          "ac": null,
+          "modifier": null
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": "",
+      "lastContentModified": 1798513326159
+    }
+  },
+  "_id": "Lehnf7sRBRlmeGwG"
+}

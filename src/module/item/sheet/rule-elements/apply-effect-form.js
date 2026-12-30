@@ -1,5 +1,3 @@
-import { isObject } from '../../../../util/misc.js';
-import { isBracketedValue } from '../../../rules/rule-element/base.js';
 import { RuleElementForm } from './base.js'
 
 class ApplyEffectForm extends RuleElementForm {

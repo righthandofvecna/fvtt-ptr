@@ -109,7 +109,6 @@ export class AbilityData extends ActivatableItemData {
   static defineSchema() {
     return {
       ...super.defineSchema(),
-      tier: new StringField({ initial: "", blank: true }),
       tutorSlotCost: new NumberField({ initial: 0, nullable: true, min: 0 }),
     };
   }

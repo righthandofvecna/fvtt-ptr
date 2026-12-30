@@ -87,17 +87,20 @@ class GrantItemRuleElement extends RuleElementPTU {
     })();
     if (!(grantedItem instanceof PTUItem)) return;
 
-    ruleSource.flag =
-            typeof ruleSource.flag === "string" && ruleSource.flag.length > 0
-              ? ruleSource.flag
-              : (() => {
-                const defaultFlag = grantedItem.slug ?? grantedItem.name;
-                const flagPattern = new RegExp(`^${defaultFlag}\\d*$`);
-                const itemGrants = itemSource.flags?.ptu?.itemGrants ?? {};
-                const nthGrant = Object.keys(itemGrants).filter((g => flagPattern.test(g))).length;
-                return nthGrant > 0 ? `${defaultFlag}${nthGrant + 1}` : defaultFlag;
-              })();
-    this.flag = String(ruleSource.flag);
+    const resolvedFlag =
+      typeof ruleSource?.flag === "string" && ruleSource.flag.length > 0
+        ? ruleSource.flag
+        : typeof this.flag === "string" && this.flag.length > 0
+          ? this.flag
+          : (() => {
+            const defaultFlag = grantedItem.slug ?? grantedItem.name;
+            const flagPattern = new RegExp(`^${defaultFlag}\\d*$`);
+            const itemGrants = itemSource.flags?.ptu?.itemGrants ?? {};
+            const nthGrant = Object.keys(itemGrants).filter((g => flagPattern.test(g))).length;
+            return nthGrant > 0 ? `${defaultFlag}${nthGrant + 1}` : defaultFlag;
+          })();
+    if (ruleSource) ruleSource.flag = resolvedFlag;
+    this.flag = String(resolvedFlag);
 
     if (!this.test()) return;
 

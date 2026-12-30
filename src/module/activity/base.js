@@ -214,6 +214,7 @@ export class BaseActivity extends foundry.abstract.DataModel {
 
     const itemUpdatesById = new Map();
     const pendingUsed = new Map();
+    const pendingQty = new Map();
     const accum = {
       actorUpdates: {},
       ppDelta: 0,
@@ -233,6 +234,12 @@ export class BaseActivity extends foundry.abstract.DataModel {
         pendingUsed.set(key, current);
         return current;
       },
+      getPendingQuantity(doc) {
+        if (pendingQty.has(doc.id)) return pendingQty.get(doc.id);
+        const current = Number(doc.system.quantity ?? 0);
+        pendingQty.set(doc.id, current);
+        return current;
+      },
     };
 
     const targets = this.consumption?.targets ?? [];
@@ -243,6 +250,12 @@ export class BaseActivity extends foundry.abstract.DataModel {
         if (tItem) {
           const entry = itemUpdatesById.get(tItem.id)?.data;
           if (entry && "flags.ptu.used" in entry) pendingUsed.set(tItem.id, entry["flags.ptu.used"]);
+        }
+      } else if (target.type === "itemQuantity") {
+        const tItem = target.resolveTargetItem(actor, item);
+        if (tItem) {
+          const entry = itemUpdatesById.get(tItem.id)?.data;
+          if (entry && "system.quantity" in entry) pendingQty.set(tItem.id, entry["system.quantity"]);
         }
       } else if (target.type === "activityUses") {
         const key = `${item.id}:${this.id}`;
@@ -256,7 +269,7 @@ export class BaseActivity extends foundry.abstract.DataModel {
     if (!targets.some(t => t.type === "ap")) {
       const ap = item.system?.ap;
       if (ap?.cost > 0) {
-        if (ap.type === "use" && actor.system.ap !== undefined) {
+        if (ap.type === "use" && actor.system.ap != null) {
           const current = accum.actorUpdates["system.ap.value"] ?? (Number(actor.system.ap.value) || 0);
           accum.actorUpdates["system.ap.value"] = Math.max(0, current - ap.cost);
         } else if (ap.type === "bind" || ap.type === "drain") {

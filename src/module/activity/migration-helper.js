@@ -7,7 +7,7 @@ function isMoveDamaging(system) {
   const raw = String(system.damageBase ?? "").trim();
   if (!raw || raw === "--") return false;
   if (!Number.isNaN(Number(raw))) return true;
-  if (/[^0-9 +\-\*\/\(\)]/i.test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
+  if (/[^0-9 +\-*/()]/i.test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
   return true;
 }
 
@@ -23,9 +23,9 @@ function hasApplyEffectsRule(system) {
 function getAPCostTarget(system) {
   const ap = system.ap;
   if (!ap) return null;
-  const cost = Number(ap.cost) || 0;
+  const cost = typeof ap === "number" ? ap : Number(ap.cost) || 0;
   if (cost <= 0) return null;
-  const type = ap.type || (ap.bind ? "bind" : "use");
+  const type = (typeof ap === "object" && (ap.type || (ap.bind ? "bind" : "use"))) || "use";
   return { type: "ap", target: type, value: String(cost) };
 }
 

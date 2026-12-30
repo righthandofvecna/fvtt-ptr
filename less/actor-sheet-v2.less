@@ -71,7 +71,17 @@
   }
 
   &.sidebar-collapsed .window-content {
-    grid-template-columns: 38px 1fr;
+    grid-template-columns: 42px 1fr;
+
+    .ptu-sidebar {
+      padding-inline: 0.25rem;
+    }
+
+    .sidebar-ball-banner {
+      margin-inline: -0.25rem;
+      justify-content: center;
+      padding-right: 0;
+    }
 
     .ptu-sidebar > :not(.sidebar-ball-banner) {
       display: none;
@@ -961,7 +971,7 @@
       opacity: 0.68;
     }
 
-    &.disabled {
+    &.is-disabled {
       opacity: 0.55;
     }
 
@@ -1332,7 +1342,11 @@
   }
 
   .detail-card {
+    overflow: visible;
+
     summary.card-header {
+      border-top-left-radius: 7px;
+      border-top-right-radius: 7px;
       cursor: pointer;
       list-style: none;
       user-select: none;
@@ -1584,6 +1598,67 @@
 
   .muted {
     color: var(--ptu-text-muted);
+  }
+
+  .injury-effects-card {
+    padding: 0.3rem 0.5rem;
+  }
+
+  .injury-effects-list {
+    margin: 0;
+    padding-left: 1rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+
+    .fatal-effect {
+      font-weight: 700;
+      color: #dc2626;
+    }
+  }
+
+  .xp-gm-override {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+    font-size: 0.72rem;
+
+    input {
+      width: 72px;
+      height: 1.35rem;
+      text-align: center;
+    }
+  }
+
+  .modifiers-subheading {
+    margin: 0.55rem 0 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: none;
+  }
+
+  .skill-val-display {
+    text-align: center;
+    font-size: 0.78rem;
+  }
+
+  .count-pill.error-text {
+    color: #dc2626;
+    border-color: #dc2626;
+  }
+
+  .spirit-effects-table {
+    .spirit-value {
+      width: 3.5rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    tr.active {
+      background: color-mix(in srgb, var(--ptu-ball-bkg) 16%, var(--ptu-surface));
+      font-weight: 600;
+    }
   }
 }
 

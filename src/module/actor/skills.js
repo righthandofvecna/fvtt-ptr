@@ -1,6 +1,6 @@
 import { sluggify } from "../../util/misc.js";
 import { PTUDiceModifier, PTUModifier } from "../actor/modifiers.js";
-import { extractDamageDice, extractModifiers, extractNotes } from "../rules/helpers.js";
+import { extractDamageDice as _extractDamageDice, extractModifiers, extractNotes } from "../rules/helpers.js";
 import { Statistic } from "../system/statistic/index.js";
 
 class PTUSkills {

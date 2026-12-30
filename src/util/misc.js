@@ -251,9 +251,17 @@ export function getAvailableTypes() {
   });
 }
 
+export function uuidToKey(uuid) {
+  return uuid?.replaceAll(".", "-") ?? "";
+}
+
 export function normalizeSchemaInfo(system) {
   if (system.schema && typeof system.schema === "object") {
-    system.schemaInfo ??= system.schema;
+    if (system.schemaInfo == null) {
+      system.schemaInfo = system.schema;
+    } else if (system.schemaInfo.version == null && system.schema.version != null) {
+      system.schemaInfo = { ...system.schema, ...system.schemaInfo, version: system.schema.version };
+    }
     delete system.schema;
   }
 }
@@ -281,6 +289,7 @@ export function bindDropZone(el, onDrop, { dragoverClass } = {}) {
     });
   }
   el.addEventListener("drop", (event) => {
+    event.preventDefault();
     if (dragoverClass) el.classList.remove(dragoverClass);
     onDrop(event);
   });

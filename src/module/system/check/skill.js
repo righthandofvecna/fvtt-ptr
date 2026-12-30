@@ -1,5 +1,5 @@
 import { sluggify } from "../../../util/misc.js";
-import { PTUDiceModifier, PTUModifier, StatisticDiceModifier, StatisticModifier } from "../../actor/modifiers.js";
+import { PTUDiceModifier, PTUModifier, StatisticDiceModifier, StatisticModifier as _StatisticModifier } from "../../actor/modifiers.js";
 import { extractModifiers } from "../../rules/helpers.js";
 import { PTUDiceCheck, eventToRollParams } from "./check.js";
 import { CheckDialog } from "./dialogs/dialog.js";
@@ -223,7 +223,7 @@ class PTUSkillCheck extends PTUDiceCheck {
           targets,
           options: Array.from(this.options).sort(),
           rollMode: dialogContext.rollMode,
-          rollTwice: !!dialogContext.fortuneType ?? false,
+          rollTwice: !!dialogContext.fortuneType,
           title,
           type: "skill-check",
           skipDialog,

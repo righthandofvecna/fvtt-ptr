@@ -1,5 +1,4 @@
 import { Progress } from "../../../util/progress.js";
-import { MigrationBase } from "../base.js";
 import { MigrationRunnerBase } from "./base.js"
 
 class MigrationRunner extends MigrationRunnerBase {
@@ -156,7 +155,7 @@ class MigrationRunner extends MigrationRunnerBase {
      * @param {string} options.pack
      */
   async #migrateItem(migrations, item, options = {}) {
-    const { pack } = options;
+    const { pack: _pack } = options;
     const baseItem = item.toObject();
     const updatedItem = await (() => {
       try {

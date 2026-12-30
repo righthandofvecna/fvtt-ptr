@@ -1,6 +1,5 @@
-import { sluggify } from "../../../util/misc.js";
-import { PTUModifier, StatisticModifier } from "../../actor/modifiers.js";
-import { PTUMove } from "../../item/index.js";
+import { sluggify, uuidToKey } from "../../../util/misc.js";
+import { PTUModifier, StatisticModifier as _StatisticModifier } from "../../actor/modifiers.js";
 import { DamageRoll } from "../damage/roll.js";
 import { PTUDiceCheck, eventToRollParams } from "./check.js";
 import { extractModifiers } from "../../rules/helpers.js";
@@ -18,7 +17,7 @@ import {
 function calculateDamageBase(modifiers) {
   return Math.max(
     Object.values(modifiers.reduce((a, b) => {
-      if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+      if (!b.ignored && !(b.slug in a)) a[b.slug] = b.modifier;
       return a;
     }, {})).reduce((a, b) => a + b, 0),
     1
@@ -31,7 +30,7 @@ class PTUDamageCheck extends PTUDiceCheck {
     super({ source, targets, selectors, event });
 
     this.outcomes = outcomes;
-    /** Per-strike outcomes keyed by token id, for multi-strike moves (f.e. Double Strike) */
+    /** Per-strike outcomes keyed by dash-escaped token UUID, for multi-strike moves (f.e. Double Strike) */
     this.strikeOutcomes = strikeOutcomes ?? null;
     this.accuracyRollResult = accuracyRollResult;
   }
@@ -72,9 +71,9 @@ class PTUDamageCheck extends PTUDiceCheck {
     if (!this.outcomes || this.contexts.length === 0) return new Set(this.isTripleStrike ? [0, 2, 5] : [0, 2]);
 
     for (const context of this.contexts) {
-      const tokenId = context.token?.id;
-      if (!tokenId) continue;
-      const summary = summarizeStrikes(this.strikeOutcomes?.[tokenId], this.outcomes[tokenId]);
+      const tokenKey = uuidToKey(context.token?.uuid);
+      if (!tokenKey) continue;
+      const summary = summarizeStrikes(this.strikeOutcomes?.[tokenKey], this.outcomes[tokenKey]);
       if (summary.hits > 0) {
         used.add(this.isTripleStrike ? tripleStrikeRollIndex(summary) : doubleStrikeRollIndex(summary));
       }
@@ -326,7 +325,12 @@ class PTUDamageCheck extends PTUDiceCheck {
         }),
         ...otherModifiers
       ];
+      const previousMultiStrikeDb = this.damageBase;
       this.damageBase = calculateDamageBase(this.damageBaseModifiers);
+      if (this.damageBase !== previousMultiStrikeDb) {
+        this.targetOptions.delete(`damage-base:${previousMultiStrikeDb}`);
+        this.targetOptions.add(`damage-base:${this.damageBase}`);
+      }
     }
 
     const skipDialog = eventToRollParams(this.event).skipDialog;
@@ -409,7 +413,7 @@ class PTUDamageCheck extends PTUDiceCheck {
       targets: this.contexts.map(context => ({
         actor: context.actor.uuid,
         token: context.token.uuid,
-        outcome: this.outcomes?.[context.token.id] ?? null,
+        outcome: this.outcomes?.[uuidToKey(context.token.uuid)] ?? null,
       })),
       outcomes: this.outcomes ?? {}
     }
@@ -526,7 +530,7 @@ class PTUDamageCheck extends PTUDiceCheck {
                 }),
                 ...otherDbModifiers
               ].reduce((a, b) => {
-                if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+                if (!b.ignored && !(b.slug in a)) a[b.slug] = b.modifier;
                 return a;
               }, {})
             ).reduce((a, b) => a + b, 0),
@@ -590,7 +594,7 @@ class PTUDamageCheck extends PTUDiceCheck {
           targets: options.targets,
           options: Array.from(this.targetOptions).sort(),
           rollMode: dialogContext.rollMode,
-          rollTwice: !!dialogContext.fortuneType ?? false,
+          rollTwice: !!dialogContext.fortuneType,
           title,
           type,
           skipDialog,

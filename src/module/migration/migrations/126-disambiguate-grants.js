@@ -38,21 +38,21 @@ export class Migration126DisambiguateGrants extends MigrationBase {
         && Boolean(item.system?.class)
         && item.system.class.trim().toLowerCase() === (granter.name ?? "").trim().toLowerCase();
 
-      if (isLegacyClassLink) {
-        delete item.flags.ptu.grantedBy;
-        for (const key of staleKeys) delete granter.flags.ptu.itemGrants[key];
-        continue;
-      }
-
       const isLegacyContainerLink =
         (item.type === "item" || item.type === "pokeball")
         && granter.type === "item"
         && granter.system?.container === true;
 
+      if (!isLegacyClassLink && !isLegacyContainerLink) continue;
+
       if (isLegacyContainerLink) {
         item.flags.ptu.containerId = granter._id;
-        delete item.flags.ptu.grantedBy;
-        for (const key of staleKeys) delete granter.flags.ptu.itemGrants[key];
+      }
+      delete item.flags.ptu.grantedBy;
+      item.flags.ptu["-=grantedBy"] = null;
+      for (const key of staleKeys) {
+        delete granter.flags.ptu.itemGrants[key];
+        granter.flags.ptu.itemGrants[`-=${key}`] = null;
       }
     }
   }

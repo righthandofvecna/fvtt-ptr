@@ -65,11 +65,83 @@
         }
     }
 
+    // ---- Filter bar ----
+    .suite-filter {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        background: var(--color-bg-option, #262626);
+        border-bottom: 1px solid var(--color-border-light-tertiary, #444);
+        flex-shrink: 0;
+
+        .suite-filter-icon {
+            font-size: 11px;
+            color: #888;
+        }
+
+        .suite-filter-input {
+            flex: 1;
+            height: 24px;
+            padding: 2px 6px;
+            font-size: 12px;
+            border-radius: 3px;
+            border: 1px solid var(--color-border-light-tertiary, #555);
+            background: rgba(0, 0, 0, 0.25);
+            color: var(--color-text-light-primary, #ddd);
+        }
+
+        .suite-filter-clear {
+            padding: 0 5px;
+            height: 22px;
+            font-size: 11px;
+            cursor: pointer;
+            border-radius: 3px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #aaa;
+
+            &:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+        }
+
+        .suite-filter-count {
+            font-size: 11px;
+            color: #aaa;
+            white-space: nowrap;
+        }
+
+        .btn-run-filtered {
+            padding: 2px 8px;
+            font-size: 11px;
+            height: 24px;
+            cursor: pointer;
+            border-radius: 3px;
+            border: 1px solid var(--color-border-light-tertiary, #555);
+            background: var(--color-bg-btn, #3a3a3a);
+            color: var(--color-text-light-primary, #ddd);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+
+            &[hidden] { display: none; }
+            &:hover:not(:disabled) { background: var(--color-bg-btn-hover, #505050); }
+            &:disabled { opacity: 0.5; cursor: not-allowed; }
+        }
+    }
+
     // ---- Body ----
     .suite-body {
         flex: 1;
         overflow-y: auto;
         padding: 4px 0;
+    }
+
+    .suite-no-matches {
+        padding: 16px 12px;
+        text-align: center;
+        color: #888;
+        font-size: 12px;
     }
 
     // ---- Category ----

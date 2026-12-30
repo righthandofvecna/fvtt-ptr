@@ -28,7 +28,7 @@ class MigrationBase {
      * Update the actor to the latest schema version.
      * @param {PTUActor} source This should be effectively a `ActorSource` from the previous version.
      */
-  async updateActor(source) {}
+  async updateActor(_source) {}
 
   /**
      * Update the item to the latest schema version, handling changes that must happen before any other migration in a
@@ -36,48 +36,48 @@ class MigrationBase {
      * @param {PTUItem} source Item to update. This should be an `ItemData` from the previous version
      * @param {PTUActor?} actorSource If the item is part of an actor, this is set to the actor source
      */
-  async preUpdateItem(source, actorSource) {}
+  async preUpdateItem(_source, _actorSource) {}
 
   /**
      * Update the item to the latest schema version.
      * @param {PTUItem} source Item to update. This should be an `ItemData` from the previous version.
      * @param {PTUActor?} actorSource If the item is part of an actor, this is set to the actor. For instance
      */
-  async updateItem(source, actorSource) {}
+  async updateItem(_source, _actorSource) {}
 
   /**
      * Update the macro to the latest schema version.
      * @param source Macro data to update. This should be a `JournelEntryData` from the previous version.
      */
-  async updateJournalEntry(source) {}
+  async updateJournalEntry(_source) {}
 
   /**
      * Update the macro to the latest schema version.
      * @param source Macro data to update. This should be a `MacroData` from the previous version.
      */
-  async updateMacro(source) {}
+  async updateMacro(_source) {}
 
   /**
      * Update the rollable table to the latest schema version.
      * @param source Rolltable data to update. This should be a `RollTableData` from the previous version.
      */
-  async updateTable(source) {}
+  async updateTable(_source) {}
 
   /**
      * Update the token to the latest schema version.
      * @param tokenData Token data to update. This should be a `TokenData` from the previous version.
      */
   async updateToken(
-    tokenData,
-    actor,
-    scene
+    _tokenData,
+    _actor,
+    _scene
   ) {}
 
   /**
      * Update the user to the latest schema version.
      * @param userData User's data to update. This should be a `UserData` from the previous version.
      */
-  async updateUser(userData) {}
+  async updateUser(_userData) {}
 
   /**
      * Run migrations for this schema version.

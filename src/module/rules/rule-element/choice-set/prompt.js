@@ -33,11 +33,16 @@ export class ChoiceSetPrompt extends HandlebarsApplicationMixin(ApplicationV2) {
     this.choices = data.choices ?? [];
     this.containsUUIDs = data.containsUUIDs;
     this.allowedDrops = this.containsUUIDs ? data.allowedDrops : null;
+    this.selection = null;
   }
 
   /** @override */
   get title() {
-    return this._title;
+    return game.i18n.localize(this._title);
+  }
+
+  get selectMenu() {
+    return this.choices.length > 9;
   }
 
   get actor() {
@@ -62,7 +67,7 @@ export class ChoiceSetPrompt extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender(context, options);
     const html = this.element;
 
-    for (const btn of html.querySelectorAll("button[type='button']")) {
+    for (const btn of html.querySelectorAll("button[type='button']:not([data-action='close'])")) {
       btn.addEventListener("click", (event) => {
         this.selection = this.getSelection(event) ?? null;
         this.close();
@@ -108,7 +113,7 @@ export class ChoiceSetPrompt extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     this.choices = this.getChoices();
-    this.render(true);
+    this.render({ force: true });
 
     return new Promise((resolve) => {
       this.resolve = resolve;
@@ -176,7 +181,7 @@ export class ChoiceSetPrompt extends HandlebarsApplicationMixin(ApplicationV2) {
         item: this.item.name,
       }));
     }
-    this.resolve?.(this.selection);
+    this.resolve?.(this.selection ?? null);
     return super.close(options);
   }
 }

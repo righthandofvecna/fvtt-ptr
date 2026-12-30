@@ -44,7 +44,9 @@ export const V11EmbedCompatability = {
                       config.values.splice(i, 1);
                       break;
                     }
-                  } catch { }
+                  } catch {
+                  // non-UUID positional args remain in config.values
+                  }
                 }
               }
               return config;
@@ -63,7 +65,7 @@ export const V11EmbedCompatability = {
               return (withChildren && container.children.length > 0) ? container.children : container;
             };
 
-            const createInlineEmbed = async (content, config, options) => {
+            const createInlineEmbed = async (content, _config, _options) => {
               const section = document.createElement("section");
               if (content instanceof HTMLCollection) section.append(...content);
               else section.append(content);

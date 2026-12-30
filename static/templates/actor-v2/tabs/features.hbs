@@ -129,7 +129,7 @@
             {{#if useTutorPoints}}
               <span class="count-pill">TS: {{actor.system.tp.value}} / {{actor.system.tp.max}}</span>
             {{else}}
-              <span class="count-pill">PEP: {{actor.system.tp.pep.value}} / {{actor.system.tp.pep.max}}</span>
+              <span class="count-pill {{#if (bigger actor.system.tp.pep.value actor.system.tp.pep.max)}}error-text{{/if}}">PEP: {{actor.system.tp.pep.value}} / {{actor.system.tp.pep.max}}</span>
             {{/if}}
           </h3>
           {{#if editing}}

@@ -12,6 +12,7 @@
     <div class="attached-input">
         <input class="ae-like-path" type="text" name="system.rules.{{index}}.path" value="{{rule.path}}"/>
     </div>
+    {{> "systems/ptu/static/templates/partials/rules/rule-warnings.hbs" kind="path" warnings=pathWarnings labelKey="PTU.RuleEditor.General.PathWarning"}}
 </div>
 
 <div class="form-group">

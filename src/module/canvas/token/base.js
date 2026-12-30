@@ -423,13 +423,13 @@ class PTUToken extends foundry.canvas.placeables.Token {
 
   /** @override */
   _onControl(options = {}) {
-    if (game.ready) game.ptu.tokenPanel.refresh(true);
+    if (game.ready) game.ptu.tokenPanel.refresh({ force: true });
     super._onControl(options);
   }
 
   /** @override */
   _onRelease(options) {
-    game.ptu.tokenPanel.refresh(true);
+    game.ptu.tokenPanel.refresh({ force: true });
     super._onRelease(options);
   }
 }

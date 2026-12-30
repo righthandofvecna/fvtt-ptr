@@ -86,7 +86,7 @@ class PTUDexSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       return map;
     }, new Map());
 
-    this.render();
+    if (this.rendered) this.render();
   }
 
   /** @override */
@@ -237,7 +237,7 @@ class PTUDexSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     this.hideSeen = Boolean(data.hideSeen);
     this.hideOwned = Boolean(data.hideOwned);
     this.filter = data.search ?? "";
-    this.render();
+    if (this.rendered) this.render();
   }
 }
 

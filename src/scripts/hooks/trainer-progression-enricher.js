@@ -8,7 +8,7 @@ export const TrainerProgressionEnricher = {
   listen() {
     Hooks.on('setup', () => {
       CONFIG.TextEditor.enrichers.push({
-        pattern: /@TrainerProgression\[([a-zA-Z0-9\-]+)\]/gim,
+        pattern: /@TrainerProgression\[([a-zA-Z0-9-]+)\]/gim,
         enricher: async (match) => {
           const key = match[1];
           const progression = CONFIG.PTU.data.trainerProgressions?.[key];

@@ -1,3 +1,5 @@
+import { uuidToKey } from "../../util/misc.js";
+
 class ChatMessagePTU extends ChatMessage {
   constructor(data = {}, context = {}) {
     data.flags = foundry.utils.mergeObject(foundry.utils.expandObject(data.flags ?? {}), { core: {}, ptu: {} });
@@ -39,9 +41,10 @@ class ChatMessagePTU extends ChatMessage {
       const token = scene?.tokens.get(match[2] ?? "");
       const actor = token?.actor;
 
-      const outcome = this.outcomes?.[token?.id ?? ""] ?? target.outcome ?? null;
+      const key = uuidToKey(token?.uuid);
+      const outcome = this.outcomes?.[key] ?? target.outcome ?? null;
       // Per-strike outcomes for multi-strike moves (f.e. Double Strike)
-      const strikes = context.strikeOutcomes?.[token?.id ?? ""] ?? target.strikes ?? null;
+      const strikes = context.strikeOutcomes?.[key] ?? target.strikes ?? null;
 
       return actor && token ? { actor, token, dc: target.dc, outcome, strikes } : null;
     }).filter(t => t);
@@ -236,14 +239,15 @@ class ChatMessagePTU extends ChatMessage {
                     token: token
                   }
                 },
-                callback: async (rolls, targets, msg, event) => {
+                callback: async (rolls, _targets, _msg, _event) => {
                   const contestedTotal = rolls[0]?.total;
                   if(contestedTotal === undefined || contestedTotal === null) return;
 
                   const outcome = total > contestedTotal ? "hit" : "miss";
 
+                  const targetKey = uuidToKey(target.token.uuid);
                   this.rolls[0].options.outcomes = {
-                    [target.token.uuid]: outcome
+                    [targetKey]: outcome
                   };
                   this.rolls[0].options.targets = [
                     {
@@ -259,7 +263,7 @@ class ChatMessagePTU extends ChatMessage {
 
                   await this.update({
                     "flags.ptu.context.outcomes": {
-                      [target.token.uuid]: outcome
+                      [targetKey]: outcome
                     },
                     "rolls": [JSON.stringify(this.rolls[0])]
                   })
@@ -283,7 +287,7 @@ export { ChatMessagePTU, PTUChatMessageProxy }
 
 const PTUChatMessageProxy = new Proxy(ChatMessagePTU, {
   construct(_target, args) {
-    const rolls = args[0].rolls;
+    const _rolls = args[0].rolls;
     const type = args[0].flags?.ptu?.context?.type;
     if (type == "attack-roll") return new CONFIG.PTU.ChatMessage.documentClasses.attack(...args);
     if (type == "damage-roll") return new CONFIG.PTU.ChatMessage.documentClasses.damage(...args);

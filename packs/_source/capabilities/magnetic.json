@@ -54,7 +54,11 @@
       "type": "use"
     },
     "leagueLegal": false,
-    "activities": {}
+    "activities": {},
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "_id": "O00WEaCeKskK8vY4",
   "effects": [],
@@ -78,6 +82,5 @@
       "devNote": "",
       "showInTokenPanel": false
     }
-  },
-  "folder": null
+  }
 }

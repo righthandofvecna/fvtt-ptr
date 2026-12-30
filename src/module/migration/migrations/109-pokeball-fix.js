@@ -8,7 +8,7 @@ export class Migration109PokeballFix extends MigrationBase {
   /**
      * @type {MigrationBase['updateItem']}
      */
-  async updateItem(item, actor) {
+  async updateItem(item, _actor) {
     if(item.type !== "item") return;
 
     const slug = sluggify(item.name) 

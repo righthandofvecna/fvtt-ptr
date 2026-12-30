@@ -224,6 +224,7 @@ export class TypeSettings extends PTUSettingsMenu {
       },
       content,
       buttons,
+      rejectClose: false,
       render: (_event, dialog) => wireFilePickers(dialog.element),
     });
   }

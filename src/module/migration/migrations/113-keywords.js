@@ -13,7 +13,7 @@ export class Migration113Keywords extends MigrationBase {
   /**
      * @type {MigrationBase['updateItem']} 
      */
-  async updateItem(item, actor) {
+  async updateItem(item, _actor) {
     if(!["feat", "move", "item"].includes(item.type)) return;
 
     const items = this.items[item.type] ??= await game.packs.get(`ptu.${item.type}s`).getDocuments();

@@ -45,6 +45,11 @@ export async function pokedex() {
             w.render(true);
           }
         }
+        for (const app of foundry.applications.instances.values()) {
+          if ((app.actor ?? app.document)?.id === character.id) {
+            app.render();
+          }
+        }
       }
     }
 

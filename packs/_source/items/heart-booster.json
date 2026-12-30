@@ -4,7 +4,17 @@
     "origin": "",
     "effect": "The Pokémon gains 2 Tutor Slots. Use only one per Pokémon.",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.tp",
+        "phase": "applyAEs",
+        "value": 2,
+        "priority": "",
+        "predicate": []
+      }
+    ],
     "enabled": true,
     "slug": "heart-booster",
     "contentSet": "",
@@ -106,10 +116,14 @@
         }
       }
     },
-    "modifier": 0
+    "modifier": 0,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "type": "item",
-  "img": "systems/ptu/static/images/item_icons/heart booster.webp",
+  "img": "/systems/ptu/static/images/item_icons/heart%20booster.webp",
   "effects": [],
   "ownership": {
     "default": 0
@@ -132,6 +146,5 @@
     "exportSource": null
   },
   "sort": 50400000,
-  "_id": "hKIOclVchHCJQ57J",
-  "folder": null
+  "_id": "hKIOclVchHCJQ57J"
 }

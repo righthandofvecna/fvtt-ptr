@@ -171,9 +171,11 @@ export class CaptureActivity extends BaseActivity {
     await dispatchRuleHookAsync(actor.rules, "beforeRoll", { domains: selectors, rollOptions: rollContext.options });
     rollContext.substitutions = extractRollSubstitutions(actor.synthetics.rollSubstitutions, selectors, rollContext.options);
 
-    await this.consume();
-
-    const callback = params.callback ?? ((...args) => this.rollCapture(event, args));
+    const callback = async (...args) => {
+      await this.consume();
+      if (params.callback) return params.callback(...args);
+      return this.rollCapture(event, args);
+    };
     const roll = await PTUCheck.roll(
       new CheckModifier(game.i18n.localize("PTU.Action.CaptureRoll"), action, modifiers, rollContext.options),
       rollContext,
@@ -387,20 +389,23 @@ export class CaptureActivity extends BaseActivity {
     if (!trainers.includes(actor)) trainers.unshift(actor);
     else trainers.unshift(trainers.splice(trainers.indexOf(actor), 1)[0]);
 
-    const dialog = new Dialog({
-      title: game.i18n.localize("PTU.Dialog.CaptureSuccess.Title"),
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: game.i18n.localize("PTU.Dialog.CaptureSuccess.Title") },
       content: await foundry.applications.handlebars.renderTemplate("systems/ptu/static/templates/apps/capture-success.hbs", {
         trainers,
         locationOptions: CONFIG.PTU.data.capture.locationOptions,
         location: game.settings.get("ptu", "captureDefaultPartyState") || "party",
       }),
-      buttons: {
-        submit: {
-          icon: '<i class="fas fa-check"></i>',
+      rejectClose: false,
+      buttons: [
+        {
+          action: "submit",
+          icon: "fas fa-check",
           label: game.i18n.localize("PTU.Dialog.CaptureSuccess.Submit"),
-          callback: async ($html) => {
-            const formData = $html.find("select").map((_, select) => ({ name: select.name, value: select.value })).get().reduce((obj, { name, value }) => {
-              obj[name] = value;
+          default: true,
+          callback: async (_event, _button, dialog) => {
+            const formData = Array.from(dialog.element.querySelectorAll("select")).reduce((obj, select) => {
+              obj[select.name] = select.value;
               return obj;
             }, {});
 
@@ -446,15 +451,19 @@ export class CaptureActivity extends BaseActivity {
               };
             }
 
-            const trainerUpdateData = {
-              _id: trainer.id,
-              "system.dex": {
-                seen: trainer.system.dex.seen.filter(s => s !== pokemon.species.slug),
-                owned: [...trainer.system.dex.owned.filter(s => s !== pokemon.species.slug), pokemon.species.slug],
-              },
-            };
+            const docsToUpdate = [pokemonUpdateData];
+            const speciesSlug = pokemon.species?.slug;
+            if (speciesSlug) {
+              docsToUpdate.push({
+                _id: trainer.id,
+                "system.dex": {
+                  seen: trainer.system.dex.seen.filter(s => s !== speciesSlug),
+                  owned: [...trainer.system.dex.owned.filter(s => s !== speciesSlug), speciesSlug],
+                },
+              });
+            }
 
-            await Actor.updateDocuments([pokemonUpdateData, trainerUpdateData]);
+            await Actor.updateDocuments(docsToUpdate);
 
             const pokemonBossItems = pokemon.items.filter(i => i.system?.keywords?.includes("Boss"));
             if (pokemonBossItems.length > 0) {
@@ -488,21 +497,22 @@ export class CaptureActivity extends BaseActivity {
             });
           },
         },
-        cancel: {
-          icon: '<i class="fas fa-times"></i>',
+        {
+          action: "cancel",
+          icon: "fas fa-times",
           label: game.i18n.localize("PTU.Dialog.CaptureSuccess.Cancel"),
         },
+      ],
+      render: (_event, dialog) => {
+        const trainerSelect = dialog.element.querySelector("select[name='trainer']");
+        if (!trainerSelect) return;
+        const applyTrainerStyle = () => {
+          const styleValue = trainerSelect.options[trainerSelect.selectedIndex]?.dataset.style;
+          trainerSelect.style.setProperty("--trainer-img", styleValue ?? "");
+        };
+        trainerSelect.addEventListener("change", applyTrainerStyle);
+        applyTrainerStyle();
       },
-      render: (html) => {
-        const trainerSelect = $(html).find("select[name='trainer']");
-        trainerSelect.on("change", (event) => {
-          const styleValue = event.target.options[event.target.selectedIndex].dataset.style;
-          event.target.style.setProperty("--trainer-img", styleValue);
-        });
-        trainerSelect.trigger("change");
-      },
-      default: "submit",
     });
-    dialog.render(true);
   }
 }

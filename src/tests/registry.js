@@ -25,7 +25,12 @@ class TestRegistry {
      */
   static register(category, name, fn, { description = "" } = {}) {
     if (!this.#tests.has(category)) this.#tests.set(category, []);
-    this.#tests.get(category).push({ category, name, description, fn });
+    const entries = this.#tests.get(category);
+    if (entries.some(e => e.name === name)) {
+      console.warn(`PTU Tests | Duplicate test registration ignored: "${category}::${name}"`);
+      return;
+    }
+    entries.push({ category, name, description, fn });
   }
 
   /** @returns {Map<string, TestEntry[]>} */

@@ -43,9 +43,9 @@
     "stackSlugs": false,
     "keywords": [],
     "duration": {
-      "value": 0,
-      "unit": "unlimited",
-      "expiry": null
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-end"
     },
     "value": {
       "isValued": false,
@@ -68,6 +68,10 @@
     "name": "",
     "tokenIcon": {
       "show": true
+    },
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
     }
   },
   "folder": "rPNjp26cMp3XQ6aC",
@@ -87,5 +91,10 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "flags": {}
+  "flags": {
+    "ptu": {
+      "automationStatus": "needs-automation",
+      "devNote": ""
+    }
+  }
 }

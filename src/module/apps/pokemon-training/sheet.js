@@ -336,7 +336,7 @@ class PTUPokemonTrainingSheet extends HandlebarsApplicationMixin(ApplicationV2) 
         }
       }
       this.lastTrainingOption = lastSession?.trainingOption ?? "none";
-    } catch (e) {
+    } catch (_e) {
       // settings not yet available; start fresh
     }
   }

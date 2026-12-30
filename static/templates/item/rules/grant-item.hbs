@@ -26,6 +26,19 @@
 
 </div>
 <div class="form-group">
+    <label class="short">{{localize "PTU.RuleEditor.GrantItem.DeleteBehavior.Label"}}</label>
+    <select name="system.rules.{{index}}.deleteBehavior">
+        <option value="normal" {{isSelected deleteBehavior "normal"}}>{{localize "PTU.RuleEditor.GrantItem.DeleteBehavior.Normal"}}</option>
+        <option value="keep" {{isSelected deleteBehavior "keep"}}>{{localize "PTU.RuleEditor.GrantItem.DeleteBehavior.Keep"}}</option>
+        <option value="linked" {{isSelected deleteBehavior "linked"}}>{{localize "PTU.RuleEditor.GrantItem.DeleteBehavior.Linked"}}</option>
+        <option value="protected" {{isSelected deleteBehavior "protected"}}>{{localize "PTU.RuleEditor.GrantItem.DeleteBehavior.Protected"}}</option>
+        {{#if deleteBehaviorIsCustom}}
+            <option value="custom" {{isSelected deleteBehavior "custom"}}>{{localize "PTU.RuleEditor.GrantItem.DeleteBehavior.Custom"}}</option>
+        {{/if}}
+    </select>
+    <p class="hint" data-delete-behavior-hint>{{localize deleteBehaviorHint}}</p>
+</div>
+<div class="form-group">
     <label class="short">{{localize "PTU.RuleEditor.General.Predicate"}}</label>
     <div class="attached-input">
         <button type="button" class="attachment" data-action="toggle-predicate">

@@ -1,5 +1,29 @@
 import { RuleElementForm } from './index.js';
 
+const DELETE_BEHAVIOR_PRESETS = {
+  normal: { granter: "cascade", grantee: "detach" },
+  keep: { granter: "detach", grantee: "detach" },
+  linked: { granter: "cascade", grantee: "cascade" },
+  protected: { granter: "cascade", grantee: "restrict" },
+};
+
+const DELETE_BEHAVIOR_HINTS = {
+  normal: "PTU.RuleEditor.GrantItem.DeleteBehavior.NormalHint",
+  keep: "PTU.RuleEditor.GrantItem.DeleteBehavior.KeepHint",
+  linked: "PTU.RuleEditor.GrantItem.DeleteBehavior.LinkedHint",
+  protected: "PTU.RuleEditor.GrantItem.DeleteBehavior.ProtectedHint",
+  custom: "PTU.RuleEditor.GrantItem.DeleteBehavior.CustomHint",
+};
+
+function getDeleteBehavior(onDeleteActions) {
+  const granter = onDeleteActions?.granter ?? "cascade";
+  const grantee = onDeleteActions?.grantee ?? "detach";
+  for (const [key, preset] of Object.entries(DELETE_BEHAVIOR_PRESETS)) {
+    if (preset.granter === granter && preset.grantee === grantee) return key;
+  }
+  return "custom";
+}
+
 class GrantItemForm extends RuleElementForm {
   /** @override */
   get template() {
@@ -12,13 +36,17 @@ class GrantItemForm extends RuleElementForm {
     const uuid = this.rule.uuid ? String(this.rule.uuid) : null;
     const granted = uuid ? await fromUuid(uuid) : null;
 
-    if (this.rule.predicate === undefined) this.updateItem({ predicate: [] })
+    const deleteBehavior = getDeleteBehavior(this.rule.onDeleteActions);
 
     return {
-      ...data, 
-      granted, 
-      allowduplicate: !!this.rule.allowduplicate ?? true,
-      predicationIsMultiple: Array.isArray(this.rule.predicate) && this.rule.predicate.every(p => typeof p === "string")
+      ...data,
+      rule: this.rule.predicate === undefined ? { ...data.rule, predicate: [] } : data.rule,
+      granted,
+      allowduplicate: Boolean(this.rule.allowduplicate ?? true),
+      predicationIsMultiple: Array.isArray(this.rule.predicate) && this.rule.predicate.every(p => typeof p === "string"),
+      deleteBehavior,
+      deleteBehaviorIsCustom: deleteBehavior === "custom",
+      deleteBehaviorHint: DELETE_BEHAVIOR_HINTS[deleteBehavior],
     };
   }
 
@@ -59,6 +87,14 @@ class GrantItemForm extends RuleElementForm {
 
     // Optional but defaults to true
     if (formData.allowduplicate) delete formData.allowduplicate;
+
+    const { deleteBehavior } = formData;
+    delete formData.deleteBehavior;
+    if (deleteBehavior === "normal") {
+      delete formData.onDeleteActions;
+    } else if (deleteBehavior && DELETE_BEHAVIOR_PRESETS[deleteBehavior]) {
+      formData.onDeleteActions = { ...DELETE_BEHAVIOR_PRESETS[deleteBehavior] };
+    }
 
     if(Array.isArray(formData.predicate) && formData.predicate.every(p => !!p.value)) {
       formData.predicate = formData.predicate.map(s => s.value).filter(s => !!s)

@@ -41,3 +41,4 @@ scripts/*/
 import
 Makefile
 ptu.lock
+*.code-workspace

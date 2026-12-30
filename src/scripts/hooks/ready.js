@@ -154,7 +154,6 @@ export const Ready = {
           let panelOne;
           let panelTwo;
           let splitter;
-          let handle;
 
           // Wrap the existing child elements in invisible panels. These prevent unknown CSS from messing with the
           // positioning code - padding, borders, etc. easily break the splitter.
@@ -219,7 +218,7 @@ export const Ready = {
 
           splitter = $('<div class="splitter_bar splitter-handle-' + settings.handle + '"/>')
             .insertAfter(panelOne);
-          handle = $('<div class="splitter_handle"/>')
+          $('<div class="splitter_handle"/>')
             .appendTo(splitter);
 
           if (settings.invisible) {
@@ -279,7 +278,7 @@ export const Ready = {
               if (typeof position === 'number') {
                 return position;
               } else if (typeof position === 'string') {
-                let match = position.match(/^([0-9\.]+)(px|%)?$/);
+                let match = position.match(/^([0-9.]+)(px|%)?$/);
                 if (match) {
                   if (match[2] && match[2] == '%') {
                     let splitter = currentSplitter || self;
@@ -471,8 +470,7 @@ export const Ready = {
           onDrag: $.noop
         };
 
-      })
-      (jQuery);
+      })(jQuery);
 
 
       GamePTU.onReady();
@@ -481,16 +479,19 @@ export const Ready = {
 }
 
 function testWorldSettings() {
-  Hooks.on("renderSettings", (settings, $html, _) => {
-    $html.find('#settings-game').prepend("<h4>Settings Disabled on Test World</h4>")
-    $html.find('#settings-game').find("button").attr("disabled", true);
-    $html.find('#settings-game').find("button[data-action='players']").remove()
-  });
-  Hooks.on("changeSidebarTab", (_) => {
-    $('#settings-game').prepend("<h4>Settings Disabled on Test World</h4>")
-    $('#settings-game').find("button").attr("disabled", true);
-    $('#settings-game').find("button[data-action='players']").remove()
-  })
+  const disableSettings = (root) => {
+    const gameSettings = root?.querySelector("#settings-game");
+    if (!gameSettings) return;
+    const notice = document.createElement("h4");
+    notice.textContent = "Settings Disabled on Test World";
+    gameSettings.prepend(notice);
+    for (const btn of gameSettings.querySelectorAll("button")) {
+      btn.disabled = true;
+    }
+    gameSettings.querySelector("button[data-action='players']")?.remove();
+  };
+  Hooks.on("renderSettings", (_settings, html) => disableSettings(html));
+  Hooks.on("changeSidebarTab", () => disableSettings(document));
 }
 
 /** Store the world system and schema versions for the first time */

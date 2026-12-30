@@ -448,13 +448,14 @@ export class TokenPanel extends HandlebarsApplicationMixin(ApplicationV2) {
         if (!item) return;
 
         if (event.shiftKey) return item.decrease();
-        Dialog.confirm({
-          title: `${(item.system.value?.value > 1) ? "Decrease" : "Delete"} ${item.name}?`,
-          content: `<p>Are you sure you want to ${(item.system.value?.value > 1) ? "decrease" : "delete"} ${item.name}?</p>`,
-          yes: () => item.decrease(),
-          no: () => { },
-          defaultYes: false
-        })
+        const action = item.system.value?.value > 1 ? "Decrease" : "Delete";
+        foundry.applications.api.DialogV2.confirm({
+          window: { title: `${action} ${item.name}?` },
+          content: `<p>Are you sure you want to ${action.toLowerCase()} ${item.name}?</p>`,
+          yes: { callback: () => item.decrease(), default: false },
+          no: { default: true },
+          rejectClose: false,
+        });
       });
     }
   }
@@ -567,14 +568,31 @@ class TokenPanelWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
 
+  #scrollPositions = new Map();
+
   /** @override */
   async _prepareContext(options = {}) {
     return game.ptu.tokenPanel._prepareContext(options);
   }
 
   /** @override */
+  async _preRender(context, options) {
+    this.#scrollPositions.clear();
+    if (this.element) {
+      for (const el of this.element.querySelectorAll("[data-scroll-key]")) {
+        this.#scrollPositions.set(el.dataset.scrollKey, el.scrollTop);
+      }
+    }
+    return super._preRender(context, options);
+  }
+
+  /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
+    for (const el of this.element.querySelectorAll("[data-scroll-key]")) {
+      const saved = this.#scrollPositions.get(el.dataset.scrollKey);
+      if (saved !== undefined) el.scrollTop = saved;
+    }
     game.ptu.tokenPanel._activateContentListeners(this.element);
     const dockBtn = this.element.querySelector(".tab-strip-dock");
     if (dockBtn) {
@@ -587,11 +605,12 @@ class TokenPanelWindow extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** @override */
   async close(options = {}) {
-    await super.close(options);
+    const result = await super.close(options);
     // When user closes the window manually (not a forced close from docking), revert to docked
     if (!options.force) {
       await game.user.setFlag("ptu", "settings.tokenPanelUndocked", false);
       game.ptu.tokenPanel.render({ force: true });
     }
+    return result;
   }
 }

@@ -41,7 +41,7 @@ class PTUPokemonActor extends PTUActor {
   }
 
   get natureDislikes() {
-    switch (CONFIG.PTU.data.natureData[this.nature].at(1)) {
+    switch (CONFIG.PTU.data.natureData[this.nature]?.at(1)) {
       case "Attack": return "Spicy";
       case "Defense": return "Sour";
       case "Special Attack": return "Dry";
@@ -506,7 +506,7 @@ class PTUPokemonActor extends PTUActor {
         }
                 
         return result;
-      } catch (error) {
+      } catch (_error) {
         return 6;
       }
     };
@@ -561,7 +561,7 @@ class PTUPokemonActor extends PTUActor {
     }
 
     for (const stat of Object.keys(stats)) {
-      stats[stat].value = stats[stat].base + this.system.modifiers?.baseStats?.[stat]?.total ?? 0;
+      stats[stat].value = stats[stat].base + (this.system.modifiers?.baseStats?.[stat]?.total ?? 0);
     }
 
     return stats;

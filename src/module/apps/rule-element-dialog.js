@@ -67,6 +67,8 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
     this._updateHookName = document.documentName === "Item" ? "updateItem" : "updateJournalEntryPage";
     this._isSaving = false;
     this._pendingRule = null;
+    const initialRules = document.toObject().system?.rules ?? [];
+    this._lastSavedRule = foundry.utils.deepClone(initialRules[index] ?? null);
   }
 
   get title() {
@@ -151,16 +153,18 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
       Hooks.off(this._updateHookName, this._updateHookId);
     }
     this._updateHookId = Hooks.on(this._updateHookName, (doc) => {
-      if (doc.id === this.document.id && !this._isSaving) {
-        this.document = doc;
-        this._pendingRule = null;
-        const rules = doc.toObject().system?.rules ?? [];
-        if (this.index >= rules.length) {
-          this.close();
-          return;
-        }
-        this.render();
+      if (doc.uuid !== this.document.uuid || this._isSaving) return;
+      this.document = doc;
+      const rules = doc.toObject().system?.rules ?? [];
+      if (this.index >= rules.length) {
+        this.close();
+        return;
       }
+      const nextRule = rules[this.index] ?? null;
+      if (foundry.utils.objectsEqual(nextRule, this._lastSavedRule)) return;
+      this._lastSavedRule = foundry.utils.deepClone(nextRule);
+      this._pendingRule = null;
+      this.render();
     });
   }
 
@@ -260,24 +264,28 @@ export class PTURuleElementDialog extends HandlebarsApplicationMixin(Application
           return;
         }
       } else {
-        const merged = foundry.utils.mergeObject(rules[this.index] ?? {}, ruleData);
+        const base = foundry.utils.deepClone(this._pendingRule ?? rules[this.index] ?? {});
+        const merged = foundry.utils.mergeObject(base, ruleData);
         this._ruleForm?._updateObject(merged);
 
-        const predicate = merged.predicate;
-        if (typeof predicate === "string" && predicate.trim() === "") {
-          delete merged.predicate;
-        } else if (typeof predicate === "string") {
-          try {
-            merged.predicate = JSON.parse(predicate);
-          } catch (err) {
-            ui.notifications.error(game.i18n.format("PTU.RuleParseSyntaxError", { message: err?.message }));
-            return;
+        for (const field of ["predicate", "targetPredicate", "messagePredicate"]) {
+          const val = merged[field];
+          if (typeof val === "string" && val.trim() === "") {
+            delete merged[field];
+          } else if (typeof val === "string") {
+            try {
+              merged[field] = JSON.parse(val);
+            } catch (err) {
+              ui.notifications.error(game.i18n.format("PTU.RuleParseSyntaxError", { message: err?.message }));
+              return;
+            }
           }
         }
         rules[this.index] = merged;
       }
 
       await this.document.update({ "system.rules": rules });
+      this._lastSavedRule = foundry.utils.deepClone(rules[this.index] ?? null);
     } finally {
       this._isSaving = false;
     }

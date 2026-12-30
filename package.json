@@ -16,5 +16,8 @@
     "less": "^4.6.4",
     "rollup": "^3.29.5",
     "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4"
   }
 }

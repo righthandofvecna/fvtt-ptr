@@ -50,7 +50,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
       await this._prepareCharacterItems(data);
     }
     // TODO: merge this into _prepareCharacterItems
-    data['totalWealth'] = [...this.actor.itemTypes.item, ...(this.actor.itemTypes.pokeball ?? [])].reduce((total, item) => total + (!isNaN(Number(item.system.cost)) ? Number(item.system.cost) * (Number(item.system.quantity) ?? 0) : 0), Number(this.actor.system.money));
+    data['totalWealth'] = [...this.actor.itemTypes.item, ...(this.actor.itemTypes.pokeball ?? [])].reduce((total, item) => total + (!isNaN(Number(item.system.cost)) ? Number(item.system.cost) * (Number(item.system.quantity) || 0) : 0), Number(this.actor.system.money));
 
     data["ballStyle"] = this.ballStyle;
 
@@ -205,7 +205,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
         else if (move.system.keywords?.includes("Maneuver")) maneuvers.push(move);
         else moves.push(move);
 
-        const effect = move.system.effect + (move.effectReference ? "<br/></br>" + move.effectReference : "");
+        const _effect = move.system.effect + (move.effectReference ? "<br/></br>" + move.effectReference : "");
         //effects[move.id] = await TextEditor.enrichHTML(effect, {async: true});
       }
 
@@ -270,7 +270,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
     });
 
     // Open Inventory Config
-    html.find('.item-control.item-settings').click((ev) => {
+    html.find('.item-control.item-settings').click((_ev) => {
       const config = new InventoryConfigSheet(this);
       config.render(true);
     });

@@ -58,11 +58,14 @@ export default class PTUItemListControlsElement extends HTMLElement {
 
   connectedCallback() {
     // Capture declarative datalist options before replacing children with the rendered toolbar.
-    this.#filterOptions = this.#parseOptions("filters");
-    this.#sortModes = this.#parseOptions("sort");
-    this.#groupModes = this.#parseOptions("group");
+    if (this.querySelector("datalist")) {
+      this.#filterOptions = this.#parseOptions("filters");
+      this.#sortModes = this.#parseOptions("sort");
+      this.#groupModes = this.#parseOptions("group");
+    }
 
     this.#debouncedFilter = foundry.utils.debounce(() => {
+      if (!this.#app || !this.#searchInput) return;
       this.state.name = this.#searchInput.value.trim();
       this.#clearButton.hidden = !this.state.name && this.state.properties.size === 0;
       this.applyFilters();
@@ -76,6 +79,7 @@ export default class PTUItemListControlsElement extends HTMLElement {
     this.#controller?.abort();
     this.#filterMenu?.close();
     this.#filterMenu = null;
+    this.#app = null;
   }
 
   #parseOptions(listType) {
@@ -291,6 +295,13 @@ export default class PTUItemListControlsElement extends HTMLElement {
       }
       const filterOk = matchingIds === null || matchingIds.has(id);
       row.hidden = !(textOk && filterOk);
+    }
+
+    for (const row of container.querySelectorAll(".item-row[data-item-id]")) {
+      if (!row.hidden) continue;
+      if (row.querySelector(".container-contents .item-row:not([hidden])")) {
+        row.hidden = false;
+      }
     }
 
     if (!this.keepEmpty) {

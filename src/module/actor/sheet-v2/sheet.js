@@ -4,7 +4,6 @@ import { PTUDexSheet } from "../../apps/dex/sheet.js";
 import { PTUXpPoolSheet } from "../../apps/xp-pool-sheet/sheet.js";
 import { buildActionCostIcons } from "../../activity/choice-dialog.js";
 import { Statistic } from "../../system/statistic/index.js";
-import { sluggify } from "../../../util/misc.js";
 import {
   buildActiveStages,
   buildClassGroups,
@@ -55,11 +54,11 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     window: {
       resizable: true,
       controls: [
-        { icon: "fa-solid fa-heart", label: "Heal", action: "healActor" },
+        { icon: "fa-solid fa-heart", label: "Heal", action: "healActor", visible: PTUActorSheetV2.#canHealControl },
         { icon: "fa-solid fa-book", label: "Notes", action: "openNotes" },
-        { icon: "fa-solid fa-users", label: "Party", action: "openParty" },
-        { icon: "fa-solid fa-dumbbell", label: "Training", action: "openTraining" },
-        { icon: "fa-solid fa-tablet-alt", label: "Dex", action: "openDex", visible: PTUActorSheetV2.#isCharacterControl },
+        { icon: "fa-solid fa-users", label: "Party", action: "openParty", visible: PTUActorSheetV2.#isOwnerControl },
+        { icon: "fa-solid fa-dumbbell", label: "Training", action: "openTraining", visible: PTUActorSheetV2.#isOwnerControl },
+        { icon: "fa-solid fa-tablet-alt", label: "Dex", action: "openDex", visible: PTUActorSheetV2.#isCharacterOwnerControl },
       ],
     },
     form: {
@@ -181,8 +180,20 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     return "default";
   }
 
-  static #isCharacterControl() {
-    return this.document?.type === "character";
+  get isEditable() {
+    return super.isEditable && !this.actor.isUsageProhibited({ notify: false });
+  }
+
+  static #canHealControl() {
+    return this.isEditable;
+  }
+
+  static #isOwnerControl() {
+    return this.actor.isOwner;
+  }
+
+  static #isCharacterOwnerControl() {
+    return this.document?.type === "character" && this.actor.isOwner;
   }
 
   _configureRenderParts(options) {
@@ -383,18 +394,26 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     const groupPref = foundry.utils.getProperty(game.user.flags?.ptu, `sheetV2Prefs.${actor.type}.inventory.group`) ?? "category";
     const categoryOrder = Object.keys(itemsCategorized);
     const inventorySections = groupPref === "flat"
-      ? [{ key: "all", label: game.i18n.localize("ITEM.TypeItemPlural"), items: inventory }]
+      ? [{ key: "all", label: game.i18n.localize("ITEM.TypeItemPlural"), items: inventory.filter((i) => !i.container) }]
       : categoryOrder
-        .filter((cat) => (itemsCategorized[cat] ?? []).length > 0 || (this.isCharacter && editing))
         .map((cat) => ({
           key: cat,
           label: cat,
           items: (itemsCategorized[cat] ?? []).filter((i) => !i.container),
-        }));
+        }))
+        .filter((section) => section.items.length > 0 || (this.isCharacter && editing));
 
     const naturePair = this.isPokemon ? CONFIG.PTU.data.natureData?.[actor.system.nature?.value] : null;
+    const flavorPreference = naturePair
+      ? (actor.natureLikes === actor.natureDislikes
+        ? game.i18n.localize("PTU.ActorSheetV2.NoFlavorPreference")
+        : game.i18n.format("PTU.ActorSheetV2.FlavorPreferenceValue", {
+          likes: actor.natureLikes,
+          dislikes: actor.natureDislikes,
+        }))
+      : "";
     const natureTooltip = naturePair
-      ? (naturePair[0] === naturePair[1] ? "Neutral" : `+${naturePair[0]} / -${naturePair[1]}`)
+      ? `${naturePair[0] === naturePair[1] ? "Neutral" : `+${naturePair[0]} / -${naturePair[1]}`} (${flavorPreference})`
       : "";
 
     const useTutorPoints = Boolean(game.settings.get("ptu", "variant.useTutorPoints"));
@@ -421,6 +440,63 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     }));
     const contestAppealTooltip = formatOriginTooltip(foundry.utils.getProperty(actor.origins, "system.contests.appeal.value"));
 
+    const injuries = Number(health.injuries ?? 0);
+    const hardened = Boolean(actor.system.modifiers?.hardened);
+    const injuryEffects = [];
+    if (hardened) {
+      injuryEffects.push({ text: game.i18n.localize("PTU.HardenedEffect0") });
+      if (injuries >= 1) injuryEffects.push({ text: game.i18n.localize("PTU.HardenedEffect1") });
+      if (injuries >= 3) injuryEffects.push({ text: game.i18n.localize("PTU.HardenedEffect2") });
+    }
+    if (injuries >= 5) {
+      injuryEffects.push({ text: game.i18n.localize("PTU.InjuryEffect1") });
+      injuryEffects.push({
+        text: hardened
+          ? game.i18n.localize("PTU.HardenedEffect3")
+          : game.i18n.format("PTU.InjuryEffect2", { injuries }),
+      });
+    }
+    if (hardened && injuries >= 7) injuryEffects.push({ text: game.i18n.localize("PTU.HardenedEffect4") });
+    if (hardened && injuries >= 9) injuryEffects.push({ text: game.i18n.localize("PTU.HardenedEffect5") });
+    if (!hardened && injuries >= 10) injuryEffects.push({ text: game.i18n.localize("PTU.InjuryEffect3"), fatal: true });
+
+    const baseStatModifiersList = Object.entries(actor.system.modifiers?.baseStats ?? {}).map(([key, mod]) => ({
+      key,
+      label: key.toUpperCase(),
+      path: `system.modifiers.baseStats.${key}.value`,
+      value: mod?.value ?? 0,
+      total: mod?.total ?? 0,
+      tooltip: formatOriginTooltip(foundry.utils.getProperty(actor.origins, `system.modifiers.baseStats.${key}.mod`)),
+    }));
+
+    const xpContext = buildXpContext(actor);
+    xpContext.xpToTrainerPool = Boolean(game.settings.get("ptu", "automation.xpToTrainerPool"));
+    xpContext.xpPool = Number(actor.system.level?.xpPool ?? 0);
+
+    const ownedClasses = this.isCharacter
+      ? classGroups.filter((g) => !g.isGeneral).map((g) => ({ key: g.key, name: g.name }))
+      : [];
+
+    const spiritValue = Number(actor.system.spirit?.value ?? 0);
+    const spiritEffects = [
+      { value: "3", active: spiritValue >= 3 },
+      { value: "2", active: spiritValue === 2 },
+      { value: "1", active: spiritValue === 1 },
+      { value: "0", active: spiritValue === 0 },
+      { value: "-1", active: spiritValue === -1 },
+      { value: "-2", active: spiritValue === -2 },
+      { value: "-3", active: spiritValue <= -3 },
+    ].map((row) => ({
+      ...row,
+      effect: game.i18n.localize(`PTU.Spirit.EffectTable.${row.value}`),
+    }));
+
+    const spiritActionSections = [
+      { key: "onTurn", labelKey: "PTU.ActorSheetV2.OnTurn", items: spiritData.onTurn },
+      { key: "reaction", labelKey: "PTU.ActorSheetV2.Reaction", items: spiritData.reaction },
+      { key: "extended", labelKey: "PTU.ActorSheetV2.Extended", items: spiritData.extended },
+    ];
+
     return {
       ...context,
       actor,
@@ -428,6 +504,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       isPokemon: this.isPokemon,
       editing,
       editable: editing,
+      isEditable: this.isEditable,
       isGM: game.user.isGM,
       ballStyle: this.ballStyle,
       usePP,
@@ -446,16 +523,18 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
         injuryPercent,
         state: hpState,
         tooltip: hpTooltipParts.join(" | "),
-        injuryPenalty: Math.round((actor.system.modifiers?.hardened ? Math.min(health.injuries ?? 0, 5) : (health.injuries ?? 0)) * 10),
-        hardened: Boolean(actor.system.modifiers?.hardened),
+        injuryPenalty: Math.round((hardened ? Math.min(injuries, 5) : injuries) * 10),
+        hardened,
+        effects: injuryEffects,
       },
       apPercent,
       apDepletedPercent,
       ppPercent: actor.system.pp?.max ? Math.clamp(Math.round((actor.system.pp.value / actor.system.pp.max) * 100), 0, 100) : 0,
       apTooltip: apTooltipParts.join(" | "),
-      xp: buildXpContext(actor),
+      xp: xpContext,
       loafingWarning,
       natureTooltip,
+      flavorPreference,
       natures: CONFIG.PTU.data.natureData,
       bond: {
         key: spiritEnabled ? "friendship" : "loyalty",
@@ -463,10 +542,11 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
         value: Number(spiritEnabled ? (actor.system.friendship ?? 0) : (actor.system.loyalty ?? 0)),
       },
       spirit: {
-        value: Number(actor.system.spirit?.value ?? 0),
+        value: spiritValue,
         min: Number(actor.system.spirit?.min ?? -3),
         max: Number(actor.system.spirit?.max ?? 3),
         weary: Boolean(actor.system.spirit?.weary),
+        effects: spiritEffects,
       },
       moneyDisplay,
       totalWealth,
@@ -489,7 +569,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       moveKeywords: collectKeywords(this._listItems.moves),
       moveTypes: collectMoveTypes(this._listItems.moves),
       classGroups,
-      ownedClasses: feats.filter((f) => f.isClass).map((f) => ({ key: sluggify(f.name), name: f.name })),
+      ownedClasses,
       featureKeywords: collectKeywords(this._listItems.features),
       feats,
       edges,
@@ -499,12 +579,14 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       inventorySections,
       inventoryCategories: Object.keys(itemsCategorized),
       spiritActions: spiritData,
+      spiritActionSections,
       contestmoves,
       contestStats,
       contestAppealTooltip,
       recipes,
       bioFields,
       modifiersList: this.#prepareModifiersList(),
+      baseStatModifiersList,
       alliance: actor._source.system?.alliance === null ? "neutral" : actor._source.system?.alliance ?? "default",
       allianceOptions: {
         default: game.i18n.format("PTU.Alliance.Default", {
@@ -548,6 +630,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     const entries = [
       ["initiative", "PTU.Initiative"],
       ["statPoints", "PTU.StatPoint"],
+      ["saveChecks", "PTU.SaveCheckLabel"],
       ["acBonus", "PTU.ActorSheetV2.AcBonus"],
       ["critRange", "PTU.CritRange"],
       ["effectRange", "PTU.EffectRange"],
@@ -588,8 +671,14 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     if (!this.isEditing) {
       for (const el of this.element.querySelectorAll("input, select, textarea")) {
-        if (el.classList.contains("always-interactive") || el.closest(".always-interactive")) continue;
+        if (el.closest("ptu-item-list-controls")) continue;
+        if (this.isEditable && (el.classList.contains("always-interactive") || el.closest(".always-interactive"))) continue;
         el.disabled = true;
+      }
+    }
+    if (!this.isEditable) {
+      for (const btn of this.element.querySelectorAll(".stepper button, .mini-stepper button, .qty-control button")) {
+        btn.disabled = true;
       }
     }
 
@@ -722,8 +811,8 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
             }
             next = parsed;
           }
-          if (input.dataset.min !== undefined) next = Math.max(Number(input.dataset.min), next);
-          if (input.dataset.max !== undefined) next = Math.min(Number(input.dataset.max), next);
+          if (input.dataset.min !== undefined && input.dataset.min !== "") next = Math.max(Number(input.dataset.min), next);
+          if (input.dataset.max !== undefined && input.dataset.max !== "") next = Math.min(Number(input.dataset.max), next);
           await this.actor.update({ [path]: Math.trunc(next) });
         }, { signal });
       }
@@ -770,16 +859,19 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       {
         name: "Edit",
         icon: '<i class="fa-solid fa-edit"></i>',
-        condition: (el) => this.#resolveItem(el.dataset.itemId)?.type !== "condition",
+        condition: (el) => {
+          const item = this.#resolveItem(el.dataset.itemId);
+          return Boolean(this.isEditable && item && item.type !== "condition");
+        },
         callback: async (el) => {
           const item = await this.#getEditableItem(el.dataset.itemId);
-          item?.sheet?.render(true);
+          item?.sheet?.render({ force: true });
         },
       },
       {
         name: "Delete",
         icon: '<i class="fa-solid fa-trash"></i>',
-        condition: (el) => Boolean(this.actor.items.get(el.dataset.itemId)),
+        condition: (el) => this.isEditable && Boolean(this.actor.items.get(el.dataset.itemId)),
         callback: (el) => this.#deleteItemWithRestrictCheck(el.dataset.itemId, false),
       },
     ], { jQuery: false, fixed: true });
@@ -820,12 +912,20 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     let itemData;
     const sourceUuid = phantom.flags?.ptu?.sourceUuid;
-    if (sourceUuid) {
+    const variantData = phantom.flags?.ptu?.phantomData;
+    if (sourceUuid && variantData) {
       const sourceItem = await fromUuid(sourceUuid);
       if (sourceItem) {
         itemData = sourceItem.toObject();
-        const phantomData = phantom.flags?.ptu?.phantomData;
-        if (phantomData) foundry.utils.mergeObject(itemData, phantomData);
+        itemData.name = variantData.name;
+        itemData.img = variantData.img;
+        itemData.system.type = variantData.type;
+        itemData.system.category = variantData.category;
+        itemData.system.range = variantData.range;
+        itemData.system.ac = variantData.ac;
+        itemData.system.damageBase = variantData.damageBase;
+        itemData.system.isStruggle = true;
+        itemData.system.isRangedStruggle = variantData.isRangedStruggle ?? false;
       }
     }
     itemData ??= phantom.toObject();
@@ -896,7 +996,12 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       const activitiesHtml = await this.#renderActivitiesHtml(item);
       if (!summary.innerHTML.trim() && !activitiesHtml) return;
       if (activitiesHtml) summary.insertAdjacentHTML("beforeend", activitiesHtml);
-      row.append(summary);
+      const existing = row.querySelector(":scope > .item-summary");
+      if (existing) {
+        summary = existing;
+      } else {
+        row.append(summary);
+      }
     }
     row.classList.add("expanded");
     summary.hidden = false;
@@ -944,11 +1049,20 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     event.dataTransfer.setData("text/plain", JSON.stringify(item.toDragData()));
   }
 
+  async emulateItemDrop(data) {
+    if (!this.isEditable) return;
+    if (Hooks.call("dropActorSheetData", this.actor, this, data) === false) return;
+    return this.#handleDropData(data);
+  }
+
   async _onDrop(event) {
     if (!this.isEditable) return;
     const data = TextEditorImpl.getDragEventData(event);
-    Hooks.call("dropActorSheetData", this.actor, this, data);
+    if (Hooks.call("dropActorSheetData", this.actor, this, data) === false) return;
+    return this.#handleDropData(data, event.target);
+  }
 
+  async #handleDropData(data, target = null) {
     if (data.type === "pokedollar") {
       await this.#handlePokedollarDrop(data);
       return;
@@ -964,37 +1078,44 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       return;
     }
 
-    const classSection = event.target.closest(".class-section");
-    const invSection = event.target.closest(".inventory-section");
-    const dropRow = event.target.closest(".item-row[data-item-id]");
+    const classSection = target?.closest(".class-section");
+    const invSection = target?.closest(".inventory-section");
+    const dropRow = target?.closest(".item-row[data-item-id]");
     const dropTarget = dropRow ? this.actor.items.get(dropRow.dataset.itemId) : null;
     const isSameActor = this.actor.uuid === item.parent?.uuid;
 
     if (isSameActor) {
+      const itemUpdates = {};
       if (item.type === "feat" && !item.isClass && classSection) {
         const nextClass = classSection.dataset.className || null;
         if ((item.system.class || null) !== nextClass) {
-          await item.update({ "system.class": nextClass });
+          itemUpdates["system.class"] = nextClass;
         }
       }
 
       if (item.type === "item" || item.type === "pokeball") {
-        let containerTarget = dropTarget;
-        if (containerTarget?.isContainer === false && containerTarget.container?.id) {
-          containerTarget = containerTarget.container;
-        }
-        if (containerTarget?.isContainer && containerTarget.id !== item.id) {
-          if (item.flags?.ptu?.containerId !== containerTarget.id) {
-            await item.update({ "flags.ptu.containerId": containerTarget.id });
+        if (dropTarget?.id !== item.id) {
+          let containerTarget = dropTarget;
+          if (containerTarget?.isContainer === false && containerTarget.container?.id) {
+            containerTarget = containerTarget.container;
           }
-        } else if (item.flags?.ptu?.containerId) {
-          await item.update({ "flags.ptu.-=containerId": null });
+          if (containerTarget?.isContainer && containerTarget.id !== item.id) {
+            if (item.flags?.ptu?.containerId !== containerTarget.id) {
+              itemUpdates["flags.ptu.containerId"] = containerTarget.id;
+            }
+          } else if (item.flags?.ptu?.containerId) {
+            itemUpdates["flags.ptu.-=containerId"] = null;
+          }
         }
 
         const cat = invSection?.dataset.category;
         if (cat && cat !== "all" && item.system.category !== cat) {
-          await item.update({ "system.category": cat });
+          itemUpdates["system.category"] = cat;
         }
+      }
+
+      if (Object.keys(itemUpdates).length) {
+        await item.update(itemUpdates);
       }
 
       if (dropTarget && dropTarget.id !== item.id) {
@@ -1036,16 +1157,19 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
         return;
       }
       await this.actor.update({ "system.money": this.actor.system.money - amount });
-      const existing = this.actor.items.getName(item.name);
+      const existing = this.actor.getStackableItem?.(item);
       if (existing && existing.system.quantity !== undefined) {
-        await existing.update({ "system.quantity": Math.ceil(Number(existing.system.quantity) || 0) + 1 });
+        const addQty = item.system.quantity > 0 ? Number(item.system.quantity) : 1;
+        await existing.update({ "system.quantity": Math.ceil(Number(existing.system.quantity) || 0) + addQty });
       } else {
         await Item.create(item.toObject(), { parent: this.actor });
       }
+      ui.notifications.info(`${this.actor.name} Paid ${amount} Poké for ${item.name} (New Total: ${this.actor.system.money})`);
       return;
     }
 
     await this.actor.update({ "system.money": (this.actor.system.money ?? 0) + amount });
+    ui.notifications.info(`${this.actor.name} Gained ${amount} Poké (New Total: ${this.actor.system.money})`);
   }
 
   static async #onHealActor() {
@@ -1094,9 +1218,14 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       }
       entry = await JournalEntry.create({
         name: `${actor.name} - Notes`,
-        folder: folder || null,
+        folder: folder && game.folders.get(folder) ? folder : null,
         ownership: foundry.utils.deepClone(actor.ownership),
-        pages: [{ name: "Notes", type: "text", text: { content: actor.system.notes || "" } }],
+        pages: [{
+          name: "Notes",
+          type: "text",
+          ownership: foundry.utils.deepClone(actor.ownership),
+          text: { content: actor.system.notes || "", format: 1 },
+        }],
       });
       await actor.setFlag("ptu", "notesId", entry.id);
     }
@@ -1155,6 +1284,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onAdjustInjuries(_event, target) {
+    if (!this.isEditable) return;
     const delta = Number(target.dataset.delta ?? 0);
     const current = Number(this.actor.system.health?.injuries ?? 0);
     const next = Math.clamp(current + delta, 0, 10);
@@ -1162,6 +1292,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onAdjustSpirit(_event, target) {
+    if (!this.isEditable) return;
     const delta = Number(target.dataset.delta ?? 0);
     const spirit = this.actor.system.spirit ?? {};
     const next = Math.clamp(Number(spirit.value ?? 0) + delta, Number(spirit.min ?? -3), Number(spirit.max ?? 3));
@@ -1169,6 +1300,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onAdjustBond(_event, target) {
+    if (!game.user.isGM) return;
     const delta = Number(target.dataset.delta ?? 0);
     const field = game.settings.get("ptu", "variant.spiritPlaytest") ? "friendship" : "loyalty";
     const path = `system.${field}`;
@@ -1178,6 +1310,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onAdjustQuantity(_event, target) {
+    if (!this.isEditable) return;
     const itemId = target.dataset.itemId ?? target.closest("[data-item-id]")?.dataset.itemId;
     const item = this.actor.items.get(itemId);
     if (!item) return;
@@ -1187,6 +1320,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onAdjustStage(_event, target) {
+    if (!this.isEditable) return;
     const statKey = target.dataset.stat;
     const delta = Number(target.dataset.delta ?? 0);
     if (!statKey || statKey === "hp") return;
@@ -1241,6 +1375,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onToggleItemEnable(_event, target) {
+    if (!this.isEditable) return;
     const itemId = target.closest("[data-item-id]")?.dataset.itemId;
     await this.actor.items.get(itemId)?.toggleEnableState?.();
   }
@@ -1251,17 +1386,20 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onItemEdit(_event, target) {
+    if (!this.isEditable) return;
     const itemId = target.closest("[data-item-id]")?.dataset.itemId;
     const item = await this.#getEditableItem(itemId);
     item?.sheet?.render(true);
   }
 
   static async #onItemDelete(event, target) {
+    if (!this.isEditable) return;
     const itemId = target.closest("[data-item-id]")?.dataset.itemId;
     await this.#deleteItemWithRestrictCheck(itemId, event.shiftKey);
   }
 
   static async #onItemCreate(_event, target) {
+    if (!this.isEditable) return;
     const type = target.dataset.type;
     if (!type) return;
     const typeLabel = game.i18n.localize(`TYPES.Item.${type}`);
@@ -1271,7 +1409,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
       system: {},
     };
     if (target.dataset.className) itemData.system.class = target.dataset.className;
-    if (target.dataset.category) itemData.system.category = target.dataset.category;
+    if (target.dataset.category && target.dataset.category !== "all") itemData.system.category = target.dataset.category;
     const [created] = await this.actor.createEmbeddedDocuments("Item", [itemData]);
     created?.sheet?.render(true);
   }
@@ -1285,6 +1423,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onApplyPendingXp() {
+    if (!this.isEditable) return;
     const actor = this.actor;
     const exp = Number(actor.system.level?.exp ?? 0);
     const pendingExp = Number(actor.system.level?.pendingExp ?? 0);
@@ -1299,7 +1438,7 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (applyExp === 0 && remaining > 0) {
       const ok = await DialogV2.confirm({
         window: { title: game.i18n.localize("PTU.LevelCapReached.Title") },
-        content: `<p>${game.i18n.localize("PTU.LevelCapReached.Content")}</p>`,
+        content: `<p>${game.i18n.format("PTU.LevelCapReached.Content", { name: actor.name, levelCap: capLevel })}</p>`,
       });
       if (!ok) return;
       await actor.update({ "system.level.exp": exp + pendingExp, "system.level.pendingExp": 0 });
@@ -1310,12 +1449,13 @@ export class PTUActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #onPokemonLevelUp() {
+    if (!this.isEditable) return;
     if (game.settings.get("ptu", "variant.pokemonAdvancement") !== "level-tied") return;
     const current = Number(this.actor.system.level?.current ?? 1);
     const softCap = Number(this.actor.system.level?.softCap ?? current);
     if (current >= softCap) return;
     const targetXp = CONFIG.PTU.data.levelProgression?.[softCap];
-    if (targetXp === undefined) return;
+    if (targetXp === undefined || targetXp <= Number(this.actor.system.level?.exp ?? 0)) return;
     await this.actor.update({ "system.level.exp": targetXp, "system.level.pendingExp": 0 });
   }
 

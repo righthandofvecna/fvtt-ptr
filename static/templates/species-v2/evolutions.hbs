@@ -4,7 +4,7 @@
       <legend>{{localize "SPECIES.Evolutions"}}</legend>
       <div class="species-entry-list">
         {{#each evolutions as |evo|}}
-          <div class="species-entry-card species-evo-card" data-type="evolution" data-uuid="{{evo.uuid}}" data-item-slug="{{evo.slug}}" data-item-index="{{evo.index}}">
+          <div class="species-entry-card species-evo-card draggable" draggable="true" data-type="evolution" data-uuid="{{evo.uuid}}" data-item-slug="{{evo.slug}}" data-item-index="{{evo.index}}">
             <div class="species-evo-header">
               <a class="species-entry-name" data-action="openLinkedItem" data-uuid="{{evo.uuid}}">{{formatSlug evo.slug}}</a>
               {{#if @root.editing}}

@@ -197,16 +197,32 @@ export class PokemonGenerator {
       itemsData.push(abilityData);
     }
 
-    for (const speciesCapability of this.capabilities) {
-      const capability = await fromUuid(speciesCapability.uuid);
-      if (!capability) continue;
+    if (!generate) {
+      species._id ??= foundry.utils.randomID();
+      species.flags.ptu ??= {};
+      species.flags.ptu.itemGrants ??= {};
 
-      const capabilityData = capability.toObject();
-      capabilityData.flags.core = {
-        sourceId: speciesCapability.uuid,
+      for (const speciesCapability of this.capabilities) {
+        const capability = await fromUuid(speciesCapability.uuid);
+        if (!capability) continue;
+
+        const capabilityData = capability.toObject();
+        capabilityData._id = foundry.utils.randomID();
+        capabilityData.flags.core = {
+          sourceId: speciesCapability.uuid,
+        };
+        capabilityData.flags.ptu = foundry.utils.mergeObject(capabilityData.flags?.ptu ?? {}, {
+          grantedBy: { id: species._id, onDelete: "cascade" },
+        });
+
+        const flag = speciesCapability.slug || capability.slug || capability.name;
+        species.flags.ptu.itemGrants[flag] = {
+          id: capabilityData._id,
+          onDelete: "detach",
+        };
+
+        itemsData.push(capabilityData);
       }
-
-      itemsData.push(capabilityData);
     }
 
     if (this.alpha) {

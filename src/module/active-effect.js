@@ -8,7 +8,7 @@ export class ActiveEffectPTU extends ActiveEffect {
   }
     
   /** @override */
-  static async createDocuments(data=[], context={}) {
+  static async createDocuments(_data=[], _context={}) {
     return [];
     // Active Effects should be changed into an Effect with an AE-Like rule
   }

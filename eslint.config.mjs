@@ -1,3 +1,5 @@
+import js from "@eslint/js";
+
 export default [
     {
         ignores: [
@@ -8,6 +10,7 @@ export default [
             "scripts/**",
             "css/**",
             "images/**",
+            "src/tests/local/**",
         ],
     },
     {
@@ -17,6 +20,14 @@ export default [
             sourceType: "module",
         },
         rules: {
+            ...js.configs.recommended.rules,
+            "no-undef": "off",
+            "no-unused-vars": ["warn", {
+                argsIgnorePattern: "^_",
+                varsIgnorePattern: "^_",
+                caughtErrorsIgnorePattern: "^_",
+            }],
+
             "no-dupe-args": "error",
             "no-duplicate-case": "error",
             "no-debugger": "error",

@@ -101,7 +101,7 @@ export function registerSettings() {
     config: false,  // Don't show in normal settings menu
     type: Boolean,
     default: false,
-    onChange: async (value) => {
+    onChange: async (_value) => {
       // Reset and re-sort all active combats when the setting changes
       for (const combat of game.combats) {
         // Use resetAll() to clear all initiatives and trigger a re-sort
@@ -441,4 +441,4 @@ export function SetAccessabilityFont(enabled) {
   }
 }
 
-const debouncedReload = foundry.utils.debounce(() => window.location.reload(), 100);
+const _debouncedReload = foundry.utils.debounce(() => window.location.reload(), 100);

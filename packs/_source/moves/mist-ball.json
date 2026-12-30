@@ -2,7 +2,6 @@
   "name": "Mist Ball",
   "type": "move",
   "img": "systems/ptu/static/images/svg/types/psychic_bkg.svg",
-  "folder": null,
   "system": {
     "origin": "",
     "effect": "Mist Ball lowers the target's Special Attack by 1 Combat Stage on an Even-Numbered Roll.",
@@ -12,11 +11,12 @@
         "key": "ApplyEffect",
         "predicate": [],
         "affects": "target",
-        "selectors": "{item|id}-damage-dealt",
+        "selectors": "{item|id}-damage-received",
         "uuid": "Compendium.ptu.effects.Item.0FYIhmiPcIH3iha9",
         "range": "even",
         "value": "",
-        "even": true
+        "even": true,
+        "linked": false
       }
     ],
     "enabled": true,
@@ -146,7 +146,11 @@
         }
       }
     },
-    "isRangedStruggle": false
+    "isRangedStruggle": false,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "_id": "AYggFhLYarFO50eX",
   "effects": [],

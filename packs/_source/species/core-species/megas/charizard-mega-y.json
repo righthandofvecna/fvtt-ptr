@@ -1,7 +1,7 @@
 {
   "name": "Charizard-Mega-Y",
   "type": "species",
-  "img": "/systems/ptu/static/css/images/icons/dex_icon.png",
+  "img": "systems/ptu/static/images/sprites/006_MEGA_Y.webp",
   "system": {
     "schema": {
       "version": 0.125,

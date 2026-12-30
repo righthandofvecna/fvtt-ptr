@@ -1,4 +1,4 @@
-<li class="item-row {{item.type}}-item {{#if isKeystone}}class-keystone-row{{/if}} {{#if item.onCooldown}}on-cooldown{{/if}} {{#unless item.enabled}}disabled{{/unless}} {{#if item.flags.ptu.phantom}}phantom-item{{/if}}"
+<li class="item-row {{item.type}}-item {{#if isKeystone}}class-keystone-row{{/if}} {{#if item.onCooldown}}on-cooldown{{/if}} {{#unless item.enabled}}is-disabled{{/unless}} {{#if item.flags.ptu.phantom}}phantom-item{{/if}}"
     data-item-id="{{#if item.flags.ptu.phantom}}{{item.realId}}{{else}}{{item.id}}{{/if}}" data-item-name="{{item.name}}" draggable="true">
   <div class="item-main">
     <button type="button" class="item-icon always-interactive" data-action="useItem"
@@ -45,6 +45,19 @@
         {{/if}}
         {{#if item.system.free}}
           <span class="meta-tag" data-tooltip="Free slot"><i class="fa-solid fa-ticket"></i></span>
+        {{/if}}
+        {{#if (eq item.type "ability")}}
+          {{#if (eq item.flags.ptu.abilityChosen "basic")}}
+            <span class="meta-tag">{{localize "PTU.LevelUpForm.Abilities.Basic"}}</span>
+          {{else if (eq item.flags.ptu.abilityChosen "advanced")}}
+            <span class="meta-tag">{{localize "PTU.LevelUpForm.Abilities.Advanced"}}</span>
+          {{else if (eq item.flags.ptu.abilityChosen "high")}}
+            <span class="meta-tag">{{localize "PTU.LevelUpForm.Abilities.High"}}</span>
+          {{else}}
+            {{#unless item.grantedBy}}
+              <span class="meta-tag">{{localize "PTU.ActorSheetV2.UnslottedAbility"}}</span>
+            {{/unless}}
+          {{/if}}
         {{/if}}
         {{#if item.isWeatherEffect}}
           <span class="meta-tag" data-tooltip="Weather"><i class="fa-solid fa-cloud-sun-rain"></i></span>
@@ -100,19 +113,21 @@
       {{/if}}
 
       <div class="item-controls">
-        {{#unless item.flags.ptu.phantom}}
-          {{#if (or (eq item.type "item") (eq item.type "pokeball"))}}
-            <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
-                    data-tooltip="{{#if item.enabled}}Unequip{{else}}Equip{{/if}}">
-              <i class="fa-solid {{#if item.enabled}}fa-shirt{{else}}fa-grip-lines{{/if}}"></i>
-            </button>
-          {{else}}
-            <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
-                    data-tooltip="{{#if item.enabled}}Disable{{else}}Enable{{/if}}">
-              <i class="fa-solid {{#if item.enabled}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
-            </button>
-          {{/if}}
-        {{/unless}}
+        {{#if @root.isEditable}}
+          {{#unless item.flags.ptu.phantom}}
+            {{#if (or (eq item.type "item") (eq item.type "pokeball"))}}
+              <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
+                      data-tooltip="{{#if item.enabled}}Unequip{{else}}Equip{{/if}}">
+                <i class="fa-solid {{#if item.enabled}}fa-shirt{{else}}fa-grip-lines{{/if}}"></i>
+              </button>
+            {{else}}
+              <button type="button" class="icon-btn always-interactive" data-action="toggleItemEnable"
+                      data-tooltip="{{#if item.enabled}}Disable{{else}}Enable{{/if}}">
+                <i class="fa-solid {{#if item.enabled}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
+              </button>
+            {{/if}}
+          {{/unless}}
+        {{/if}}
         <button type="button" class="icon-btn always-interactive" data-action="itemToChat" data-tooltip="Send to Chat">
           <i class="fa-solid fa-comment"></i>
         </button>
@@ -123,7 +138,7 @@
             </button>
           {{/unless}}
         {{/if}}
-        {{#if (or editing (eq item.type "effect"))}}
+        {{#if (or editing (and @root.isEditable (eq item.type "effect")))}}
           {{#unless item.flags.ptu.phantom}}
             <button type="button" class="icon-btn danger {{#if (eq item.type 'effect')}}always-interactive{{/if}}" data-action="itemDelete" data-tooltip="Delete">
               <i class="fa-solid fa-trash"></i>
@@ -133,4 +148,11 @@
       </div>
     </div>
   </div>
+  {{#if (and showContents item.contents.length)}}
+    <ul class="item-rows container-contents">
+      {{#each item.contents as |child|}}
+        {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=child showQuantity=true showContents=true usePP=../usePP editing=../editing}}
+      {{/each}}
+    </ul>
+  {{/if}}
 </li>

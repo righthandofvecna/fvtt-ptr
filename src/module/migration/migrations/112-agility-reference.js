@@ -1,4 +1,3 @@
-import { sluggify } from "../../../util/misc.js";
 import { MigrationBase } from "../base.js";
 
 export class Migration112AgilityReference extends MigrationBase {
@@ -7,7 +6,7 @@ export class Migration112AgilityReference extends MigrationBase {
   /**
      * @type {MigrationBase['updateItem']} 
      */
-  async updateItem(item, actor) {
+  async updateItem(item, _actor) {
     if (item.type !== "species") return;
 
     for (const type of Object.keys(item.system.moves)) {

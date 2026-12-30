@@ -203,7 +203,7 @@ export class ConsumptionTargetData extends foundry.abstract.DataModel {
       case "itemQuantity": {
         const targetItem = this.resolveTargetItem(actor, item);
         if (!targetItem || cost <= 0) return;
-        const currentQty = Number(targetItem.system.quantity ?? 0);
+        const currentQty = accum.getPendingQuantity(targetItem);
         accum.addItemUpdate(targetItem, { "system.quantity": Math.max(0, currentQty - cost) }, targetItem.id === item.id);
         return;
       }
@@ -211,7 +211,7 @@ export class ConsumptionTargetData extends foundry.abstract.DataModel {
         if (cost <= 0) return;
         const apType = this.target || "use";
         if (apType === "use") {
-          if (actor?.system?.ap !== undefined) {
+          if (actor?.system?.ap != null) {
             const current = accum.actorUpdates["system.ap.value"] ?? (Number(actor.system.ap.value) || 0);
             accum.actorUpdates["system.ap.value"] = Math.max(0, current - cost);
           }
@@ -330,7 +330,7 @@ export class ActivitiesField extends ObjectField {
     return cleaned;
   }
 
-  initialize(value, model, options = {}) {
+  initialize(value, model, _options = {}) {
     const entries = [];
     if (value) {
       for (const [id, raw] of Object.entries(value)) {

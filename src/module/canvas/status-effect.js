@@ -1,4 +1,3 @@
-import { ActiveEffectPTU } from "../active-effect.js";
 import { PTUCondition } from "../item/index.js";
 
 export class StatusEffects {

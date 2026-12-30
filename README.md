@@ -38,6 +38,10 @@ Please note that this branch is no longer receiving updates and is only compatib
 
 
 ## 🚨 Changes From Stable 🚨
+- Updated Species images to remove distortion
+- Grant species capabilities as item-grants, so that they're removed if you swap species
+- Added deletion behavior drop-down on item grant rule element form
+- AppV2 sheet improvements (scrolling, disabled items, drag-and-drop, and style)
 - Fixed throwing range for Capture activities
 - Added validation against trainers sharing a folder
 - Added "show party breakdown" setting to disable the party breakdown

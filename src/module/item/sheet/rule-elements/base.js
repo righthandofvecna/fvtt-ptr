@@ -1,5 +1,6 @@
 import { normalizeSelectorList, validateRuleSelectors } from "../../../rules/selector-validator.js";
 import { validatePredicate, validateRulePredicate } from "../../../rules/predicate-validator.js";
+import { validateRulePath } from "../../../rules/path-validator.js";
 
 /**
  * @typedef {Object} RuleElementFormOptions
@@ -30,6 +31,7 @@ class RuleElementForm {
       index: this.index,
       item: this.item,
       selectorWarnings: validateRuleSelectors(this.rule, this.item),
+      pathWarnings: validateRulePath(this.rule, this.item),
       predicateWarnings: validateRulePredicate(this.rule, this.item, "predicate"),
       targetPredicateWarnings: validateRulePredicate(this.rule, this.item, "targetPredicate"),
       messagePredicateWarnings: validateRulePredicate(this.rule, this.item, "messagePredicate"),
@@ -87,10 +89,13 @@ class RuleElementForm {
     const selectorsInput = html.querySelector(`input[name="system.rules.${this.index}.selectors"]`);
     const domainInput = html.querySelector(`input[name="system.rules.${this.index}.domain"]`);
     const triggerSelect = html.querySelector(`select[name="system.rules.${this.index}.trigger"]`);
+    const pathInput = html.querySelector(`input[name="system.rules.${this.index}.path"]`);
+    const modeSelect = html.querySelector(`select[name="system.rules.${this.index}.mode"]`);
 
     const selectorContainer = html.querySelector("[data-selector-warnings]");
+    const pathContainer = html.querySelector("[data-path-warnings]");
     const predicateContainers = html.querySelectorAll("[data-predicate-warnings]");
-    if (!selectorContainer && predicateContainers.length === 0) return;
+    if (!selectorContainer && !pathContainer && predicateContainers.length === 0) return;
 
     const readSelectors = () => this._readSelectorsInput(selectorsInput, domainInput);
     const predicateUpdaters = [];
@@ -102,6 +107,19 @@ class RuleElementForm {
         this._renderWarnings(selectorContainer, "PTU.RuleEditor.General.SelectorWarning", items);
       };
       selectorsInput.addEventListener("input", updateSelectors);
+    }
+
+    if (pathInput && pathContainer) {
+      const updatePath = () => {
+        const warnings = validateRulePath(
+          { ...this.rule, path: pathInput.value, mode: modeSelect?.value ?? this.rule.mode },
+          this.item,
+        );
+        const items = warnings.map(w => `<code>${foundry.utils.escapeHTML(w.path)}</code> (${foundry.utils.escapeHTML(w.reason)})`);
+        this._renderWarnings(pathContainer, "PTU.RuleEditor.General.PathWarning", items);
+      };
+      pathInput.addEventListener("input", updatePath);
+      modeSelect?.addEventListener("change", updatePath);
     }
 
     for (const container of predicateContainers) {

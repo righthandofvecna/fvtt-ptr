@@ -1,5 +1,5 @@
 import { PTUCondition } from "../item/index.js";
-import { dispatchReminders, dispatchRuleHookAsync, extractApplyEffects } from "../rules/helpers.js";
+import { dedupeEffects, dispatchReminders, dispatchRuleHookAsync, extractApplyEffects } from "../rules/helpers.js";
 
 class PTUCombatant extends Combatant {
   get encounter() {
@@ -133,14 +133,7 @@ class PTUCombatant extends Combatant {
       affects: "origin", origin: actor, target: actor, item: null,
       domains: ["turn-start"], options: startOptions, roll: 0,
     });
-    const dedupedStart = Object.values(
-      startEffects.reduce((acc, e) => {
-        if (!e) return acc;
-        const key = e?.system?.slug ?? e?.flags?.core?.sourceId ?? e?.name;
-        if (key && !acc[key]) acc[key] = e;
-        return acc;
-      }, {})
-    );
+    const dedupedStart = dedupeEffects(startEffects);
     if (dedupedStart.length) {
       await actor.createEmbeddedDocuments("Item", dedupedStart, { render: false });
       actor.sheet?.render?.();
@@ -184,14 +177,7 @@ class PTUCombatant extends Combatant {
       affects: "origin", origin: actor, target: actor, item: null,
       domains: ["turn-end"], options: endOptions, roll: 0,
     });
-    const dedupedEnd = Object.values(
-      endEffects.reduce((acc, e) => {
-        if (!e) return acc;
-        const key = e?.system?.slug ?? e?.flags?.core?.sourceId ?? e?.name;
-        if (key && !acc[key]) acc[key] = e;
-        return acc;
-      }, {})
-    );
+    const dedupedEnd = dedupeEffects(endEffects);
     if (dedupedEnd.length) {
       await actor.createEmbeddedDocuments("Item", dedupedEnd, { render: false });
       actor.sheet?.render?.();

@@ -105,6 +105,7 @@ export const QuickInsertCompat = {
       setTimeout(() => syncQuickInsertPackSuffixes(pack), 250);
     });
     Hooks.on("renderPTUItemSheetV2", (app) => scheduleSync(app.document));
+    Hooks.on("renderPTUSpeciesSheet", (app) => scheduleSync(app.document));
     Hooks.on("renderPTUItemSheet", (app) => scheduleSync(app.document));
   }
 };

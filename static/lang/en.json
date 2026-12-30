@@ -239,10 +239,14 @@
       "ClassFeat": "Class",
       "ClassFeatMissing": "Base class not owned",
       "GrantedBy": "Granted by {name}",
+      "UnslottedAbility": "Unslotted",
       "OnTurn": "On Turn",
       "Reaction": "Reaction",
       "Extended": "Extended",
       "IdentityBio": "Identity & Biography",
+      "FlavorPreference": "Flavor",
+      "FlavorPreferenceValue": "Likes {likes}, Dislikes {dislikes}",
+      "NoFlavorPreference": "No Flavor Preference",
       "SkillBackground": "Skill Background",
       "Modifiers": "Modifiers",
       "BossSettings": "Boss Settings",
@@ -261,7 +265,11 @@
       "DRSpecial": "DR (Special)",
       "EvasionPhysical": "Evasion (Physical)",
       "EvasionSpecial": "Evasion (Special)",
-      "EvasionSpeed": "Evasion (Speed)"
+      "EvasionSpeed": "Evasion (Speed)",
+      "LevelCapTooltip": "Max controlled level (includes Friendship). When it differs, the value in parentheses is the EXP Training level cap (without Friendship).",
+      "TrainingCapInline": "{value} training",
+      "DailyTrainingExp": "Daily Training EXP",
+      "DailyTrainingExpTooltip": "Amount of EXP this Pokémon can gain from Daily EXP Training (Trainer Level × milestone multiplier)."
     },
     "Skills": {
       "acrobatics": "Acrobatics",
@@ -750,6 +758,7 @@
         "High": "High",
         "Header": "New abilities gained from Level Up",
         "Locked": "Locked until Level",
+        "Clear": "Clear slot",
         "Select": "Select Ability"
       },
       "EvolutionHint": "It appears {name} is ready to evolve. Would you like to evolve it now?",
@@ -1082,6 +1091,7 @@
         "Range": "Range",
         "Selectors": "Selectors",
         "SelectorWarning": "Selector(s) will never fire",
+        "PathWarning": "Path may be invalid",
         "PredicateWarning": "Predicate may never match",
         "PredicateInvalidJSON": "Invalid JSON",
         "Value": "Value",
@@ -1117,7 +1127,20 @@
       "GrantItem": {
         "AllowDuplicate": "Allow Duplicates",
         "ReevaluateOnUpdate": "Reevaluate on Update",
-        "ReplaceSelf": "Replace Self"
+        "ReplaceSelf": "Replace Self",
+        "DeleteBehavior": {
+          "Label": "Delete Behavior",
+          "Normal": "Normal (default)",
+          "Keep": "Keep granted item",
+          "Linked": "Linked",
+          "Protected": "Protected",
+          "Custom": "Custom",
+          "NormalHint": "Deleting this item also removes the granted item.",
+          "KeepHint": "Deleting either item leaves the other alone.",
+          "LinkedHint": "Deleting either item removes both.",
+          "ProtectedHint": "Prevents deleting the granted item directly while this item exists.",
+          "CustomHint": "Uses custom deletion settings defined in JSON."
+        }
       },
       "ApplyEffect": {
         "LinkedGroup": "Linked Group",
@@ -1492,7 +1515,17 @@
       "Friendship": "Friendship",
       "Spirit": "Spirit",
       "Weary": "Weary",
-      "Effects": "Passive Effects"
+      "Effects": "Passive Effects",
+      "EffectHeader": "Effect",
+      "EffectTable": {
+        "3": "+1 Accuracy, Evasion & Crit Rate, +2 Save & Skill Checks",
+        "2": "+2 Save & Skill Checks",
+        "1": "+2 Skill Checks",
+        "0": "No effect",
+        "-1": "-2 Skill Checks",
+        "-2": "-2 Save & Skill Checks",
+        "-3": "-1 Accuracy, Evasion & Crit Rate, -2 Save & Skill Checks"
+      }
     },
     "Broadcast": {
       "TempHP": {

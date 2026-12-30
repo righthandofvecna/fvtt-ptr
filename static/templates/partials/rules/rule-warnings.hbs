@@ -1,5 +1,5 @@
-<div class="rule-warnings" {{#if field}}data-predicate-warnings data-predicate-field="{{field}}"{{else}}data-selector-warnings{{/if}}>
+<div class="rule-warnings" {{#if (eq kind "path")}}data-path-warnings{{else if field}}data-predicate-warnings data-predicate-field="{{field}}"{{else}}data-selector-warnings{{/if}}>
     {{#if warnings.length}}
-        <p class="hint rule-warning"><i class="fas fa-exclamation-triangle"></i> {{localize labelKey}}: {{#each warnings}}<code>{{#if this.selector}}{{this.selector}}{{else}}{{this.atom}}{{/if}}</code>{{#if this.reason}} ({{this.reason}}){{/if}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+        <p class="hint rule-warning"><i class="fas fa-exclamation-triangle"></i> {{localize labelKey}}: {{#each warnings}}<code>{{#if this.selector}}{{this.selector}}{{else if this.path}}{{this.path}}{{else}}{{this.atom}}{{/if}}</code>{{#if this.reason}} ({{this.reason}}){{/if}}{{#unless @last}}, {{/unless}}{{/each}}</p>
     {{/if}}
 </div>

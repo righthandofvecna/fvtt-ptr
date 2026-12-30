@@ -9,7 +9,7 @@ export const ItemListerInlineEnricher = {
   listen() {
     Hooks.on('setup', () => {
       CONFIG.TextEditor.enrichers.push({
-        pattern: /@ItemSearch\[([0-9a-zA-Z\-=" ]*)\](:?{(:?[^\[\]\{\}@]*)?})?/gim,
+        pattern: /@ItemSearch\[([0-9a-zA-Z\-=" ]*)\](:?{(:?[^[\]{}@]*)?})?/gim,
         enricher: async (match, enrichmentOptions) => {
           const [paramString, displayText] = match.slice(1, 4)
 
@@ -34,9 +34,9 @@ export const ItemListerInlineEnricher = {
 
           const pValues = {};
           // Tokenize param string, supporting key="quoted value with spaces"
-          const tokenRe = /([A-Za-z0-9\-]+)(?:(=)(?:"([^"]*)"|([A-Za-z0-9\-]*)))?/g;
+          const tokenRe = /([A-Za-z0-9-]+)(?:(=)(?:"([^"]*)"|([A-Za-z0-9-]*)))?/g;
           for (const token of paramString.matchAll(tokenRe)) {
-            const [, name, eq, quotedVal, unquotedVal] = token;
+            const [, name, _eq, quotedVal, unquotedVal] = token;
             const value = quotedVal !== undefined ? quotedVal : (unquotedVal ?? "");
             if (!pValues[name]) pValues[name] = new Set();
             pValues[name].add(value)

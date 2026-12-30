@@ -113,6 +113,10 @@
 }
 
 .ptu-activity-sheet {
+  .window-content {
+    max-height: 85vh;
+  }
+
   .attached-input {
     .ptu-attached-input-content();
   }
@@ -191,6 +195,11 @@
 }
 
 .ptu-activity-choice {
+  .window-content {
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
   .ptu-activity-choice-list {
     display: flex;
     flex-direction: column;
@@ -289,14 +298,13 @@
   }
 }
 
-.theme-dark {
-  .activity-badge {
-    &.eot {
-      color: #6bc4f0;
-    }
+.theme-dark .application:not(.theme-light) .activity-badge,
+.application.theme-dark .activity-badge {
+  &.eot {
+    color: #6bc4f0;
+  }
 
-    &.cooldown {
-      color: #ef8686;
-    }
+  &.cooldown {
+    color: #ef8686;
   }
 }

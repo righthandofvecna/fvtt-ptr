@@ -65,7 +65,7 @@ class Enricher {
       else {
         try {
           doc = fromUuidSync(target, relativeTo);
-        } catch (err) {
+        } catch (_err) {
           [type, ...target] = target.split(".");
           broken = TextEditor._createLegacyContentLink(type, target.join("."), name, data);
         }

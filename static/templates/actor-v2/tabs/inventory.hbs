@@ -44,21 +44,14 @@
         <header class="card-header">
           <h3>{{section.label}}</h3>
           {{#if ../editing}}
-            <button type="button" class="mini-btn" data-action="itemCreate" data-type="item" data-category="{{section.key}}">
+            <button type="button" class="mini-btn" data-action="itemCreate" data-type="item" {{#unless (eq section.key "all")}}data-category="{{section.key}}"{{/unless}}>
               <i class="fa-solid fa-plus"></i>
             </button>
           {{/if}}
         </header>
         <ul class="item-rows">
           {{#each section.items as |item|}}
-            {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item showQuantity=true usePP=../../usePP editing=../../editing}}
-            {{#if item.contents.length}}
-              <ul class="item-rows container-contents">
-                {{#each item.contents as |child|}}
-                  {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=child showQuantity=true usePP=../../../usePP editing=../../../editing}}
-                {{/each}}
-              </ul>
-            {{/if}}
+            {{> "systems/ptu/static/templates/actor-v2/partials/_item-row.hbs" item=item showQuantity=true showContents=true usePP=../../usePP editing=../../editing}}
           {{/each}}
         </ul>
       </section>

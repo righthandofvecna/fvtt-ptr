@@ -1,5 +1,5 @@
-import { dispatchReminders, dispatchRuleHookAsync, extractApplyEffects, extractEphemeralEffects, extractWeatherBoundEffects } from "./helpers.js";
-import { sendPendingWeatherMessage, computeWeatherMode } from "../message/weather-apply.js";
+import { dispatchReminders, dispatchRuleHookAsync, extractApplyEffects, extractEphemeralEffects } from "./helpers.js";
+import { dispatchWeatherBoundEffects } from "../message/weather-apply.js";
 
 /**
  * Build attack:outcome:* roll options for a given attack outcome string.
@@ -269,31 +269,13 @@ async function applyPostAttackEffects({
     roll,
   });
 
-  // Weather-bound effects (allies, enemies, and all)
-  try {
-    const weatherEffects = await extractWeatherBoundEffects({
-      origin,
-      item,
-      domains: originDomains,
-      options: originOptions,
-      roll,
-    });
-    if (weatherEffects.length > 0) {
-      if (game.user.isGM) {
-        // Apply directly without an intermediate chat card.
-        // onChange on the settings fires updateGameState → applyWeatherEffectsToActors.
-        const { Weather } = await import("../apps/weather.js");
-        for (const { effectData, affects } of weatherEffects) {
-          const mode = computeWeatherMode(affects, origin.system.alliance);
-          await Weather.addEffect(effectData, { mode, originActorUUID: origin.uuid });
-        }
-      } else {
-        await sendPendingWeatherMessage({ origin, pendingEffects: weatherEffects });
-      }
-    }
-  } catch (err) {
-    console.error("PTU | Failed to extract/send weather-bound effects:", err);
-  }
+  await dispatchWeatherBoundEffects({
+    origin,
+    item,
+    domains: originDomains,
+    options: originOptions,
+    roll,
+  });
 
   await dispatchRuleHookAsync(origin.rules, "afterRoll", {
     domains: originDomains,

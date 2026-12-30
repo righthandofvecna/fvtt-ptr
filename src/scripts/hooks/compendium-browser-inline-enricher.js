@@ -119,8 +119,8 @@ export const CompendiumBrowserInlineEnricher = {
     // stuff with an anchor https://discord.com/channels/170995199584108546/722559135371231352/1192834854614737068
     Hooks.on('setup', () => {
       CONFIG.TextEditor.enrichers.push({
-        pattern: /@CompSearch\[([A-Za-z]+) ?([0-9a-zA-Z\-=" ]*)\](:?{(:?[^\[\]\{\}@]*)?})?/gim,
-        enricher: async (match, enrichmentOptions) => {
+        pattern: /@CompSearch\[([A-Za-z]+) ?([0-9a-zA-Z\-=" ]*)\](:?{(:?[^[\]{}@]*)?})?/gim,
+        enricher: async (match, _enrichmentOptions) => {
           const [tabName, paramString, displayText] = match.slice(1, 4)
           const tabNameSlug = CONFIG.PTU.util.sluggify(tabName, { camel: "dromedary" })
 
@@ -142,7 +142,7 @@ export const CompendiumBrowserInlineEnricher = {
             const pValues = {}
             pValues["search"] = []
             // Tokenize param string, supporting key="quoted value with spaces"
-            const tokenRe = /([A-Za-z0-9\-]+)(?:(=)(?:"([^"]*)"|([A-Za-z0-9\-]*)))?/g
+            const tokenRe = /([A-Za-z0-9-]+)(?:(=)(?:"([^"]*)"|([A-Za-z0-9-]*)))?/g
             for (const token of paramString.matchAll(tokenRe)) {
               const [, name, eq, quotedVal, unquotedVal] = token
               if (eq !== undefined) {

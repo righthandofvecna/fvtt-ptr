@@ -1,6 +1,6 @@
 export const TrainerPokemonSync = {
   listen() {
-    Hooks.on("updateActor", (actor, updateData, options, userId) => {
+    Hooks.on("updateActor", (actor, updateData, _options, _userId) => {
       if (actor.type !== "character") return;
           
       const levelUpdated = foundry.utils.hasProperty(updateData, "system.level") ||
@@ -31,7 +31,7 @@ export const TrainerPokemonSync = {
     });
       
     // When Pokemon are added/removed from a trainer's party, refresh their data
-    Hooks.on("updateActor", (actor, updateData, options, userId) => {
+    Hooks.on("updateActor", (actor, updateData, _options, _userId) => {
       if (actor.type !== "pokemon") return;
           
       const partyUpdated = foundry.utils.hasProperty(updateData, "flags.ptu.party");

@@ -3,7 +3,7 @@
     <div class="suite-summary">
       {{#if summary}}
         <span class="summary-counts {{summary.cssClass}}">
-          {{summary.passed}}/{{summary.total}} passed
+          {{summary.passed}}/{{summary.total}} passed{{#if summary.skipped}} ({{summary.skipped}} skipped){{/if}}
         </span>
         <span class="summary-duration">{{summary.duration}}ms total</span>
       {{else}}
@@ -19,6 +19,10 @@
         <i class="fas fa-clipboard"></i>
         Copy Failures
       </button>
+      <button type="button" data-action="copyFailureIds" title="Copy failing test IDs to clipboard" {{#if isRunning}}disabled{{/if}}>
+        <i class="fas fa-copy"></i>
+        Copy IDs
+      </button>
       <button type="button" data-action="clearResults" {{#if isRunning}}disabled{{/if}}>
         <i class="fas fa-eraser"></i>
         Clear
@@ -26,9 +30,24 @@
     </div>
   </div>
 
+  <div class="suite-filter">
+    <i class="fas fa-search suite-filter-icon"></i>
+    <input type="text" class="suite-filter-input" value="{{filterQuery}}"
+      placeholder="Filter tests or paste failing IDs..." autocomplete="off" spellcheck="false" />
+    <button type="button" class="suite-filter-clear" data-action="clearFilter" title="Clear filter" hidden>
+      <i class="fas fa-times"></i>
+    </button>
+    <span class="suite-filter-count" hidden></span>
+    <button type="button" class="btn-run-filtered" data-action="runFiltered" hidden {{#if isRunning}}disabled{{/if}}>
+      <i class="fas fa-play"></i>
+      Run Filtered
+    </button>
+  </div>
+
   <div class="suite-body">
+    <div class="suite-no-matches" hidden>No tests match the current filter.</div>
     {{#each categories}}
-    <details class="test-category" {{#if hasResults}}open{{/if}}>
+    <details class="test-category" data-category="{{key}}" {{#if isOpen}}open{{/if}}>
       <summary class="category-header">
         <i class="fas fa-chevron-right category-chevron"></i>
         <span class="category-name">{{label}}</span>
@@ -45,10 +64,11 @@
 
         <ul class="test-list">
           {{#each tests}}
-          <li class="test-result status-{{status}}">
+          <li class="test-result status-{{status}}" data-key="{{testKey}}">
             <span class="test-icon">
               {{#if (eq status "pass")}}<i class="fas fa-check-circle"></i>{{/if}}
               {{#if (eq status "fail")}}<i class="fas fa-times-circle"></i>{{/if}}
+              {{#if (eq status "skip")}}<i class="fas fa-forward"></i>{{/if}}
               {{#if (eq status "running")}}<i class="fas fa-spinner fa-spin"></i>{{/if}}
               {{#if (eq status "pending")}}<i class="far fa-circle"></i>{{/if}}
             </span>

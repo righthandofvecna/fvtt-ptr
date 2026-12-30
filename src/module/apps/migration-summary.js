@@ -26,20 +26,21 @@ class MigrationSummary extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   #isRemigrating = false;
+  #troubleshoot = false;
 
   constructor(options = {}) {
     const existing = foundry.applications.instances.get("migration-summary");
     if (existing instanceof MigrationSummary) {
-      foundry.utils.mergeObject(existing.options, options);
+      if (options.troubleshoot !== undefined) existing.#troubleshoot = Boolean(options.troubleshoot);
       return existing;
     }
     super(options);
-    this.options.troubleshoot ??= false;
+    this.#troubleshoot = Boolean(options.troubleshoot);
   }
 
   /** @override */
   get title() {
-    return this.options.troubleshoot
+    return this.#troubleshoot
       ? game.i18n.localize("PTU.Migrations.Summary.Troubleshoot.Title")
       : game.i18n.localize("PTU.Migrations.Summary.Title");
   }
@@ -59,7 +60,7 @@ class MigrationSummary extends HandlebarsApplicationMixin(ApplicationV2) {
       failures: game.items.filter((item) => item.schemaVersion !== latestSchemaVersion && item.type !== "dexentry"),
     };
     const canRemigrate =
-      this.options.troubleshoot || actors.successful < actors.total || items.successful < items.total;
+      this.#troubleshoot || actors.successful < actors.total || items.successful < items.total;
 
     const helpResourcesText = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
       game.i18n.localize("PTU.Migrations.Summary.HelpResources"),
@@ -68,13 +69,14 @@ class MigrationSummary extends HandlebarsApplicationMixin(ApplicationV2) {
 
     return {
       ...context,
-      options: this.options,
+      options: { ...this.options, troubleshoot: this.#troubleshoot },
       systemVersion: game.system.version,
       latestSchemaVersion,
       actors,
       items,
       canRemigrate,
       helpResources: canRemigrate && !this.#isRemigrating,
+      remigrateDisabled: !canRemigrate || this.#isRemigrating,
       helpResourcesText,
     };
   }
@@ -103,7 +105,7 @@ class MigrationSummary extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     this.#isRemigrating = true;
-    this.options.troubleshoot = false;
+    this.#troubleshoot = false;
     target.disabled = true;
     try {
       await remigrate({ from: lowestSchemaVersion });

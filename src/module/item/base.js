@@ -349,7 +349,7 @@ class PTUItem extends Item {
   /** @override */
   async _buildEmbedHTML(config, options = {}) {
     options = { ...options, _embedDepth: options._embedDepth + 1, relativeTo: this };
-    const keywordTexts = this._keywordEffectTexts ?? [];
+    const _keywordTexts = this._keywordEffectTexts ?? [];
     const effect = this.fullEffectText;
     if (!effect) return document.createElement("div");
     const {
@@ -393,7 +393,7 @@ class PTUItem extends Item {
      * These should be VERY minimal, since we don't want to constantly have to recalculate things if they
      * don't actually depend on the target or affect a roll.
      */
-  getRollOptionsWithTarget(target, domains = []) {
+  getRollOptionsWithTarget(target, _domains = []) {
     return [];
   }
 

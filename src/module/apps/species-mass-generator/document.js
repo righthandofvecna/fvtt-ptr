@@ -38,8 +38,8 @@ export class SpeciesGeneratorData {
       max: game.settings.get("ptu", "generation.defaultMassGeneratorLevelMax") ?? 0
     }
     this.preventEvolution = game.settings.get("ptu", "generation.defaultMassGeneratorPreventEvolution") ?? false;
-    this.shinyChance = Number(game.settings.get("ptu", "generation.defaultMassGeneratorShinyChance")) ?? 0;
-    this.alphaChance = Number(game.settings.get("ptu", "generation.defaultMassGeneratorAlphaChance")) ?? 0;
+    this.shinyChance = Number(game.settings.get("ptu", "generation.defaultMassGeneratorShinyChance")) || 0;
+    this.alphaChance = Number(game.settings.get("ptu", "generation.defaultMassGeneratorAlphaChance")) || 0;
     this.generateHeldItem = game.settings.get("ptu", "generation.defaultMassGeneratorGenerateHeldItem") ?? false;
     this.helpText = {
       species: undefined,
@@ -58,7 +58,7 @@ export class SpeciesGeneratorData {
       }
       else {
         this.species = await (async () => {
-          const compendiums = Object.entries(game.settings.get("ptu", "compendiumBrowserPacks")?.species ?? { "ptu.species": { load: true } }).filter(([k, v]) => v.load).map(([k, v]) => k);
+          const compendiums = Object.entries(game.settings.get("ptu", "compendiumBrowserPacks")?.species ?? { "ptu.species": { load: true } }).filter(([_k, v]) => v.load).map(([k, _v]) => k);
           for (const compendium of compendiums) {
             const result = await findItemInCompendium({ type: "species", name: this.speciesField.value, compendium });
             if (result) return result;

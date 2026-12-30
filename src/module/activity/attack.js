@@ -1,4 +1,5 @@
 import { resolveDbFormula } from "../../util/value-resolver.js";
+import { uuidToKey } from "../../util/misc.js";
 import { PTUDamageCheck } from "../system/check/damage.js";
 import { StatusAttackActivity } from "./status-attack.js";
 
@@ -48,7 +49,7 @@ export class AttackActivity extends StatusAttackActivity {
     const raw = this.effectiveDamageBaseRaw;
     if (!raw || raw === "--") return false;
     if (!Number.isNaN(Number(raw))) return true;
-    if (/[^0-9 +\-\*\/\(\)]/i.test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
+    if (/[^0-9 +\-*/()]/i.test(raw) && !/\{\{.*\}\}/.test(raw)) return false;
     return true;
   }
 
@@ -113,14 +114,22 @@ export class AttackActivity extends StatusAttackActivity {
       for (const target of preTargets) {
         if (!target.token?.object) continue;
         targets.push(target.token.object);
-        outcomes[target.token.id] = target.outcome;
-        if (Array.isArray(target.strikes)) strikeOutcomes[target.token.id] = [...target.strikes];
+        const key = uuidToKey(target.token.uuid);
+        outcomes[key] = target.outcome;
+        if (Array.isArray(target.strikes)) strikeOutcomes[key] = [...target.strikes];
       }
       if (targets.length === 0) {
         targets.push(...game.user.targets);
-        outcomes = null;
-        strikeOutcomes = null;
       }
+    } else if (preTargets.length > 0) {
+      for (const target of preTargets) {
+        const tok = target.getActiveTokens?.()?.[0];
+        if (tok) targets.push(tok);
+      }
+    }
+    if (Object.keys(outcomes).length === 0) {
+      outcomes = null;
+      strikeOutcomes = null;
     }
 
     const check = new PTUDamageCheck({

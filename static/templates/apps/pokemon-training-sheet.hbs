@@ -24,13 +24,15 @@
             <header class="ptu-card-header">
                 <h3>{{formatSlug name}}</h3>
                 {{#if (eq (getGameSetting "variant.pokemonAdvancement") "exp")}}
-                    <span class="meta-chip">
-                        {{#if (is name "training")}}
-                            {{box.instances}} × {{box.xpinstance}} EXP{{#if box.metric}} ({{box.metric}} Total){{/if}}
-                        {{else}}
-                            {{#if box.metric}}Avg Lv. {{box.metric}}{{/if}}
-                        {{/if}}
-                    </span>
+                    {{#if (or (is name "training") box.metric)}}
+                        <span class="meta-chip">
+                            {{#if (is name "training")}}
+                                {{box.instances}} × {{box.xpinstance}} EXP{{#if box.metric}} ({{box.metric}} Total){{/if}}
+                            {{else}}
+                                Avg Lv. {{box.metric}}
+                            {{/if}}
+                        </span>
+                    {{/if}}
                 {{else}}
                     {{#if (and (not (is name "training")) box.metric)}}
                         <span class="meta-chip">Avg Lv. {{box.metric}}</span>

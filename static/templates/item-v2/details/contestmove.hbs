@@ -5,7 +5,7 @@
     <div class="ptu-select-preview">
       <select name="system.type" {{#unless editing}}disabled{{/unless}}>
         {{#each types}}
-          <option value="{{this}}" {{#if (eq ../item.system.type this)}}selected{{/if}}>{{this}}</option>
+          <option value="{{this}}" {{#if (eq (toLowerCase ../item.system.type) this)}}selected{{/if}}>{{capitalize this}}</option>
         {{/each}}
       </select>
       {{#if moveVisuals.typeBarImg}}

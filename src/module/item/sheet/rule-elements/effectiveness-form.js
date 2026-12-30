@@ -19,7 +19,7 @@ class EffectivenessForm extends RuleElementForm {
 
   /** @override */
   activateListeners(html) {
-    const $html = $(html);
+    const _$html = $(html);
 
     // const predicateElement = $html.find(".predicate-list")[0];
     // if (predicateElement) {

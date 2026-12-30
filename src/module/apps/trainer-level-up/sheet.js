@@ -202,7 +202,7 @@ export class PTUTrainerLevelUpSheet extends HandlebarsApplicationMixin(Applicati
     });
 
     html.querySelectorAll('.bonus-option-radio').forEach(radio => {
-      radio.addEventListener('change', ev => {
+      radio.addEventListener('change', _ev => {
         const bonusIdx = parseInt(radio.dataset.bonusIndex);
         this.#data.bonusOptionSelections[bonusIdx] = parseInt(radio.value);
         this.render(true);

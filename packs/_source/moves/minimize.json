@@ -14,6 +14,16 @@
         },
         "allowDuplicate": false,
         "uuid": "Compendium.ptu.capabilities.Item.fMjX7EV6NN5Iu5a5"
+      },
+      {
+        "key": "ApplyEffect",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.wRtj45jcqtCRKdv5",
+        "range": "",
+        "predicate": [],
+        "linked": false,
+        "value": "",
+        "affects": "origin"
       }
     ],
     "enabled": true,
@@ -131,7 +141,11 @@
         }
       }
     },
-    "isRangedStruggle": false
+    "isRangedStruggle": false,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "_id": "UMrn1csxFsoMatFC",
   "effects": [],
@@ -156,6 +170,5 @@
     "lastModifiedBy": "ptubuilder000000",
     "duplicateSource": null,
     "exportSource": null
-  },
-  "folder": null
+  }
 }

@@ -88,6 +88,15 @@
       <button type="button" data-action="adjustInjuries" data-delta="1" aria-label="Increase injuries">+</button>
     </div>
   </div>
+  {{#if hp.effects.length}}
+    <div class="sidebar-card injury-effects-card">
+      <ul class="injury-effects-list">
+        {{#each hp.effects as |eff|}}
+          <li class="{{#if eff.fatal}}fatal-effect{{/if}}">{{eff.text}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  {{/if}}
 
   {{#if isCharacter}}
     <div class="meter-group">
@@ -128,10 +137,10 @@
   {{#if isPokemon}}
     <div class="stepper-row bond-row">
       <span class="stepper-label"><i class="fa-solid fa-heart"></i> {{bond.label}}</span>
-      <div class="stepper always-interactive">
-        <button type="button" data-action="adjustBond" data-delta="-1">−</button>
+      <div class="stepper {{#if isGM}}always-interactive{{/if}}">
+        <button type="button" data-action="adjustBond" data-delta="-1" {{#unless isGM}}disabled{{/unless}}>−</button>
         <span class="stepper-value">{{bond.value}}</span>
-        <button type="button" data-action="adjustBond" data-delta="1">+</button>
+        <button type="button" data-action="adjustBond" data-delta="1" {{#unless isGM}}disabled{{/unless}}>+</button>
       </div>
     </div>
 
@@ -153,12 +162,18 @@
       <div class="sidebar-card xp-card">
         <div class="xp-line">
           <span>{{localize "PTU.Level"}} {{xp.current}} / {{xp.softCap}}</span>
-          {{#if xp.canLevelUp}}
+          {{#if (and isEditable xp.canLevelUp)}}
             <button type="button" class="mini-btn always-interactive" data-action="pokemonLevelUp">
               <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.LevelUp"}}
             </button>
           {{/if}}
         </div>
+        {{#if isGM}}
+          <label class="xp-gm-override">
+            <span>{{localize "PTU.Experience"}} (GM)</span>
+            <input type="number" name="system.level.exp" value="{{xp.exp}}" min="0">
+          </label>
+        {{/if}}
       </div>
     {{else if (eq xp.mode "milestones")}}
       <div class="sidebar-card xp-card">
@@ -180,7 +195,7 @@
         </div>
         <div class="meter-badge">XP</div>
       </div>
-      {{#if xp.pendingExp}}
+      {{#if (and isEditable xp.pendingExp)}}
         <button type="button" class="sidebar-action-btn always-interactive" data-action="applyPendingXp">
           <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.ApplyXP"}} (+{{xp.pendingExp}})
         </button>
@@ -204,14 +219,18 @@
           </label>
         {{/if}}
       </div>
-      <div class="xp-buttons">
-        <button type="button" class="mini-btn always-interactive" data-action="openXpPool">
-          <i class="fa-solid fa-coins"></i> {{localize "PTU.XPPool"}}
-        </button>
-        <button type="button" class="mini-btn always-interactive" data-action="openTrainerLevelUp">
-          <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.LevelUp"}}
-        </button>
-      </div>
+      {{#if isEditable}}
+        <div class="xp-buttons">
+          {{#if xp.xpToTrainerPool}}
+            <button type="button" class="mini-btn always-interactive" data-action="openXpPool">
+              <i class="fa-solid fa-coins"></i> {{localize "PTU.XPPool"}} ({{xp.xpPool}})
+            </button>
+          {{/if}}
+          <button type="button" class="mini-btn always-interactive" data-action="openTrainerLevelUp">
+            <i class="fa-solid fa-arrow-up"></i> {{localize "PTU.LevelUp"}}
+          </button>
+        </div>
+      {{/if}}
     </div>
   {{/if}}
 
@@ -222,9 +241,11 @@
       <div class="evasion-chip"><span>Spec</span><strong>{{actor.system.evasion.special}}</strong></div>
       <div class="evasion-chip"><span>Spd</span><strong>{{actor.system.evasion.speed}}</strong></div>
     </div>
-    <button type="button" class="sidebar-action-btn always-interactive" data-action="rollSave">
-      <i class="fa-solid fa-dice-d20"></i> {{localize "PTU.ActorSheetV2.SaveCheck"}}
-    </button>
+    {{#if isEditable}}
+      <button type="button" class="sidebar-action-btn always-interactive" data-action="rollSave">
+        <i class="fa-solid fa-dice-d20"></i> {{localize "PTU.ActorSheetV2.SaveCheck"}}
+      </button>
+    {{/if}}
   </div>
 
   {{#if activeStages.length}}

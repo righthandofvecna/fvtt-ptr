@@ -25,7 +25,7 @@ export const SessionTrackerHooks = {
 
     Hooks.on("ptu.sessionEnd", () => {
       if (!game.user.isGM) return;
-      let app = Object.values(ui.windows).find(
+      let app = Array.from(foundry.applications.instances.values()).find(
         w => w instanceof PTUSessionEndApp
       );
       if (!app) app = new PTUSessionEndApp();

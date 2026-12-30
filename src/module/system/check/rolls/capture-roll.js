@@ -15,7 +15,7 @@ class CaptureRoll extends CheckRoll {
   /** @override */
   async render(options = {}) {
     if(!this._evaluated) await this.evaluate();
-    const { isPrivate, flavor, template } = options;
+    const { isPrivate, flavor: _flavor, template } = options;
 
     const actor = this.options?.origin?.actor ? await fromUuid(this.options.origin.actor) : null;
     const item = this.options?.origin?.item ? await fromUuid(this.options.origin.item) : null;

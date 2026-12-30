@@ -153,7 +153,7 @@ export class PTUActivitySheet extends HandlebarsApplicationMixin(ApplicationV2) 
       isContest: activity.type === "contest",
       isMove: this.item.type === "move",
       moveTypes: filteredTypes,
-      contestTypes: ["Cool", "Tough", "Beauty", "Smart", "Cute"],
+      contestTypes: Object.keys(CONFIG.PTU.data.contestTypes),
       selectorPreview: activity.selectorHints,
     };
   }
@@ -179,7 +179,7 @@ export class PTUActivitySheet extends HandlebarsApplicationMixin(ApplicationV2) 
     if (this._deleteHookId !== undefined) Hooks.off("deleteItem", this._deleteHookId);
 
     this._updateHookId = Hooks.on("updateItem", (item) => {
-      if (item.id !== this.item.id) return;
+      if (item.uuid !== this.item.uuid) return;
       this.item = item;
       if (!this.activity) {
         this.close();
@@ -189,7 +189,7 @@ export class PTUActivitySheet extends HandlebarsApplicationMixin(ApplicationV2) 
     });
 
     this._deleteHookId = Hooks.on("deleteItem", (item) => {
-      if (item.id === this.item.id) this.close();
+      if (item.uuid === this.item.uuid) this.close();
     });
   }
 
@@ -247,7 +247,10 @@ export class PTUActivitySheet extends HandlebarsApplicationMixin(ApplicationV2) 
       const existing = activity.toObject(true).consumption?.targets ?? [];
       const merged = existing.map((entry, idx) => {
         const patch = expanded.consumption.targets[idx];
-        return patch ? foundry.utils.mergeObject(entry, patch) : entry;
+        if (!patch) return entry;
+        const next = foundry.utils.mergeObject(entry, patch);
+        if (next.type === "activityUses") next.target = "";
+        return next;
       });
       expanded.consumption.targets = merged;
     }
