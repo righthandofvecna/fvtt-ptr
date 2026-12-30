@@ -107,13 +107,19 @@
           "override": false
         }
       }
+    },
+    "schemaInfo": {
+      "version": 0.125,
+      "lastMigration": null
     }
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

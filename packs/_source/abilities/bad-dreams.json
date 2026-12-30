@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "All Sleeping targets within 5 meters lose a Tick of Hit Points. If at least one target lost Hit Points this way, the user gains a tick of Temporary Hit Points.",
+    "effect": "<p>All @UUID[Compendium.ptu.effects.RekZDOcIsADhrfH3]{Sleeping} targets within 5 meters lose a Tick of Hit Points. If at least one target lost Hit Points this way, the user gains a tick of Temporary Hit Points.</p><p>@UUID[Compendium.ptu.effects.xJGO9iEdMWko0tu6]{Effect: 1 Tick of Damage}</p><p>@UUID[Compendium.ptu.effects.0514HExXg3LsS5BK]{Effect: +1 Tick of Temp HP}</p>",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -101,16 +101,25 @@
           "override": false
         }
       }
+    },
+    "schemaInfo": {
+      "version": 0.125,
+      "lastMigration": null
     }
   },
   "_id": "s4tS05rHSzDskJST",
   "effects": [],
-  "folder": null,
   "sort": 47900000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": false,
+      "automationStatus": "completed",
+      "devNote": "Not a perfect solution, but the instant change effects make this function easier. -WW"
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",

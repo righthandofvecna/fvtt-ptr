@@ -1,12 +1,11 @@
 {
-  "folder": null,
   "name": "Effect: +1 Tick of Temp HP",
   "type": "effect",
   "_id": "0514HExXg3LsS5BK",
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "<p>Apply this to a target to instantly apply 1 Tick of Temporary HP.</p>",
     "snippet": "",
     "rules": [
       {
@@ -50,12 +49,16 @@
       "show": true
     },
     "badge": null,
-    "context": null
+    "context": null,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "effects": [],
   "flags": {
     "ptu": {
-      "automationStatus": "complete",
+      "automationStatus": "needs-automation",
       "devNote": "",
       "showInTokenPanel": false
     }
