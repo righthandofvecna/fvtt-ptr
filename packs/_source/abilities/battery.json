@@ -4,9 +4,20 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Target - An adjacent Ally.\nThe target's next Special Attack deals +2d6+4 damage. If that attack is Electric-Typed, it deals +3d6+6 more damage instead.",
+    "effect": "<p>Target: An adjacent Ally</p><p>Effect: The target's next Special Attack deals +2d6+4 damage. If that attack is Electric-Typed, it deals +3d6+6 more damage instead.</p>",
     "snippet": "",
-    "rules": [],
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "predicate": [],
+        "affects": "target",
+        "selectors": "{item|id}-apply-effects",
+        "uuid": "Compendium.ptu.effects.Item.MBT9OVsk9pyQZGKO",
+        "range": "",
+        "linked": false,
+        "value": ""
+      }
+    ],
     "enabled": true,
     "slug": "battery",
     "contentSet": "",
@@ -107,18 +118,24 @@
           "override": false
         }
       }
+    },
+    "schemaInfo": {
+      "version": 0.125,
+      "lastMigration": null
     }
   },
   "_id": "AApZ9c2WtzAimQPo",
   "effects": [],
-  "folder": null,
   "sort": 10100000,
   "ownership": {
     "default": 0
   },
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "completed",
+      "devNote": "",
+      "used": null
     }
   },
   "_stats": {

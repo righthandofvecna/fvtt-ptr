@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "<p>The target's next Special Attack deals +2d6+4 damage. If that attack is Electric-Typed, it deals +3d6+6 more damage instead.</p>",
     "snippet": "",
     "rules": [
       {
@@ -52,9 +52,9 @@
       "value": 1
     },
     "duration": {
-      "value": -1,
-      "unit": "unlimited",
-      "expiry": null
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-start"
     },
     "start": {
       "value": 0,
@@ -66,13 +66,19 @@
       "show": true
     },
     "badge": null,
-    "context": null
+    "context": null,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "effects": [],
   "folder": "HTNFGIxy9zsCONjI",
   "flags": {
     "ptu": {
-      "showInTokenPanel": true
+      "showInTokenPanel": true,
+      "automationStatus": "needs-automation",
+      "devNote": ""
     }
   },
   "_stats": {

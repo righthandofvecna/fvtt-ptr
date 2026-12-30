@@ -1,11 +1,11 @@
 {
-  "name": "Effect: 1 tick of damage",
+  "name": "Effect: 1 Tick of Damage",
   "type": "effect",
   "_id": "xJGO9iEdMWko0tu6",
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "",
+    "effect": "<p>Apply this to a target to instantly apply 1 Tick of damage.</p>",
     "snippet": "",
     "rules": [
       {
@@ -15,7 +15,7 @@
         "mode": "subtract",
         "path": "system.health.value",
         "value": "floor({actor|system.health.total}/10)",
-        "priority": null
+        "priority": ""
       }
     ],
     "enabled": true,
@@ -43,9 +43,9 @@
       "value": 1
     },
     "duration": {
-      "value": -1,
-      "unit": "unlimited",
-      "expiry": null
+      "value": 0,
+      "unit": "turns",
+      "expiry": "turn-start"
     },
     "start": {
       "value": 0,
@@ -56,10 +56,13 @@
       "show": true
     },
     "badge": null,
-    "context": null
+    "context": null,
+    "schemaInfo": {
+      "version": null,
+      "lastMigration": null
+    }
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "ptu": {
       "automationStatus": "needs-automation",

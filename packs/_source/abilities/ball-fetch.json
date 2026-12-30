@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/ability_icon.png",
   "system": {
     "origin": "",
-    "effect": "Trigger - A Pokémon is Released onto the battlefield\nThe user may move up to their speed as a Free Action. They must end this movement closer to the triggering Pokémon.",
+    "effect": "<p>Trigger: A Pokémon is Released onto the battlefield</p><p>Effect: The user may move up to their speed as a Free Action. They must end this movement closer to the triggering Pokémon.</p>",
     "snippet": "",
     "rules": [],
     "enabled": true,
@@ -107,16 +107,26 @@
           "override": false
         }
       }
+    },
+    "schemaInfo": {
+      "version": 0.125,
+      "lastMigration": null
     }
   },
   "_id": "ZD5dfeGSzkMhzotJ",
   "effects": [],
-  "folder": null,
   "sort": 30800000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "ptu": {
+      "automationStatus": "no-automation-needed",
+      "devNote": "",
+      "used": null,
+      "showInTokenPanel": false
+    }
+  },
   "_stats": {
     "systemId": "ptu",
     "systemVersion": "4.5.0.1",
